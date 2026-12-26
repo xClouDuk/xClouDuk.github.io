@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1.0">
   <title>BPMTap — Free Web Audio Metronome, Tap Tempo &amp; DAW Delay / Reverb MS Calculator</title>
+  <link rel="canonical" href="https://xClouDuk.github.io/bpmtap/">
   <meta name="description" content="Sample-accurate Web Audio metronome, tap tempo, and BPM-to-milliseconds / Hz calculator for straight, dotted, and triplet DAW delay, reverb pre-delay, and LFO sync. Works offline.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="BPMTap — Metronome, Tap Tempo &amp; Delay MS Calculator">
@@ -27,14 +28,14 @@
     :root { color-scheme: light dark; --bg:#f8fafc; --card:#fff; --text:#0f172a; --muted:#475569; --border:#cbd5e1; --accent:#4338ca; --accent2:#0f766e; --soft:#eef2ff; --led:#e2e8f0; }
     @media(prefers-color-scheme:dark){ :root { --bg:#090e1a; --card:#111827; --text:#f8fafc; --muted:#94a3b8; --border:#273449; --accent:#818cf8; --accent2:#2dd4bf; --soft:rgba(129,140,248,.13); --led:#1e293b; } }
     * { box-sizing:border-box; }
-    body { margin:0; font-family:system-ui,-apple-system,Segoe UI,sans-serif; background:var(--bg); color:var(--text); line-height:1.45; padding:1.15rem 1rem 2.5rem; }
-    .wrap { max-width:960px; margin:0 auto; }
+    body { margin:0; padding:0; font-family:system-ui,-apple-system,Segoe UI,sans-serif; background:var(--bg); color:var(--text); line-height:1.45; }
+    .wrap { max-width:960px; margin:0 auto; padding:1.15rem 1rem 2.5rem; }
     header { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:.75rem; margin-bottom:1rem; }
     h1 { margin:0; font-size:clamp(1.35rem,3vw,1.9rem); color:var(--accent); letter-spacing:-.02em; }
     .sub { margin:.15rem 0 0; color:var(--muted); font-size:.88rem; }
-    .cta { padding:.55rem .95rem; border-radius:999px; background:var(--accent); color:#fff; font-weight:700; font-size:.82rem; text-decoration:none; }
+    .cta { padding:.55rem .95rem; border-radius:999px; background:var(--accent); color:#fff; font-weight:700; font-size:.82rem; text-decoration:none; display:inline-block; }
     @media(prefers-color-scheme:dark){ .cta { color:#090e1a; } }
-    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); gap:1rem; margin-bottom:1rem; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr)); gap:1rem; margin-bottom:1rem; }
     .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:1.05rem; min-width:0; }
     .bpm-display { display:flex; align-items:baseline; justify-content:center; gap:.5rem; margin:.2rem 0 .5rem; }
     #bpm-input { width:115px; font-size:2.4rem; font-weight:800; text-align:center; background:var(--soft); color:var(--accent); border:1px solid var(--border); border-radius:10px; padding:.2rem .35rem; font-variant-numeric:tabular-nums; }
@@ -58,8 +59,10 @@
     td.copy { cursor:pointer; color:var(--accent); font-weight:600; }
     td.copy:hover { text-decoration:underline; }
     .tip { background:var(--soft); border-radius:8px; padding:.6rem .8rem; font-size:.83rem; color:var(--text); margin-top:.65rem; }
+    .pdf-callout { border:1px solid var(--accent); background:var(--soft); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:.85rem; margin-bottom:1rem; }
+    .pdf-callout p { margin:.25rem 0 0; font-size:.86rem; color:var(--muted); max-width:60ch; }
     .toast { font-size:.8rem; color:var(--accent2); font-weight:700; min-height:1.1rem; text-align:right; }
-    .aff-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:.6rem; margin-top:.5rem; }
+    .aff-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr)); gap:.6rem; margin-top:.5rem; }
     .aff-card { border:1px solid var(--border); border-radius:9px; padding:.65rem .75rem; text-decoration:none; color:var(--text); font-size:.82rem; display:block; }
     .aff-card strong { display:block; color:var(--accent); margin-bottom:.15rem; }
     details { border-top:1px solid var(--border); padding:.5rem 0; }
@@ -72,8 +75,9 @@
   <style id="a11y-print-polish">
     :focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }
     @media print {
-      .cta, .aff-grid, .aff-card, button, .controls, .toast, #copy-toast { display: none !important; }
-      body { background: #fff !important; color: #000 !important; padding: 0.35cm !important; }
+      .cta, .cta-pill, .pdf-callout, .aff-grid, .aff-card, button, .controls, .toast, #copy-toast { display: none !important; }
+      body { background: #fff !important; color: #000 !important; padding: 0 !important; }
+      .wrap { padding: 0.35cm !important; }
       .card, section, article { break-inside: avoid; box-shadow: none !important; border-color: #999 !important; }
     }
   </style>
@@ -156,12 +160,12 @@
         <div class="row" style="font-size:.82rem;">
           <label for="ts-select" style="font-weight:700;color:var(--muted);">Meter</label>
           <select id="ts-select" aria-label="Time signature">
-            <option value="2">2/4</option>
-            <option value="3">3/4</option>
-            <option value="4" selected>4/4</option>
-            <option value="5">5/4</option>
-            <option value="6">6/8</option>
-            <option value="7">7/8</option>
+            <option value="2/4">2/4</option>
+            <option value="3/4">3/4</option>
+            <option value="4/4" selected>4/4</option>
+            <option value="5/4">5/4</option>
+            <option value="6/8">6/8</option>
+            <option value="7/8">7/8</option>
           </select>
           <label for="vol-slider" style="font-weight:700;color:var(--muted);margin-left:.4rem;">Vol</label>
           <input id="vol-slider" type="range" min="0" max="1" step="0.05" value="0.6" style="width:90px;" aria-label="Click volume">
@@ -172,15 +176,15 @@
 
       <section class="card" aria-label="Quick studio numbers">
         <h2 style="margin:0 0 .5rem;font-size:1.05rem;">Quick Mix &amp; Reverb Anchors</h2>
-        <p style="margin:0 0 .55rem;font-size:.86rem;color:var(--muted);">Live values synced to your current BPM — click any <strong>ms</strong> cell below to copy.</p>
+        <p style="margin:0 0 .55rem;font-size:.86rem;color:var(--muted);">Live values synced to your current BPM — click any <strong>ms</strong> or <strong>Hz</strong> cell below to copy.</p>
         <table>
           <tbody>
             <tr><td><strong>Quarter Note (1/4)</strong></td><td id="q-quarter" class="copy">500.0 ms</td></tr>
             <tr><td><strong>Slapback / Dotted 1/8</strong></td><td id="q-dot8" class="copy">375.0 ms</td></tr>
             <tr><td><strong>Eighth Triplet (1/8T)</strong></td><td id="q-trip8" class="copy">166.7 ms</td></tr>
             <tr><td><strong>Reverb Pre-Delay (1/32)</strong></td><td id="q-pre" class="copy">62.5 ms</td></tr>
-            <tr><td><strong>1 Bar (4 Beats) Decay</strong></td><td id="q-bar" class="copy">2000.0 ms</td></tr>
-            <tr><td><strong>Quarter LFO Rate</strong></td><td id="q-hz">2.000 Hz</td></tr>
+            <tr><td><strong id="q-bar-label">1 Bar (4 Beats) Decay</strong></td><td id="q-bar" class="copy">2000.0 ms</td></tr>
+            <tr><td><strong>Quarter LFO Rate</strong></td><td id="q-hz" class="copy">2.000 Hz</td></tr>
           </tbody>
         </table>
         <div class="tip"><strong>Pro mix tip:</strong> Set vocal reverb <em>Pre-Delay</em> to <code>1/64</code> or <code>1/32</code> note so consonants stay upfront before the tail blooms.</div>
@@ -206,6 +210,14 @@
           <tbody id="ms-table"></tbody>
         </table>
       </div>
+    </section>
+
+    <section class="card pdf-callout" aria-label="Studio Desk Cheat-Sheet PDF">
+      <div>
+        <h2 style="margin:0;font-size:1.02rem;color:var(--accent);">Keep the Complete Studio Desk Reference Beside Your Monitors (£5)</h2>
+        <p>Beyond this live BPM calculator, the printable A4/Letter Studio PDF includes the exclusive <strong>C1–B5 Note → Hz frequency chart</strong> (for kick/bass tuning &amp; surgical EQ cuts) plus <strong>EQ Mixing Zones</strong> at a glance.</p>
+      </div>
+      <a class="cta" href="https://payhip.com/b/kGylV" target="_blank" rel="noopener">Get Studio PDF (£5) ↗</a>
     </section>
 
     <section class="card" id="aff-section" style="margin-bottom:1rem;" aria-label="Recommended studio tools" hidden>
@@ -247,7 +259,7 @@
       <h2 style="margin:0 0 .4rem;font-size:1.02rem;">FAQ &amp; Timing Formulas</h2>
       <details>
         <summary>How is BPM converted to milliseconds?</summary>
-        <p>One quarter note equals <code>60,000 / BPM</code> ms. Divide by 2 for 1/8, multiply by 1.5 for dotted notes, and multiply by 2/3 for triplets. LFO frequency in Hz equals <code>1000 / ms</code>.</p>
+        <p>One quarter note equals <code>60,000 / BPM</code> ms. Divide by 2 for 1/8, multiply by 1.5 for dotted notes, and multiply by 2/3 for triplets. For <code>6/8</code> and <code>7/8</code> meters, each click and bar beat uses an eighth-note duration (half a quarter note). LFO frequency in Hz equals <code>1000 / ms</code>.</p>
       </details>
       <details>
         <summary>Why does BPMTap stay in time better than basic web metronomes?</summary>
@@ -275,9 +287,11 @@
 
     let bpm = 120;
     let beatsPerBar = 4;
+    let beatUnit = 4;
     let isPlaying = false;
     let audioCtx = null;
     let timerId = null;
+    let ledTimers = [];
     let nextNoteTime = 0;
     let currentBeat = 0;
     let taps = [];
@@ -302,6 +316,10 @@
       copyVal._t = setTimeout(() => { toast.textContent = ''; }, 1400);
     }
 
+    function clearLedTimers() {
+      while (ledTimers.length) clearTimeout(ledTimers.pop());
+    }
+
     function renderLeds() {
       ledsEl.innerHTML = '';
       for (let i = 0; i < beatsPerBar; i++) {
@@ -322,12 +340,29 @@
 
     function updateTables() {
       const q = 60000 / bpm;
-      document.getElementById('q-quarter').textContent = fmtMs(q);
-      document.getElementById('q-dot8').textContent = fmtMs(q * 0.5 * 1.5);
-      document.getElementById('q-trip8').textContent = fmtMs(q * 0.5 * (2 / 3));
-      document.getElementById('q-pre').textContent = fmtMs(q * 0.125);
-      document.getElementById('q-bar').textContent = fmtMs(q * beatsPerBar);
-      document.getElementById('q-hz').textContent = (1000 / q).toFixed(3) + ' Hz';
+      const beatMs = q * (4 / beatUnit);
+      const barMs = beatMs * beatsPerBar;
+      const barLabel = beatUnit === 8
+        ? `1 Bar (${beatsPerBar} Beats · ${beatsPerBar}/8) Decay`
+        : `1 Bar (${beatsPerBar} Beats) Decay`;
+      const qHz = (1000 / q).toFixed(3);
+
+      const qEl = document.getElementById('q-quarter');
+      qEl.textContent = fmtMs(q); qEl.dataset.copy = q.toFixed(1);
+      const d8 = q * 0.5 * 1.5;
+      const d8El = document.getElementById('q-dot8');
+      d8El.textContent = fmtMs(d8); d8El.dataset.copy = d8.toFixed(1);
+      const t8 = q * 0.5 * (2 / 3);
+      const t8El = document.getElementById('q-trip8');
+      t8El.textContent = fmtMs(t8); t8El.dataset.copy = t8.toFixed(1);
+      const pre = q * 0.125;
+      const preEl = document.getElementById('q-pre');
+      preEl.textContent = fmtMs(pre); preEl.dataset.copy = pre.toFixed(1);
+      document.getElementById('q-bar-label').textContent = barLabel;
+      const barEl = document.getElementById('q-bar');
+      barEl.textContent = fmtMs(barMs); barEl.dataset.copy = barMs.toFixed(1);
+      const hzEl = document.getElementById('q-hz');
+      hzEl.textContent = qHz + ' Hz'; hzEl.dataset.copy = qHz;
 
       msTable.innerHTML = '';
       DIVS.forEach((d) => {
@@ -341,20 +376,23 @@
           <td class="copy" data-copy="${s.toFixed(1)}">${fmtMs(s)}</td>
           <td class="copy" data-copy="${dot.toFixed(1)}">${fmtMs(dot)}</td>
           <td class="copy" data-copy="${trip.toFixed(1)}">${fmtMs(trip)}</td>
-          <td>${hz.toFixed(3)} Hz</td>
+          <td class="copy" data-copy="${hz.toFixed(3)}">${hz.toFixed(3)} Hz</td>
         `;
         msTable.appendChild(tr);
       });
     }
 
-    function setBpm(next) {
-      const clamped = Math.min(300, Math.max(20, Number(next) || 120));
+    function applyBpm(next, syncInput = true) {
+      const n = Number(next);
+      const clamped = Math.min(300, Math.max(20, Number.isFinite(n) ? n : 120));
       bpm = Math.round(clamped * 10) / 10;
-      bpmInput.value = String(bpm);
+      if (syncInput) bpmInput.value = String(bpm);
       bpmSlider.value = String(Math.min(240, Math.max(40, bpm)));
       try { localStorage.setItem('bpmtap_bpm', String(bpm)); } catch (_) {}
       updateTables();
     }
+
+    function setBpm(next) { applyBpm(next, true); }
 
     function scheduleClick(beatIdx, time) {
       const vol = Number(volSlider.value);
@@ -371,14 +409,18 @@
         osc.stop(time + 0.05);
       }
       const delayMs = audioCtx ? Math.max(0, (time - audioCtx.currentTime) * 1000) : 0;
-      setTimeout(() => { if (isPlaying) highlightLed(beatIdx); }, delayMs);
+      const tid = setTimeout(() => {
+        ledTimers = ledTimers.filter((id) => id !== tid);
+        if (isPlaying) highlightLed(beatIdx);
+      }, delayMs);
+      ledTimers.push(tid);
     }
 
     function scheduler() {
       if (!audioCtx) return;
       while (nextNoteTime < audioCtx.currentTime + 0.1) {
         scheduleClick(currentBeat, nextNoteTime);
-        nextNoteTime += 60.0 / bpm;
+        nextNoteTime += (60.0 / bpm) * (4 / beatUnit);
         currentBeat = (currentBeat + 1) % beatsPerBar;
       }
     }
@@ -400,6 +442,7 @@
         isPlaying = false;
         clearInterval(timerId);
         timerId = null;
+        clearLedTimers();
         btnPlay.textContent = '▶ Start Click';
         highlightLed(-1);
       }
@@ -421,10 +464,26 @@
       }
     }
 
-    bpmInput.addEventListener('input', () => setBpm(bpmInput.value));
+    bpmInput.addEventListener('input', () => {
+      const raw = bpmInput.value.trim();
+      if (raw === '' || raw === '.' || raw === '-') return;
+      const n = Number(raw);
+      if (Number.isFinite(n) && n >= 20 && n <= 300) {
+        applyBpm(n, false);
+      }
+    });
+    function commitBpmInput() {
+      const raw = bpmInput.value.trim();
+      const n = raw === '' ? NaN : Number(raw);
+      applyBpm(Number.isFinite(n) ? n : bpm, true);
+    }
+    bpmInput.addEventListener('blur', commitBpmInput);
+    bpmInput.addEventListener('change', commitBpmInput);
     bpmSlider.addEventListener('input', () => setBpm(bpmSlider.value));
     tsSelect.addEventListener('change', () => {
-      beatsPerBar = Number(tsSelect.value);
+      const [num, den] = tsSelect.value.split('/').map(Number);
+      beatsPerBar = Number.isFinite(num) ? num : 4;
+      beatUnit = Number.isFinite(den) ? den : 4;
       currentBeat = 0;
       renderLeds();
       updateTables();
@@ -436,7 +495,7 @@
     btnTap.addEventListener('click', handleTap);
     document.addEventListener('click', (e) => {
       if (e.target.matches('.copy')) {
-        copyVal(e.target.dataset.copy || e.target.textContent.replace(' ms', '').trim());
+        copyVal(e.target.dataset.copy || e.target.textContent.replace(/\s*(ms|Hz)$/, '').trim());
       }
     });
     document.addEventListener('keydown', (e) => {
@@ -447,7 +506,7 @@
 
     try {
       const saved = Number(localStorage.getItem('bpmtap_bpm'));
-      if (saved >= 20 && saved <= 300) bpm = saved;
+      if (Number.isFinite(saved) && saved >= 20 && saved <= 300) bpm = saved;
     } catch (_) {}
     bpmInput.value = String(bpm);
     bpmSlider.value = String(Math.min(240, Math.max(40, bpm)));

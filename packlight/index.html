@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1.0">
   <title>PackLight — Ultralight Backpacking Base-Weight Planner (Offline PWA)</title>
+  <link rel="canonical" href="https://xClouDuk.github.io/packlight/">
   <meta name="description" content="Free offline-first ultralight backpacking gear list calculator. Track Base Weight, Consumables, Worn &amp; Total Pack Weight in g, kg, or lb/oz with CSV export.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="PackLight — Ultralight Base-Weight Calculator">
@@ -24,31 +25,38 @@
   }
   </script>
   <style>
-    :root { color-scheme: light dark; --bg:#f0fdf4; --card:#fff; --text:#0f172a; --muted:#475569; --border:#bbf7d0; --accent:#15803d; --soft:#dcfce7; }
-    @media(prefers-color-scheme:dark){ :root { --bg:#052e16; --card:#0b3b1f; --text:#f0fdf4; --muted:#bbf7d0; --border:#166534; --accent:#4ade80; --soft:rgba(74,222,128,.14); } }
+    :root { color-scheme: light dark; --bg:#f0fdf4; --card:#fff; --text:#0f172a; --muted:#475569; --border:#bbf7d0; --accent:#15803d; --soft:#dcfce7; --warn-bg:#fef2f2; --warn-tx:#991b1b; --warn-bd:#fca5a5; }
+    @media(prefers-color-scheme:dark){ :root { --bg:#052e16; --card:#0b3b1f; --text:#f0fdf4; --muted:#bbf7d0; --border:#166534; --accent:#4ade80; --soft:rgba(74,222,128,.14); --warn-bg:rgba(239,68,68,.16); --warn-tx:#fecaca; --warn-bd:rgba(248,113,113,.45); } }
     * { box-sizing:border-box; }
-    body { margin:0; font-family:system-ui,-apple-system,Segoe UI,sans-serif; background:var(--bg); color:var(--text); line-height:1.45; padding:1.25rem 1rem 2.5rem; }
-    .wrap { max-width:980px; margin:0 auto; }
+    body { margin:0; padding:0; font-family:system-ui,-apple-system,Segoe UI,sans-serif; background:var(--bg); color:var(--text); line-height:1.45; }
+    .wrap { max-width:980px; margin:0 auto; padding:1.25rem 1rem 2.5rem; }
     header { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:.75rem; margin-bottom:1rem; }
     h1 { margin:0; font-size:clamp(1.35rem,3vw,1.9rem); color:var(--accent); }
     .sub { margin:.15rem 0 0; color:var(--muted); font-size:.9rem; }
-    .cta { padding:.55rem .95rem; border-radius:999px; background:var(--accent); color:#fff; font-weight:700; font-size:.82rem; text-decoration:none; }
+    .cta { padding:.55rem .95rem; border-radius:999px; background:var(--accent); color:#fff; font-weight:700; font-size:.82rem; text-decoration:none; display:inline-block; }
     @media(prefers-color-scheme:dark){ .cta { color:#052e16; } }
-    .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:.7rem; margin-bottom:.9rem; }
+    .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr)); gap:.7rem; margin-bottom:.9rem; }
     .kpi { background:var(--card); border:1px solid var(--border); border-radius:11px; padding:.75rem .9rem; }
     .kpi span { display:block; font-size:.76rem; font-weight:700; color:var(--muted); }
     .kpi strong { font-size:1.3rem; color:var(--accent); font-variant-numeric:tabular-nums; }
     .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:1rem; margin-bottom:.9rem; min-width:0; }
     .controls { display:flex; flex-wrap:wrap; gap:.5rem; align-items:center; margin-bottom:.75rem; }
-    input,select { padding:.45rem .6rem; border:1px solid var(--border); border-radius:8px; background:var(--bg); color:var(--text); font-size:.88rem; min-width:0; }
+    .field-inline { display:flex; flex-direction:column; gap:.15rem; min-width:0; }
+    .field-inline label { font-size:.72rem; font-weight:700; color:var(--muted); }
+    input,select { padding:.45rem .6rem; border:1px solid var(--border); border-radius:8px; background:var(--bg); color:var(--text); font-size:.88rem; min-width:0; max-width:100%; }
+    input[type="checkbox"] { width:18px; height:18px; accent-color:var(--accent); cursor:pointer; }
     .btn { padding:.48rem .85rem; border-radius:8px; border:1px solid var(--border); background:var(--card); color:var(--text); font-weight:700; font-size:.84rem; cursor:pointer; }
     .btn.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
     @media(prefers-color-scheme:dark){ .btn.primary { color:#052e16; } }
+    .packed-pill { margin-left:auto; padding:.25rem .65rem; border-radius:999px; background:var(--soft); color:var(--accent); font-size:.78rem; font-weight:700; font-variant-numeric:tabular-nums; }
+    .msg-err { margin:0 0 .65rem; padding:.45rem .65rem; border-radius:8px; background:var(--warn-bg); color:var(--warn-tx); border:1px solid var(--warn-bd); font-size:.82rem; font-weight:600; }
+    .msg-ok { margin:0 0 .65rem; padding:.4rem .65rem; border-radius:8px; background:var(--soft); color:var(--accent); border:1px solid var(--border); font-size:.82rem; font-weight:600; }
     .table-wrap { overflow-x:auto; }
     table { width:100%; border-collapse:collapse; font-size:.86rem; }
     th, td { text-align:left; padding:.45rem .5rem; border-bottom:1px solid var(--border); }
     th { font-size:.78rem; text-transform:uppercase; color:var(--muted); }
     td.num { text-align:right; font-variant-numeric:tabular-nums; }
+    tr.is-packed td:not(:first-child):not(:last-child) { opacity:.68; }
     .del { border:none; background:transparent; color:#dc2626; font-weight:800; cursor:pointer; font-size:.95rem; }
     @media(prefers-color-scheme:dark){ .del { color:#fca5a5; } }
     .svg-box svg { width:100%; height:30px; border-radius:8px; overflow:hidden; display:block; }
@@ -60,8 +68,9 @@
   <style id="a11y-print-polish">
     :focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }
     @media print {
-      .cta, .aff-grid, .aff-card, button, .controls, .toast, #copy-toast { display: none !important; }
-      body { background: #fff !important; color: #000 !important; padding: 0.35cm !important; }
+      .cta, .cta-pill, .aff-grid, .aff-card, button, .controls, .toast, #copy-toast, .msg-err, .msg-ok, #import-file { display: none !important; }
+      body { background: #fff !important; color: #000 !important; padding: 0 !important; }
+      .wrap { padding: 0.35cm !important; }
       .card, section, article { break-inside: avoid; box-shadow: none !important; border-color: #999 !important; }
     }
   </style>
@@ -146,26 +155,40 @@
         </select>
         <button class="btn" type="button" id="btn-csv">Export CSV</button>
         <button class="btn" type="button" id="btn-json">Export JSON</button>
+        <button class="btn" type="button" id="btn-import">Import JSON</button>
+        <input id="import-file" type="file" accept=".json,application/json" hidden aria-label="Import gear list JSON file">
         <button class="btn" type="button" id="btn-reset">Reset Sample</button>
+        <span class="packed-pill" id="packed-count" aria-live="polite">0 / 0 packed</span>
       </div>
 
-      <form id="add-form" class="controls" aria-label="Add gear item">
-        <input id="f-name" type="text" placeholder="Gear item name" required style="flex:2 1 160px;">
-        <select id="f-cat" aria-label="Category">
-          <option value="Big 3">Big 3</option>
-          <option value="Clothing">Clothing</option>
-          <option value="Cook">Cook</option>
-          <option value="Safety">Safety</option>
-          <option value="Consumable">Consumable</option>
-          <option value="Worn">Worn</option>
-        </select>
-        <input id="f-wt" type="number" min="1" step="1" placeholder="g" required style="width:90px;">
+      <form id="add-form" class="controls" aria-label="Add gear item" novalidate style="align-items:flex-end;">
+        <div class="field-inline" style="flex:2 1 160px;">
+          <label for="f-name">Item Name</label>
+          <input id="f-name" type="text" placeholder="e.g. Titanium Mug" required>
+        </div>
+        <div class="field-inline" style="flex:1 1 120px;">
+          <label for="f-cat">Category</label>
+          <select id="f-cat" aria-label="Category">
+            <option value="Big 3">Big 3</option>
+            <option value="Clothing">Clothing</option>
+            <option value="Cook">Cook</option>
+            <option value="Safety">Safety</option>
+            <option value="Consumable">Consumable</option>
+            <option value="Worn">Worn</option>
+          </select>
+        </div>
+        <div class="field-inline" style="width:110px;">
+          <label for="f-wt" id="f-wt-label">Weight (g)</label>
+          <input id="f-wt" type="number" step="any" placeholder="e.g. 85" required>
+        </div>
         <button class="btn primary" type="submit">+ Add</button>
       </form>
+      <p class="msg-err" id="form-err" role="alert" hidden></p>
+      <p class="msg-ok" id="form-ok" role="status" aria-live="polite" hidden></p>
 
       <div class="table-wrap">
         <table>
-          <thead><tr><th>Item</th><th>Category</th><th>Type</th><th style="text-align:right;">Weight</th><th></th></tr></thead>
+          <thead><tr><th style="width:44px;">Packed</th><th>Item</th><th>Category</th><th>Type</th><th style="text-align:right;">Weight</th><th></th></tr></thead>
           <tbody id="rows"></tbody>
         </table>
       </div>
@@ -174,7 +197,7 @@
     <section class="card" style="margin-top:1rem;">
       <h2 style="margin:0 0 .45rem;font-size:1.05rem;">Quick FAQ &amp; Trailhead Tips</h2>
       <details style="padding:.35rem 0;"><summary style="cursor:pointer;font-weight:700;font-size:.9rem;">What counts as Base Weight vs. Consumables vs. Worn?</summary><p style="margin:.25rem 0 0;font-size:.86rem;color:var(--muted);"><strong>Base Weight</strong> is everything in your pack except food, water, fuel, and clothes you wear while hiking. Ultralight is generally under 4.5 kg (10 lb).</p></details>
-      <details style="padding:.35rem 0;"><summary style="cursor:pointer;font-weight:700;font-size:.9rem;">Will my gear list disappear if I close the tab?</summary><p style="margin:.25rem 0 0;font-size:.86rem;color:var(--muted);">No. PackLight saves automatically to browser <code>localStorage</code> and works offline as an installable PWA. Export JSON/CSV backups before clearing browser data.</p></details>
+      <details style="padding:.35rem 0;"><summary style="cursor:pointer;font-weight:700;font-size:.9rem;">Will my gear list disappear if I close the tab?</summary><p style="margin:.25rem 0 0;font-size:.86rem;color:var(--muted);">No. PackLight saves automatically to browser <code>localStorage</code> and works offline as an installable PWA. Export JSON/CSV backups before clearing browser data, and restore anytime with <strong>Import JSON</strong>.</p></details>
     </section>
 
     <footer>PackLight — Offline-ready trailhead PWA • <a href="privacy.html">Privacy</a> • <a href="terms.html">Terms</a></footer>
@@ -183,33 +206,69 @@
   <script>
     const KEY = 'packlight_items_v1';
     const CAT_COL = { 'Big 3':'#15803d', 'Clothing':'#0284c7', 'Cook':'#d97706', 'Safety':'#dc2626', 'Consumable':'#7c3aed', 'Worn':'#64748b' };
+    const VALID_CATS = Object.keys(CAT_COL);
     const DEFAULT_ITEMS = [
-      { id:1, name:'Ultralight 45L Pack', cat:'Big 3', g:820 },
-      { id:2, name:'1P Trekking-Pole Tent', cat:'Big 3', g:780 },
-      { id:3, name:'Down Quilt 20°F + Pad', cat:'Big 3', g:1040 },
-      { id:4, name:'Rain Shell Jacket', cat:'Clothing', g:240 },
-      { id:5, name:'Insulated Puffy Jacket', cat:'Clothing', g:290 },
-      { id:6, name:'Stove + Titanium Pot + Spoon', cat:'Cook', g:215 },
-      { id:7, name:'Water Filter', cat:'Cook', g:65 },
-      { id:8, name:'Headlamp + First-Aid + Map', cat:'Safety', g:285 },
-      { id:9, name:'Food (2 days)', cat:'Consumable', g:1300 },
-      { id:10, name:'Water (1.5 L) + Fuel', cat:'Consumable', g:1700 },
-      { id:11, name:'Trail Runners & Poles', cat:'Worn', g:950 },
+      { id:1, name:'Ultralight 45L Pack', cat:'Big 3', g:820, packed:false },
+      { id:2, name:'1P Trekking-Pole Tent', cat:'Big 3', g:780, packed:false },
+      { id:3, name:'Down Quilt 20°F + Pad', cat:'Big 3', g:1040, packed:false },
+      { id:4, name:'Rain Shell Jacket', cat:'Clothing', g:240, packed:false },
+      { id:5, name:'Insulated Puffy Jacket', cat:'Clothing', g:290, packed:false },
+      { id:6, name:'Stove + Titanium Pot + Spoon', cat:'Cook', g:215, packed:false },
+      { id:7, name:'Water Filter', cat:'Cook', g:65, packed:false },
+      { id:8, name:'Headlamp + First-Aid + Map', cat:'Safety', g:285, packed:false },
+      { id:9, name:'Food (2 days)', cat:'Consumable', g:1300, packed:false },
+      { id:10, name:'Water (1.5 L) + Fuel', cat:'Consumable', g:1700, packed:false },
+      { id:11, name:'Trail Runners & Poles', cat:'Worn', g:950, packed:false },
     ];
+    const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     let items = [];
-    try { items = JSON.parse(localStorage.getItem(KEY)) || DEFAULT_ITEMS.slice(); } catch (_) { items = DEFAULT_ITEMS.slice(); }
+    try {
+      const parsed = JSON.parse(localStorage.getItem(KEY));
+      items = Array.isArray(parsed) ? parsed.map((i, idx) => ({
+        id: Number.isFinite(Number(i.id)) ? Number(i.id) : Date.now() + idx,
+        name: String(i.name || '').trim(),
+        cat: VALID_CATS.includes(i.cat) ? i.cat : 'Big 3',
+        g: Number(i.g),
+        packed: Boolean(i.packed),
+      })).filter((i) => i.name && Number.isFinite(i.g) && i.g > 0) : DEFAULT_ITEMS.map((x) => ({ ...x }));
+    } catch (_) { items = DEFAULT_ITEMS.map((x) => ({ ...x })); }
     function save() { try { localStorage.setItem(KEY, JSON.stringify(items)); } catch (_) {} }
+
+    function showErr(msg) {
+      const err = document.getElementById('form-err');
+      const ok = document.getElementById('form-ok');
+      ok.hidden = true;
+      err.textContent = msg;
+      err.hidden = !msg;
+    }
+    function showOk(msg) {
+      const err = document.getElementById('form-err');
+      const ok = document.getElementById('form-ok');
+      err.hidden = true;
+      ok.textContent = msg;
+      ok.hidden = !msg;
+      if (msg) setTimeout(() => { ok.hidden = true; }, 2800);
+    }
 
     function fmt(g) {
       const u = document.getElementById('unit').value;
       if (u === 'kg') return `${(Math.round(g / 10) / 100).toFixed(2)} kg`;
       if (u === 'lb') {
-        const totalOz = g / 28.3495;
-        const lb = Math.floor(totalOz / 16);
-        const oz = (totalOz - lb * 16).toFixed(1);
+        const totalTenthsOz = Math.round((g / 28.3495) * 10);
+        const lb = Math.floor(totalTenthsOz / 160);
+        const oz = ((totalTenthsOz % 160) / 10).toFixed(1);
         return `${lb} lb ${oz} oz`;
       }
       return `${Math.round(g).toLocaleString()} g`;
+    }
+
+    function syncWeightLabel() {
+      const u = document.getElementById('unit').value;
+      const lbl = document.getElementById('f-wt-label');
+      const inp = document.getElementById('f-wt');
+      if (u === 'kg') { lbl.textContent = 'Weight (kg)'; inp.placeholder = 'e.g. 0.24'; }
+      else if (u === 'lb') { lbl.textContent = 'Weight (lb)'; inp.placeholder = 'e.g. 1.5'; }
+      else { lbl.textContent = 'Weight (g)'; inp.placeholder = 'e.g. 240'; }
     }
 
     function itemType(cat) {
@@ -219,9 +278,11 @@
     }
 
     function render() {
-      let base = 0, cons = 0, worn = 0;
+      syncWeightLabel();
+      let base = 0, cons = 0, worn = 0, packedCount = 0;
       const byCat = {};
       for (const it of items) {
+        if (it.packed) packedCount++;
         byCat[it.cat] = (byCat[it.cat] || 0) + it.g;
         if (it.cat === 'Consumable') cons += it.g;
         else if (it.cat === 'Worn') worn += it.g;
@@ -231,6 +292,7 @@
       document.getElementById('k-cons').textContent = fmt(cons);
       document.getElementById('k-worn').textContent = fmt(worn);
       document.getElementById('k-pack').textContent = fmt(base + cons);
+      document.getElementById('packed-count').textContent = `${packedCount} / ${items.length} packed`;
 
       const svg = document.getElementById('bar-svg');
       const leg = document.getElementById('legend');
@@ -243,14 +305,21 @@
         const w = base > 0 ? (v / base) * 600 : 0;
         if (w > 0) rects.push(`<rect x="${x.toFixed(1)}" y="0" width="${w.toFixed(1)}" height="28" fill="${CAT_COL[c]}"/>`);
         x += w;
-        legs.push(`<span><i class="dot" style="background:${CAT_COL[c]}"></i>${c}: ${fmt(v)}</span>`);
+        legs.push(`<span><i class="dot" style="background:${CAT_COL[c]}"></i>${esc(c)}: ${esc(fmt(v))}</span>`);
       }
       svg.innerHTML = rects.join('') || '<rect x="0" y="0" width="600" height="28" fill="#cbd5e1"/>';
       leg.innerHTML = legs.join('');
 
-      document.getElementById('rows').innerHTML = items.map((it) =>
-        `<tr><td>${it.name.replace(/</g,'&lt;')}</td><td>${it.cat}</td><td>${itemType(it.cat)}</td><td class="num">${fmt(it.g)}</td><td><button class="del" type="button" data-id="${it.id}" aria-label="Delete ${it.name.replace(/"/g,'')}">×</button></td></tr>`
-      ).join('');
+      document.getElementById('rows').innerHTML = items.map((it) => {
+        const safeName = esc(it.name);
+        const safeCat = esc(it.cat);
+        return `<tr class="${it.packed ? 'is-packed' : ''}"><td><input type="checkbox" class="pk" data-id="${it.id}" ${it.packed ? 'checked' : ''} aria-label="Mark ${safeName} as packed"></td><td>${safeName}</td><td>${safeCat}</td><td>${esc(itemType(it.cat))}</td><td class="num">${esc(fmt(it.g))}</td><td><button class="del" type="button" data-id="${it.id}" aria-label="Delete ${safeName}">×</button></td></tr>`;
+      }).join('');
+      document.querySelectorAll('.pk').forEach((cb) => cb.addEventListener('change', () => {
+        const id = Number(cb.dataset.id);
+        const target = items.find((i) => i.id === id);
+        if (target) { target.packed = cb.checked; save(); render(); }
+      }));
       document.querySelectorAll('.del').forEach((b) => b.addEventListener('click', () => {
         const id = Number(b.dataset.id);
         items = items.filter((i) => i.id !== id);
@@ -262,27 +331,65 @@
       e.preventDefault();
       const name = document.getElementById('f-name').value.trim();
       const cat = document.getElementById('f-cat').value;
-      const g = Math.max(1, parseFloat(document.getElementById('f-wt').value) || 0);
-      if (!name || !g) return;
-      items.push({ id: Date.now(), name, cat, g });
+      const rawStr = document.getElementById('f-wt').value.trim();
+      const val = rawStr === '' ? NaN : Number(rawStr);
+      const u = document.getElementById('unit').value;
+      if (!name) { showErr('Enter a gear item name.'); document.getElementById('f-name').focus(); return; }
+      if (!Number.isFinite(val) || val <= 0) { showErr(`Enter a weight greater than 0 ${u}.`); document.getElementById('f-wt').focus(); return; }
+      const g = u === 'kg' ? val * 1000 : u === 'lb' ? val * 16 * 28.3495 : val;
+      if (!Number.isFinite(g) || g <= 0 || g > 1000000) { showErr('Enter a realistic positive weight.'); return; }
+      items.push({ id: Date.now() + Math.floor(Math.random() * 1000), name, cat: VALID_CATS.includes(cat) ? cat : 'Big 3', g: Math.round(g * 10) / 10, packed: false });
+      showErr('');
       save(); render();
       e.target.reset();
     });
     document.getElementById('unit').addEventListener('change', render);
-    document.getElementById('btn-reset').addEventListener('click', () => { items = DEFAULT_ITEMS.slice(); save(); render(); });
+    document.getElementById('btn-reset').addEventListener('click', () => { items = DEFAULT_ITEMS.map((x) => ({ ...x })); showOk('Sample list restored.'); save(); render(); });
     document.getElementById('btn-csv').addEventListener('click', () => {
-      const csv = 'Item,Category,Type,Grams\n' + items.map((i) => `"${i.name.replace(/"/g,'""')}",${i.cat},${itemType(i.cat)},${i.g}`).join('\n');
+      const csv = 'Item,Category,Type,Grams,Packed\n' + items.map((i) => `"${String(i.name).replace(/"/g,'""')}",${i.cat},${itemType(i.cat)},${i.g},${i.packed ? 'Yes' : 'No'}`).join('\n');
       dl('packlight-gear-list.csv', csv, 'text/csv');
     });
     document.getElementById('btn-json').addEventListener('click', () => {
       dl('packlight-gear-list.json', JSON.stringify(items, null, 2), 'application/json');
     });
+    document.getElementById('btn-import').addEventListener('click', () => {
+      const fi = document.getElementById('import-file');
+      fi.value = '';
+      fi.click();
+    });
+    document.getElementById('import-file').addEventListener('change', async (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      try {
+        const text = await file.text();
+        const data = JSON.parse(text);
+        if (!Array.isArray(data)) throw new Error('Expected a JSON array of gear items.');
+        const next = [];
+        data.forEach((raw, idx) => {
+          if (!raw || typeof raw !== 'object') return;
+          const name = String(raw.name || '').trim();
+          const g = Number(raw.g);
+          if (!name || !Number.isFinite(g) || g <= 0) return;
+          const cat = VALID_CATS.includes(raw.cat) ? raw.cat : 'Big 3';
+          next.push({ id: Number.isFinite(Number(raw.id)) ? Number(raw.id) : Date.now() + idx, name, cat, g, packed: Boolean(raw.packed) });
+        });
+        if (!next.length) throw new Error('No valid items found (each item needs name and g > 0).');
+        items = next;
+        save(); render();
+        showOk(`Imported ${next.length} ${next.length === 1 ? 'item' : 'items'}.`);
+      } catch (err) {
+        showErr(`Import failed: ${err && err.message ? err.message : 'Invalid JSON file.'}`);
+      }
+    });
     function dl(name, content, type) {
       const a = document.createElement('a');
-      a.href = URL.createObjectURL(new Blob([content], { type }));
-      a.download = name; a.click();
+      const url = URL.createObjectURL(new Blob([content], { type }));
+      a.href = url;
+      a.download = name;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
-    if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});
     render();
   </script>
 </body>

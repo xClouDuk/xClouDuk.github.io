@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1.0">
   <title>StitchScale — Knitting &amp; Crochet Gauge, Yarn Yardage &amp; Pricing Calculator</title>
+  <link rel="canonical" href="https://xClouDuk.github.io/stitchscale/">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <meta name="description" content="Free knitting and crochet calculator: resize stitches/rows for your gauge swatch, estimate blanket yarn yardage &amp; skeins, price handmade items with Etsy fees, and track rows.">
   <meta property="og:type" content="website">
@@ -30,6 +31,9 @@
       --border: #ddd6fe;
       --accent: #6d28d9;
       --soft: #f5f3ff;
+      --warn-bg: #fef2f2;
+      --warn-tx: #991b1b;
+      --warn-bd: #fca5a5;
     }
     @media (prefers-color-scheme: dark) {
       :root {
@@ -40,15 +44,18 @@
         --border: #3d315c;
         --accent: #a78bfa;
         --soft: rgba(167, 139, 250, 0.14);
+        --warn-bg: rgba(239, 68, 68, 0.16);
+        --warn-tx: #fecaca;
+        --warn-bd: rgba(248, 113, 113, 0.45);
       }
     }
     * { box-sizing: border-box; }
-    body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; padding: 1.25rem 1rem 2rem; }
-    .wrap { max-width: 960px; margin: 0 auto; }
+    body { margin: 0; padding: 0; font-family: system-ui, -apple-system, Segoe UI, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 1.25rem 1rem 2rem; }
     header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1rem; }
     h1 { margin: 0; font-size: clamp(1.35rem, 3vw, 1.9rem); color: var(--accent); }
     .sub { margin: 0.15rem 0 0; color: var(--muted); font-size: 0.92rem; }
-    .cta-pill { padding: 0.55rem 0.95rem; border-radius: 999px; background: var(--accent); color: #fff; font-weight: 700; font-size: 0.84rem; text-decoration: none; }
+    .cta-pill { padding: 0.55rem 0.95rem; border-radius: 999px; background: var(--accent); color: #fff; font-weight: 700; font-size: 0.84rem; text-decoration: none; display: inline-block; }
     @media (prefers-color-scheme: dark) { .cta-pill { color: #130f1d; } }
     .tabs { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 1rem; }
     .tab-btn { min-block-size: 38px; padding: 0.45rem 0.95rem; border-radius: 999px; border: 1px solid var(--border); background: var(--card); color: var(--text); font-weight: 700; font-size: 0.88rem; cursor: pointer; }
@@ -56,11 +63,17 @@
     @media (prefers-color-scheme: dark) { .tab-btn[aria-selected="true"] { color: #130f1d; } }
     .panel { display: none; }
     .panel.active { display: block; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 1rem; }
     .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.05rem; min-width: 0; }
     .card h2 { margin: 0 0 0.7rem; font-size: 1.02rem; }
     label { display: block; font-size: 0.82rem; font-weight: 700; color: var(--muted); margin: 0.55rem 0 0.2rem; }
-    input, select { width: 100%; padding: 0.48rem 0.65rem; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--text); font-size: 0.94rem; }
+    input, select { width: 100%; max-width: 100%; padding: 0.48rem 0.65rem; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--text); font-size: 0.94rem; }
+    .seg-row { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.35rem 0 0.55rem; align-items: center; }
+    .seg-btn { min-block-size: 32px; padding: 0.28rem 0.68rem; border-radius: 999px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-weight: 700; font-size: 0.78rem; cursor: pointer; }
+    .seg-btn[aria-pressed="true"] { background: var(--accent); color: #fff; border-color: var(--accent); }
+    @media (prefers-color-scheme: dark) { .seg-btn[aria-pressed="true"] { color: #130f1d; } }
+    .warn-msg { margin: 0.5rem 0 0; padding: 0.45rem 0.65rem; border-radius: 8px; background: var(--warn-bg); color: var(--warn-tx); border: 1px solid var(--warn-bd); font-size: 0.82rem; font-weight: 600; }
+    .hint { font-size: 0.78rem; color: var(--muted); margin-top: 0.15rem; display: block; }
     .kpi { background: var(--soft); border-radius: 8px; padding: 0.6rem 0.8rem; margin-bottom: 0.55rem; display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
     .kpi strong { font-size: 1.12rem; color: var(--accent); font-variant-numeric: tabular-nums; }
     .counter-box { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; margin-top: 1rem; }
@@ -79,8 +92,9 @@
   </style>
   <style id="a11y-print-polish">
     @media print {
-      .cta, .aff-grid, .aff-card, button, .controls, .toast, #copy-toast { display: none !important; }
-      body { background: #fff !important; color: #000 !important; padding: 0.35cm !important; }
+      .cta, .cta-pill, .aff-grid, .aff-card, button, .controls, .tabs, .seg-row, .toast, #copy-toast { display: none !important; }
+      body { background: #fff !important; color: #000 !important; padding: 0 !important; }
+      .wrap { padding: 0.35cm !important; }
       .card, section, article { break-inside: avoid; box-shadow: none !important; border-color: #999 !important; }
     }
   </style>
@@ -153,18 +167,27 @@
       <div class="grid">
         <div class="card">
           <h2>Pattern vs. Your Swatch</h2>
-          <label for="g-psts">Pattern Gauge (sts per 10 cm / 4 in)</label><input type="number" id="g-psts" value="20" min="1" step="0.5">
-          <label for="g-yst">Your Swatch Gauge (sts per 10 cm / 4 in)</label><input type="number" id="g-yst" value="18" min="1" step="0.5">
-          <label for="g-cast">Pattern Cast-On Stitches</label><input type="number" id="g-cast" value="100" min="1" step="1">
-          <label for="g-prow">Pattern Rows per 10 cm / 4 in</label><input type="number" id="g-prow" value="28" min="1" step="0.5">
-          <label for="g-yrow">Your Rows per 10 cm / 4 in</label><input type="number" id="g-yrow" value="26" min="1" step="0.5">
-          <label for="g-len">Pattern Total Rows</label><input type="number" id="g-len" value="140" min="1" step="1">
+          <label for="g-psts">Pattern Gauge (sts per 10 cm / 4 in)</label><input type="number" id="g-psts" value="20" min="1" max="100" step="0.5">
+          <label for="g-yst">Your Swatch Gauge (sts per 10 cm / 4 in)</label><input type="number" id="g-yst" value="18" min="1" max="100" step="0.5">
+          <label for="g-cast">Pattern Cast-On Stitches</label><input type="number" id="g-cast" value="100" min="1" max="5000" step="1">
+          <label for="g-mult">Round Cast-On to Stitch Multiple</label>
+          <div class="seg-row" role="group" aria-label="Stitch multiple rounder" id="g-mult-group">
+            <button type="button" class="seg-btn" data-mult="1" aria-pressed="true">None</button>
+            <button type="button" class="seg-btn" data-mult="4" aria-pressed="false">×4</button>
+            <button type="button" class="seg-btn" data-mult="6" aria-pressed="false">×6</button>
+            <button type="button" class="seg-btn" data-mult="8" aria-pressed="false">×8</button>
+          </div>
+          <label for="g-prow">Pattern Rows per 10 cm / 4 in</label><input type="number" id="g-prow" value="28" min="1" max="200" step="0.5">
+          <label for="g-yrow">Your Rows per 10 cm / 4 in</label><input type="number" id="g-yrow" value="26" min="1" max="200" step="0.5">
+          <label for="g-len">Pattern Total Rows</label><input type="number" id="g-len" value="140" min="1" max="5000" step="1">
+          <p class="warn-msg" id="g-warn" role="alert" hidden></p>
         </div>
         <div class="card" aria-live="polite">
           <h2>Adjusted Numbers</h2>
           <div class="kpi"><span>Adjusted Cast-On Stitches</span><strong id="go-sts">90 sts</strong></div>
           <div class="kpi"><span>Adjusted Row Count</span><strong id="go-rows">130 rows</strong></div>
           <div class="kpi"><span>Stitch Gauge Ratio</span><strong id="go-ratio">0.90×</strong></div>
+          <span class="hint" id="go-note">Exact rounded stitch count (no multiple rounding active).</span>
         </div>
       </div>
     </section>
@@ -173,8 +196,19 @@
       <div class="grid">
         <div class="card">
           <h2>Project Dimensions &amp; Skein</h2>
-          <label for="y-w">Width (inches)</label><input type="number" id="y-w" value="50" min="1" step="1">
-          <label for="y-h">Length (inches)</label><input type="number" id="y-h" value="60" min="1" step="1">
+          <div class="seg-row" role="group" aria-label="Dimension units">
+            <span class="hint" style="margin:0 .2rem 0 0;font-weight:700;">Units:</span>
+            <button type="button" class="seg-btn" data-yunit="in" aria-pressed="true">Inches (in)</button>
+            <button type="button" class="seg-btn" data-yunit="cm" aria-pressed="false">Centimetres (cm)</button>
+          </div>
+          <div class="seg-row" role="group" aria-label="Quick blanket presets">
+            <span class="hint" style="margin:0 .2rem 0 0;font-weight:700;">Presets:</span>
+            <button type="button" class="seg-btn" data-preset="30,36">Baby 30×36"</button>
+            <button type="button" class="seg-btn" data-preset="50,60">Throw 50×60"</button>
+            <button type="button" class="seg-btn" data-preset="90,100">Queen 90×100"</button>
+          </div>
+          <label for="y-w" id="y-w-lbl">Width (inches)</label><input type="number" id="y-w" value="50" min="1" step="any">
+          <label for="y-h" id="y-h-lbl">Length (inches)</label><input type="number" id="y-h" value="60" min="1" step="any">
           <label for="y-wt">Yarn Weight Factor</label>
           <select id="y-wt">
             <option value="1.2">Fingering / 4-ply (1.2×)</option>
@@ -188,7 +222,8 @@
             <option value="1.0" selected>Double Crochet / Balanced (1.0×)</option>
             <option value="1.2">Cables / Bobbles / Dense (1.2×)</option>
           </select>
-          <label for="y-skein">Yards per Skein / Ball</label><input type="number" id="y-skein" value="220" min="10" step="10">
+          <label for="y-skein" id="y-skein-lbl">Yards per Skein / Ball</label><input type="number" id="y-skein" value="220" min="10" step="10">
+          <p class="warn-msg" id="y-warn" role="alert" hidden></p>
         </div>
         <div class="card" aria-live="polite">
           <h2>Estimated Yarn Needed (+10% Buffer)</h2>
@@ -204,12 +239,18 @@
       <div class="grid">
         <div class="card">
           <h2>Costs &amp; Channel</h2>
-          <label for="p-mat">Materials Cost (£)</label><input type="number" id="p-mat" value="24" min="0" step="1">
-          <label for="p-hrs">Hours Spent</label><input type="number" id="p-hrs" value="6" min="0.25" step="0.25">
-          <label for="p-rate">Target Hourly Rate (£/hr)</label><input type="number" id="p-rate" value="12" min="0" step="1">
+          <div class="seg-row" role="group" aria-label="Currency">
+            <span class="hint" style="margin:0 .2rem 0 0;font-weight:700;">Currency:</span>
+            <button type="button" class="seg-btn" data-cur="£" aria-pressed="true">£ GBP</button>
+            <button type="button" class="seg-btn" data-cur="$" aria-pressed="false">$ USD</button>
+            <button type="button" class="seg-btn" data-cur="€" aria-pressed="false">€ EUR</button>
+          </div>
+          <label for="p-mat" id="p-mat-lbl">Materials Cost (£)</label><input type="number" id="p-mat" value="24" min="0" step="any">
+          <label for="p-hrs">Hours Spent</label><input type="number" id="p-hrs" value="6" min="0" step="0.25">
+          <label for="p-rate" id="p-rate-lbl">Target Hourly Rate (£/hr)</label><input type="number" id="p-rate" value="12" min="0" step="any">
           <label for="p-chan">Sales Channel Fee Preset</label>
           <select id="p-chan">
-            <option value="0.095" selected>Etsy (9.5% + £0.45 est.)</option>
+            <option value="0.095" selected id="opt-etsy">Etsy (9.5% + £0.45 est.)</option>
             <option value="0.026">Craft Fair / Card Reader (2.6%)</option>
             <option value="0">Direct Cash (0%)</option>
           </select>
@@ -227,9 +268,9 @@
     <section class="card counter-box" aria-label="Persistent Row Counter">
       <div>
         <h2 style="margin:0;">Row Counter</h2>
-        <span style="font-size:0.8rem;color:var(--muted);">Auto-saved in your browser</span>
+        <span style="font-size:0.8rem;color:var(--muted);" id="rc-hint">Auto-saved in your browser</span>
       </div>
-      <div style="display:flex;align-items:center;gap:0.6rem;">
+      <div style="display:flex;align-items:center;gap:0.6rem;flex-wrap:wrap;">
         <button type="button" class="btn" id="rc-dec" aria-label="Decrease row count">−</button>
         <span class="count-val" id="rc-val" aria-live="polite">0</span>
         <button type="button" class="btn btn-primary" id="rc-inc" aria-label="Increase row count">+</button>
@@ -245,7 +286,7 @@
       </details>
       <details>
         <summary>Is my row count saved if I close my browser?</summary>
-        <p>Yes — it is saved automatically in your device's localStorage with zero accounts or tracking.</p>
+        <p>Yes — it is saved automatically in your device's localStorage with zero accounts or tracking (or kept in memory if browser privacy mode blocks storage).</p>
       </details>
     </section>
 
@@ -255,70 +296,227 @@
   <script>
     const $ = (id) => document.getElementById(id);
 
-    ['gauge', 'yarn', 'price'].forEach((n) => {
-      $(`tab-${n}`).addEventListener('click', () => {
-        ['gauge', 'yarn', 'price'].forEach((o) => {
-          const on = o === n;
-          $(`tab-${o}`).setAttribute('aria-selected', String(on));
-          $(`panel-${o}`).classList.toggle('active', on);
-        });
+    const TAB_NAMES = ['gauge', 'yarn', 'price'];
+    function activateTab(n) {
+      TAB_NAMES.forEach((o) => {
+        const on = o === n;
+        $(`tab-${o}`).setAttribute('aria-selected', String(on));
+        $(`panel-${o}`).classList.toggle('active', on);
+      });
+    }
+    TAB_NAMES.forEach((n, idx) => {
+      const btn = $(`tab-${n}`);
+      btn.addEventListener('click', () => activateTab(n));
+      btn.addEventListener('keydown', (e) => {
+        let nextIdx = -1;
+        if (e.key === 'ArrowRight') nextIdx = (idx + 1) % TAB_NAMES.length;
+        else if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + TAB_NAMES.length) % TAB_NAMES.length;
+        else if (e.key === 'Home') nextIdx = 0;
+        else if (e.key === 'End') nextIdx = TAB_NAMES.length - 1;
+        if (nextIdx >= 0) {
+          e.preventDefault();
+          const target = TAB_NAMES[nextIdx];
+          activateTab(target);
+          $(`tab-${target}`).focus();
+        }
+      });
+    });
+
+    function parseStrict(id) {
+      const raw = $(id).value.trim();
+      if (raw === '') return NaN;
+      const n = Number(raw);
+      return Number.isFinite(n) ? n : NaN;
+    }
+
+    let stitchMult = 1;
+    let yarnUnit = 'in';
+    let currency = '£';
+
+    document.querySelectorAll('[data-mult]').forEach((b) => {
+      b.addEventListener('click', () => {
+        stitchMult = Number(b.dataset.mult);
+        document.querySelectorAll('[data-mult]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+        calcGauge();
       });
     });
 
     function calcGauge() {
-      const pSts = Math.max(0.5, parseFloat($('g-psts').value) || 20);
-      const ySts = Math.max(0.5, parseFloat($('g-yst').value) || 18);
-      const cast = Math.max(1, parseFloat($('g-cast').value) || 100);
-      const pRow = Math.max(0.5, parseFloat($('g-prow').value) || 28);
-      const yRow = Math.max(0.5, parseFloat($('g-yrow').value) || 26);
-      const len = Math.max(1, parseFloat($('g-len').value) || 140);
+      const pStsRaw = parseStrict('g-psts');
+      const yStsRaw = parseStrict('g-yst');
+      const castRaw = parseStrict('g-cast');
+      const pRowRaw = parseStrict('g-prow');
+      const yRowRaw = parseStrict('g-yrow');
+      const lenRaw = parseStrict('g-len');
+      const warn = $('g-warn');
 
-      const adjSts = Math.round(cast * (ySts / pSts));
+      const bad = [pStsRaw, yStsRaw, castRaw, pRowRaw, yRowRaw, lenRaw].some((v) => !Number.isFinite(v) || v <= 0);
+      if (bad) {
+        warn.textContent = 'Enter positive numbers greater than 0 for all gauge and stitch fields.';
+        warn.hidden = false;
+        $('go-sts').textContent = '—';
+        $('go-rows').textContent = '—';
+        $('go-ratio').textContent = '—';
+        $('go-note').textContent = 'Waiting for valid positive gauge values.';
+        return;
+      }
+
+      const pSts = Math.min(100, Math.max(1, pStsRaw));
+      const ySts = Math.min(100, Math.max(1, yStsRaw));
+      const cast = Math.min(5000, Math.max(1, castRaw));
+      const pRow = Math.min(200, Math.max(1, pRowRaw));
+      const yRow = Math.min(200, Math.max(1, yRowRaw));
+      const len = Math.min(5000, Math.max(1, lenRaw));
+
+      const clamped = pSts !== pStsRaw || ySts !== yStsRaw || cast !== castRaw || pRow !== pRowRaw || yRow !== yRowRaw || len !== lenRaw;
+      if (clamped) {
+        warn.textContent = 'Values outside realistic bounds were clamped (gauge 1–100 sts, rows 1–200, counts 1–5,000).';
+        warn.hidden = false;
+      } else {
+        warn.hidden = true;
+      }
+
+      const rawSts = cast * (ySts / pSts);
+      const roundedBase = Math.round(rawSts);
+      const adjSts = stitchMult > 1 ? Math.max(stitchMult, Math.round(rawSts / stitchMult) * stitchMult) : roundedBase;
       const adjRows = Math.round(len * (yRow / pRow));
-      $('go-sts').textContent = `${adjSts} sts`;
-      $('go-rows').textContent = `${adjRows} rows`;
+      $('go-sts').textContent = `${adjSts.toLocaleString()} sts`;
+      $('go-rows').textContent = `${adjRows.toLocaleString()} rows`;
       $('go-ratio').textContent = `${(ySts / pSts).toFixed(2)}×`;
+      $('go-note').textContent = stitchMult > 1
+        ? `Raw adjusted: ${roundedBase.toLocaleString()} sts → rounded to nearest multiple of ${stitchMult}.`
+        : 'Exact rounded stitch count (no multiple rounding active).';
     }
+
+    function setYarnUnit(next) {
+      if (next === yarnUnit) return;
+      const wRaw = parseStrict('y-w');
+      const hRaw = parseStrict('y-h');
+      const sRaw = parseStrict('y-skein');
+      if (next === 'cm') {
+        if (Number.isFinite(wRaw) && wRaw > 0) $('y-w').value = String(Math.round(wRaw * 2.54 * 10) / 10);
+        if (Number.isFinite(hRaw) && hRaw > 0) $('y-h').value = String(Math.round(hRaw * 2.54 * 10) / 10);
+        if (Number.isFinite(sRaw) && sRaw > 0) $('y-skein').value = String(Math.round(sRaw * 0.9144));
+        $('y-w-lbl').textContent = 'Width (cm)';
+        $('y-h-lbl').textContent = 'Length (cm)';
+        $('y-skein-lbl').textContent = 'Metres per Skein / Ball';
+      } else {
+        if (Number.isFinite(wRaw) && wRaw > 0) $('y-w').value = String(Math.round((wRaw / 2.54) * 10) / 10);
+        if (Number.isFinite(hRaw) && hRaw > 0) $('y-h').value = String(Math.round((hRaw / 2.54) * 10) / 10);
+        if (Number.isFinite(sRaw) && sRaw > 0) $('y-skein').value = String(Math.round(sRaw / 0.9144));
+        $('y-w-lbl').textContent = 'Width (inches)';
+        $('y-h-lbl').textContent = 'Length (inches)';
+        $('y-skein-lbl').textContent = 'Yards per Skein / Ball';
+      }
+      yarnUnit = next;
+      document.querySelectorAll('[data-yunit]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.yunit === next)));
+      calcYarn();
+    }
+
+    document.querySelectorAll('[data-yunit]').forEach((b) => b.addEventListener('click', () => setYarnUnit(b.dataset.yunit)));
+    document.querySelectorAll('[data-preset]').forEach((b) => {
+      b.addEventListener('click', () => {
+        const [wIn, hIn] = b.dataset.preset.split(',').map(Number);
+        if (yarnUnit === 'cm') {
+          $('y-w').value = String(Math.round(wIn * 2.54));
+          $('y-h').value = String(Math.round(hIn * 2.54));
+        } else {
+          $('y-w').value = String(wIn);
+          $('y-h').value = String(hIn);
+        }
+        calcYarn();
+      });
+    });
 
     function calcYarn() {
-      const w = Math.max(1, parseFloat($('y-w').value) || 50);
-      const h = Math.max(1, parseFloat($('y-h').value) || 60);
-      const wf = parseFloat($('y-wt').value) || 1.0;
-      const sf = parseFloat($('y-st').value) || 1.0;
-      const skein = Math.max(1, parseFloat($('y-skein').value) || 220);
+      const wRaw = parseStrict('y-w');
+      const hRaw = parseStrict('y-h');
+      const skRaw = parseStrict('y-skein');
+      const wfRaw = Number($('y-wt').value);
+      const sfRaw = Number($('y-st').value);
+      const warn = $('y-warn');
 
-      const area = w * h;
-      const yds = Math.ceil((area * 0.636 * wf * sf * 1.1) / 10) * 10;
+      if (!Number.isFinite(wRaw) || wRaw <= 0 || !Number.isFinite(hRaw) || hRaw <= 0 || !Number.isFinite(skRaw) || skRaw <= 0) {
+        warn.textContent = 'Enter positive width, length, and skein length greater than 0.';
+        warn.hidden = false;
+        $('yo-area').textContent = '—';
+        $('yo-yds').textContent = '—';
+        $('yo-m').textContent = '—';
+        $('yo-sk').textContent = '—';
+        return;
+      }
+
+      const maxDim = yarnUnit === 'cm' ? 1270 : 500;
+      const w = Math.min(maxDim, Math.max(1, wRaw));
+      const h = Math.min(maxDim, Math.max(1, hRaw));
+      const skeinVal = Math.min(5000, Math.max(10, skRaw));
+      const wf = Number.isFinite(wfRaw) ? wfRaw : 1.0;
+      const sf = Number.isFinite(sfRaw) ? sfRaw : 1.0;
+
+      if (w !== wRaw || h !== hRaw || skeinVal !== skRaw) {
+        warn.textContent = `Out-of-range values clamped (dimensions 1–${maxDim} ${yarnUnit}, skein 10–5,000).`;
+        warn.hidden = false;
+      } else {
+        warn.hidden = true;
+      }
+
+      const wIn = yarnUnit === 'cm' ? w / 2.54 : w;
+      const hIn = yarnUnit === 'cm' ? h / 2.54 : h;
+      const areaIn = wIn * hIn;
+      const areaDisplay = yarnUnit === 'cm' ? `${Math.round(w * h).toLocaleString()} sq cm` : `${Math.round(areaIn).toLocaleString()} sq in`;
+      const yds = Math.ceil((areaIn * 0.636 * wf * sf * 1.1) / 10) * 10;
       const m = Math.round(yds * 0.9144);
-      const skeins = Math.ceil(yds / skein);
+      const skeinYds = yarnUnit === 'cm' ? skeinVal / 0.9144 : skeinVal;
+      const skeins = Math.ceil(yds / skeinYds);
 
-      $('yo-area').textContent = `${area.toLocaleString()} sq in`;
+      $('yo-area').textContent = areaDisplay;
       $('yo-yds').textContent = `${yds.toLocaleString()} yd`;
       $('yo-m').textContent = `${m.toLocaleString()} m`;
-      $('yo-sk').textContent = `${skeins} skeins`;
+      $('yo-sk').textContent = `${skeins} ${skeins === 1 ? 'skein' : 'skeins'}`;
     }
 
+    document.querySelectorAll('[data-cur]').forEach((b) => {
+      b.addEventListener('click', () => {
+        currency = b.dataset.cur;
+        document.querySelectorAll('[data-cur]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+        $('p-mat-lbl').textContent = `Materials Cost (${currency})`;
+        $('p-rate-lbl').textContent = `Target Hourly Rate (${currency}/hr)`;
+        $('opt-etsy').textContent = `Etsy (9.5% + ${currency}0.45 est.)`;
+        calcPrice();
+      });
+    });
+
     function calcPrice() {
-      const mat = Math.max(0, parseFloat($('p-mat').value) || 0);
-      const hrs = Math.max(0, parseFloat($('p-hrs').value) || 0);
-      const rate = Math.max(0, parseFloat($('p-rate').value) || 0);
-      const feePct = parseFloat($('p-chan').value) || 0;
+      const matRaw = parseStrict('p-mat');
+      const hrsRaw = parseStrict('p-hrs');
+      const rateRaw = parseStrict('p-rate');
+      const feeRaw = Number($('p-chan').value);
+      const mat = Number.isFinite(matRaw) ? Math.max(0, matRaw) : 0;
+      const hrs = Number.isFinite(hrsRaw) ? Math.max(0, hrsRaw) : 0;
+      const rate = Number.isFinite(rateRaw) ? Math.max(0, rateRaw) : 0;
+      const feePct = Number.isFinite(feeRaw) ? Math.min(0.95, Math.max(0, feeRaw)) : 0;
       const fixed = feePct === 0.095 ? 0.45 : 0;
 
       const base = mat + hrs * rate;
-      const grossFor = (target) => (target + fixed) / (1 - feePct);
-      $('po-base').textContent = `£${base.toFixed(2)}`;
-      $('po-be').textContent = `£${grossFor(base).toFixed(2)}`;
-      $('po-fair').textContent = `£${grossFor(base * 1.2).toFixed(2)}`;
-      $('po-prem').textContent = `£${grossFor(base * 1.5).toFixed(2)}`;
+      const grossFor = (target) => (target <= 0 ? 0 : (target + fixed) / (1 - feePct));
+      $('po-base').textContent = `${currency}${base.toFixed(2)}`;
+      $('po-be').textContent = `${currency}${grossFor(base).toFixed(2)}`;
+      $('po-fair').textContent = `${currency}${grossFor(base * 1.2).toFixed(2)}`;
+      $('po-prem').textContent = `${currency}${grossFor(base * 1.5).toFixed(2)}`;
     }
 
-    // Persistent Row Counter
+    // Persistent Row Counter (safe under strict privacy modes)
     const RC_KEY = 'stitchscale_row';
-    let rc = parseInt(localStorage.getItem(RC_KEY) || '0', 10) || 0;
+    let rc = 0;
+    try {
+      const saved = parseInt(localStorage.getItem(RC_KEY) || '0', 10);
+      if (Number.isFinite(saved) && saved >= 0) rc = saved;
+    } catch (_) {
+      $('rc-hint').textContent = 'Session-only (browser blocked localStorage)';
+    }
     function setRc(n) {
-      rc = Math.max(0, n);
-      localStorage.setItem(RC_KEY, String(rc));
+      rc = Number.isFinite(n) ? Math.max(0, Math.round(n)) : 0;
+      try { localStorage.setItem(RC_KEY, String(rc)); } catch (_) {}
       $('rc-val').textContent = String(rc);
     }
     $('rc-inc').addEventListener('click', () => setRc(rc + 1));

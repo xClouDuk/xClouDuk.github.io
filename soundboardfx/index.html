@@ -63,47 +63,77 @@
 }
 html { accent-color: var(--accent-ui); }
 * { box-sizing: border-box; }
-body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, sans-serif; background: var(--bg); color: var(--text); line-height: 1.55; }
+body { margin: 0; padding: 0; font-family: system-ui, -apple-system, Segoe UI, sans-serif; background: var(--bg); color: var(--text); line-height: 1.55; }
 :focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }
 .topbar { background: #0f172a; color: #f8fafc; border-bottom: 4px solid #a78bfa; padding: 1.2rem 1rem; }
 .topbar-in { max-width: 1000px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
 .brand h1 { margin: 0; font-size: clamp(1.35rem, 2.8vw, 1.85rem); letter-spacing: -.02em; }
 .brand p { margin: .2rem 0 0; font-size: .9rem; color: #cbd5e1; max-width: 58ch; }
 .actions { display: flex; flex-wrap: wrap; gap: .55rem; align-items: center; }
-.cta { display: inline-block; background: #a78bfa; color: #0f172a; font-weight: 800; font-size: .88rem; padding: .62rem 1.05rem; border-radius: 999px; text-decoration: none; white-space: nowrap; }
-.cta.light { color: #ffffff; }
-.ghost { display: inline-block; border: 1.5px solid #94a3b8; color: #f8fafc; font-weight: 700; font-size: .84rem; padding: .52rem .9rem; border-radius: 999px; text-decoration: none; white-space: nowrap; }
+.cta, .cta-pill { display: inline-block; background: #a78bfa; color: #0f172a; font-weight: 800; font-size: .88rem; padding: .62rem 1.05rem; border-radius: 999px; text-decoration: none; white-space: nowrap; }
 .wrap { max-width: 1000px; margin: 0 auto; padding: 1.25rem 1rem 3rem; display: grid; gap: 1rem; }
 article.card, section.accordion { background: var(--card); border: 1px solid var(--bd); border-radius: 12px; padding: 1.15rem; min-width: 0; }
 article.card > h2, section.accordion > h2 { margin: 0 0 .5rem; font-size: 1.08rem; color: var(--ac); }
-.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: .75rem; }
-.kpi-box { background: var(--soft); border: 1px solid var(--bd); border-radius: 10px; padding: .7rem .85rem; }
-.kpi-box .kl { font-size: .72rem; text-transform: uppercase; font-weight: 700; color: var(--muted); letter-spacing: .03em; }
-.kpi-box .kv { font-size: 1.35rem; font-weight: 800; font-variant-numeric: tabular-nums; margin-top: .15rem; }
-label { display: block; font-size: .78rem; font-weight: 700; color: var(--muted); margin-bottom: .2rem; }
-input, select, textarea { width: 100%; padding: .5rem .6rem; border: 1px solid var(--bd); border-radius: 8px; background: var(--soft); color: var(--text); font-size: .9rem; font-family: inherit; }
-button.btn { padding: .52rem .9rem; border-radius: 8px; border: 1px solid var(--bd); background: var(--soft); color: var(--text); font-weight: 700; font-size: .85rem; cursor: pointer; }
-button.btn.primary { background: var(--ac); color: #ffffff; border-color: transparent; }
-@media (prefers-color-scheme: dark) { button.btn.primary { color: #0b1120; } }
-.btn-row { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .65rem; }
-.sub-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: .6rem; }
+.synth-top { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: .85rem; margin-bottom: .9rem; align-items: center; }
+@media (max-width: 680px) { .synth-top { grid-template-columns: minmax(0, 1fr); } }
+.scope-box { background: #090d16; border: 1.5px solid #4c1d95; border-radius: 10px; padding: .45rem .6rem; }
+.scope-hdr { display: flex; justify-content: space-between; font-size: .7rem; font-weight: 700; color: #c4b5fd; text-transform: uppercase; letter-spacing: .04em; margin-bottom: .25rem; }
+canvas#scope { width: 100%; height: 84px; display: block; border-radius: 6px; }
+.synth-sliders { display: grid; gap: .6rem; background: var(--soft); border: 1px solid var(--bd); border-radius: 10px; padding: .75rem .85rem; }
+.slider-row label { display: flex; justify-content: space-between; font-size: .79rem; font-weight: 700; color: var(--muted); margin-bottom: .2rem; font-variant-numeric: tabular-nums; }
+.slider-row input[type="range"] { width: 100%; cursor: pointer; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: .65rem; }
+button.pad {
+  display: flex; align-items: center; justify-content: space-between; gap: .5rem;
+  min-block-size: 46px; padding: .58rem .85rem; border-radius: 10px;
+  border: 1px solid transparent; background: var(--ac); color: #ffffff;
+  font-weight: 700; font-size: .86rem; cursor: pointer; font-family: inherit;
+  transition: transform .08s ease, filter .12s ease, box-shadow .12s ease;
+}
+@media (prefers-color-scheme: dark) { button.pad { color: #0b1120; } }
+button.pad:hover { filter: brightness(1.08); }
+button.pad.is-playing, button.pad:active { transform: translateY(2px) scale(.98); box-shadow: 0 0 0 3px rgba(167,139,250,.55); filter: brightness(1.16); }
+.kbd { display: inline-flex; align-items: center; justify-content: center; min-width: 22px; height: 22px; padding: 0 5px; border-radius: 5px; background: rgba(15,23,42,.28); font-size: .72rem; font-weight: 800; font-family: ui-monospace, SFMono-Regular, monospace; }
+@media (prefers-color-scheme: dark) { .kbd { background: rgba(15,23,42,.22); } }
+.filter-bar { display: flex; flex-wrap: wrap; gap: .45rem; align-items: center; margin-bottom: .75rem; }
+.chip { min-block-size: 32px; padding: .3rem .68rem; border-radius: 999px; border: 1px solid var(--bd); background: var(--soft); color: var(--text); font-size: .78rem; font-weight: 700; cursor: pointer; font-family: inherit; }
+.chip[aria-pressed="true"] { background: var(--ac); border-color: var(--ac); color: #fff; }
+@media (prefers-color-scheme: dark) { .chip[aria-pressed="true"] { color: #0b1120; } }
+.search-wrap { flex: 1 1 200px; min-width: 170px; margin-left: auto; }
+input[type="search"], input[type="text"], select { width: 100%; padding: .46rem .65rem; border: 1px solid var(--bd); border-radius: 8px; background: var(--soft); color: var(--text); font-size: .88rem; font-family: inherit; }
+.muted { color: var(--muted); font-size: .88rem; }
+.tbl-wrap { overflow-x: auto; max-width: 100%; }
+.cat-scroll { max-height: 360px; overflow-y: auto; border: 1px solid var(--bd); border-radius: 8px; }
+table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: .84rem; font-variant-numeric: tabular-nums; }
+th, td { padding: .46rem .55rem; border-bottom: 1px solid var(--bd); text-align: left; }
+thead th { position: sticky; top: 0; z-index: 1; font-size: .73rem; text-transform: uppercase; color: var(--muted); background: var(--soft); white-space: nowrap; }
+.cat-badge { display: inline-block; padding: .12rem .48rem; border-radius: 999px; font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .02em; background: var(--soft); border: 1px solid var(--bd); }
+.cat-badge.ui { border-color: #38bdf8; color: #0284c7; }
+.cat-badge.combat { border-color: #f87171; color: #dc2626; }
+.cat-badge.pickup { border-color: #fbbf24; color: #b45309; }
+.cat-badge.world { border-color: #34d399; color: #059669; }
+@media (prefers-color-scheme: dark) {
+  .cat-badge.ui { color: #7dd3fc; }
+  .cat-badge.combat { color: #fca5a5; }
+  .cat-badge.pickup { color: #fde68a; }
+  .cat-badge.world { color: #6ee7b7; }
+}
+.tag-pill { display: inline-block; margin: 1px 3px 1px 0; padding: .08rem .38rem; border-radius: 4px; background: var(--soft); color: var(--muted); font-size: .72rem; border: 1px solid var(--bd); }
 .accordion details { border-top: 1px solid var(--bd); padding: .55rem 0; }
 .accordion details:first-of-type { border-top: none; }
 .accordion summary { cursor: pointer; font-weight: 700; font-size: .92rem; }
 .accordion details p { margin: .32rem 0 0; color: var(--muted); font-size: .88rem; }
-.pill-row { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .5rem; }
-.pill { background: var(--soft); border: 1px solid var(--bd); color: var(--text); padding: .22rem .65rem; border-radius: 999px; font-size: .78rem; font-weight: 700; }
-.muted { color: var(--muted); font-size: .88rem; }
-.tbl-wrap { overflow-x: auto; }
-table { width: 100%; border-collapse: collapse; font-size: .85rem; font-variant-numeric: tabular-nums; }
-th, td { padding: .48rem .55rem; border-bottom: 1px solid var(--bd); text-align: left; }
-th { font-size: .75rem; text-transform: uppercase; color: var(--muted); background: var(--soft); }
+.cat-foot { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .6rem; margin-top: .75rem; font-size: .82rem; color: var(--muted); }
 footer.site-ftr { text-align: center; font-size: .8rem; color: var(--muted); padding: 1.2rem 1rem 2rem; }
 footer.site-ftr a { color: var(--ac); }
+@media (prefers-reduced-motion: reduce) {
+  button.pad { transition: none !important; }
+}
 @media print {
-  .actions, .btn-row, .site-ftr a { display: none !important; }
-  body { background: #fff !important; color: #000 !important; }
+  .actions, .cta, .cta-pill, button, .synth-sliders, .filter-bar, .site-ftr a { display: none !important; }
+  body { background: #fff !important; color: #000 !important; padding: 0 !important; }
   .topbar { background: #0f172a !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .cat-scroll { max-height: none !important; overflow: visible !important; }
   article.card, section.accordion { break-inside: avoid; border-color: #999 !important; }
 }
 </style>
@@ -165,69 +195,326 @@ footer.site-ftr a { color: var(--ac); }
       </div>
       <div class="actions">
         <a class="cta" href="https://payhip.com/b/v3HWG" target="_blank" rel="noopener">Get Full 64-WAV Pack (£4)</a>
-        
       </div>
     </div>
   </header>
+
   <main class="wrap">
     <article class="card">
       <h2>Live 8-Bit Synthesizer Preview (8 of 64 Sound Archetypes)</h2>
-      <p class="muted" style="margin-top:0;">Generated live via Web Audio API so you can hear the crisp chiptune character instantly. Purchase the pack for all <strong>64 mastered WAV files</strong> + CSV index.</p>
+      <p class="muted" style="margin-top:0;">Generated live via Web Audio API. Click any pad or press keys <strong>1–8</strong> to audition. Purchase the pack for all <strong>64 mastered WAV files</strong> + CSV metadata index.</p>
+
+      <div class="synth-top">
+        <div class="scope-box">
+          <div class="scope-hdr"><span>Live Oscilloscope</span><span id="last-fx" aria-live="polite">Ready · Keys 1–8</span></div>
+          <canvas id="scope" width="520" height="84" aria-label="Live Web Audio waveform oscilloscope"></canvas>
+        </div>
+        <div class="synth-sliders">
+          <div class="slider-row">
+            <label for="s-vol"><span>Master Volume</span><span id="vol-val">75%</span></label>
+            <input id="s-vol" type="range" min="0" max="1" step="0.01" value="0.75">
+          </div>
+          <div class="slider-row">
+            <label for="s-pitch"><span>Pitch Variation</span><span id="pitch-val">1.00×</span></label>
+            <input id="s-pitch" type="range" min="0.75" max="1.5" step="0.05" value="1">
+          </div>
+        </div>
+      </div>
+
       <div class="grid" id="sfx-grid">
-        <button class="btn primary" type="button" data-sfx="coin">Coin Pickup</button>
-        <button class="btn primary" type="button" data-sfx="jump">Jump Spring</button>
-        <button class="btn primary" type="button" data-sfx="laser">Laser Zap</button>
-        <button class="btn primary" type="button" data-sfx="powerup">Power-Up</button>
-        <button class="btn primary" type="button" data-sfx="hit">Hit / Impact</button>
-        <button class="btn primary" type="button" data-sfx="boom">Explosion</button>
-        <button class="btn primary" type="button" data-sfx="ui">UI Confirm</button>
-        <button class="btn primary" type="button" data-sfx="victory">Level Clear</button>
+        <button class="pad" type="button" data-sfx="coin" data-key="1" aria-keyshortcuts="1"><span>Coin Pickup</span><span class="kbd" aria-hidden="true">1</span></button>
+        <button class="pad" type="button" data-sfx="jump" data-key="2" aria-keyshortcuts="2"><span>Jump Spring</span><span class="kbd" aria-hidden="true">2</span></button>
+        <button class="pad" type="button" data-sfx="laser" data-key="3" aria-keyshortcuts="3"><span>Laser Zap</span><span class="kbd" aria-hidden="true">3</span></button>
+        <button class="pad" type="button" data-sfx="powerup" data-key="4" aria-keyshortcuts="4"><span>Power-Up</span><span class="kbd" aria-hidden="true">4</span></button>
+        <button class="pad" type="button" data-sfx="hit" data-key="5" aria-keyshortcuts="5"><span>Hit / Impact</span><span class="kbd" aria-hidden="true">5</span></button>
+        <button class="pad" type="button" data-sfx="boom" data-key="6" aria-keyshortcuts="6"><span>Explosion</span><span class="kbd" aria-hidden="true">6</span></button>
+        <button class="pad" type="button" data-sfx="ui" data-key="7" aria-keyshortcuts="7"><span>UI Confirm</span><span class="kbd" aria-hidden="true">7</span></button>
+        <button class="pad" type="button" data-sfx="victory" data-key="8" aria-keyshortcuts="8"><span>Level Clear</span><span class="kbd" aria-hidden="true">8</span></button>
       </div>
     </article>
+
     <article class="card">
       <h2>What’s Inside the Full 64-WAV Commercial Pack (£4)</h2>
-      <div class="tbl-wrap"><table><thead><tr><th>Category</th><th>Count</th><th>Examples</th></tr></thead><tbody>
-        <tr><td>UI &amp; Menus</td><td>12</td><td>Click, confirm, error, tab switch, toggle</td></tr>
-        <tr><td>Pickups &amp; Rewards</td><td>12</td><td>Coin, gem, heart, XP chime, chest open</td></tr>
-        <tr><td>Movement &amp; Action</td><td>12</td><td>Jump, dash, land, ladder step, warp</td></tr>
-        <tr><td>Combat &amp; Retro FX</td><td>16</td><td>Laser, sword, hit, shield, explosion</td></tr>
-        <tr><td>World &amp; Jingles</td><td>12</td><td>Lever, door, alarm, level clear, game over</td></tr>
-      </tbody></table></div>
+      <div class="tbl-wrap" tabindex="0" role="region" aria-label="Pack category summary">
+        <table>
+          <thead>
+            <tr><th scope="col">Category</th><th scope="col">Count</th><th scope="col">Examples</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>UI</strong></td><td>16</td><td>Menu Cursor Tick, Confirm Double Chime, Cancel / Back, Dialogue Blip A, Toggle Switch On</td></tr>
+            <tr><td><strong>Combat</strong></td><td>16</td><td>Retro Laser Pew, Blade Slash Whoosh, Shield Parry Clank, Boss Explosion Boom, Magic Spell Cast</td></tr>
+            <tr><td><strong>Pickup</strong></td><td>16</td><td>Classic Coin Ping, Gem Collect Chime, Heart / HP Restore, Level Up Fanfare, Stage Clear Jingle</td></tr>
+            <tr><td><strong>World</strong></td><td>16</td><td>Platformer Jump, Wood Door Creak, Water Splash, Warp Teleport Beam, Game Over Sting</td></tr>
+          </tbody>
+        </table>
+      </div>
     </article>
+
+    <article class="card">
+      <h2>64-SFX Metadata Catalog (Metadata Only — WAVs in Pro Pack)</h2>
+      <div class="filter-bar" role="group" aria-label="Filter SFX metadata catalog">
+        <button class="chip" type="button" data-cat="all" aria-pressed="true">All 64</button>
+        <button class="chip" type="button" data-cat="ui" aria-pressed="false">UI 16</button>
+        <button class="chip" type="button" data-cat="combat" aria-pressed="false">Combat 16</button>
+        <button class="chip" type="button" data-cat="pickup" aria-pressed="false">Pickup 16</button>
+        <button class="chip" type="button" data-cat="world" aria-pressed="false">World 16</button>
+        <div class="search-wrap">
+          <input id="cat-search" type="search" placeholder="Search title or tag (e.g. laser, coin)..." aria-label="Search 64-SFX catalog">
+        </div>
+      </div>
+
+      <div class="tbl-wrap cat-scroll" tabindex="0" role="region" aria-label="Scrollable 64-SFX metadata table">
+        <table>
+          <thead>
+            <tr><th scope="col">Title</th><th scope="col">Category</th><th scope="col">Tags</th><th scope="col">Duration</th></tr>
+          </thead>
+          <tbody id="catalog-body"></tbody>
+        </table>
+      </div>
+
+      <div class="cat-foot">
+        <span id="cat-count" aria-live="polite">Showing 64 / 64 sounds (metadata preview only)</span>
+        <a class="cta-pill" href="https://payhip.com/b/v3HWG" target="_blank" rel="noopener">Unlock All 64 Mastered WAVs (£4) ↗</a>
+      </div>
+    </article>
+
     <section class="accordion" aria-labelledby="faq-heading">
       <h2 id="faq-heading">Frequently Asked Questions</h2>
-      <details><summary>Are these WAV files safe from AI-asset bans?</summary><p>Yes — 100% deterministic math synthesis using square, triangle, sine, and noise oscillators. Qualifies for No-AI filters.</p></details>
+      <details><summary>Are these WAV files safe from AI-asset bans?</summary><p>Yes — 100% deterministic math synthesis using square, triangle, sine, sawtooth, and noise oscillators. Qualifies for No-AI filters.</p></details>
       <details><summary>Can I use them in commercial Godot, Unity, or GameMaker games?</summary><p>Yes — royalty-free commercial license included in LICENSE.txt.</p></details>
-      <details><summary>What format are the downloaded files?</summary><p>Uncompressed 16-bit PCM, 44.1 kHz mono WAV — instant import into every engine.</p></details>
+      <details><summary>What format are the downloaded files?</summary><p>Uncompressed 16-bit PCM, 44.1 kHz mono WAV — instant import into every engine, plus CSV metadata index.</p></details>
     </section>
-    
   </main>
+
   <footer class="site-ftr">
     SoundBoardFX • 100% browser-local &amp; privacy-first • <a href="privacy.html">Privacy</a> • <a href="terms.html">Terms</a> • <a href="../">All 36 Tools</a>
   </footer>
-  <script>let ac;
-function ctx() { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume(); return ac; }
-function tone(type, f0, f1, dur, gain=0.14, delay=0) {
-  const c = ctx(), t = c.currentTime + delay, o = c.createOscillator(), g = c.createGain();
-  o.type = type; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(Math.max(20, f1), t + dur);
-  g.gain.setValueAtTime(gain, t); g.gain.exponentialRampToValueAtTime(0.001, t + dur);
-  o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + dur + 0.02);
+
+  <script>
+const SFX_CATALOG = [{"cat": "ui", "title": "Menu Cursor Tick", "tags": "menu,hover,select", "dur": 0.06}, {"cat": "ui", "title": "Soft Cursor Pip", "tags": "menu,hover,tri", "dur": 0.07}, {"cat": "ui", "title": "Confirm Double Chime", "tags": "ok,accept,button", "dur": 0.15}, {"cat": "ui", "title": "Bright Accept Ding", "tags": "ok,accept,save", "dur": 0.18}, {"cat": "ui", "title": "Cancel / Back", "tags": "back,close,cancel", "dur": 0.16}, {"cat": "ui", "title": "Invalid Action Buzz", "tags": "error,deny,locked", "dur": 0.22}, {"cat": "ui", "title": "Double Reject Beep", "tags": "error,deny,invalid", "dur": 0.19}, {"cat": "ui", "title": "Pause Enter", "tags": "pause,freeze,menu", "dur": 0.165}, {"cat": "ui", "title": "Pause Resume", "tags": "resume,unpause,menu", "dur": 0.165}, {"cat": "ui", "title": "Dialogue Blip A", "tags": "text,speech,talk", "dur": 0.055}, {"cat": "ui", "title": "Dialogue Blip B", "tags": "text,speech,npc", "dur": 0.055}, {"cat": "ui", "title": "Dialogue Blip Robot", "tags": "text,speech,bot", "dur": 0.06}, {"cat": "ui", "title": "Tab Switch Click", "tags": "tab,panel,inventory", "dur": 0.065}, {"cat": "ui", "title": "Toggle Switch On", "tags": "switch,settings,on", "dur": 0.09}, {"cat": "ui", "title": "Toggle Switch Off", "tags": "switch,settings,off", "dur": 0.09}, {"cat": "ui", "title": "Popup Notification", "tags": "alert,quest,toast", "dur": 0.225}, {"cat": "combat", "title": "Retro Laser Pew", "tags": "sci-fi,shot,blaster", "dur": 0.16}, {"cat": "combat", "title": "Heavy Plasma Bolt", "tags": "sci-fi,shot,cannon", "dur": 0.24}, {"cat": "combat", "title": "Twin Pulse Shot", "tags": "sci-fi,burst,rapid", "dur": 0.152}, {"cat": "combat", "title": "Blade Slash Whoosh", "tags": "melee,sword,swing", "dur": 0.15}, {"cat": "combat", "title": "Heavy Cleave Swipe", "tags": "melee,axe,slash", "dur": 0.26}, {"cat": "combat", "title": "Light Impact Hit", "tags": "hit,punch,damage", "dur": 0.1}, {"cat": "combat", "title": "Critical Strike Crunch", "tags": "crit,hit,smash", "dur": 0.22}, {"cat": "combat", "title": "Player Hurt Thud", "tags": "damage,hurt,oof", "dur": 0.2}, {"cat": "combat", "title": "Shield Parry Clank", "tags": "block,parry,metal", "dur": 0.16}, {"cat": "combat", "title": "Small Explosion", "tags": "boom,blast,grenade", "dur": 0.36}, {"cat": "combat", "title": "Boss Explosion Boom", "tags": "boom,boss,blast", "dur": 0.68}, {"cat": "combat", "title": "Bow Arrow Twang", "tags": "arrow,bow,ranged", "dur": 0.12}, {"cat": "combat", "title": "Magic Spell Cast", "tags": "spell,fire,arcane", "dur": 0.32}, {"cat": "combat", "title": "Lightning Shock Zap", "tags": "zap,electric,spell", "dur": 0.26}, {"cat": "combat", "title": "Weapon Reload Snap", "tags": "ammo,gun,reload", "dur": 0.19}, {"cat": "combat", "title": "Enemy KO Dissolve", "tags": "die,ko,vanish", "dur": 0.34}, {"cat": "pickup", "title": "Classic Coin Ping", "tags": "coin,gold,money", "dur": 0.17}, {"cat": "pickup", "title": "Shiny Coin Sparkle", "tags": "coin,gold,bonus", "dur": 0.18}, {"cat": "pickup", "title": "Gem Collect Chime", "tags": "gem,crystal,jewel", "dur": 0.195}, {"cat": "pickup", "title": "Heart / HP Restore", "tags": "heal,hp,life", "dur": 0.28}, {"cat": "pickup", "title": "Mana Potion Sip", "tags": "mp,potion,magic", "dur": 0.28}, {"cat": "pickup", "title": "Key Found Fanfare", "tags": "key,quest,unlock", "dur": 0.3}, {"cat": "pickup", "title": "Power-Up Rise", "tags": "buff,powerup,boost", "dur": 0.385}, {"cat": "pickup", "title": "Turbo Charge Sweep", "tags": "speed,buff,boost", "dur": 0.42}, {"cat": "pickup", "title": "Extra Life 1-UP", "tags": "1up,life,reward", "dur": 0.45}, {"cat": "pickup", "title": "Level Up Fanfare", "tags": "level,xp,rpg", "dur": 0.57}, {"cat": "pickup", "title": "Treasure Chest Open", "tags": "chest,loot,reward", "dur": 0.45}, {"cat": "pickup", "title": "Ammo Box Grab", "tags": "ammo,item,loot", "dur": 0.15}, {"cat": "pickup", "title": "Star Secret Chime", "tags": "star,secret,bonus", "dur": 0.24}, {"cat": "pickup", "title": "Shield Orb Equip", "tags": "armor,shield,buff", "dur": 0.24}, {"cat": "pickup", "title": "Tiny XP Orb Pop", "tags": "xp,orb,collect", "dur": 0.08}, {"cat": "pickup", "title": "Stage Clear Jingle", "tags": "win,clear,victory", "dur": 0.66}, {"cat": "world", "title": "Platformer Jump", "tags": "jump,hop,player", "dur": 0.18}, {"cat": "world", "title": "High Spring Bounce", "tags": "spring,jump,bounce", "dur": 0.3}, {"cat": "world", "title": "Landing Foot Thud", "tags": "land,ground,step", "dur": 0.09}, {"cat": "world", "title": "Footstep Dirt", "tags": "step,walk,run", "dur": 0.06}, {"cat": "world", "title": "Footstep Stone", "tags": "step,walk,tile", "dur": 0.055}, {"cat": "world", "title": "Wood Door Creak", "tags": "door,open,room", "dur": 0.32}, {"cat": "world", "title": "Locked Door Rattle", "tags": "door,locked,fail", "dur": 0.15}, {"cat": "world", "title": "Switch Lever Pull", "tags": "lever,puzzle,switch", "dur": 0.16}, {"cat": "world", "title": "Water Splash", "tags": "water,swim,dive", "dur": 0.28}, {"cat": "world", "title": "Warp Teleport Beam", "tags": "warp,portal,teleport", "dur": 0.45}, {"cat": "world", "title": "Portal Exit Whoosh", "tags": "warp,portal,exit", "dur": 0.4}, {"cat": "world", "title": "Checkpoint Bell", "tags": "save,checkpoint,bell", "dur": 0.36}, {"cat": "world", "title": "Brick Block Shatter", "tags": "break,block,smash", "dur": 0.22}, {"cat": "world", "title": "Cave Wind Gust", "tags": "wind,ambient,cave", "dur": 0.55}, {"cat": "world", "title": "Timer Tick", "tags": "clock,timer,race", "dur": 0.05}, {"cat": "world", "title": "Game Over Sting", "tags": "lose,gameover,fail", "dur": 0.64}];
+
+let ac = null, masterGain = null, analyser = null, rafId = null, idleFrames = 0;
+const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const scopeCanvas = document.getElementById('scope');
+const sctx = scopeCanvas.getContext('2d');
+const volEl = document.getElementById('s-vol');
+const pitchEl = document.getElementById('s-pitch');
+
+function drawIdleLine() {
+  const w = scopeCanvas.width, h = scopeCanvas.height;
+  sctx.fillStyle = '#090d16';
+  sctx.fillRect(0, 0, w, h);
+  sctx.strokeStyle = 'rgba(167,139,250,0.22)';
+  sctx.lineWidth = 1;
+  sctx.beginPath();
+  sctx.moveTo(0, h / 2);
+  sctx.lineTo(w, h / 2);
+  sctx.stroke();
 }
-function noise(dur, gain=0.16) {
-  const c = ctx(), n = Math.floor(c.sampleRate * dur), b = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0);
-  for (let i=0;i<n;i++) d[i] = (Math.random()*2-1) * (1 - i/n);
-  const s = c.createBufferSource(), g = c.createGain(); s.buffer = b; g.gain.value = gain; s.connect(g); g.connect(c.destination); s.start();
+
+function startScopeLoop() {
+  if (!analyser || rafId !== null) return;
+  const data = new Uint8Array(analyser.fftSize);
+  idleFrames = 0;
+  function tick() {
+    analyser.getByteTimeDomainData(data);
+    const w = scopeCanvas.width, h = scopeCanvas.height;
+    sctx.fillStyle = '#090d16';
+    sctx.fillRect(0, 0, w, h);
+    sctx.strokeStyle = 'rgba(167,139,250,0.18)';
+    sctx.lineWidth = 1;
+    sctx.beginPath();
+    sctx.moveTo(0, h / 2);
+    sctx.lineTo(w, h / 2);
+    sctx.stroke();
+
+    let maxDev = 0;
+    sctx.strokeStyle = '#a78bfa';
+    sctx.lineWidth = 2.2;
+    sctx.beginPath();
+    const slice = w / data.length;
+    for (let i = 0; i < data.length; i++) {
+      const v = data[i] / 128.0;
+      const dev = Math.abs(v - 1);
+      if (dev > maxDev) maxDev = dev;
+      const y = (v * h) / 2;
+      if (i === 0) sctx.moveTo(0, y);
+      else sctx.lineTo(i * slice, y);
+    }
+    sctx.stroke();
+
+    if (maxDev < 0.008) idleFrames++; else idleFrames = 0;
+    if (idleFrames > (reduceMotion ? 10 : 45)) {
+      rafId = null;
+      drawIdleLine();
+      return;
+    }
+    rafId = requestAnimationFrame(tick);
+  }
+  rafId = requestAnimationFrame(tick);
 }
+
+function ensureAudio() {
+  if (!ac) {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    ac = new AudioCtx();
+    masterGain = ac.createGain();
+    masterGain.gain.value = parseFloat(volEl.value) || 0.75;
+    analyser = ac.createAnalyser();
+    analyser.fftSize = 1024;
+    masterGain.connect(analyser);
+    analyser.connect(ac.destination);
+  }
+  if (ac.state === 'suspended') ac.resume();
+  return ac;
+}
+
+function getPitch() {
+  return parseFloat(pitchEl.value) || 1;
+}
+
+function tone(type, f0, f1, dur, gain = 0.14, delay = 0) {
+  const c = ensureAudio();
+  const p = getPitch();
+  const t = c.currentTime + delay;
+  const o = c.createOscillator();
+  const g = c.createGain();
+  o.type = type;
+  o.frequency.setValueAtTime(Math.max(20, f0 * p), t);
+  o.frequency.exponentialRampToValueAtTime(Math.max(20, f1 * p), t + dur);
+  g.gain.setValueAtTime(gain, t);
+  g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+  o.connect(g);
+  g.connect(masterGain);
+  o.start(t);
+  o.stop(t + dur + 0.02);
+}
+
+function noise(dur, gain = 0.16) {
+  const c = ensureAudio();
+  const n = Math.floor(c.sampleRate * dur);
+  const b = c.createBuffer(1, n, c.sampleRate);
+  const d = b.getChannelData(0);
+  for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n);
+  const s = c.createBufferSource();
+  s.buffer = b;
+  s.playbackRate.value = getPitch();
+  const g = c.createGain();
+  g.gain.value = gain;
+  s.connect(g);
+  g.connect(masterGain);
+  s.start();
+}
+
 const FX = {
-  coin: ()=>{ tone('square',988,988,0.07,0.12,0); tone('square',1319,1319,0.22,0.12,0.07); },
-  jump: ()=>{ tone('square',190,680,0.18,0.11); },
-  laser: ()=>{ tone('sawtooth',920,120,0.16,0.11); },
-  powerup: ()=>{ [523,659,784,1047].forEach((f,i)=>tone('triangle',f,f,0.09,0.14,i*0.07)); },
-  hit: ()=>{ tone('sawtooth',160,55,0.12,0.16); noise(0.09,0.1); },
-  boom: ()=>{ tone('triangle',110,30,0.38,0.18); noise(0.36,0.2); },
-  ui: ()=>{ tone('triangle',740,980,0.06,0.12); },
-  victory: ()=>{ [523,659,784,1047,1319].forEach((f,i)=>tone('square',f,f,0.12,0.09,i*0.09)); }
+  coin: { label: 'Coin Pickup', fn: () => { tone('square', 988, 988, 0.07, 0.16, 0); tone('square', 1319, 1319, 0.22, 0.16, 0.07); } },
+  jump: { label: 'Jump Spring', fn: () => { tone('square', 190, 680, 0.18, 0.15); } },
+  laser: { label: 'Laser Zap', fn: () => { tone('sawtooth', 920, 120, 0.16, 0.15); } },
+  powerup: { label: 'Power-Up', fn: () => { [523, 659, 784, 1047].forEach((f, i) => tone('triangle', f, f, 0.09, 0.18, i * 0.07)); } },
+  hit: { label: 'Hit / Impact', fn: () => { tone('sawtooth', 160, 55, 0.12, 0.2); noise(0.09, 0.14); } },
+  boom: { label: 'Explosion', fn: () => { tone('triangle', 110, 30, 0.38, 0.22); noise(0.36, 0.24); } },
+  ui: { label: 'UI Confirm', fn: () => { tone('triangle', 740, 980, 0.06, 0.16); } },
+  victory: { label: 'Level Clear', fn: () => { [523, 659, 784, 1047, 1319].forEach((f, i) => tone('square', f, f, 0.12, 0.13, i * 0.09)); } }
 };
-document.querySelectorAll('[data-sfx]').forEach(b => b.addEventListener('click', () => FX[b.dataset.sfx]()));</script>
+
+function triggerPad(btn) {
+  const key = btn.dataset.sfx;
+  const entry = FX[key];
+  if (!entry) return;
+  entry.fn();
+  document.getElementById('last-fx').textContent = 'Playing: ' + entry.label + ' (' + getPitch().toFixed(2) + '×)';
+  btn.classList.add('is-playing');
+  clearTimeout(btn._t);
+  btn._t = setTimeout(() => btn.classList.remove('is-playing'), 190);
+  startScopeLoop();
+}
+
+volEl.addEventListener('input', () => {
+  const v = parseFloat(volEl.value);
+  document.getElementById('vol-val').textContent = Math.round(v * 100) + '%';
+  if (masterGain && ac) masterGain.gain.setTargetAtTime(v, ac.currentTime, 0.015);
+});
+pitchEl.addEventListener('input', () => {
+  document.getElementById('pitch-val').textContent = parseFloat(pitchEl.value).toFixed(2) + '×';
+});
+
+document.querySelectorAll('[data-sfx]').forEach((btn) => {
+  btn.addEventListener('click', () => triggerPad(btn));
+});
+
+document.addEventListener('keydown', (e) => {
+  if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+  const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+  if (tag === 'input' || tag === 'textarea' || tag === 'select' || (e.target && e.target.isContentEditable)) return;
+  if (/^[1-8]$/.test(e.key)) {
+    const btn = document.querySelector('[data-key="' + e.key + '"]');
+    if (btn) triggerPad(btn);
+  }
+});
+
+let activeCat = 'all';
+function renderCatalog() {
+  const q = document.getElementById('cat-search').value.trim().toLowerCase();
+  const rows = SFX_CATALOG.filter((item) => {
+    if (activeCat !== 'all' && item.cat !== activeCat) return false;
+    if (!q) return true;
+    return (item.title + ' ' + item.cat + ' ' + item.tags).toLowerCase().includes(q);
+  });
+  const tb = document.getElementById('catalog-body');
+  tb.textContent = '';
+  if (!rows.length) {
+    const tr = document.createElement('tr');
+    const td = document.createElement('td');
+    td.colSpan = 4;
+    td.style.textAlign = 'center';
+    td.style.padding = '1.2rem';
+    td.style.color = 'var(--muted)';
+    td.textContent = 'No sounds match your filter.';
+    tr.appendChild(td);
+    tb.appendChild(tr);
+  } else {
+    rows.forEach((item) => {
+      const tr = document.createElement('tr');
+      const tdTitle = document.createElement('td');
+      tdTitle.style.fontWeight = '700';
+      tdTitle.textContent = item.title;
+
+      const tdCat = document.createElement('td');
+      const badge = document.createElement('span');
+      badge.className = 'cat-badge ' + item.cat;
+      badge.textContent = item.cat;
+      tdCat.appendChild(badge);
+
+      const tdTags = document.createElement('td');
+      item.tags.split(',').forEach((t) => {
+        const sp = document.createElement('span');
+        sp.className = 'tag-pill';
+        sp.textContent = t.trim();
+        tdTags.appendChild(sp);
+      });
+
+      const tdDur = document.createElement('td');
+      tdDur.style.whiteSpace = 'nowrap';
+      tdDur.textContent = item.dur.toFixed(2) + 's';
+
+      tr.append(tdTitle, tdCat, tdTags, tdDur);
+      tb.appendChild(tr);
+    });
+  }
+  document.getElementById('cat-count').textContent = 'Showing ' + rows.length + ' / ' + SFX_CATALOG.length + ' sounds (metadata preview only)';
+}
+
+document.querySelectorAll('[data-cat]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    activeCat = btn.dataset.cat;
+    document.querySelectorAll('[data-cat]').forEach((b) => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+    renderCatalog();
+  });
+});
+document.getElementById('cat-search').addEventListener('input', renderCatalog);
+
+drawIdleLine();
+renderCatalog();
+</script>
 </body>
 </html>

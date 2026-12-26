@@ -31,10 +31,10 @@
 
   const MARKETPLACE_PRESETS = {
     direct: { label: 'Direct / Cash / Invoice (0%)', pctFee: 0, flatFee: 0, listingFee: 0 },
-    etsy: { label: 'Etsy (6.5% + 3% + £0.20/listing)', pctFee: 9.5, flatFee: 0.25, listingFee: 0.20 },
+    etsy: { label: 'Etsy (6.5% + 3% + 0.20 listing)', pctFee: 9.5, flatFee: 0.25, listingFee: 0.20 },
     etsy_offsite: { label: 'Etsy w/ Offsite Ads (+12–15%)', pctFee: 21.5, flatFee: 0.25, listingFee: 0.20 },
-    ebay: { label: 'eBay (est. 12.8% + £0.30)', pctFee: 12.8, flatFee: 0.30, listingFee: 0 },
-    shopify: { label: 'Shopify Payments (2.9% + £0.30)', pctFee: 2.9, flatFee: 0.30, listingFee: 0 },
+    ebay: { label: 'eBay (est. 12.8% + 0.30 flat)', pctFee: 12.8, flatFee: 0.30, listingFee: 0 },
+    shopify: { label: 'Shopify Payments (2.9% + 0.30 flat)', pctFee: 2.9, flatFee: 0.30, listingFee: 0 },
     craft_fair: { label: 'Square / Zettle Card Reader (1.75%)', pctFee: 1.75, flatFee: 0, listingFee: 0 },
   };
 
@@ -348,21 +348,23 @@
   function calculatePrintCost(rawInputs) {
     const input = rawInputs || {};
     const num = (v, fallback) => {
+      if (v === '' || v === null || v === undefined) return fallback;
       const n = Number(v);
-      return Number.isFinite(n) && n >= 0 ? n : fallback;
+      if (!Number.isFinite(n)) return fallback;
+      return n < 0 ? 0 : n;
     };
 
     const mode = input.mode === 'resin' ? 'resin' : 'fdm';
     const weightGrams = num(input.weightGrams, 0);
     const materialPricePerKg = num(input.materialPricePerKg, 18);
-    const wastePct = num(input.wastePct, 5);
+    const wastePct = Math.min(100, num(input.wastePct, 5));
     const printHours = num(input.printHours, 0);
     const watts = num(input.watts, 130);
     const kwhRate = num(input.kwhRate, 0.24);
     const printerPrice = num(input.printerPrice, 450);
     const printerLifespanHours = Math.max(1, num(input.printerLifespanHours, 3000));
     const maintenancePerHour = num(input.maintenancePerHour, 0.10);
-    const failurePct = num(input.failurePct, 5);
+    const failurePct = Math.min(95, num(input.failurePct, 5));
 
     const setupMinutes = num(input.setupMinutes, 10);
     const postProcessMinutes = num(input.postProcessMinutes, 5);

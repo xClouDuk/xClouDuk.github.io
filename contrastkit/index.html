@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1.0">
   <title>ContrastKit — WCAG 2.1 AA/AAA Color Contrast Checker &amp; CSS Exporter</title>
+  <link rel="canonical" href="https://xClouDuk.github.io/contrastkit/">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <meta name="description" content="Free W3C WCAG 2.1 / 2.2 AA &amp; AAA color contrast checker with live UI preview, swap button, and 1-click CSS custom property export. Zero login, zero tracking.">
   <meta property="og:type" content="website">
@@ -21,38 +22,51 @@
   }
   </script>
   <style>
-    :root { color-scheme: light dark; --bg:#f8fafc; --card:#fff; --text:#0f172a; --muted:#475569; --border:#cbd5e1; --accent:#1e3a8a; --soft:#eff6ff; }
-    @media(prefers-color-scheme:dark){ :root { --bg:#0b1120; --card:#111827; --text:#f8fafc; --muted:#cbd5e1; --border:#334155; --accent:#93c5fd; --soft:rgba(147,197,253,.14); } }
+    :root { color-scheme: light dark; --bg:#f8fafc; --card:#fff; --text:#0f172a; --muted:#475569; --border:#cbd5e1; --accent:#1e3a8a; --soft:#eff6ff; --err-bg:#fee2e2; --err-tx:#7f1d1d; --err-bd:#fca5a5; }
+    @media(prefers-color-scheme:dark){ :root { --bg:#0b1120; --card:#111827; --text:#f8fafc; --muted:#cbd5e1; --border:#334155; --accent:#93c5fd; --soft:rgba(147,197,253,.14); --err-bg:rgba(239,68,68,.18); --err-tx:#fecaca; --err-bd:rgba(248,113,113,.45); } }
     * { box-sizing:border-box; }
-    body { margin:0; font-family:system-ui,-apple-system,Segoe UI,sans-serif; background:var(--bg); color:var(--text); line-height:1.45; padding:1.25rem 1rem 2.5rem; }
-    .wrap { max-width:940px; margin:0 auto; }
+    body { margin:0; padding:0; font-family:system-ui,-apple-system,Segoe UI,sans-serif; background:var(--bg); color:var(--text); line-height:1.45; }
+    .wrap { max-width:940px; margin:0 auto; padding:1.25rem 1rem 2.5rem; }
     header { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:.75rem; margin-bottom:1rem; }
     h1 { margin:0; font-size:clamp(1.35rem,3vw,1.9rem); color:var(--accent); }
     .sub { margin:.15rem 0 0; color:var(--muted); font-size:.9rem; }
-    .cta { padding:.55rem .95rem; border-radius:999px; background:var(--accent); color:#fff; font-weight:700; font-size:.82rem; text-decoration:none; }
+    .cta { padding:.55rem .95rem; border-radius:999px; background:var(--accent); color:#fff; font-weight:700; font-size:.82rem; text-decoration:none; display:inline-block; }
     @media(prefers-color-scheme:dark){ .cta { color:#0b1120; } }
-    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:1rem; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr)); gap:1rem; }
     .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:1.05rem; min-width:0; }
-    .row { display:flex; gap:.5rem; align-items:center; flex-wrap:wrap; margin:.4rem 0 .7rem; }
-    label { font-size:.82rem; font-weight:700; color:var(--muted); display:block; }
+    .row { display:flex; gap:.5rem; align-items:center; flex-wrap:wrap; margin:.4rem 0 .45rem; }
+    label { font-size:.82rem; font-weight:700; color:var(--muted); display:block; margin-top:.35rem; }
     input[type="color"] { width:48px; height:40px; padding:2px; border:1px solid var(--border); border-radius:8px; background:var(--card); }
-    input[type="text"] { flex:1 1 110px; padding:.5rem .65rem; border:1px solid var(--border); border-radius:8px; background:var(--bg); color:var(--text); font-family:ui-monospace,monospace; font-size:.95rem; }
+    input[type="text"] { flex:1 1 110px; min-width:0; max-width:100%; padding:.5rem .65rem; border:1px solid var(--border); border-radius:8px; background:var(--bg); color:var(--text); font-family:ui-monospace,monospace; font-size:.95rem; }
+    input[aria-invalid="true"] { border-color:#dc2626; }
+    .err-msg { margin:0 0 .5rem; font-size:.8rem; font-weight:600; color:var(--err-tx); background:var(--err-bg); border:1px solid var(--err-bd); padding:.35rem .55rem; border-radius:6px; }
+    .helper-msg { margin:.35rem 0 0; font-size:.8rem; color:var(--muted); font-weight:600; min-height:1.1rem; }
     .ratio { font-size:2.4rem; font-weight:800; color:var(--accent); font-variant-numeric:tabular-nums; margin:.25rem 0 .7rem; }
     .badges { display:grid; grid-template-columns:1fr 1fr; gap:.5rem; }
     .badge { border-radius:9px; padding:.5rem .65rem; font-weight:700; font-size:.82rem; text-align:center; }
     .pass { background:#dcfce7; color:#14532d; border:1px solid #86efac; }
     .fail { background:#fee2e2; color:#7f1d1d; border:1px solid #fca5a5; }
     .preview { border-radius:12px; padding:1.25rem; border:1px solid var(--border); margin-top:1rem; }
-    .btn { padding:.5rem .9rem; border-radius:8px; border:1px solid var(--border); background:var(--card); color:var(--text); font-weight:700; font-size:.84rem; cursor:pointer; }
+    .btn { padding:.5rem .85rem; border-radius:8px; border:1px solid var(--border); background:var(--card); color:var(--text); font-weight:700; font-size:.82rem; cursor:pointer; }
+    .btn.accent { background:var(--accent); color:#fff; border-color:var(--accent); }
+    @media(prefers-color-scheme:dark){ .btn.accent { color:#0b1120; } }
     pre { background:var(--soft); padding:.75rem; border-radius:8px; font-size:.82rem; overflow-x:auto; margin:.65rem 0 0; }
+    .pack-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr)); gap:1rem; margin-top:.7rem; align-items:start; }
+    .sample-swatch { border-radius:12px; padding:1rem; background:#FFFFFF; color:#0F172A; border:2px solid #1E3A8A; }
+    .sample-swatch .sw-btn { display:inline-block; padding:.38rem .8rem; border-radius:7px; background:#1E3A8A; color:#FFFFFF; font-weight:700; font-size:.8rem; margin-top:.45rem; }
+    .theme-names { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,185px),1fr)); gap:.35rem .75rem; margin:.4rem 0 .7rem; padding:0; list-style:none; font-size:.83rem; }
+    .theme-names li { padding:.22rem .5rem; background:var(--soft); border-radius:6px; border:1px solid var(--border); }
+    .slot-pills { display:flex; flex-wrap:wrap; gap:.35rem; margin:.4rem 0 .75rem; }
+    .slot-pills code { font-size:.77rem; padding:.2rem .48rem; background:var(--bg); border:1px solid var(--border); border-radius:6px; }
     footer { text-align:center; font-size:.8rem; color:var(--muted); margin-top:1.5rem; }
     footer a { color:var(--accent); }
   </style>
   <style id="a11y-print-polish">
     :focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }
     @media print {
-      .cta, .aff-grid, .aff-card, button, .controls, .toast, #copy-toast { display: none !important; }
-      body { background: #fff !important; color: #000 !important; padding: 0.35cm !important; }
+      .cta, .cta-pill, .aff-grid, .aff-card, button, .controls, .toast, #copy-toast { display: none !important; }
+      body { background: #fff !important; color: #000 !important; padding: 0 !important; }
+      .wrap { padding: 0.35cm !important; }
       .card, section, article { break-inside: avoid; box-shadow: none !important; border-color: #999 !important; }
     }
   </style>
@@ -118,14 +132,21 @@
     <div class="grid">
       <section class="card" aria-label="Color inputs">
         <h2 style="margin:0 0 .65rem;font-size:1.05rem;">1. Pick Foreground &amp; Background</h2>
-        <label for="fg-hex">Foreground (Text / Icon)</label>
-        <div class="row"><input id="fg-pick" type="color" value="#1e3a8a" aria-label="Foreground color picker"><input id="fg-hex" type="text" value="#1E3A8A" maxlength="7"></div>
-        <label for="bg-hex">Background Surface</label>
-        <div class="row"><input id="bg-pick" type="color" value="#ffffff" aria-label="Background color picker"><input id="bg-hex" type="text" value="#FFFFFF" maxlength="7"></div>
+        <label for="fg-hex">Foreground (Text / Icon — supports #RGB, #RRGGBB, or no #)</label>
+        <div class="row"><input id="fg-pick" type="color" value="#1e3a8a" aria-label="Foreground color picker"><input id="fg-hex" type="text" value="#1E3A8A" maxlength="9" aria-describedby="fg-err"></div>
+        <p class="err-msg" id="fg-err" role="alert" hidden></p>
+        <label for="bg-hex">Background Surface (supports #RGB, #RRGGBB, or no #)</label>
+        <div class="row"><input id="bg-pick" type="color" value="#ffffff" aria-label="Background color picker"><input id="bg-hex" type="text" value="#FFFFFF" maxlength="9" aria-describedby="bg-err"></div>
+        <p class="err-msg" id="bg-err" role="alert" hidden></p>
         <div class="row">
           <button class="btn" type="button" id="btn-swap">⇅ Swap Colors</button>
           <button class="btn" type="button" id="btn-copy">Copy CSS Tokens</button>
         </div>
+        <div class="row" role="group" aria-label="Accessible shade suggestions">
+          <button class="btn accent" type="button" id="btn-fix-aa">Suggest Nearest AA (4.5:1)</button>
+          <button class="btn" type="button" id="btn-fix-aaa">Suggest Nearest AAA (7.0:1)</button>
+        </div>
+        <p class="helper-msg" id="shade-msg" role="status" aria-live="polite"></p>
         <pre id="css-out"></pre>
       </section>
 
@@ -144,6 +165,47 @@
         </div>
       </section>
     </div>
+
+    <section class="card" style="margin-top:1rem;" aria-label="12-Theme Token Pack preview">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.6rem;">
+        <h2 style="margin:0;font-size:1.05rem;">What's in the 12-Theme Token Pack (£9)</h2>
+        <a class="cta" href="https://payhip.com/b/GfoRE" target="_blank" rel="noopener">Get All 12 Themes (£9) ↗</a>
+      </div>
+      <p style="margin:.35rem 0 0;font-size:.86rem;color:var(--muted);">Ready-to-drop CSS custom properties + JSON tokens with commercial license — every theme verified for body text ≥ 7.0:1 (AAA) and muted/accent text ≥ 4.5:1 (AA).</p>
+      <div class="pack-grid">
+        <div class="sample-swatch" aria-label="Single sample swatch preview">
+          <div style="font-weight:800;font-size:1rem;color:#1E3A8A;">Sample Swatch: Civic Slate (Light)</div>
+          <p style="margin:.3rem 0;font-size:.82rem;color:#475569;">1 of 12 verified themes included as CSS + JSON with a commercial license and visual preview sheet.</p>
+          <span class="sw-btn">Verified Action Button</span>
+        </div>
+        <div>
+          <strong style="font-size:.82rem;color:var(--muted);display:block;">6 Semantic Token Slots per Theme</strong>
+          <div class="slot-pills">
+            <code>--ck-bg (bg)</code>
+            <code>--ck-surface (surface)</code>
+            <code>--ck-text (text)</code>
+            <code>--ck-muted (muted)</code>
+            <code>--ck-accent (accent)</code>
+            <code>--ck-on-accent (onAccent)</code>
+          </div>
+          <strong style="font-size:.82rem;color:var(--muted);display:block;">All 12 Included Themes (6 Light / Dark Pairs)</strong>
+          <ul class="theme-names">
+            <li>Civic Slate (Light)</li>
+            <li>Civic Slate (Dark)</li>
+            <li>Forest Calm (Light)</li>
+            <li>Forest Calm (Dark)</li>
+            <li>Indigo Docs (Light)</li>
+            <li>Indigo Docs (Dark)</li>
+            <li>Ocean Trust (Light)</li>
+            <li>Ocean Trust (Dark)</li>
+            <li>Warm Editorial (Light)</li>
+            <li>Warm Editorial (Dark)</li>
+            <li>High-Contrast Berry (Light)</li>
+            <li>High-Contrast Berry (Dark)</li>
+          </ul>
+        </div>
+      </div>
+    </section>
 
     <section class="card" style="margin-top:1rem;" aria-label="FAQ and troubleshooting">
       <h2 style="margin:0 0 .5rem;font-size:1.05rem;">Quick FAQ &amp; Compliance Guide</h2>
@@ -165,52 +227,209 @@
   </div>
 
   <script>
-    const normHex = (v) => /^#[0-9a-fA-F]{6}$/.test(v.trim()) ? v.trim().toUpperCase() : null;
-    function relLum(hex) {
+    const fgHex = document.getElementById('fg-hex');
+    const bgHex = document.getElementById('bg-hex');
+    const fgPick = document.getElementById('fg-pick');
+    const bgPick = document.getElementById('bg-pick');
+    const fgErr = document.getElementById('fg-err');
+    const bgErr = document.getElementById('bg-err');
+    const shadeMsg = document.getElementById('shade-msg');
+
+    function normHex(v) {
+      const s = String(v || '').trim().replace(/^#/, '');
+      if (/^[0-9a-fA-F]{3}$/.test(s)) {
+        return '#' + s.split('').map((c) => c + c).join('').toUpperCase();
+      }
+      if (/^[0-9a-fA-F]{6}$/.test(s)) {
+        return '#' + s.toUpperCase();
+      }
+      return null;
+    }
+
+    function hexToRgb(hex) {
       const h = hex.slice(1);
-      const lin = [0, 2, 4].map((i) => {
-        const c = parseInt(h.slice(i, i + 2), 16) / 255;
+      return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
+    }
+    function rgbToHex(r, g, b) {
+      return '#' + [r, g, b].map((v) => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0')).join('').toUpperCase();
+    }
+    function relLum(hex) {
+      const lin = hexToRgb(hex).map((x) => {
+        const c = x / 255;
         return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
       });
       return 0.2126 * lin[0] + 0.7152 * lin[1] + 0.0722 * lin[2];
     }
-    function setBadge(id, label, ok) {
-      const el = document.getElementById(id);
-      el.className = `badge ${ok ? 'pass' : 'fail'}`;
-      el.textContent = `${label}: ${ok ? 'PASS' : 'FAIL'}`;
-    }
-    function update() {
-      const fg = normHex(document.getElementById('fg-hex').value) || '#1E3A8A';
-      const bg = normHex(document.getElementById('bg-hex').value) || '#FFFFFF';
+    function ratioBetween(fg, bg) {
       const l1 = relLum(fg), l2 = relLum(bg);
-      const r = (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+      return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+    }
+    function rgbToHsl(r, g, b) {
+      r /= 255; g /= 255; b /= 255;
+      const max = Math.max(r, g, b), min = Math.min(r, g, b), d = max - min;
+      let h = 0, s = 0;
+      const l = (max + min) / 2;
+      if (d !== 0) {
+        s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+        if (max === r) h = (g - b) / d + (g < b ? 6 : 0);
+        else if (max === g) h = (b - r) / d + 2;
+        else h = (r - g) / d + 4;
+        h /= 6;
+      }
+      return [h, s, l];
+    }
+    function hslToHex(h, s, l) {
+      const hue2rgb = (p, q, t) => {
+        if (t < 0) t += 1;
+        if (t > 1) t -= 1;
+        if (t < 1 / 6) return p + (q - p) * 6 * t;
+        if (t < 1 / 2) return q;
+        if (t < 2 / 3) return p + (q - p) * (2 / 3 - t) * 6;
+        return p;
+      };
+      let r, g, b;
+      if (s === 0) { r = g = b = l; }
+      else {
+        const q = l < 0.5 ? l * (1 + s) : l + s - l * s;
+        const p = 2 * l - q;
+        r = hue2rgb(p, q, h + 1 / 3);
+        g = hue2rgb(p, q, h);
+        b = hue2rgb(p, q, h - 1 / 3);
+      }
+      return rgbToHex(r * 255, g * 255, b * 255);
+    }
+
+    function setBadge(id, label, ok, invalid) {
+      const el = document.getElementById(id);
+      if (invalid) {
+        el.className = 'badge fail';
+        el.textContent = `${label}: —`;
+      } else {
+        el.className = `badge ${ok ? 'pass' : 'fail'}`;
+        el.textContent = `${label}: ${ok ? 'PASS' : 'FAIL'}`;
+      }
+    }
+
+    let lastValidFg = '#1E3A8A';
+    let lastValidBg = '#FFFFFF';
+
+    function update() {
+      const fg = normHex(fgHex.value);
+      const bg = normHex(bgHex.value);
+
+      fgHex.setAttribute('aria-invalid', String(!fg));
+      fgErr.hidden = Boolean(fg);
+      if (!fg) fgErr.textContent = 'Invalid foreground hex. Use 3 or 6 hex digits (e.g. #1E3A8A or f0a).';
+
+      bgHex.setAttribute('aria-invalid', String(!bg));
+      bgErr.hidden = Boolean(bg);
+      if (!bg) bgErr.textContent = 'Invalid background hex. Use 3 or 6 hex digits (e.g. #FFFFFF or fff).';
+
+      if (!fg || !bg) {
+        document.getElementById('o-ratio').textContent = 'Invalid';
+        setBadge('b-aa-n', 'AA Normal (≥4.5)', false, true);
+        setBadge('b-aa-l', 'AA Large / UI (≥3.0)', false, true);
+        setBadge('b-aaa-n', 'AAA Normal (≥7.0)', false, true);
+        setBadge('b-aaa-l', 'AAA Large (≥4.5)', false, true);
+        document.getElementById('css-out').textContent = '/* Enter valid 3- or 6-digit hex colors to generate CSS tokens */';
+        return;
+      }
+
+      lastValidFg = fg;
+      lastValidBg = bg;
+      fgPick.value = fg;
+      bgPick.value = bg;
+
+      const r = ratioBetween(fg, bg);
       document.getElementById('o-ratio').textContent = `${r.toFixed(2)}:1`;
-      setBadge('b-aa-n', 'AA Normal (≥4.5)', r >= 4.5);
-      setBadge('b-aa-l', 'AA Large / UI (≥3.0)', r >= 3.0);
-      setBadge('b-aaa-n', 'AAA Normal (≥7.0)', r >= 7.0);
-      setBadge('b-aaa-l', 'AAA Large (≥4.5)', r >= 4.5);
+      setBadge('b-aa-n', 'AA Normal (≥4.5)', r >= 4.5, false);
+      setBadge('b-aa-l', 'AA Large / UI (≥3.0)', r >= 3.0, false);
+      setBadge('b-aaa-n', 'AAA Normal (≥7.0)', r >= 7.0, false);
+      setBadge('b-aaa-l', 'AAA Large (≥4.5)', r >= 4.5, false);
       const pv = document.getElementById('preview');
       pv.style.color = fg; pv.style.backgroundColor = bg;
       document.getElementById('css-out').textContent = `:root {\n  --fg: ${fg};\n  --bg: ${bg};\n  /* Contrast: ${r.toFixed(2)}:1 */\n}`;
     }
-    function wire(pickId, hexId) {
-      const pk = document.getElementById(pickId), hx = document.getElementById(hexId);
-      pk.addEventListener('input', () => { hx.value = pk.value.toUpperCase(); update(); });
-      hx.addEventListener('input', () => { const n = normHex(hx.value); if (n) { pk.value = n; update(); } });
+
+    function suggestPassingShade(target, label) {
+      const fg = normHex(fgHex.value);
+      const bg = normHex(bgHex.value);
+      if (!fg || !bg) {
+        shadeMsg.textContent = 'Fix the invalid hex color first.';
+        return;
+      }
+      const cur = ratioBetween(fg, bg);
+      if (cur >= target) {
+        shadeMsg.textContent = `Already passes ${label} (${cur.toFixed(2)}:1).`;
+        return;
+      }
+      const [h, s, origL] = rgbToHsl(...hexToRgb(fg));
+      let best = null;
+      let bestDist = Infinity;
+      for (let i = 0; i <= 200; i++) {
+        const l = i / 200;
+        const cand = hslToHex(h, s, l);
+        const cr = ratioBetween(cand, bg);
+        if (cr >= target) {
+          const dist = Math.abs(l - origL);
+          if (dist < bestDist) {
+            bestDist = dist;
+            best = { hex: cand, ratio: cr };
+          }
+        }
+      }
+      if (!best) {
+        shadeMsg.textContent = `Could not reach ${target.toFixed(1)}:1 by adjusting foreground lightness against ${bg}.`;
+        return;
+      }
+      fgHex.value = best.hex;
+      fgPick.value = best.hex;
+      shadeMsg.textContent = `Adjusted foreground ${fg} → ${best.hex} for ${label} (${best.ratio.toFixed(2)}:1).`;
+      update();
     }
-    wire('fg-pick', 'fg-hex'); wire('bg-pick', 'bg-hex');
+
+    function wire(pk, hx) {
+      pk.addEventListener('input', () => { hx.value = pk.value.toUpperCase(); shadeMsg.textContent = ''; update(); });
+      hx.addEventListener('input', () => { shadeMsg.textContent = ''; update(); });
+    }
+    wire(fgPick, fgHex); wire(bgPick, bgHex);
+
     document.getElementById('btn-swap').addEventListener('click', () => {
-      const a = document.getElementById('fg-hex').value, b = document.getElementById('bg-hex').value;
-      document.getElementById('fg-hex').value = b; document.getElementById('fg-pick').value = b;
-      document.getElementById('bg-hex').value = a; document.getElementById('bg-pick').value = a;
+      const a = normHex(fgHex.value) || lastValidFg;
+      const b = normHex(bgHex.value) || lastValidBg;
+      fgHex.value = b; fgPick.value = b;
+      bgHex.value = a; bgPick.value = a;
+      shadeMsg.textContent = '';
       update();
     });
+    document.getElementById('btn-fix-aa').addEventListener('click', () => suggestPassingShade(4.5, 'AA'));
+    document.getElementById('btn-fix-aaa').addEventListener('click', () => suggestPassingShade(7.0, 'AAA'));
+
     document.getElementById('btn-copy').addEventListener('click', async () => {
+      const text = document.getElementById('css-out').textContent;
+      const btn = document.getElementById('btn-copy');
+      let ok = false;
       try {
-        await navigator.clipboard.writeText(document.getElementById('css-out').textContent);
-        document.getElementById('btn-copy').textContent = 'Copied!';
-        setTimeout(() => { document.getElementById('btn-copy').textContent = 'Copy CSS Tokens'; }, 1200);
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+          ok = true;
+        }
       } catch (_) {}
+      if (!ok) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+          document.body.appendChild(ta); ta.select();
+          ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+        } catch (_) {}
+      }
+      if (ok) {
+        btn.textContent = 'Copied!';
+        setTimeout(() => { btn.textContent = 'Copy CSS Tokens'; }, 1200);
+      } else {
+        shadeMsg.textContent = 'Clipboard blocked — select and copy the CSS block above.';
+      }
     });
     update();
   </script>

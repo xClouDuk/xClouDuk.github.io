@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1.0">
   <title>MetricSwap — Baking Cups to Grams, Tin Scaler &amp; Oven Temp Converter</title>
+  <link rel="canonical" href="https://xClouDuk.github.io/metricswap/">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <meta name="description" content="Free ingredient-density cup-to-gram baking converter, round/square baking-tin area scaler, and oven °C / Fan / °F / Gas Mark converter. Zero login.">
   <meta property="og:type" content="website">
@@ -21,26 +22,32 @@
   }
   </script>
   <style>
-    :root { color-scheme: light dark; --bg:#fffbeb; --card:#fff; --text:#1e293b; --muted:#475569; --border:#fcd34d; --accent:#b45309; --soft:#fef3c7; }
-    @media(prefers-color-scheme:dark){ :root { --bg:#1c1917; --card:#292524; --text:#fef3c7; --muted:#d6d3d1; --border:#78350f; --accent:#fbbf24; --soft:rgba(251,191,36,.15); } }
+    :root { color-scheme: light dark; --bg:#fffbeb; --card:#fff; --text:#1e293b; --muted:#475569; --border:#fcd34d; --accent:#b45309; --soft:#fef3c7; --warn-bg:#fef2f2; --warn-tx:#991b1b; --warn-bd:#fca5a5; }
+    @media(prefers-color-scheme:dark){ :root { --bg:#1c1917; --card:#292524; --text:#fef3c7; --muted:#d6d3d1; --border:#78350f; --accent:#fbbf24; --soft:rgba(251,191,36,.15); --warn-bg:rgba(239,68,68,.16); --warn-tx:#fecaca; --warn-bd:rgba(248,113,113,.45); } }
     * { box-sizing:border-box; }
-    body { margin:0; font-family:system-ui,-apple-system,Segoe UI,sans-serif; background:var(--bg); color:var(--text); line-height:1.5; padding:1.25rem 1rem 2.5rem; }
-    .wrap { max-width:900px; margin:0 auto; }
+    body { margin:0; padding:0; font-family:system-ui,-apple-system,Segoe UI,sans-serif; background:var(--bg); color:var(--text); line-height:1.5; }
+    .wrap { max-width:900px; margin:0 auto; padding:1.25rem 1rem 2.5rem; }
     header { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:.75rem; margin-bottom:1rem; }
     h1 { margin:0; font-size:clamp(1.35rem,3vw,1.9rem); color:var(--accent); }
     .sub { margin:.15rem 0 0; color:var(--muted); font-size:.9rem; }
-    .cta { padding:.55rem .95rem; border-radius:999px; background:var(--accent); color:#fff; font-weight:700; font-size:.82rem; text-decoration:none; }
+    .cta { padding:.55rem .95rem; border-radius:999px; background:var(--accent); color:#fff; font-weight:700; font-size:.82rem; text-decoration:none; display:inline-block; max-width:100%; }
     @media(prefers-color-scheme:dark){ .cta { color:#1c1917; } }
     .tabs { display:flex; flex-wrap:wrap; gap:.45rem; margin-bottom:1rem; }
     .tab { border:1px solid var(--border); background:var(--card); color:var(--text); padding:.5rem .9rem; border-radius:10px; cursor:pointer; font-weight:700; font-size:.88rem; }
-    .tab.active { background:var(--accent); border-color:var(--accent); color:#fff; }
-    @media(prefers-color-scheme:dark){ .tab.active { color:#1c1917; } }
+    .tab.active, .tab[aria-selected="true"] { background:var(--accent); border-color:var(--accent); color:#fff; }
+    @media(prefers-color-scheme:dark){ .tab.active, .tab[aria-selected="true"] { color:#1c1917; } }
     .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:1.1rem; min-width:0; }
-    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:.8rem; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr)); gap:.8rem; }
     label { display:block; font-size:.82rem; font-weight:700; color:var(--muted); margin:.45rem 0 .2rem; }
-    input,select { width:100%; padding:.5rem .65rem; border:1px solid var(--border); border-radius:8px; background:var(--bg); color:var(--text); font-size:.95rem; }
+    input,select { width:100%; max-width:100%; padding:.5rem .65rem; border:1px solid var(--border); border-radius:8px; background:var(--bg); color:var(--text); font-size:.95rem; }
+    .pill-row { display:flex; flex-wrap:wrap; gap:.38rem; align-items:center; margin-top:.65rem; }
+    .pill-lbl { font-size:.78rem; font-weight:700; color:var(--muted); margin-right:.15rem; }
+    .pill-btn { padding:.28rem .62rem; border-radius:999px; border:1px solid var(--border); background:var(--bg); color:var(--text); font-size:.8rem; font-weight:700; cursor:pointer; }
+    .pill-btn[aria-pressed="true"], .pill-btn.active { background:var(--accent); border-color:var(--accent); color:#fff; }
+    @media(prefers-color-scheme:dark){ .pill-btn[aria-pressed="true"], .pill-btn.active { color:#1c1917; } }
+    .warn-msg { margin:.65rem 0 0; padding:.45rem .65rem; border-radius:8px; background:var(--warn-bg); color:var(--warn-tx); border:1px solid var(--warn-bd); font-size:.82rem; font-weight:600; }
     .result-box { background:var(--soft); border-radius:10px; padding:.9rem 1rem; margin-top:.9rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:.6rem; }
-    .result-box strong { font-size:1.35rem; color:var(--accent); font-variant-numeric:tabular-nums; }
+    .result-box strong { font-size:1.25rem; color:var(--accent); font-variant-numeric:tabular-nums; }
     .panel[hidden] { display:none; }
     .faq { margin-top:1rem; }
     details { border-top:1px solid var(--border); padding:.55rem 0; }
@@ -53,8 +60,9 @@
   <style id="a11y-print-polish">
     :focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }
     @media print {
-      .cta, .aff-grid, .aff-card, button, .controls, .toast, #copy-toast { display: none !important; }
-      body { background: #fff !important; color: #000 !important; padding: 0.35cm !important; }
+      .cta, .cta-pill, .aff-grid, .aff-card, button, .controls, .tabs, .pill-row, .toast, #copy-toast { display: none !important; }
+      body { background: #fff !important; color: #000 !important; padding: 0 !important; }
+      .wrap { padding: 0.35cm !important; }
       .card, section, article { break-inside: avoid; box-shadow: none !important; border-color: #999 !important; }
     }
   </style>
@@ -114,16 +122,16 @@
         <h1>MetricSwap</h1>
         <p class="sub">Baking cups-to-grams density converter, cake-tin area scaler &amp; oven °C / Fan / °F / Gas Mark tool.</p>
       </div>
-      <a class="cta" href="https://payhip.com/b/HKhVm" target="_blank" rel="noopener">Printable A4 + Letter Chart PDF (£5)</a>
+      <a class="cta" href="https://payhip.com/b/HKhVm" target="_blank" rel="noopener">Floury hands? Print &amp; tape the 2-page A4/Letter chart inside your cabinet door — £5</a>
     </header>
 
     <div class="tabs" role="tablist" aria-label="Converter tools">
-      <button class="tab active" type="button" role="tab" aria-selected="true" data-tab="cups">Cups ↔ Grams</button>
-      <button class="tab" type="button" role="tab" aria-selected="false" data-tab="tin">Tin Area Scaler</button>
-      <button class="tab" type="button" role="tab" aria-selected="false" data-tab="oven">Oven Temp (°C/Fan/°F/Gas)</button>
+      <button class="tab active" type="button" role="tab" id="tab-cups" aria-selected="true" aria-controls="panel-cups" data-tab="cups">Cups ↔ Grams</button>
+      <button class="tab" type="button" role="tab" id="tab-tin" aria-selected="false" aria-controls="panel-tin" data-tab="tin">Tin Area Scaler</button>
+      <button class="tab" type="button" role="tab" id="tab-oven" aria-selected="false" aria-controls="panel-oven" data-tab="oven">Oven Temp (°C/Fan/°F/Gas)</button>
     </div>
 
-    <section class="card panel" id="panel-cups" aria-label="Cups to Grams Converter">
+    <section class="card panel" id="panel-cups" role="tabpanel" aria-labelledby="tab-cups">
       <div class="grid">
         <div>
           <label for="c-ing">Ingredient (King Arthur density approx.)</label>
@@ -131,7 +139,7 @@
         </div>
         <div>
           <label for="c-amt">Amount</label>
-          <input id="c-amt" type="number" value="1" min="0" step="0.25">
+          <input id="c-amt" type="number" value="1" min="0" step="any">
         </div>
         <div>
           <label for="c-unit">From Unit</label>
@@ -144,6 +152,15 @@
           </select>
         </div>
       </div>
+      <div class="pill-row" role="group" aria-label="Quick cup fractions">
+        <span class="pill-lbl">Quick cups:</span>
+        <button type="button" class="pill-btn" data-frac="0.25">¼</button>
+        <button type="button" class="pill-btn" data-frac="0.3333333333">⅓</button>
+        <button type="button" class="pill-btn" data-frac="0.5">½</button>
+        <button type="button" class="pill-btn" data-frac="0.75">¾</button>
+        <button type="button" class="pill-btn" data-frac="1">1</button>
+      </div>
+      <p class="warn-msg" id="cups-warn" role="alert" hidden></p>
       <div class="result-box" aria-live="polite">
         <span>Converted Weight</span><strong id="o-g">120 g</strong>
         <span>US Cups</span><strong id="o-cups">1.00 cup</strong>
@@ -151,21 +168,37 @@
       </div>
     </section>
 
-    <section class="card panel" id="panel-tin" hidden aria-label="Baking Tin Area Scaler">
+    <section class="card panel" id="panel-tin" role="tabpanel" aria-labelledby="tab-tin" hidden>
+      <div class="pill-row" style="margin-top:0;margin-bottom:.65rem;" role="group" aria-label="Tin measurement units">
+        <span class="pill-lbl">Units:</span>
+        <button type="button" class="pill-btn" data-tunit="cm" aria-pressed="true">cm</button>
+        <button type="button" class="pill-btn" data-tunit="in" aria-pressed="false">in</button>
+        <span class="pill-lbl" style="margin-left:.5rem;">Apply preset to:</span>
+        <button type="button" class="pill-btn" data-ttarget="1" aria-pressed="true">Original</button>
+        <button type="button" class="pill-btn" data-ttarget="2" aria-pressed="false">Your Tin</button>
+      </div>
+      <div class="pill-row" style="margin-top:0;margin-bottom:.65rem;" role="group" aria-label="Quick baking tin presets">
+        <span class="pill-lbl">Presets:</span>
+        <button type="button" class="pill-btn" data-tpreset="round,20,0,8,0">20cm / 8" round</button>
+        <button type="button" class="pill-btn" data-tpreset="round,23,0,9,0">23cm / 9" round</button>
+        <button type="button" class="pill-btn" data-tpreset="rect,20.3,20.3,8,8">8×8"</button>
+        <button type="button" class="pill-btn" data-tpreset="rect,22.9,33,9,13">9×13"</button>
+      </div>
       <div class="grid">
         <div>
           <label for="t1-shape">Original Tin Shape</label>
           <select id="t1-shape"><option value="round" selected>Round (diameter)</option><option value="rect">Square / Rect (W × L)</option></select>
-          <label for="t1-a">Diameter / Width (cm)</label><input id="t1-a" type="number" value="20" min="5" step="0.5">
-          <div id="t1-b-wrap" hidden><label for="t1-b">Length (cm)</label><input id="t1-b" type="number" value="20" min="5" step="0.5"></div>
+          <label for="t1-a" id="t1-a-lbl">Diameter / Width (cm)</label><input id="t1-a" type="number" value="20" min="1" step="any">
+          <div id="t1-b-wrap" hidden><label for="t1-b" id="t1-b-lbl">Length (cm)</label><input id="t1-b" type="number" value="20" min="1" step="any"></div>
         </div>
         <div>
           <label for="t2-shape">Your Tin Shape</label>
           <select id="t2-shape"><option value="round">Round (diameter)</option><option value="rect" selected>Square / Rect (W × L)</option></select>
-          <label for="t2-a">Diameter / Width (cm)</label><input id="t2-a" type="number" value="20" min="5" step="0.5">
-          <div id="t2-b-wrap"><label for="t2-b">Length (cm)</label><input id="t2-b" type="number" value="20" min="5" step="0.5"></div>
+          <label for="t2-a" id="t2-a-lbl">Diameter / Width (cm)</label><input id="t2-a" type="number" value="20" min="1" step="any">
+          <div id="t2-b-wrap"><label for="t2-b" id="t2-b-lbl">Length (cm)</label><input id="t2-b" type="number" value="20" min="1" step="any"></div>
         </div>
       </div>
+      <p class="warn-msg" id="tin-warn" role="alert" hidden></p>
       <div class="result-box" aria-live="polite">
         <span>Original Area</span><strong id="o-a1">314 cm²</strong>
         <span>Your Tin Area</span><strong id="o-a2">400 cm²</strong>
@@ -173,7 +206,7 @@
       </div>
     </section>
 
-    <section class="card panel" id="panel-oven" hidden aria-label="Oven Temperature Converter">
+    <section class="card panel" id="panel-oven" role="tabpanel" aria-labelledby="tab-oven" hidden>
       <div class="grid">
         <div>
           <label for="ov-val">Temperature</label>
@@ -188,6 +221,7 @@
           </select>
         </div>
       </div>
+      <p class="warn-msg" id="oven-warn" role="alert" hidden></p>
       <div class="result-box" aria-live="polite">
         <span>Conventional</span><strong id="o-c">180 °C</strong>
         <span>Fan (−20 °C)</span><strong id="o-fan">160 °C</strong>
@@ -204,7 +238,7 @@
       </details>
       <details>
         <summary>How is UK Gas Mark estimated?</summary>
-        <p>MetricSwap matches the nearest standard UK Gas Mark band from Gas 1 (140 °C) through Gas 9 (245 °C), and subtracts 20 °C for fan/convection ovens as the standard baking rule of thumb.</p>
+        <p>MetricSwap matches the nearest standard UK Gas Mark band from Gas ¼ (110 °C) through Gas 9 (245 °C), and subtracts 20 °C for fan/convection ovens as the standard baking rule of thumb. Temperatures outside 100–255 °C are marked out of Gas Mark range.</p>
       </details>
     </section>
 
@@ -237,10 +271,36 @@
       sel.appendChild(o);
     });
 
+    function readNum(id) {
+      const raw = document.getElementById(id).value.trim();
+      if (raw === '') return NaN;
+      const n = Number(raw);
+      return Number.isFinite(n) ? n : NaN;
+    }
+
+    let exactFracOverride = null;
+    let tinUnit = 'cm';
+    let tinTarget = '1';
+
     function calcCups() {
-      const gPerCup = parseFloat(sel.value) || 120;
-      const amt = Math.max(0, parseFloat(document.getElementById('c-amt').value) || 0);
+      const gRaw = Number(sel.value);
+      const gPerCup = Number.isFinite(gRaw) && gRaw > 0 ? gRaw : 120;
+      const amtRaw = exactFracOverride !== null ? exactFracOverride : readNum('c-amt');
       const u = document.getElementById('c-unit').value;
+      const warn = document.getElementById('cups-warn');
+
+      if (!Number.isFinite(amtRaw) || amtRaw < 0) {
+        warn.textContent = 'Enter a non-negative amount (0 or greater).';
+        warn.hidden = false;
+        document.getElementById('o-g').textContent = '—';
+        document.getElementById('o-cups').textContent = '—';
+        document.getElementById('o-oz').textContent = '—';
+        return;
+      }
+      const amt = Math.min(100000, amtRaw);
+      warn.hidden = amt === amtRaw;
+      if (amt !== amtRaw) warn.textContent = 'Amount clamped to 100,000 maximum.';
+
       let grams = amt;
       if (u === 'cup') grams = amt * gPerCup;
       else if (u === 'tbsp') grams = amt * (gPerCup / 16);
@@ -251,47 +311,165 @@
       document.getElementById('o-oz').textContent = `${(grams / 28.3495).toFixed(2)} oz`;
     }
 
+    document.querySelectorAll('[data-frac]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const val = Number(btn.dataset.frac);
+        exactFracOverride = val;
+        document.getElementById('c-unit').value = 'cup';
+        document.getElementById('c-amt').value = String(Math.round(val * 1000) / 1000);
+        document.querySelectorAll('[data-frac]').forEach((b) => b.classList.toggle('active', b === btn));
+        calcCups();
+      });
+    });
+
+    function updateTinLabels() {
+      const u = tinUnit;
+      document.getElementById('t1-a-lbl').textContent = `Diameter / Width (${u})`;
+      document.getElementById('t1-b-lbl').textContent = `Length (${u})`;
+      document.getElementById('t2-a-lbl').textContent = `Diameter / Width (${u})`;
+      document.getElementById('t2-b-lbl').textContent = `Length (${u})`;
+    }
+
+    function setTinUnit(next) {
+      if (next === tinUnit) return;
+      const factor = next === 'in' ? 1 / 2.54 : 2.54;
+      ['t1-a', 't1-b', 't2-a', 't2-b'].forEach((id) => {
+        const v = readNum(id);
+        if (Number.isFinite(v) && v > 0) {
+          document.getElementById(id).value = String(Math.round(v * factor * 10) / 10);
+        }
+      });
+      tinUnit = next;
+      document.querySelectorAll('[data-tunit]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.tunit === next)));
+      updateTinLabels();
+      calcTin();
+    }
+
+    document.querySelectorAll('[data-tunit]').forEach((b) => b.addEventListener('click', () => setTinUnit(b.dataset.tunit)));
+    document.querySelectorAll('[data-ttarget]').forEach((b) => {
+      b.addEventListener('click', () => {
+        tinTarget = b.dataset.ttarget;
+        document.querySelectorAll('[data-ttarget]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      });
+    });
+    document.querySelectorAll('[data-tpreset]').forEach((b) => {
+      b.addEventListener('click', () => {
+        const [shape, wCm, lCm, wIn, lIn] = b.dataset.tpreset.split(',');
+        const p = `t${tinTarget}`;
+        document.getElementById(`${p}-shape`).value = shape;
+        document.getElementById(`${p}-a`).value = tinUnit === 'in' ? wIn : wCm;
+        if (shape === 'rect') document.getElementById(`${p}-b`).value = tinUnit === 'in' ? lIn : lCm;
+        calcTin();
+      });
+    });
+
     function calcTin() {
       const s1 = document.getElementById('t1-shape').value;
       const s2 = document.getElementById('t2-shape').value;
       document.getElementById('t1-b-wrap').hidden = s1 === 'round';
       document.getElementById('t2-b-wrap').hidden = s2 === 'round';
-      const a1w = Math.max(1, parseFloat(document.getElementById('t1-a').value) || 20);
-      const a1l = Math.max(1, parseFloat(document.getElementById('t1-b').value) || 20);
-      const a2w = Math.max(1, parseFloat(document.getElementById('t2-a').value) || 20);
-      const a2l = Math.max(1, parseFloat(document.getElementById('t2-b').value) || 20);
+      const warn = document.getElementById('tin-warn');
+
+      const a1wRaw = readNum('t1-a');
+      const a1lRaw = s1 === 'round' ? 1 : readNum('t1-b');
+      const a2wRaw = readNum('t2-a');
+      const a2lRaw = s2 === 'round' ? 1 : readNum('t2-b');
+
+      if ([a1wRaw, a1lRaw, a2wRaw, a2lRaw].some((v) => !Number.isFinite(v) || v <= 0)) {
+        warn.textContent = `Enter positive tin dimensions greater than 0 (${tinUnit}).`;
+        warn.hidden = false;
+        document.getElementById('o-a1').textContent = '—';
+        document.getElementById('o-a2').textContent = '—';
+        document.getElementById('o-mult').textContent = '—';
+        return;
+      }
+
+      const minDim = tinUnit === 'in' ? 1 : 2;
+      const maxDim = tinUnit === 'in' ? 40 : 100;
+      const clampD = (v) => Math.min(maxDim, Math.max(minDim, v));
+      const a1w = clampD(a1wRaw);
+      const a1l = s1 === 'round' ? 1 : clampD(a1lRaw);
+      const a2w = clampD(a2wRaw);
+      const a2l = s2 === 'round' ? 1 : clampD(a2lRaw);
+
+      if (a1w !== a1wRaw || (s1 !== 'round' && a1l !== a1lRaw) || a2w !== a2wRaw || (s2 !== 'round' && a2l !== a2lRaw)) {
+        warn.textContent = `Dimensions clamped to ${minDim}–${maxDim} ${tinUnit}.`;
+        warn.hidden = false;
+      } else {
+        warn.hidden = true;
+      }
+
       const area1 = s1 === 'round' ? Math.PI * (a1w / 2) ** 2 : a1w * a1l;
       const area2 = s2 === 'round' ? Math.PI * (a2w / 2) ** 2 : a2w * a2l;
-      document.getElementById('o-a1').textContent = `${Math.round(area1)} cm²`;
-      document.getElementById('o-a2').textContent = `${Math.round(area2)} cm²`;
+      const unitLbl = tinUnit === 'in' ? 'in²' : 'cm²';
+      const roundArea = (a) => tinUnit === 'in' ? (Math.round(a * 10) / 10).toFixed(1) : Math.round(a);
+      document.getElementById('o-a1').textContent = `${roundArea(area1)} ${unitLbl}`;
+      document.getElementById('o-a2').textContent = `${roundArea(area2)} ${unitLbl}`;
       document.getElementById('o-mult').textContent = `${(area2 / area1).toFixed(2)}×`;
     }
 
     const GAS = [[110,'¼'],[130,'½'],[140,'1'],[150,'2'],[165,'3'],[180,'4'],[190,'5'],[200,'6'],[220,'7'],[230,'8'],[245,'9']];
     function calcOven() {
-      const v = parseFloat(document.getElementById('ov-val').value) || 180;
+      const vRaw = readNum('ov-val');
       const m = document.getElementById('ov-mode').value;
-      const c = m === 'c' ? v : m === 'fan' ? v + 20 : (v - 32) * 5 / 9;
+      const warn = document.getElementById('oven-warn');
+      if (!Number.isFinite(vRaw)) {
+        warn.textContent = 'Enter a valid oven temperature.';
+        warn.hidden = false;
+        document.getElementById('o-c').textContent = '—';
+        document.getElementById('o-fan').textContent = '—';
+        document.getElementById('o-f').textContent = '—';
+        document.getElementById('o-gas').textContent = '—';
+        return;
+      }
+      const cRaw = m === 'c' ? vRaw : m === 'fan' ? vRaw + 20 : (vRaw - 32) * 5 / 9;
+      const c = Math.min(300, Math.max(50, cRaw));
+      if (Math.abs(c - cRaw) > 0.01) {
+        warn.textContent = 'Conventional oven temperature clamped to standard 50–300 °C range.';
+        warn.hidden = false;
+      } else {
+        warn.hidden = true;
+      }
       const fan = c - 20;
       const f = c * 9 / 5 + 32;
-      let best = GAS[0];
-      for (const row of GAS) if (Math.abs(row[0] - c) < Math.abs(best[0] - c)) best = row;
+      let gasLabel = 'Out of Gas Mark range';
+      if (c >= 100 && c <= 255) {
+        let best = GAS[0];
+        for (const row of GAS) if (Math.abs(row[0] - c) < Math.abs(best[0] - c)) best = row;
+        gasLabel = `Gas ${best[1]}`;
+      }
       document.getElementById('o-c').textContent = `${Math.round(c)} °C`;
       document.getElementById('o-fan').textContent = `${Math.round(fan)} °C`;
       document.getElementById('o-f').textContent = `${Math.round(f)} °F`;
-      document.getElementById('o-gas').textContent = `Gas ${best[1]}`;
+      document.getElementById('o-gas').textContent = gasLabel;
     }
 
-    document.querySelectorAll('.tab').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.tab').forEach((b) => { b.classList.remove('active'); b.setAttribute('aria-selected', 'false'); });
-        btn.classList.add('active'); btn.setAttribute('aria-selected', 'true');
-        document.querySelectorAll('.panel').forEach((p) => p.hidden = true);
-        document.getElementById(`panel-${btn.dataset.tab}`).hidden = false;
+    const tabs = [...document.querySelectorAll('.tab')];
+    function selectTab(btn) {
+      tabs.forEach((b) => { b.classList.remove('active'); b.setAttribute('aria-selected', 'false'); });
+      btn.classList.add('active'); btn.setAttribute('aria-selected', 'true');
+      document.querySelectorAll('.panel').forEach((p) => p.hidden = true);
+      document.getElementById(btn.getAttribute('aria-controls')).hidden = false;
+    }
+    tabs.forEach((btn, idx) => {
+      btn.addEventListener('click', () => selectTab(btn));
+      btn.addEventListener('keydown', (e) => {
+        let next = -1;
+        if (e.key === 'ArrowRight') next = (idx + 1) % tabs.length;
+        else if (e.key === 'ArrowLeft') next = (idx - 1 + tabs.length) % tabs.length;
+        else if (e.key === 'Home') next = 0;
+        else if (e.key === 'End') next = tabs.length - 1;
+        if (next >= 0) { e.preventDefault(); selectTab(tabs[next]); tabs[next].focus(); }
       });
     });
 
-    ['c-ing','c-amt','c-unit'].forEach((id) => { document.getElementById(id).addEventListener('input', calcCups); document.getElementById(id).addEventListener('change', calcCups); });
+    ['c-ing','c-unit'].forEach((id) => { document.getElementById(id).addEventListener('input', calcCups); document.getElementById(id).addEventListener('change', calcCups); });
+    document.getElementById('c-amt').addEventListener('input', () => {
+      exactFracOverride = null;
+      document.querySelectorAll('[data-frac]').forEach((b) => b.classList.remove('active'));
+      calcCups();
+    });
+    document.getElementById('c-amt').addEventListener('change', () => { exactFracOverride = null; calcCups(); });
     ['t1-shape','t1-a','t1-b','t2-shape','t2-a','t2-b'].forEach((id) => { document.getElementById(id).addEventListener('input', calcTin); document.getElementById(id).addEventListener('change', calcTin); });
     ['ov-val','ov-mode'].forEach((id) => { document.getElementById(id).addEventListener('input', calcOven); document.getElementById(id).addEventListener('change', calcOven); });
     calcCups(); calcTin(); calcOven();

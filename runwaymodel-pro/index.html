@@ -4,7 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1.0">
   <title>RunwayModel Pro — Free 36-Month SaaS Runway, MRR &amp; Seed Cap Table Simulator</title>
-  <meta name="description" content="Model 36-month SaaS MRR, ARR, cash burn, runway alerts, LTV:CAC, Rule of 40, and seed round dilution / exit waterfalls privately in your browser. Export CSV or upgrade to the 8-tab Excel/Sheets model.">
+  <link rel="canonical" href="https://xClouDuk.github.io/runwaymodel-pro/">
+  <meta name="description" content="Model 36-month SaaS MRR, ARR, cash burn, runway alerts, LTV:CAC, Rule of 40, and seed round dilution / exit waterfalls privately in your browser. Export Annual Summary CSV or upgrade to the 8-tab Excel/Sheets model.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="RunwayModel Pro — Free SaaS Runway &amp; Cap Table Simulator">
   <meta property="og:description" content="Interactive 3-scenario SaaS forecasting engine + seed dilution calculator. Zero login, offline PWA, optional 8-tab Excel/Sheets investor model.">
@@ -41,7 +42,7 @@
       }
     }
     * { box-sizing:border-box; }
-    body { margin:0; font-family:system-ui,-apple-system,Segoe UI,sans-serif; background:var(--bg); color:var(--text); line-height:1.45; }
+    body { margin:0; padding:0; font-family:system-ui,-apple-system,Segoe UI,sans-serif; background:var(--bg); color:var(--text); line-height:1.45; overflow-x:hidden; }
     :focus-visible { outline:3px solid #2563eb; outline-offset:2px; }
     .topbar { background:#0f172a; color:#fff; border-bottom:4px solid #059669; padding:1rem; }
     .topbar-in { max-width:1120px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:.85rem; }
@@ -56,7 +57,7 @@
     .panel { display:none; }
     .panel.active { display:block; }
     .layout { display:grid; grid-template-columns:minmax(290px,350px) minmax(0,1fr); gap:1rem; align-items:start; }
-    @media(max-width:860px){ .layout { grid-template-columns:1fr; } }
+    @media(max-width:860px){ .layout { grid-template-columns:minmax(0,1fr); } }
     .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:1.05rem; min-width:0; }
     .card h2 { margin:0 0 .6rem; font-size:1.02rem; }
     .scen-row { display:grid; grid-template-columns:repeat(3,1fr); gap:.4rem; margin-bottom:.75rem; }
@@ -68,6 +69,8 @@
     .btn-row { display:flex; flex-wrap:wrap; gap:.45rem; margin-top:.75rem; }
     .btn { padding:.48rem .82rem; border-radius:8px; border:1px solid var(--border); background:var(--card); color:var(--text); font-weight:700; font-size:.82rem; cursor:pointer; }
     .btn.primary { background:#1e3a8a; color:#fff; border-color:#1e3a8a; }
+    .btn-link { background:none; border:0; padding:0; color:var(--indigo); font-size:.74rem; font-weight:700; cursor:pointer; text-decoration:underline; margin-top:.25rem; display:inline-block; text-align:left; }
+    .btn-link:hover { opacity:.85; }
     .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(145px,1fr)); gap:.65rem; margin-bottom:1rem; }
     .kpi { background:var(--indigo-soft); border:1px solid var(--border); border-radius:10px; padding:.68rem .75rem; min-width:0; }
     .kpi.good { background:var(--emerald-soft); }
@@ -85,12 +88,16 @@
     th:first-child, td:first-child { text-align:left; }
     th { font-size:.74rem; text-transform:uppercase; color:var(--muted); background:var(--bg); }
     .cap-bar { display:flex; height:24px; border-radius:8px; overflow:hidden; margin:.65rem 0; border:1px solid var(--border); }
+    .pro-callout { margin-top:1rem; background:var(--card); border:1px solid var(--border); border-left:4px solid #059669; border-radius:12px; padding:.95rem 1.05rem; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.8rem; }
+    .pro-callout h3 { margin:0 0 .2rem; font-size:.96rem; color:var(--navy); }
+    .pro-callout p { margin:0; font-size:.82rem; color:var(--muted); max-width:54ch; }
     .aff-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:.7rem; margin-top:.55rem; }
     .aff-card { display:block; text-decoration:none; color:var(--text); border:1px solid var(--border); border-radius:10px; padding:.75rem .85rem; background:var(--bg); font-size:.82rem; }
     .aff-card strong { display:block; color:var(--indigo); margin-bottom:.15rem; font-size:.9rem; }
     .pro-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:.65rem; margin:.65rem 0; }
     .pro-item { border:1px solid var(--border); border-radius:9px; padding:.7rem; background:var(--emerald-soft); font-size:.84rem; }
     .warn { background:var(--amber-bg); border:1px solid var(--amber-bd); color:var(--amber-tx); border-radius:9px; padding:.65rem .85rem; font-size:.82rem; margin-top:.9rem; }
+    .warn[hidden] { display:none !important; }
     details { border-top:1px solid var(--border); padding:.55rem 0; }
     details:first-of-type { border-top:none; }
     summary { font-weight:700; cursor:pointer; font-size:.9rem; }
@@ -98,9 +105,9 @@
     footer { text-align:center; font-size:.78rem; color:var(--muted); margin-top:1.5rem; }
     footer a { color:var(--indigo); }
     @media print {
-      .cta, .tabs, .btn-row, .aff-section, .scen-row, details, footer a { display:none !important; }
+      .cta, .pro-callout, .tabs, .btn-row, .btn-link, button, .aff-section, .scen-row, details, footer a { display:none !important; }
       .panel { display:block !important; margin-bottom:1rem; }
-      body { background:#fff !important; color:#000 !important; }
+      body { background:#fff !important; color:#000 !important; padding:0 !important; }
       .topbar { background:#0f172a !important; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
       .card { break-inside:avoid; border-color:#999 !important; }
     }
@@ -188,15 +195,15 @@
             <div><label for="i-new1">M1 New Customers</label><input id="i-new1" type="number" value="12" min="0" step="1"></div>
             <div><label for="i-growth">Monthly Growth (%)</label><input id="i-growth" type="number" value="8" min="-20" max="50" step="0.5"></div>
             <div><label for="i-arpu">Monthly ARPU (£)</label><input id="i-arpu" type="number" value="149" min="1" step="5"></div>
-            <div><label for="i-churn">Monthly Churn (%)</label><input id="i-churn" type="number" value="3.5" min="0.1" max="40" step="0.1"></div>
+            <div><label for="i-churn">Monthly Churn (%)</label><input id="i-churn" type="number" value="3.5" min="0" max="40" step="0.1"></div>
             <div><label for="i-gm">Gross Margin (%)</label><input id="i-gm" type="number" value="80" min="10" max="99" step="1"></div>
-            <div><label for="i-opex">Monthly OpEx (£)</label><input id="i-opex" type="number" value="28000" min="0" step="1000"></div>
+            <div><label for="i-opex">Monthly OpEx (incl. S&amp;M/CAC)</label><input id="i-opex" type="number" value="28000" min="0" step="1000"></div>
             <div><label for="i-cac">Blended CAC (£)</label><input id="i-cac" type="number" value="550" min="1" step="50"></div>
             <div><label for="i-raise">Seed Raise (£)</label><input id="i-raise" type="number" value="500000" min="0" step="25000"></div>
             <div style="grid-column:1 / -1;"><label for="i-rmonth">Raise Closing Month (1–36)</label><input id="i-rmonth" type="number" value="9" min="1" max="36" step="1"></div>
           </div>
           <div class="btn-row">
-            <button class="btn primary" type="button" id="btn-csv">Export 36-Mo CSV</button>
+            <button class="btn primary" type="button" id="btn-csv">Export Annual Summary CSV</button>
             <button class="btn" type="button" id="btn-print">Print Summary</button>
             <button class="btn" type="button" id="btn-reset">Reset</button>
           </div>
@@ -231,6 +238,14 @@
               </table>
             </div>
           </div>
+
+          <aside class="pro-callout" aria-label="Upgrade to 8-tab Excel model">
+            <div>
+              <h3>Need the full 36-month month-by-month model for your investor data room?</h3>
+              <p>Upgrade to the <strong>8-Tab Excel &amp; Google Sheets Workbook (£49 one-time)</strong>: full 36-month linked P&amp;L/Cash Flow, <strong>10-role hiring &amp; payroll tax schedule</strong>, split <strong>S&amp;M / R&amp;D / G&amp;A</strong> OpEx, 4 native charts, zero macros, and bonus A4/Letter investor PDFs.</p>
+            </div>
+            <a class="cta" href="https://payhip.com/b/XNYvx" target="_blank" rel="noopener">Get 8-Tab Pro Model (£49) →</a>
+          </aside>
         </div>
       </div>
     </section>
@@ -242,27 +257,42 @@
           <h2>Seed Round Terms</h2>
           <div class="fg">
             <div style="grid-column:1 / -1;"><label for="c-pre">Pre-Money Valuation (£)</label><input id="c-pre" type="number" value="3000000" min="100000" step="100000"></div>
-            <div><label for="c-inv">Investment (£)</label><input id="c-inv" type="number" value="500000" min="0" step="50000"></div>
-            <div><label for="c-pool">Option Pool (%)</label><input id="c-pool" type="number" value="10" min="0" max="40" step="1"></div>
+            <div>
+              <label for="c-inv">Investment (£)</label>
+              <input id="c-inv" type="number" value="500000" min="0" step="50000">
+              <button type="button" class="btn-link" id="btn-sync-raise">Sync from Tab 1 Raise (£500k)</button>
+            </div>
+            <div><label for="c-pool">Option Pool (%)</label><input id="c-pool" type="number" value="10" min="0" max="99" step="1"></div>
           </div>
           <p style="font-size:.82rem;color:var(--muted);margin:.75rem 0 0;">Models the standard <strong>pre-money option pool shuffle</strong>, where new ESOP shares dilute existing founders prior to investor ownership calculation.</p>
         </aside>
 
-        <div class="card">
-          <h2>Post-Round Ownership &amp; Y3 ARR Exit Waterfall</h2>
-          <div class="kpis" style="margin-bottom:.5rem;">
-            <div class="kpi"><div class="kl">Post-Money Valuation</div><div class="kv" id="c-post">£3.50M</div></div>
-            <div class="kpi good"><div class="kl">Founders Keep</div><div class="kv" id="c-fpct">75.7%</div></div>
-            <div class="kpi"><div class="kl">Seed Investors</div><div class="kv" id="c-ipct">14.3%</div></div>
-            <div class="kpi"><div class="kl">Option Pool</div><div class="kv" id="c-ppct">10.0%</div></div>
+        <div style="min-width:0;">
+          <div class="card">
+            <h2>Post-Round Ownership &amp; Y3 ARR Exit Waterfall</h2>
+            <div class="kpis" style="margin-bottom:.5rem;">
+              <div class="kpi"><div class="kl">Post-Money Valuation</div><div class="kv" id="c-post">£3.50M</div></div>
+              <div class="kpi good"><div class="kl">Founders Keep</div><div class="kv" id="c-fpct">75.7%</div></div>
+              <div class="kpi"><div class="kl">Seed Investors</div><div class="kv" id="c-ipct">14.3%</div></div>
+              <div class="kpi"><div class="kl">Option Pool</div><div class="kv" id="c-ppct">10.0%</div></div>
+            </div>
+            <div class="warn" id="cap-warn" role="alert" hidden></div>
+            <div class="cap-bar" id="cap-bar" aria-label="Ownership split bar"></div>
+            <div class="tbl-wrap">
+              <table>
+                <thead><tr><th>Stakeholder</th><th>%</th><th>Exit 3× ARR</th><th>Exit 5× ARR</th><th>Exit 8× ARR</th><th>Exit 10× ARR</th></tr></thead>
+                <tbody id="cap-tbody"></tbody>
+              </table>
+            </div>
           </div>
-          <div class="cap-bar" id="cap-bar" aria-label="Ownership split bar"></div>
-          <div class="tbl-wrap">
-            <table>
-              <thead><tr><th>Stakeholder</th><th>%</th><th>Exit 3× ARR</th><th>Exit 5× ARR</th><th>Exit 8× ARR</th><th>Exit 10× ARR</th></tr></thead>
-              <tbody id="cap-tbody"></tbody>
-            </table>
-          </div>
+
+          <aside class="pro-callout" aria-label="Upgrade for investor-ready cap table workbook">
+            <div>
+              <h3>Preparing a real Seed term sheet or boardroom pack?</h3>
+              <p>The <strong>RunwayModel Pro Bundle (£49 one-time)</strong> pairs this cap table directly with the 8-tab linked Excel/Sheets forecast, plus a <strong>1-page Investor KPI &amp; Term-Sheet Guide PDF</strong> and an <strong>8-point Due-Diligence Data Room Checklist</strong>.</p>
+            </div>
+            <a class="cta" href="https://payhip.com/b/XNYvx" target="_blank" rel="noopener">Get Pro Bundle (£49) →</a>
+          </aside>
         </div>
       </div>
     </section>
@@ -336,74 +366,100 @@
       worst: { gm: 0.8, cm: 1.25, am: 0.9 },
     };
     const DEFAULTS = { cash: 250000, cust0: 25, new1: 12, growth: 8, arpu: 149, churn: 3.5, gm: 80, opex: 28000, cac: 550, raise: 500000, rmonth: 9 };
+    const STORAGE_KEY = 'runwaymodel_v1';
     let activeScen = 'base';
-    let lastRows = [];
+    let lastSummary = null;
     let y3ArrGlobal = 0;
+    let syncTimer = null;
+
+    const clamp = (n, lo, hi) => Math.min(hi, Math.max(lo, Number.isFinite(n) ? n : lo));
 
     const fmtGBP = (n) => {
-      const abs = Math.abs(Math.round(n));
+      const safe = Number.isFinite(n) ? n : 0;
+      const abs = Math.abs(Math.round(safe));
       const s = '£' + abs.toLocaleString('en-GB');
-      return n < 0 ? `-${s}` : s;
+      return safe < 0 ? `-${s}` : s;
     };
     const fmtShort = (n) => {
-      const abs = Math.abs(n);
-      const sign = n < 0 ? '-' : '';
+      const safe = Number.isFinite(n) ? n : 0;
+      const abs = Math.abs(safe);
+      const sign = safe < 0 ? '-' : '';
       if (abs >= 1e6) return `${sign}£${(abs / 1e6).toFixed(2)}M`;
       if (abs >= 1e3) return `${sign}£${(abs / 1e3).toFixed(0)}k`;
       return `${sign}£${Math.round(abs)}`;
     };
 
-    function readInputs() {
-      const g = (id) => Number(document.getElementById(id).value);
+    function readRawInputs() {
+      const g = (id, fb) => {
+        const el = document.getElementById(id);
+        const v = el.value === '' ? NaN : Number(el.value);
+        return Number.isFinite(v) ? v : fb;
+      };
       return {
-        cash: Math.max(0, g('i-cash') || 0),
-        cust0: Math.max(0, g('i-cust0') || 0),
-        new1: Math.max(0, g('i-new1') || 0),
-        growth: (g('i-growth') || 0) / 100,
-        arpu: Math.max(1, g('i-arpu') || 1),
-        churn: Math.max(0.001, (g('i-churn') || 0.1) / 100),
-        gm: Math.min(0.99, Math.max(0.1, (g('i-gm') || 80) / 100)),
-        opex: Math.max(0, g('i-opex') || 0),
-        cac: Math.max(1, g('i-cac') || 1),
-        raise: Math.max(0, g('i-raise') || 0),
-        rmonth: Math.min(36, Math.max(1, Math.round(g('i-rmonth') || 9))),
+        cash: Math.max(0, g('i-cash', DEFAULTS.cash)),
+        cust0: Math.max(0, g('i-cust0', DEFAULTS.cust0)),
+        new1: Math.max(0, g('i-new1', DEFAULTS.new1)),
+        growth: clamp(g('i-growth', DEFAULTS.growth), -20, 50),
+        arpu: Math.max(1, g('i-arpu', DEFAULTS.arpu)),
+        churn: clamp(g('i-churn', DEFAULTS.churn), 0, 40),
+        gm: clamp(g('i-gm', DEFAULTS.gm), 10, 99),
+        opex: Math.max(0, g('i-opex', DEFAULTS.opex)),
+        cac: Math.max(1, g('i-cac', DEFAULTS.cac)),
+        raise: Math.max(0, g('i-raise', DEFAULTS.raise)),
+        rmonth: Math.round(clamp(g('i-rmonth', DEFAULTS.rmonth), 1, 36)),
       };
     }
 
-    function simulate() {
-      const inp = readInputs();
-      const mult = SCEN[activeScen];
-      const effArpu = inp.arpu * mult.am;
-      const effChurn = Math.min(0.5, Math.max(0.001, inp.churn * mult.cm));
-      const effGrowth = inp.growth * mult.gm;
+    function writeRawToInputs(raw) {
+      Object.entries(DEFAULTS).forEach(([k, fb]) => {
+        const el = document.getElementById(`i-${k}`);
+        if (el) el.value = Number.isFinite(raw[k]) ? raw[k] : fb;
+      });
+    }
 
-      let cust = inp.cust0;
-      let cash = inp.cash;
+    function updateSyncHint(raiseVal) {
+      const btn = document.getElementById('btn-sync-raise');
+      if (btn) btn.textContent = `Sync from Tab 1 Raise (${fmtShort(raiseVal)})`;
+    }
+
+    function simulate() {
+      const raw = readRawInputs();
+      const mult = SCEN[activeScen];
+      const effArpu = raw.arpu * mult.am;
+      const effChurn = clamp((raw.churn / 100) * mult.cm, 0, 0.5);
+      // Invert multiplier for negative growth so Best is less negative and Worst is more negative
+      const effGrowthPct = raw.growth >= 0 ? raw.growth * mult.gm : raw.growth / mult.gm;
+      const effGrowth = clamp(effGrowthPct, -50, 80) / 100;
+      const gmFrac = raw.gm / 100;
+
+      let cust = raw.cust0;
+      let cash = raw.cash;
       let peakBurn = 0;
       let cashOutMonth = null;
       const rows = [];
 
       for (let m = 1; m <= 36; m++) {
-        const added = Math.round(inp.new1 * Math.pow(1 + effGrowth, m - 1));
+        const addedRaw = raw.new1 * Math.pow(1 + effGrowth, m - 1);
+        const added = Number.isFinite(addedRaw) ? Math.max(0, Math.round(addedRaw)) : 0;
         const churned = Math.round(cust * effChurn);
         cust = Math.max(0, cust + added - churned);
         const mrr = cust * effArpu;
-        const gp = mrr * inp.gm;
-        const ebitda = gp - inp.opex;
-        const inj = m === inp.rmonth ? inp.raise : 0;
+        const gp = mrr * gmFrac;
+        const ebitda = gp - raw.opex;
+        const inj = m === raw.rmonth ? raw.raise : 0;
         cash = cash + ebitda + inj;
         if (ebitda < 0 && -ebitda > peakBurn) peakBurn = -ebitda;
         if (cash < 0 && cashOutMonth === null) cashOutMonth = m;
-        rows.push({ m, cust, added, churned, mrr, gp, opex: inp.opex, ebitda, inj, cash });
+        rows.push({ m, cust, added, churned, mrr, gp, opex: raw.opex, ebitda, inj, cash });
       }
-      lastRows = rows;
       const last = rows[35];
       const y3Arr = last.mrr * 12;
       y3ArrGlobal = y3Arr;
 
-      const ltv = (effArpu * inp.gm) / effChurn;
-      const ltvCac = ltv / inp.cac;
-      const payback = inp.cac / (effArpu * inp.gm);
+      const ltvChurn = Math.max(0.001, effChurn);
+      const ltv = (effArpu * gmFrac) / ltvChurn;
+      const ltvCac = ltv / raw.cac;
+      const payback = raw.cac / Math.max(0.01, effArpu * gmFrac);
 
       const yr = (start) => {
         const sl = rows.slice(start, start + 12);
@@ -420,12 +476,28 @@
       const y3GrowthPct = y2.rev > 0 ? ((y3.rev - y2.rev) / y2.rev) * 100 : 0;
       const y3MarginPct = y3.rev > 0 ? (y3.ebitda / y3.rev) * 100 : 0;
       const r40 = y3GrowthPct + y3MarginPct;
+      const runwayLabel = cashOutMonth ? `M${cashOutMonth} OUT` : '36+ mo';
+
+      lastSummary = {
+        scen: activeScen,
+        y3Arr,
+        endingCash: last.cash,
+        runwayLabel,
+        peakBurn,
+        ltv,
+        ltvCac,
+        payback,
+        r40,
+        y1,
+        y2,
+        y3,
+      };
 
       document.getElementById('k-arr').textContent = fmtShort(y3Arr);
       document.getElementById('k-cash').textContent = fmtShort(last.cash);
       const cashCard = document.getElementById('k-cash-card');
       cashCard.className = last.cash < 0 ? 'kpi alert' : 'kpi good';
-      document.getElementById('k-runway').textContent = cashOutMonth ? `M${cashOutMonth} OUT` : '36+ mo';
+      document.getElementById('k-runway').textContent = runwayLabel;
       document.getElementById('k-burn').textContent = fmtShort(peakBurn);
       document.getElementById('k-ltv').textContent = fmtGBP(ltv);
       document.getElementById('k-ltvcac').textContent = `${ltvCac.toFixed(1)}×`;
@@ -435,30 +507,34 @@
       document.getElementById('yr-tbody').innerHTML = `
         <tr><td><strong>Total Revenue</strong></td><td>${fmtGBP(y1.rev)}</td><td>${fmtGBP(y2.rev)}</td><td>${fmtGBP(y3.rev)}</td></tr>
         <tr><td>Gross Profit</td><td>${fmtGBP(y1.gp)}</td><td>${fmtGBP(y2.gp)}</td><td>${fmtGBP(y3.gp)}</td></tr>
-        <tr><td>Total OpEx</td><td>${fmtGBP(y1.opex)}</td><td>${fmtGBP(y2.opex)}</td><td>${fmtGBP(y3.opex)}</td></tr>
+        <tr><td>Total OpEx (incl. S&amp;M/CAC)</td><td>${fmtGBP(y1.opex)}</td><td>${fmtGBP(y2.opex)}</td><td>${fmtGBP(y3.opex)}</td></tr>
         <tr><td><strong>EBITDA</strong></td><td>${fmtGBP(y1.ebitda)}</td><td>${fmtGBP(y2.ebitda)}</td><td>${fmtGBP(y3.ebitda)}</td></tr>
         <tr><td>Ending ARR</td><td>${fmtGBP(y1.arr)}</td><td>${fmtGBP(y2.arr)}</td><td>${fmtGBP(y3.arr)}</td></tr>
         <tr><td><strong>Ending Cash</strong></td><td>${fmtGBP(y1.cash)}</td><td>${fmtGBP(y2.cash)}</td><td>${fmtGBP(y3.cash)}</td></tr>
       `;
 
+      updateSyncHint(raw.raise);
       drawChart(rows);
       updateCapTable();
-      try { localStorage.setItem('runwaymodel_v1', JSON.stringify(inp)); } catch (_) {}
+      // Always store RAW UI percentage values (e.g. 8, 3.5, 80) — never divided decimals!
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(raw)); } catch (_) {}
     }
 
     function drawChart(rows) {
       const svg = document.getElementById('chart-svg');
       const W = 720, H = 260, pL = 62, pR = 16, pT = 18, pB = 28;
       const cw = W - pL - pR, ch = H - pT - pB;
-      const vals = rows.flatMap((r) => [r.mrr, r.cash]);
-      const minV = Math.min(0, ...vals);
-      const maxV = Math.max(1000, ...vals) * 1.08;
+      const vals = rows.flatMap((r) => [r.mrr, r.cash]).filter(Number.isFinite);
+      const minV = vals.length ? Math.min(0, ...vals) : 0;
+      const maxCandidate = vals.length ? Math.max(minV + 1000, ...vals) : 1000;
+      const maxV = maxCandidate > minV ? maxCandidate * 1.08 : minV + 1000;
+      const span = Math.max(1, maxV - minV);
       const sx = (m) => pL + ((m - 1) / 35) * cw;
-      const sy = (v) => pT + ch - ((v - minV) / (maxV - minV)) * ch;
+      const sy = (v) => pT + ch - ((Number.isFinite(v) ? v : 0) - minV) / span * ch;
 
       let grid = '';
       for (let i = 0; i <= 4; i++) {
-        const v = minV + ((maxV - minV) * i) / 4;
+        const v = minV + (span * i) / 4;
         const y = sy(v).toFixed(1);
         grid += `<line x1="${pL}" y1="${y}" x2="${W - pR}" y2="${y}" stroke="currentColor" stroke-opacity="0.12"/>`;
         grid += `<text x="${pL - 6}" y="${Number(y) + 4}" font-size="10" text-anchor="end" fill="currentColor" fill-opacity="0.6">${fmtShort(v)}</text>`;
@@ -479,20 +555,33 @@
     function updateCapTable() {
       const pre = Math.max(0, Number(document.getElementById('c-pre').value) || 0);
       const inv = Math.max(0, Number(document.getElementById('c-inv').value) || 0);
-      const pool = Math.min(50, Math.max(0, Number(document.getElementById('c-pool').value) || 0)) / 100;
+      const requestedPoolPct = clamp(Number(document.getElementById('c-pool').value) || 0, 0, 99);
       const post = pre + inv;
       const invPct = post > 0 ? inv / post : 0;
+      const maxPoolPct = Math.max(0, 100 - invPct * 100);
+      const overAllocated = invPct * 100 + requestedPoolPct >= 100;
+      const poolPct = Math.min(requestedPoolPct, maxPoolPct);
+      const pool = poolPct / 100;
       const founderPct = Math.max(0, 1 - invPct - pool);
+
+      const capWarn = document.getElementById('cap-warn');
+      if (overAllocated) {
+        capWarn.hidden = false;
+        capWarn.textContent = `Warning: Investor (${(invPct * 100).toFixed(1)}%) + requested Option Pool (${requestedPoolPct.toFixed(1)}%) is ≥ 100%. Option Pool has been capped at ${poolPct.toFixed(1)}% so total ownership stays at 100.0% (Founders: 0.0%). Adjust Valuation, Investment, or Option Pool.`;
+      } else {
+        capWarn.hidden = true;
+        capWarn.textContent = '';
+      }
 
       document.getElementById('c-post').textContent = fmtShort(post);
       document.getElementById('c-fpct').textContent = `${(founderPct * 100).toFixed(1)}%`;
       document.getElementById('c-ipct').textContent = `${(invPct * 100).toFixed(1)}%`;
-      document.getElementById('c-ppct').textContent = `${(pool * 100).toFixed(1)}%`;
+      document.getElementById('c-ppct').textContent = `${poolPct.toFixed(1)}%`;
 
       document.getElementById('cap-bar').innerHTML = `
-        <div style="width:${founderPct * 100}%;background:#059669;" title="Founders"></div>
-        <div style="width:${invPct * 100}%;background:#1e3a8a;" title="Investors"></div>
-        <div style="width:${pool * 100}%;background:#d97706;" title="Option Pool"></div>
+        <div style="width:${(founderPct * 100).toFixed(2)}%;background:#059669;" title="Founders"></div>
+        <div style="width:${(invPct * 100).toFixed(2)}%;background:#1e3a8a;" title="Investors"></div>
+        <div style="width:${poolPct.toFixed(2)}%;background:#d97706;" title="Option Pool"></div>
       `;
       const row = (label, pct) => `<tr><td><strong>${label}</strong></td><td>${(pct * 100).toFixed(1)}%</td><td>${fmtShort(pct * y3ArrGlobal * 3)}</td><td>${fmtShort(pct * y3ArrGlobal * 5)}</td><td>${fmtShort(pct * y3ArrGlobal * 8)}</td><td>${fmtShort(pct * y3ArrGlobal * 10)}</td></tr>`;
       document.getElementById('cap-tbody').innerHTML =
@@ -503,14 +592,41 @@
     }
 
     function exportCSV() {
-      const hdr = 'Month,NewCust,Churned,ActiveCust,MRR,GrossProfit,OpEx,EBITDA,SeedInjection,EndingCash';
-      const body = lastRows.map((r) => `${r.m},${r.added},${r.churned},${r.cust},${r.mrr.toFixed(2)},${r.gp.toFixed(2)},${r.opex.toFixed(2)},${r.ebitda.toFixed(2)},${r.inj.toFixed(2)},${r.cash.toFixed(2)}`);
-      const blob = new Blob([[hdr, ...body].join('\n')], { type: 'text/csv' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = `runwaymodel-${activeScen}-36mo.csv`;
+      if (!lastSummary) return;
+      const s = lastSummary;
+      const lines = [
+        `RunwayModel Pro — Annual Summary (${s.scen.toUpperCase()} CASE)`,
+        '',
+        'Core KPI,Value',
+        `Y3 Ending ARR,${Math.round(s.y3Arr)}`,
+        `M36 Ending Cash,${Math.round(s.endingCash)}`,
+        `Runway Status,${s.runwayLabel}`,
+        `Peak Monthly Burn,${Math.round(s.peakBurn)}`,
+        `Customer LTV,${Math.round(s.ltv)}`,
+        `LTV : CAC,${s.ltvCac.toFixed(2)}x`,
+        `CAC Payback (months),${s.payback.toFixed(1)}`,
+        `Y3 Rule of 40 (%),${Math.round(s.r40)}%`,
+        '',
+        'Metric,Year 1,Year 2,Year 3',
+        `Total Revenue,${Math.round(s.y1.rev)},${Math.round(s.y2.rev)},${Math.round(s.y3.rev)}`,
+        `Gross Profit,${Math.round(s.y1.gp)},${Math.round(s.y2.gp)},${Math.round(s.y3.gp)}`,
+        `Total OpEx (incl. S&M/CAC),${Math.round(s.y1.opex)},${Math.round(s.y2.opex)},${Math.round(s.y3.opex)}`,
+        `EBITDA,${Math.round(s.y1.ebitda)},${Math.round(s.y2.ebitda)},${Math.round(s.y3.ebitda)}`,
+        `Ending ARR,${Math.round(s.y1.arr)},${Math.round(s.y2.arr)},${Math.round(s.y3.arr)}`,
+        `Ending Cash,${Math.round(s.y1.cash)},${Math.round(s.y2.cash)},${Math.round(s.y3.cash)}`,
+        '',
+        'Note: Full 36-month linked P&L/Cash Flow, 10-role hiring schedule, and S&M/R&D/G&A breakdown available in RunwayModel Pro (.xlsx): https://payhip.com/b/XNYvx',
+      ];
+      const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = Object.assign(document.createElement('a'), {
+        href: url,
+        download: `runwaymodel-${s.scen}-annual-summary.csv`,
+      });
+      document.body.append(a);
       a.click();
-      URL.revokeObjectURL(a.href);
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
 
     // Wire tabs, scenarios, inputs
@@ -530,20 +646,57 @@
         simulate();
       });
     });
-    document.querySelectorAll('#tab-sim input').forEach((el) => el.addEventListener('input', simulate));
+    document.querySelectorAll('#tab-sim input').forEach((el) => {
+      el.addEventListener('input', simulate);
+      el.addEventListener('change', () => {
+        writeRawToInputs(readRawInputs());
+        simulate();
+      });
+    });
     document.querySelectorAll('#tab-cap input').forEach((el) => el.addEventListener('input', updateCapTable));
+    document.getElementById('btn-sync-raise').addEventListener('click', () => {
+      const raw = readRawInputs();
+      document.getElementById('c-inv').value = raw.raise;
+      updateCapTable();
+      const btn = document.getElementById('btn-sync-raise');
+      clearTimeout(syncTimer);
+      btn.textContent = `Synced ${fmtShort(raw.raise)}!`;
+      syncTimer = setTimeout(() => updateSyncHint(readRawInputs().raise), 1400);
+    });
     document.getElementById('btn-csv').addEventListener('click', exportCSV);
     document.getElementById('btn-print').addEventListener('click', () => window.print());
     document.getElementById('btn-reset').addEventListener('click', () => {
-      Object.entries(DEFAULTS).forEach(([k, v]) => { document.getElementById(`i-${k}`).value = v; });
+      try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
+      writeRawToInputs(DEFAULTS);
       simulate();
     });
 
-    // Restore saved state
+    // Restore saved state with migration sanitizer for pre-fix 100x decimal-divided records
     try {
-      const saved = JSON.parse(localStorage.getItem('runwaymodel_v1') || 'null');
-      if (saved) Object.entries(DEFAULTS).forEach(([k]) => { if (saved[k] !== undefined) document.getElementById(`i-${k}`).value = saved[k]; });
-    } catch (_) {}
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+      if (saved && typeof saved === 'object') {
+        const hasGm = typeof saved.gm === 'number' && Number.isFinite(saved.gm);
+        const hasGrowth = typeof saved.growth === 'number' && Number.isFinite(saved.growth);
+        const hasChurn = typeof saved.churn === 'number' && Number.isFinite(saved.churn);
+        const looksCorrupted =
+          (hasGm && saved.gm <= 1) ||
+          (hasGrowth && Math.abs(saved.growth) < 0.5 && hasChurn && saved.churn < 0.15 && hasGm && saved.gm <= 1);
+        if (looksCorrupted) {
+          localStorage.removeItem(STORAGE_KEY);
+          writeRawToInputs(DEFAULTS);
+        } else {
+          const merged = { ...DEFAULTS };
+          Object.entries(DEFAULTS).forEach(([k]) => {
+            const v = Number(saved[k]);
+            if (saved[k] !== undefined && Number.isFinite(v)) merged[k] = v;
+          });
+          writeRawToInputs(merged);
+          writeRawToInputs(readRawInputs());
+        }
+      }
+    } catch (_) {
+      try { localStorage.removeItem(STORAGE_KEY); } catch (__) {}
+    }
     simulate();
 
     if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {

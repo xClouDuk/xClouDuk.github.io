@@ -4,12 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1.0">
   <meta name="color-scheme" content="light dark">
-  <title>StockPulse — Free Maker Unit COGS, Margin & Reorder Calculator</title>
-  <meta name="description" content="Calculate handmade product unit COGS, wholesale/retail pricing margins, and inventory reorder points. Upgrade to the 6-tab Excel/Sheets BOM & stock workbook.">
+  <title>StockPulse — Free Maker Unit COGS, Margin &amp; Reorder Calculator</title>
+  <meta name="description" content="Calculate handmade product unit COGS, wholesale/retail pricing margins, and inventory reorder points. Upgrade to the 6-tab Excel/Sheets BOM &amp; stock workbook.">
   <link rel="canonical" href="https://xClouDuk.github.io/stockpulse/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="StockPulse — Free Maker Unit COGS, Margin & Reorder Calculator">
-  <meta property="og:description" content="Calculate handmade product unit COGS, wholesale/retail pricing margins, and inventory reorder points. Upgrade to the 6-tab Excel/Sheets BOM & stock workbook.">
+  <meta property="og:title" content="StockPulse — Free Maker Unit COGS, Margin &amp; Reorder Calculator">
+  <meta property="og:description" content="Calculate handmade product unit COGS, wholesale/retail pricing margins, and inventory reorder points. Upgrade to the 6-tab Excel/Sheets BOM &amp; stock workbook.">
   <meta property="og:url" content="https://xClouDuk.github.io/stockpulse/">
   <meta name="twitter:card" content="summary">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -37,15 +37,23 @@
   --bd-l: #cbd5e1; --bd-d: #263244;
   --ac-l: #b45309; --ac-d: #fbbf24;
   --soft-l: #f8fafc; --soft-d: #172033;
+  --danger-bg-l: #fef2f2; --danger-bg-d: rgba(220,38,38,.16);
+  --danger-bd-l: #ef4444; --danger-bd-d: #f87171;
+  --danger-tx-l: #991b1b; --danger-tx-d: #fecaca;
+  --ok-tx-l: #166534; --ok-tx-d: #86efac;
 
   --bg: var(--bg-l); --card: var(--card-l); --text: var(--text-l);
   --muted: var(--muted-l); --bd: var(--bd-l); --ac: var(--ac-l); --soft: var(--soft-l);
+  --danger-bg: var(--danger-bg-l); --danger-bd: var(--danger-bd-l); --danger-tx: var(--danger-tx-l);
+  --ok-tx: var(--ok-tx-l);
   --accent-ui: var(--ac-l);
 }
 @media (prefers-color-scheme: dark) {
   :root {
     --bg: var(--bg-d); --card: var(--card-d); --text: var(--text-d);
     --muted: var(--muted-d); --bd: var(--bd-d); --ac: var(--ac-d); --soft: var(--soft-d);
+    --danger-bg: var(--danger-bg-d); --danger-bd: var(--danger-bd-d); --danger-tx: var(--danger-tx-d);
+    --ok-tx: var(--ok-tx-d);
     --accent-ui: var(--ac-d);
   }
 }
@@ -58,51 +66,71 @@
     --bd: light-dark(var(--bd-l), var(--bd-d));
     --ac: light-dark(var(--ac-l), var(--ac-d));
     --soft: light-dark(var(--soft-l), var(--soft-d));
+    --danger-bg: light-dark(var(--danger-bg-l), var(--danger-bg-d));
+    --danger-bd: light-dark(var(--danger-bd-l), var(--danger-bd-d));
+    --danger-tx: light-dark(var(--danger-tx-l), var(--danger-tx-d));
+    --ok-tx: light-dark(var(--ok-tx-l), var(--ok-tx-d));
     --accent-ui: light-dark(var(--ac-l), var(--ac-d));
   }
 }
 html { accent-color: var(--accent-ui); }
 * { box-sizing: border-box; }
-body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, sans-serif; background: var(--bg); color: var(--text); line-height: 1.55; }
+body { margin: 0; padding: 0; font-family: system-ui, -apple-system, Segoe UI, sans-serif; background: var(--bg); color: var(--text); line-height: 1.55; }
 :focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }
 .topbar { background: #1c1917; color: #f8fafc; border-bottom: 4px solid #f59e0b; padding: 1.2rem 1rem; }
 .topbar-in { max-width: 1000px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
 .brand h1 { margin: 0; font-size: clamp(1.35rem, 2.8vw, 1.85rem); letter-spacing: -.02em; }
 .brand p { margin: .2rem 0 0; font-size: .9rem; color: #cbd5e1; max-width: 58ch; }
 .actions { display: flex; flex-wrap: wrap; gap: .55rem; align-items: center; }
-.cta { display: inline-block; background: #f59e0b; color: #0f172a; font-weight: 800; font-size: .88rem; padding: .62rem 1.05rem; border-radius: 999px; text-decoration: none; white-space: nowrap; }
-.cta.light { color: #ffffff; }
-.ghost { display: inline-block; border: 1.5px solid #94a3b8; color: #f8fafc; font-weight: 700; font-size: .84rem; padding: .52rem .9rem; border-radius: 999px; text-decoration: none; white-space: nowrap; }
+.cta, .cta-pill { display: inline-block; max-width: 100%; background: #f59e0b; color: #0f172a; font-weight: 800; font-size: .88rem; padding: .62rem 1.05rem; border-radius: 999px; text-decoration: none; white-space: normal; text-align: center; line-height: 1.25; }
 .wrap { max-width: 1000px; margin: 0 auto; padding: 1.25rem 1rem 3rem; display: grid; gap: 1rem; }
 article.card, section.accordion { background: var(--card); border: 1px solid var(--bd); border-radius: 12px; padding: 1.15rem; min-width: 0; }
 article.card > h2, section.accordion > h2 { margin: 0 0 .5rem; font-size: 1.08rem; color: var(--ac); }
-.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: .75rem; }
+.top-tools { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .6rem; margin-bottom: .8rem; }
+.preset-row { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; }
+.row-label { font-size: .74rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .03em; margin-right: .15rem; }
+.chip { min-block-size: 32px; padding: .3rem .68rem; border-radius: 999px; border: 1px solid var(--bd); background: var(--soft); color: var(--text); font-size: .78rem; font-weight: 700; cursor: pointer; font-family: inherit; }
+.chip[aria-pressed="true"] { background: var(--ac); border-color: var(--ac); color: #fff; }
+@media (prefers-color-scheme: dark) { .chip[aria-pressed="true"] { color: #1c1917; } }
+.curr-wrap { display: inline-flex; align-items: center; gap: .4rem; }
+.curr-wrap label { margin: 0; white-space: nowrap; }
+.curr-wrap select { width: auto; min-width: 92px; padding: .34rem .55rem; font-size: .82rem; font-weight: 700; }
+.sub-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: .65rem; align-items: end; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: .7rem; }
 .kpi-box { background: var(--soft); border: 1px solid var(--bd); border-radius: 10px; padding: .7rem .85rem; }
-.kpi-box .kl { font-size: .72rem; text-transform: uppercase; font-weight: 700; color: var(--muted); letter-spacing: .03em; }
-.kpi-box .kv { font-size: 1.35rem; font-weight: 800; font-variant-numeric: tabular-nums; margin-top: .15rem; }
-label { display: block; font-size: .78rem; font-weight: 700; color: var(--muted); margin-bottom: .2rem; }
-input, select, textarea { width: 100%; padding: .5rem .6rem; border: 1px solid var(--bd); border-radius: 8px; background: var(--soft); color: var(--text); font-size: .9rem; font-family: inherit; }
-button.btn { padding: .52rem .9rem; border-radius: 8px; border: 1px solid var(--bd); background: var(--soft); color: var(--text); font-weight: 700; font-size: .85rem; cursor: pointer; }
-button.btn.primary { background: var(--ac); color: #ffffff; border-color: transparent; }
-@media (prefers-color-scheme: dark) { button.btn.primary { color: #0b1120; } }
-.btn-row { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .65rem; }
-.sub-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: .6rem; align-items: end; }
+.kpi-box.danger { background: var(--danger-bg); border-color: var(--danger-bd); }
+.kpi-box .kl { font-size: .71rem; text-transform: uppercase; font-weight: 700; color: var(--muted); letter-spacing: .03em; }
+.kpi-box .kv { font-size: 1.32rem; font-weight: 800; font-variant-numeric: tabular-nums; margin-top: .12rem; }
+.kpi-box .ks { font-size: .74rem; color: var(--muted); margin-top: .1rem; font-variant-numeric: tabular-nums; }
+.kpi-box.danger .kv, .kpi-box.danger .ks { color: var(--danger-tx); }
+.kpi-box.ok .ks { color: var(--ok-tx); }
+.warn-box { margin-top: .75rem; padding: .65rem .85rem; border-radius: 9px; background: var(--danger-bg); border: 1.5px solid var(--danger-bd); color: var(--danger-tx); font-size: .85rem; line-height: 1.45; }
+.clamp-note { margin-top: .6rem; font-size: .78rem; color: var(--muted); }
+label { display: block; font-size: .77rem; font-weight: 700; color: var(--muted); margin-bottom: .2rem; }
+input, select, textarea { width: 100%; padding: .48rem .6rem; border: 1px solid var(--bd); border-radius: 8px; background: var(--soft); color: var(--text); font-size: .9rem; font-family: inherit; }
+.copy-wrap { display: inline-flex; align-items: center; gap: .5rem; margin-top: .8rem; flex-wrap: wrap; }
+button.btn { min-inline-size: 24px; min-block-size: 36px; padding: .48rem .9rem; border-radius: 8px; border: 1px solid var(--bd); background: var(--soft); color: var(--text); font-weight: 700; font-size: .84rem; cursor: pointer; font-family: inherit; }
+button.btn:hover { border-color: var(--ac); }
+.copy-status { font-size: .79rem; font-weight: 700; color: var(--ac); opacity: 0; transition: opacity .15s; }
+.btn[data-copied] + .copy-status, .btn[data-failed] + .copy-status { opacity: 1; }
+.btn[data-failed] + .copy-status { color: var(--danger-tx); }
+.tab-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .55rem; margin: .7rem 0 .9rem; }
+.tab-card { background: var(--soft); border: 1px solid var(--bd); border-radius: 9px; padding: .6rem .7rem; font-size: .8rem; }
+.tab-card code { display: inline-block; font-size: .75rem; font-weight: 800; color: var(--ac); margin-bottom: .18rem; word-break: break-word; }
+.tab-card p { margin: 0; color: var(--muted); line-height: 1.35; }
 .accordion details { border-top: 1px solid var(--bd); padding: .55rem 0; }
 .accordion details:first-of-type { border-top: none; }
 .accordion summary { cursor: pointer; font-weight: 700; font-size: .92rem; }
 .accordion details p { margin: .32rem 0 0; color: var(--muted); font-size: .88rem; }
-.pill-row { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .5rem; }
-.pill { background: var(--soft); border: 1px solid var(--bd); color: var(--text); padding: .22rem .65rem; border-radius: 999px; font-size: .78rem; font-weight: 700; }
-.muted { color: var(--muted); font-size: .88rem; }
-.tbl-wrap { overflow-x: auto; }
-table { width: 100%; border-collapse: collapse; font-size: .85rem; font-variant-numeric: tabular-nums; }
-th, td { padding: .48rem .55rem; border-bottom: 1px solid var(--bd); text-align: left; }
-th { font-size: .75rem; text-transform: uppercase; color: var(--muted); background: var(--soft); }
+.muted { color: var(--muted); font-size: .88rem; margin: 0; }
 footer.site-ftr { text-align: center; font-size: .8rem; color: var(--muted); padding: 1.2rem 1rem 2rem; }
 footer.site-ftr a { color: var(--ac); }
+@media (prefers-reduced-motion: reduce) {
+  .copy-status { transition: none !important; }
+}
 @media print {
-  .actions, .btn-row, .site-ftr a { display: none !important; }
-  body { background: #fff !important; color: #000 !important; }
+  .actions, .cta, .cta-pill, .preset-row, .copy-wrap, button, .site-ftr a { display: none !important; }
+  body { background: #fff !important; color: #000 !important; padding: 0 !important; }
   .topbar { background: #1c1917 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   article.card, section.accordion { break-inside: avoid; border-color: #999 !important; }
 }
@@ -161,61 +189,328 @@ footer.site-ftr a { color: var(--ac); }
     <div class="topbar-in">
       <div class="brand">
         <h1>StockPulse</h1>
-        <p>Stop underpricing handmade goods: instant unit COGS, margin & reorder-point calculator.</p>
+        <p>Stop underpricing handmade goods: instant unit COGS, marketplace fee, wholesale &amp; reorder-point calculator.</p>
       </div>
       <div class="actions">
         <a class="cta" href="https://payhip.com/b/1uk0O" target="_blank" rel="noopener">Get 6-Tab Workbook (£17)</a>
-        
       </div>
     </div>
   </header>
+
   <main class="wrap">
     <article class="card">
-      <h2>Unit COGS &amp; Reorder Point Calculator</h2>
+      <h2>Unit COGS, Fees &amp; Reorder Point Calculator</h2>
+
+      <div class="top-tools">
+        <div class="preset-row" role="group" aria-label="Quick maker presets">
+          <span class="row-label">Presets:</span>
+          <button class="chip" type="button" data-preset="candle" aria-pressed="true">Soy Candle</button>
+          <button class="chip" type="button" data-preset="soap" aria-pressed="false">Cold-Process Soap</button>
+          <button class="chip" type="button" data-preset="ring" aria-pressed="false">Silver Ring</button>
+        </div>
+        <div class="curr-wrap">
+          <label for="sp-curr">Currency</label>
+          <select id="sp-curr">
+            <option value="£" selected>£ GBP</option>
+            <option value="$">$ USD</option>
+            <option value="€">€ EUR</option>
+          </select>
+        </div>
+      </div>
+
       <div class="sub-grid">
-        <div><label for="sp-mat">Materials / Batch (£)</label><input id="sp-mat" type="number" value="48" min="0" step="1"></div>
-        <div><label for="sp-pack">Packaging / Unit (£)</label><input id="sp-pack" type="number" value="0.90" min="0" step="0.1"></div>
-        <div><label for="sp-lab">Labour / Batch (£)</label><input id="sp-lab" type="number" value="30" min="0" step="1"></div>
+        <div><label for="sp-mat">Materials / Batch (<span class="cur">£</span>)</label><input id="sp-mat" type="number" value="48" min="0" step="1"></div>
+        <div><label for="sp-pack">Packaging / Unit (<span class="cur">£</span>)</label><input id="sp-pack" type="number" value="0.90" min="0" step="0.1"></div>
+        <div><label for="sp-lab">Labour / Batch (<span class="cur">£</span>)</label><input id="sp-lab" type="number" value="30" min="0" step="1"></div>
         <div><label for="sp-qty">Units Made / Batch</label><input id="sp-qty" type="number" value="12" min="1" step="1"></div>
         <div><label for="sp-margin">Target Retail Margin (%)</label><input id="sp-margin" type="number" value="65" min="5" max="95" step="1"></div>
-        <div><label for="sp-daily">Daily Sales (Units)</label><input id="sp-daily" type="number" value="2" min="0.1" step="0.5"></div>
-        <div><label for="sp-lead">Supplier Lead Time (Days)</label><input id="sp-lead" type="number" value="10" min="1" step="1"></div>
+        <div><label for="sp-fee">Marketplace Fee (%)</label><input id="sp-fee" type="number" value="10.5" min="0" max="60" step="0.5"></div>
+        <div><label for="sp-daily">Daily Sales (Units)</label><input id="sp-daily" type="number" value="2" min="0" step="0.5"></div>
+        <div><label for="sp-lead">Supplier Lead Time (Days)</label><input id="sp-lead" type="number" value="10" min="0" step="1"></div>
         <div><label for="sp-buf">Safety Buffer (Units)</label><input id="sp-buf" type="number" value="10" min="0" step="1"></div>
       </div>
+
+      <div id="sp-clamp" class="clamp-note" role="status" hidden></div>
+
       <div class="grid" style="margin-top:.85rem;" aria-live="polite">
-        <div class="kpi-box"><div class="kl">True Unit COGS</div><div class="kv" id="sp-cogs">£0.00</div></div>
-        <div class="kpi-box"><div class="kl">Suggested Retail</div><div class="kv" id="sp-retail">£0.00</div></div>
-        <div class="kpi-box"><div class="kl">Profit / Unit</div><div class="kv" id="sp-prof">£0.00</div></div>
-        <div class="kpi-box"><div class="kl">Reorder Trigger</div><div class="kv" id="sp-rop">0 units</div></div>
+        <div class="kpi-box">
+          <div class="kl">True Unit COGS</div>
+          <div class="kv" id="sp-cogs">£0.00</div>
+          <div class="ks">Materials + labour + pack</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kl">Suggested Retail</div>
+          <div class="kv" id="sp-retail">£0.00</div>
+          <div class="ks" id="sp-gross-sub">Gross profit: £0.00</div>
+        </div>
+        <div class="kpi-box" id="net-box">
+          <div class="kl">Net Profit After Fees</div>
+          <div class="kv" id="sp-net">£0.00</div>
+          <div class="ks" id="sp-fee-sub">Fee (10.5%): £0.00</div>
+        </div>
+        <div class="kpi-box" id="ws-box">
+          <div class="kl">Wholesale Price (50%)</div>
+          <div class="kv" id="sp-ws">£0.00</div>
+          <div class="ks" id="sp-ws-sub">Margin vs COGS</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kl">Reorder Trigger</div>
+          <div class="kv" id="sp-rop">0 units</div>
+          <div class="ks">Sales × lead + buffer</div>
+        </div>
+      </div>
+
+      <div id="ws-warn" class="warn-box" role="status" hidden></div>
+
+      <div class="copy-wrap">
+        <button class="btn" type="button" id="btn-copy">Copy Pricing Summary</button>
+        <span class="copy-status" role="status" id="copy-status"></span>
       </div>
     </article>
+
     <article class="card">
-      <h2>Upgrade to StockPulse 6-Tab Maker Workbook (£17 One-Time)</h2>
-      <p class="muted">Track raw materials, multi-ingredient Bills of Materials (BOM), automatic batch deductions, low-stock flags, Etsy/market fees, and P&amp;L summaries in Excel or Google Sheets.</p>
+      <h2>Inside the StockPulse 6-Tab Maker Workbook (£17 One-Time)</h2>
+      <p class="muted">Track raw materials, multi-ingredient Bills of Materials (BOM), automatic batch deductions, low-stock flags, Etsy/market fees, and P&amp;L summaries in Excel, Google Sheets, or LibreOffice Calc.</p>
+      <div class="tab-strip">
+        <div class="tab-card"><code>01_Dashboard</code><p>Revenue, COGS, net profit &amp; low-stock KPI rollup</p></div>
+        <div class="tab-card"><code>02_Settings</code><p>Target margin, overhead, fee % &amp; wholesale rules</p></div>
+        <div class="tab-card"><code>03_Materials</code><p>Raw material SKUs, pack sizes &amp; unit costs</p></div>
+        <div class="tab-card"><code>04_Recipes_BOM</code><p>Multi-ingredient Bills of Materials per product</p></div>
+        <div class="tab-card"><code>05_Products_Pricing</code><p>Retail, wholesale &amp; margin pricing matrix</p></div>
+        <div class="tab-card"><code>06_Sales_Log</code><p>Order ledger with automatic stock deduction</p></div>
+      </div>
+      <a class="cta-pill" href="https://payhip.com/b/1uk0O" target="_blank" rel="noopener">Get 6-Tab Excel / Sheets Workbook (£17) ↗</a>
     </article>
+
     <section class="accordion" aria-labelledby="faq-heading">
       <h2 id="faq-heading">Frequently Asked Questions</h2>
-      <details><summary>What formula is used for target retail price?</summary><p>Price = Unit COGS / (1 − Margin%). Margin is share of retail price, not markup.</p></details>
-      <details><summary>How is the reorder point calculated?</summary><p>Reorder Point = (Average Daily Sales × Lead Time in Days) + Safety Buffer Units.</p></details>
-      <details><summary>Does it work for candles, soaps, jewelry, and laser cutting?</summary><p>Yes — built specifically for small-batch makers managing raw material SKUs and batch yields.</p></details>
+      <details><summary>What formula is used for target retail price?</summary><p>Price = Unit COGS / (1 − Margin%). Margin is share of retail price, not markup. Margins are clamped cleanly between 5% and 95%.</p></details>
+      <details><summary>Why does Wholesale (50%) warn below 50% margin?</summary><p>Because wholesale buyers typically pay 50% of retail. If your retail margin is below 50%, half of retail falls below your unit COGS — meaning every wholesale order loses money.</p></details>
+      <details><summary>Does it include marketplace fees like Etsy (10.5%)?</summary><p>Yes — the default 10.5% models typical listing + transaction + payment processing fees, editable to match Shopify, craft fairs, or your own channel.</p></details>
     </section>
-    
   </main>
+
   <footer class="site-ftr">
     StockPulse • 100% browser-local &amp; privacy-first • <a href="privacy.html">Privacy</a> • <a href="terms.html">Terms</a> • <a href="../">All 36 Tools</a>
   </footer>
-  <script>function calc() {
-  const qty = Math.max(1, +document.getElementById('sp-qty').value || 1);
-  const cogs = ((+document.getElementById('sp-mat').value||0) + (+document.getElementById('sp-lab').value||0)) / qty + (+document.getElementById('sp-pack').value||0);
-  const m = Math.min(0.95, Math.max(0.05, (+document.getElementById('sp-margin').value||60)/100));
-  const retail = cogs / (1 - m);
-  const rop = Math.ceil((+document.getElementById('sp-daily').value||0) * (+document.getElementById('sp-lead').value||0) + (+document.getElementById('sp-buf').value||0));
-  document.getElementById('sp-cogs').textContent = '£' + cogs.toFixed(2);
-  document.getElementById('sp-retail').textContent = '£' + retail.toFixed(2);
-  document.getElementById('sp-prof').textContent = '£' + (retail - cogs).toFixed(2);
-  document.getElementById('sp-rop').textContent = `${rop} units`;
+
+  <script>
+const CURR_KEY = 'stockpulse_curr_v1';
+const PRESETS = {
+  candle: { label: 'Soy Candle', mat: 48, pack: 0.90, lab: 30, qty: 12, margin: 65, fee: 10.5, daily: 2, lead: 10, buf: 10 },
+  soap:   { label: 'Cold-Process Soap', mat: 32, pack: 0.55, lab: 24, qty: 20, margin: 68, fee: 10.5, daily: 3, lead: 14, buf: 15 },
+  ring:   { label: 'Silver Ring', mat: 54, pack: 2.20, lab: 45, qty: 3, margin: 60, fee: 10.5, daily: 0.5, lead: 12, buf: 3 }
+};
+
+let activePreset = 'candle';
+let lastSummary = '';
+let lastCopyMsg = '';
+let copyTimer = null;
+
+function readNum(id, fallback) {
+  const raw = document.getElementById(id).value;
+  if (raw === '') return fallback;
+  const n = Number(raw);
+  return Number.isFinite(n) ? n : fallback;
 }
-['sp-mat','sp-pack','sp-lab','sp-qty','sp-margin','sp-daily','sp-lead','sp-buf'].forEach(id=>document.getElementById(id).addEventListener('input',calc));
-calc();</script>
+
+function clamp(n, lo, hi) {
+  return Math.min(hi, Math.max(lo, n));
+}
+
+function getSym() {
+  const v = document.getElementById('sp-curr').value;
+  return (v === '$' || v === '€') ? v : '£';
+}
+
+function money(sym, v) {
+  return (v < 0 ? '−' : '') + sym + Math.abs(v).toFixed(2);
+}
+
+function syncPresetChips() {
+  document.querySelectorAll('[data-preset]').forEach((b) => {
+    b.setAttribute('aria-pressed', b.dataset.preset === activePreset ? 'true' : 'false');
+  });
+}
+
+function applyPreset(key) {
+  const p = PRESETS[key];
+  if (!p) return;
+  activePreset = key;
+  document.getElementById('sp-mat').value = p.mat;
+  document.getElementById('sp-pack').value = p.pack.toFixed(2);
+  document.getElementById('sp-lab').value = p.lab;
+  document.getElementById('sp-qty').value = p.qty;
+  document.getElementById('sp-margin').value = p.margin;
+  document.getElementById('sp-fee').value = p.fee;
+  document.getElementById('sp-daily').value = p.daily;
+  document.getElementById('sp-lead').value = p.lead;
+  document.getElementById('sp-buf').value = p.buf;
+  syncPresetChips();
+  calc();
+}
+
+function calc() {
+  const sym = getSym();
+  document.querySelectorAll('.cur').forEach((el) => { el.textContent = sym; });
+  const notes = [];
+
+  const rawMat = readNum('sp-mat', 0);
+  const mat = Math.max(0, rawMat);
+  if (rawMat < 0) notes.push('Materials clamped ≥ 0.');
+
+  const rawPack = readNum('sp-pack', 0);
+  const pack = Math.max(0, rawPack);
+  if (rawPack < 0) notes.push('Packaging clamped ≥ 0.');
+
+  const rawLab = readNum('sp-lab', 0);
+  const lab = Math.max(0, rawLab);
+  if (rawLab < 0) notes.push('Labour clamped ≥ 0.');
+
+  const rawQty = readNum('sp-qty', 1);
+  const qty = Math.max(1, rawQty);
+  if (rawQty < 1) notes.push('Units/batch clamped ≥ 1.');
+
+  const rawMargin = readNum('sp-margin', 65);
+  const marginPct = clamp(rawMargin, 5, 95);
+  if (rawMargin !== marginPct) notes.push('Margin clamped to ' + marginPct + '% (range 5–95%).');
+
+  const rawFee = readNum('sp-fee', 10.5);
+  const feePct = clamp(rawFee, 0, 60);
+  if (rawFee !== feePct) notes.push('Fee clamped to ' + feePct + '% (range 0–60%).');
+
+  const rawDaily = readNum('sp-daily', 0);
+  const daily = Math.max(0, rawDaily);
+  const rawLead = readNum('sp-lead', 0);
+  const lead = Math.max(0, rawLead);
+  const rawBuf = readNum('sp-buf', 0);
+  const buf = Math.max(0, rawBuf);
+  if (rawDaily < 0 || rawLead < 0 || rawBuf < 0) notes.push('Reorder inputs clamped ≥ 0.');
+
+  const clampEl = document.getElementById('sp-clamp');
+  clampEl.hidden = notes.length === 0;
+  clampEl.textContent = notes.join(' ');
+
+  const cogs = (mat + lab) / qty + pack;
+  const retail = cogs / (1 - marginPct / 100);
+  const gross = retail - cogs;
+  const feeAmt = retail * (feePct / 100);
+  const netProfit = retail - feeAmt - cogs;
+  const netMargin = retail > 0 ? (netProfit / retail) * 100 : 0;
+  const wholesale = retail * 0.5;
+  const wsDiff = wholesale - cogs;
+  const rop = Math.ceil(daily * lead + buf);
+
+  document.getElementById('sp-cogs').textContent = money(sym, cogs);
+  document.getElementById('sp-retail').textContent = money(sym, retail);
+  document.getElementById('sp-gross-sub').textContent = 'Before fees: ' + money(sym, gross) + ' (' + marginPct.toFixed(0) + '%)';
+  document.getElementById('sp-net').textContent = money(sym, netProfit);
+  document.getElementById('sp-fee-sub').textContent = 'Fee (' + feePct.toFixed(1) + '%): ' + money(sym, feeAmt) + ' · Net ' + netMargin.toFixed(1) + '%';
+
+  const netBox = document.getElementById('net-box');
+  netBox.classList.toggle('danger', netProfit < 0);
+  netBox.classList.toggle('ok', netProfit > 0);
+
+  document.getElementById('sp-ws').textContent = money(sym, wholesale);
+  const wsBox = document.getElementById('ws-box');
+  const wsWarn = document.getElementById('ws-warn');
+  if (wholesale < cogs - 1e-9) {
+    wsBox.classList.add('danger');
+    wsBox.classList.remove('ok');
+    document.getElementById('sp-ws-sub').textContent = 'Loss of ' + money(sym, Math.abs(wsDiff)) + ' / unit';
+    wsWarn.hidden = false;
+    wsWarn.innerHTML = '<strong>Wholesale Warning:</strong> 50% wholesale price (' + money(sym, wholesale) + ') is below your unit COGS (' + money(sym, cogs) + ') — you lose <strong>' + money(sym, Math.abs(wsDiff)) + '</strong> per unit on wholesale orders. Raise target retail margin above 50% or lower unit costs.';
+  } else {
+    wsBox.classList.remove('danger');
+    wsBox.classList.add('ok');
+    document.getElementById('sp-ws-sub').textContent = wsDiff > 0 ? 'Profit: ' + money(sym, wsDiff) + ' / unit' : 'Break-even (0.00)';
+    wsWarn.hidden = true;
+    wsWarn.textContent = '';
+  }
+
+  document.getElementById('sp-rop').textContent = rop + (rop === 1 ? ' unit' : ' units');
+
+  lastSummary = [
+    'StockPulse Pricing Summary (' + (PRESETS[activePreset] ? PRESETS[activePreset].label : 'Custom') + ')',
+    'True Unit COGS: ' + money(sym, cogs),
+    'Suggested Retail (' + marginPct.toFixed(0) + '% margin): ' + money(sym, retail),
+    'Marketplace Fee (' + feePct.toFixed(1) + '%): ' + money(sym, feeAmt),
+    'Net Profit After Fees: ' + money(sym, netProfit) + ' (' + netMargin.toFixed(1) + '% net margin)',
+    'Wholesale Price (50% retail): ' + money(sym, wholesale) + (wholesale < cogs ? ' [BELOW COGS!]' : ' [Profit: ' + money(sym, wsDiff) + ']'),
+    'Reorder Trigger: ' + rop + ' units',
+    'Calculated locally at https://xClouDuk.github.io/stockpulse/'
+  ].join('\n');
+}
+
+function legacyCopy(text) {
+  const prev = document.activeElement;
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.setAttribute('readonly', '');
+  ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+  document.body.appendChild(ta);
+  ta.select();
+  try { return document.execCommand('copy'); }
+  finally {
+    ta.remove();
+    if (prev && typeof prev.focus === 'function') prev.focus({ preventScroll: true });
+  }
+}
+
+function reportCopy(ok) {
+  const btn = document.getElementById('btn-copy');
+  const status = document.getElementById('copy-status');
+  clearTimeout(copyTimer);
+  btn.removeAttribute('data-copied');
+  btn.removeAttribute('data-failed');
+  let msg = ok ? 'Copied' : 'Copy failed';
+  if (msg === lastCopyMsg) msg += '\u00A0';
+  lastCopyMsg = msg;
+  status.textContent = '';
+  void btn.offsetWidth;
+  btn.setAttribute(ok ? 'data-copied' : 'data-failed', '');
+  requestAnimationFrame(() => { status.textContent = msg; });
+  copyTimer = setTimeout(() => {
+    btn.removeAttribute('data-copied');
+    btn.removeAttribute('data-failed');
+    status.textContent = '';
+  }, 2200);
+}
+
+document.getElementById('btn-copy').addEventListener('click', async () => {
+  try {
+    if (!navigator.clipboard || !navigator.clipboard.writeText) throw new Error('no clipboard');
+    await navigator.clipboard.writeText(lastSummary);
+    reportCopy(true);
+  } catch {
+    reportCopy(legacyCopy(lastSummary));
+  }
+});
+
+document.querySelectorAll('[data-preset]').forEach((b) => {
+  b.addEventListener('click', () => applyPreset(b.dataset.preset));
+});
+
+document.getElementById('sp-curr').addEventListener('change', () => {
+  try { localStorage.setItem(CURR_KEY, getSym()); } catch {}
+  calc();
+});
+
+['sp-mat','sp-pack','sp-lab','sp-qty','sp-margin','sp-fee','sp-daily','sp-lead','sp-buf'].forEach((id) => {
+  document.getElementById(id).addEventListener('input', () => {
+    activePreset = '';
+    syncPresetChips();
+    calc();
+  });
+});
+
+try {
+  const saved = localStorage.getItem(CURR_KEY);
+  if (saved === '£' || saved === '$' || saved === '€') {
+    document.getElementById('sp-curr').value = saved;
+  }
+} catch {}
+calc();
+</script>
 </body>
 </html>

@@ -3,55 +3,492 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1.0">
-  <title>ZeroBuild Sites — 5-in-1 No-Build Static Website Template Kit</title>
+  <meta name="color-scheme" content="light dark">
+  <title>ZeroBuild Sites — Interactive 5-Template &amp; site-config.js Sandbox</title>
+  <link rel="canonical" href="https://xClouDuk.github.io/zerobuild-sites/">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <meta name="description" content="5 production-ready HTML/CSS/JS website templates configured via one site-config.js file. Zero npm, zero build step, deploy free on GitHub Pages or Cloudflare Pages.">
+  <meta name="description" content="Try 5 production-ready HTML/CSS/JS website templates live in your browser. Customize brand, tagline, CTA, accent color, viewport, and site-config.js with zero build step.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="ZeroBuild Sites — 5-in-1 Static Website Template Kit">
-  <meta property="og:description" content="Freelancer portfolio, local trades, photographer gallery, SaaS waitlist, and link-in-bio CV — edit one JSON-style config file and deploy free.">
+  <meta property="og:description" content="Interactive live sandbox for Freelancer Portfolio, Local Trades, Photographer Gallery, SaaS Waitlist, and Link-in-Bio CV templates.">
+  <meta property="og:url" content="https://xClouDuk.github.io/zerobuild-sites/">
   <meta name="twitter:card" content="summary">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "WebApplication",
-    "name": "ZeroBuild Sites 5-in-1 Template Showcase",
+    "name": "ZeroBuild Sites 5-in-1 Template Sandbox",
+    "url": "https://xClouDuk.github.io/zerobuild-sites/",
     "applicationCategory": "DeveloperApplication",
     "operatingSystem": "Any (Web Browser)",
     "offers": { "@type": "Offer", "price": "19", "priceCurrency": "GBP" }
   }
   </script>
   <style>
-    :root{color-scheme:light dark;--bg:#f8fafc;--card:#fff;--text:#0f172a;--muted:#475569;--border:#cbd5e1;--brand:#0f766e;--soft:#f0fdfa}
-    @media(prefers-color-scheme:dark){:root{--bg:#0b1117;--card:#141d26;--text:#eef2f6;--muted:#9aa7b8;--border:#2b3847;--brand:#2dd4bf;--soft:rgba(45,212,191,.1)}}
-    *{box-sizing:border-box}
-    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;padding:2rem 1rem 3rem}
-    main{max-width:980px;margin:0 auto}
-    header{margin-bottom:1.75rem}
-    h1{margin:0 0 .4rem;font-size:clamp(1.6rem,3.5vw,2.2rem)}
-    p.sub{color:var(--muted);margin:0 0 1rem;max-width:68ch}
-    .pills{display:flex;flex-wrap:wrap;gap:.5rem}
-    .pill{background:var(--soft);color:var(--brand);border:1px solid var(--border);padding:.28rem .7rem;border-radius:999px;font-size:.8rem;font-weight:700}
-    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:1rem;margin-bottom:1.5rem}
-    .card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.25rem;display:flex;flex-direction:column;justify-content:space-between;gap:.75rem;min-width:0}
-    .card h2{margin:0;font-size:1.1rem}
-    .card p{margin:0;font-size:.88rem;color:var(--muted)}
-    a.btn{display:inline-block;text-align:center;padding:.55rem .9rem;background:#0f766e;color:#fff;text-decoration:none;border-radius:8px;font-weight:700;font-size:.88rem}
-    .faq{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.2rem;margin-bottom:1.25rem}
-    .faq h2{margin:0 0 .5rem;font-size:1.1rem;color:var(--brand)}
-    details{border-top:1px solid var(--border);padding:.55rem 0}
-    details:first-of-type{border-top:none}
-    summary{font-weight:700;cursor:pointer;font-size:.92rem}
-    details p{margin:.35rem 0 0;color:var(--muted);font-size:.88rem}
-    code{background:var(--soft);padding:.1rem .32rem;border-radius:4px;font-size:.86rem}
-    footer{text-align:center;font-size:.8rem;color:var(--muted);margin-top:1.5rem}
-    footer a{color:var(--brand)}
-  </style>
-  <style id="a11y-print-polish">
+    :root {
+      color-scheme: light dark;
+      --bg-l: #f8fafc; --bg-d: #0b1117;
+      --card-l: #ffffff; --card-d: #141d26;
+      --soft-l: #f0fdfa; --soft-d: rgba(45, 212, 191, 0.11);
+      --muted-bg-l: #f1f5f9; --muted-bg-d: #0f1720;
+      --text-l: #0f172a; --text-d: #eef2f6;
+      --muted-l: #475569; --muted-d: #9aa7b8;
+      --border-l: #cbd5e1; --border-d: #2b3847;
+      --brand-l: #0f766e; --brand-d: #2dd4bf;
+
+      --bg: var(--bg-l); --card: var(--card-l); --soft: var(--soft-l);
+      --muted-bg: var(--muted-bg-l); --text: var(--text-l); --muted: var(--muted-l);
+      --border: var(--border-l); --brand: var(--brand-l);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: var(--bg-d); --card: var(--card-d); --soft: var(--soft-d);
+        --muted-bg: var(--muted-bg-d); --text: var(--text-d); --muted: var(--muted-d);
+        --border: var(--border-d); --brand: var(--brand-d);
+      }
+    }
+    @supports (color: light-dark(white, black)) {
+      :root {
+        --bg: light-dark(var(--bg-l), var(--bg-d));
+        --card: light-dark(var(--card-l), var(--card-d));
+        --soft: light-dark(var(--soft-l), var(--soft-d));
+        --muted-bg: light-dark(var(--muted-bg-l), var(--muted-bg-d));
+        --text: light-dark(var(--text-l), var(--text-d));
+        --muted: light-dark(var(--muted-l), var(--muted-d));
+        --border: light-dark(var(--border-l), var(--border-d));
+        --brand: light-dark(var(--brand-l), var(--brand-d));
+      }
+    }
+    html { accent-color: var(--brand); scroll-behavior: smooth; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
     :focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }
+    main.wrap { max-width: 1120px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+    header.hero { margin-bottom: 1.5rem; }
+    h1 { margin: 0 0 .45rem; font-size: clamp(1.6rem, 3.6vw, 2.3rem); letter-spacing: -0.02em; line-height: 1.18; }
+    p.sub { color: var(--muted); margin: 0 0 1rem; max-width: 68ch; font-size: .98rem; }
+    .pills { display: flex; flex-wrap: wrap; gap: .45rem; }
+    .pill {
+      background: var(--soft); color: var(--brand);
+      border: 1px solid var(--border); padding: .24rem .68rem;
+      border-radius: 999px; font-size: .78rem; font-weight: 700;
+    }
+    .hero-actions { margin-top: 1.1rem; display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
+    a.btn, button.btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: .35rem;
+      padding: .58rem 1rem; border-radius: 9px; font-weight: 700; font-size: .88rem;
+      text-decoration: none; cursor: pointer; font-family: inherit;
+      border: 1px solid var(--border); background: var(--card); color: var(--text);
+      transition: transform .12s, filter .15s, border-color .15s;
+    }
+    a.btn:hover, button.btn:hover { border-color: var(--brand); }
+    a.btn.primary, button.btn.primary {
+      background: #0f766e; color: #ffffff; border-color: transparent;
+    }
+    a.btn.primary:hover, button.btn.primary:hover { filter: brightness(1.08); }
+    .btn-ghost-link {
+      color: var(--brand); font-size: .86rem; font-weight: 600; text-decoration: none; padding: .4rem .25rem;
+    }
+    .btn-ghost-link:hover { text-decoration: underline; }
+    code { background: var(--soft); padding: .1rem .32rem; border-radius: 4px; font-size: .85em; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    pre code { background: transparent; padding: 0; border-radius: 0; font-size: inherit; }
+
+    /* Sandbox Shell */
+    .sandbox {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1rem;
+      margin-bottom: 1.75rem;
+      min-width: 0;
+    }
+    .sandbox-head {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: .65rem; margin-bottom: .8rem;
+    }
+    .sandbox-head h2 { margin: 0; font-size: 1.08rem; }
+    .sandbox-badge {
+      font-size: .74rem; font-weight: 700; color: var(--brand);
+      background: var(--soft); border: 1px solid var(--border);
+      padding: .2rem .6rem; border-radius: 999px;
+    }
+
+    /* Scrollable single-row accessible tablist */
+    .tablist {
+      display: flex; flex-wrap: nowrap; gap: .25rem;
+      overflow-x: auto; overscroll-behavior-inline: contain;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1px; margin-bottom: 1rem;
+      scroll-snap-type: inline proximity;
+    }
+    .tablist [role="tab"] {
+      position: relative; flex: none; scroll-snap-align: start;
+      border: none; background: transparent; color: var(--muted);
+      padding: .62rem .85rem; font-size: .86rem; font-weight: 700;
+      font-family: inherit; cursor: pointer; white-space: nowrap;
+      border-radius: 8px 8px 0 0;
+    }
+    .tablist [role="tab"]:hover { color: var(--text); background: var(--muted-bg); }
+    .tablist [role="tab"][aria-selected="true"] { color: var(--brand); }
+    .tablist [role="tab"][aria-selected="true"]::after {
+      content: ""; position: absolute; inset: auto 0 0;
+      border-block-end: 3px solid var(--brand);
+    }
+
+    .sandbox-layout {
+      display: grid;
+      grid-template-columns: minmax(250px, 290px) minmax(0, 1fr);
+      gap: 1rem;
+      align-items: start;
+    }
+    @media (max-width: 880px) {
+      .sandbox-layout { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    .controls-panel {
+      background: var(--muted-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: .9rem;
+      display: grid;
+      gap: .72rem;
+      min-width: 0;
+    }
+    .ctrl-group label {
+      display: block; font-size: .74rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: .04em;
+      color: var(--muted); margin-bottom: .25rem;
+    }
+    .ctrl-group input[type="text"],
+    .ctrl-group input[type="email"] {
+      width: 100%; padding: .48rem .62rem;
+      border: 1px solid var(--border); border-radius: 8px;
+      background: var(--card); color: var(--text);
+      font-size: .88rem; font-family: inherit;
+    }
+    .color-row { display: flex; align-items: center; gap: .45rem; flex-wrap: wrap; }
+    .color-row input[type="color"] {
+      width: 36px; height: 32px; padding: 2px; border: 1px solid var(--border);
+      border-radius: 7px; background: var(--card); cursor: pointer; flex: none;
+    }
+    .swatch {
+      width: 24px; height: 24px; border-radius: 999px;
+      border: 2px solid transparent; cursor: pointer; padding: 0;
+    }
+    .swatch[aria-pressed="true"] { border-color: var(--text); transform: scale(1.1); }
+    .seg {
+      display: grid; grid-template-columns: 1fr 1fr; gap: .25rem;
+      background: var(--card); padding: .2rem; border-radius: 9px;
+      border: 1px solid var(--border);
+    }
+    .seg button {
+      border: none; background: transparent; color: var(--muted);
+      padding: .38rem .5rem; border-radius: 7px; font-size: .8rem; font-weight: 700;
+      cursor: pointer; font-family: inherit;
+    }
+    .seg button[aria-pressed="true"] {
+      background: var(--soft); color: var(--brand);
+      box-shadow: inset 0 0 0 1px var(--brand);
+    }
+
+    /* Stage + Browser Preview */
+    .stage-col { display: grid; gap: .9rem; min-width: 0; }
+    .browser-shell {
+      background: var(--muted-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      min-width: 0;
+    }
+    .browser-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: .45rem; padding: .5rem .75rem;
+      background: var(--card); border-bottom: 1px solid var(--border);
+      font-size: .76rem; color: var(--muted);
+    }
+    .browser-dots { display: inline-flex; gap: .3rem; align-items: center; }
+    .browser-dots span { width: 8px; height: 8px; border-radius: 50%; background: var(--border); }
+    .browser-url {
+      flex: 1; min-width: 140px; max-width: 100%;
+      background: var(--muted-bg); padding: .18rem .55rem; border-radius: 6px;
+      font-family: ui-monospace, monospace; font-size: .74rem;
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .preview-well {
+      padding: .75rem;
+      display: flex;
+      justify-content: center;
+      min-width: 0;
+      overflow-x: auto;
+    }
+
+    /* Isolated Preview Canvas (component-specific color-scheme) */
+    .preview-frame {
+      --p-accent: #0f766e;
+      --p-bg: #ffffff;
+      --p-surf: #f8fafc;
+      --p-text: #0f172a;
+      --p-muted: #475569;
+      --p-bd: #cbd5e1;
+      color-scheme: light;
+      width: 100%;
+      max-width: 100%;
+      background: var(--p-bg);
+      color: var(--p-text);
+      border: 1px solid var(--p-bd);
+      border-radius: 10px;
+      padding: 1.15rem;
+      transition: width .2s ease;
+      min-width: 0;
+    }
+    .preview-frame[data-theme="dark"] {
+      --p-bg: #0f172a;
+      --p-surf: #1e293b;
+      --p-text: #f8fafc;
+      --p-muted: #94a3b8;
+      --p-bd: #334155;
+      color-scheme: dark;
+    }
+    .preview-frame[data-viewport="mobile"] {
+      width: 375px;
+      max-width: 100%;
+      border-width: 3px;
+      border-radius: 20px;
+      padding: .95rem;
+    }
+    .preview-frame .p-eyebrow {
+      font-size: .7rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase;
+      color: var(--p-accent); margin-bottom: .35rem;
+    }
+    .preview-frame h3 { margin: 0 0 .35rem; font-size: clamp(1.15rem, 2.5vw, 1.55rem); line-height: 1.2; color: var(--p-text); }
+    .preview-frame .p-sub { margin: 0 0 .85rem; color: var(--p-muted); font-size: .88rem; max-width: 58ch; }
+    .preview-frame .p-btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      background: var(--p-accent); color: #ffffff;
+      border: none; border-radius: 8px; padding: .5rem .9rem;
+      font-size: .84rem; font-weight: 700; cursor: pointer; font-family: inherit;
+    }
+    .preview-frame .p-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; margin-top: .85rem; }
+    .preview-frame .p-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; margin-top: .8rem; }
+    .preview-frame[data-viewport="mobile"] .p-grid-2,
+    .preview-frame[data-viewport="mobile"] .p-grid-3 { grid-template-columns: minmax(0, 1fr); }
+    @media (max-width: 560px) {
+      .preview-frame .p-grid-2,
+      .preview-frame .p-grid-3 { grid-template-columns: minmax(0, 1fr); }
+    }
+    .preview-frame .p-card {
+      background: var(--p-surf); border: 1px solid var(--p-bd);
+      border-radius: 9px; padding: .75rem; min-width: 0;
+    }
+    .preview-frame .p-card h4 { margin: 0 0 .25rem; font-size: .9rem; color: var(--p-text); }
+    .preview-frame .p-card p { margin: 0; font-size: .79rem; color: var(--p-muted); }
+    .preview-frame .p-strip {
+      display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .75rem;
+    }
+    .preview-frame .p-chip {
+      font-size: .72rem; font-weight: 700; padding: .2rem .55rem; border-radius: 999px;
+      background: var(--p-surf); border: 1px solid var(--p-bd); color: var(--p-text);
+    }
+    .preview-frame .p-trust {
+      display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: .75rem;
+      padding: .45rem .65rem; border-radius: 8px;
+      background: var(--p-surf); border: 1px solid var(--p-bd);
+      font-size: .75rem; font-weight: 700; color: var(--p-text);
+    }
+    .preview-frame details.p-faq {
+      border-top: 1px solid var(--p-bd); padding: .48rem 0; font-size: .82rem;
+    }
+    .preview-frame details.p-faq:last-child { padding-bottom: 0; }
+    .preview-frame details.p-faq summary {
+      cursor: pointer; font-weight: 700; color: var(--p-text); list-style: none;
+      display: flex; align-items: center; gap: .4rem;
+    }
+    .preview-frame details.p-faq summary::before {
+      content: "▸"; display: inline-block; color: var(--p-accent); transition: transform .15s;
+    }
+    .preview-frame details.p-faq[open] summary::before { transform: rotate(90deg); }
+    .preview-frame details.p-faq p { margin: .3rem 0 0 1rem; color: var(--p-muted); font-size: .79rem; }
+
+    /* Photographer filter pills & SVG tiles */
+    .p-filter-row { display: flex; flex-wrap: wrap; gap: .38rem; margin: .65rem 0 .75rem; }
+    .p-pill-btn {
+      padding: .28rem .68rem; border-radius: 999px; font-size: .76rem; font-weight: 700;
+      border: 1px solid var(--p-bd); background: var(--p-surf); color: var(--p-text);
+      cursor: pointer; font-family: inherit;
+    }
+    .p-pill-btn[aria-pressed="true"] {
+      background: var(--p-accent); color: #ffffff; border-color: transparent;
+    }
+    .photo-tile {
+      position: relative; border: 1px solid var(--p-bd); border-radius: 9px; overflow: hidden;
+      background: var(--p-surf); padding: 0; cursor: pointer; text-align: left; font-family: inherit;
+      display: block; width: 100%;
+    }
+    .photo-tile svg { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; }
+    .photo-tile span {
+      display: block; padding: .36rem .5rem; font-size: .74rem; font-weight: 700; color: var(--p-text);
+    }
+
+    /* SaaS toggle & waitlist form */
+    .billing-bar { display: inline-flex; align-items: center; gap: .45rem; margin-top: .7rem; font-size: .78rem; font-weight: 700; }
+    .billing-btn {
+      border: 1px solid var(--p-bd); background: var(--p-surf); color: var(--p-text);
+      border-radius: 999px; padding: .24rem .62rem; font-size: .75rem; font-weight: 700;
+      cursor: pointer; font-family: inherit;
+    }
+    .billing-btn[aria-pressed="true"] { background: var(--p-accent); color: #fff; border-color: transparent; }
+    .price-val { font-size: 1.35rem; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--p-text); }
+    .waitlist-row { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .65rem; }
+    .waitlist-row input {
+      flex: 1 1 180px; min-width: 0; padding: .48rem .65rem; border-radius: 8px;
+      border: 1px solid var(--p-bd); background: var(--p-bg); color: var(--p-text);
+      font-size: .84rem; font-family: inherit;
+    }
+    .p-status { font-size: .78rem; margin-top: .4rem; font-weight: 600; min-height: 1.15em; color: var(--p-accent); }
+
+    /* Link-in-Bio */
+    .bio-wrap { max-width: 420px; margin: 0 auto; text-align: center; }
+    .bio-avatar {
+      width: 60px; height: 60px; border-radius: 50%; margin: 0 auto .55rem;
+      display: grid; place-items: center; font-weight: 800; font-size: 1.25rem;
+      color: #fff; background: var(--p-accent);
+    }
+    .bio-link {
+      display: block; width: 100%; margin: .42rem 0; padding: .56rem .8rem;
+      border-radius: 9px; border: 1px solid var(--p-bd); background: var(--p-surf);
+      color: var(--p-text); font-weight: 700; font-size: .83rem; cursor: pointer;
+      font-family: inherit; text-align: center;
+    }
+    .bio-link:hover { border-color: var(--p-accent); }
+    .bio-timeline { text-align: left; margin-top: .85rem; padding-top: .65rem; border-top: 1px solid var(--p-bd); }
+    .bio-role { display: flex; justify-content: space-between; gap: .5rem; font-size: .78rem; padding: .22rem 0; }
+    .bio-role strong { color: var(--p-text); }
+    .bio-role span { color: var(--p-muted); white-space: nowrap; }
+
+    /* Config Preview Box */
+    .config-box {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      background: #0f172a;
+      color: #e2e8f0;
+      color-scheme: dark;
+    }
+    .config-head {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem;
+      padding: .5rem .8rem; background: #1e293b; border-bottom: 1px solid #334155;
+      font-size: .78rem; font-weight: 700; color: #f8fafc;
+    }
+    .copy-wrap { display: inline-flex; align-items: center; gap: .45rem; }
+    .copy-btn {
+      min-inline-size: 24px; min-block-size: 28px;
+      padding: .28rem .68rem; border-radius: 7px; font-size: .76rem; font-weight: 700;
+      border: 1px solid #475569; background: #0f172a; color: #f8fafc; cursor: pointer;
+      font-family: inherit;
+    }
+    .copy-btn:hover { border-color: #2dd4bf; color: #2dd4bf; }
+    .copy-btn[data-copied] { border-color: #2dd4bf; color: #2dd4bf; }
+    .copy-btn[data-failed] { border-color: #fb7185; color: #fb7185; }
+    .copy-tip {
+      font-size: .75rem; font-weight: 700; color: #2dd4bf;
+      opacity: 0; transition: opacity .15s; min-width: 48px;
+    }
+    .copy-btn[data-copied] + .copy-tip,
+    .copy-btn[data-failed] + .copy-tip { opacity: 1; }
+    .copy-btn[data-failed] + .copy-tip { color: #fb7185; }
+    .config-box pre {
+      margin: 0; padding: .85rem; overflow-x: auto; font-size: .79rem; line-height: 1.5;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: #e2e8f0;
+    }
+    .config-note {
+      padding: .45rem .8rem; font-size: .74rem; color: #94a3b8;
+      border-top: 1px solid #1e293b; background: #0b1120;
+    }
+
+    /* Template Cards Grid */
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; margin-bottom: 1.75rem; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 1.15rem; display: flex; flex-direction: column; justify-content: space-between;
+      gap: .8rem; min-width: 0;
+    }
+    .card .card-num { font-size: .72rem; font-weight: 800; color: var(--brand); letter-spacing: .05em; text-transform: uppercase; }
+    .card h2 { margin: .15rem 0 .35rem; font-size: 1.06rem; }
+    .card p { margin: 0; font-size: .87rem; color: var(--muted); }
+
+    /* Comparison Table */
+    .section-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 1.2rem; margin-bottom: 1.5rem; min-width: 0;
+    }
+    .section-card h2 { margin: 0 0 .65rem; font-size: 1.12rem; color: var(--brand); }
+    .tbl-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: .87rem; }
+    caption { text-align: left; font-size: .84rem; color: var(--muted); margin-bottom: .5rem; }
+    th, td { padding: .58rem .65rem; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+    thead th { font-size: .76rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); background: var(--muted-bg); }
+    tbody th { font-weight: 600; }
+
+    /* FAQ */
+    details.faq-item { border-top: 1px solid var(--border); padding: .6rem 0; }
+    details.faq-item:first-of-type { border-top: none; }
+    details.faq-item summary {
+      font-weight: 700; cursor: pointer; font-size: .92rem; list-style: none;
+      display: flex; align-items: center; gap: .45rem;
+    }
+    details.faq-item summary::-webkit-details-marker { display: none; }
+    details.faq-item summary::before {
+      content: "▸"; color: var(--brand); display: inline-block; transition: transform .15s;
+    }
+    details.faq-item[open] summary::before { transform: rotate(90deg); }
+    details.faq-item p { margin: .38rem 0 0 1.05rem; color: var(--muted); font-size: .88rem; }
+
+    /* Native Lightbox Dialog */
+    dialog#photo-lightbox {
+      max-width: min(560px, 92vw);
+      width: 100%;
+      padding: 0;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--card);
+      color: var(--text);
+      overflow: hidden;
+    }
+    dialog#photo-lightbox:modal { overscroll-behavior: contain; }
+    dialog#photo-lightbox::backdrop {
+      background: rgba(11, 17, 23, 0.72);
+      backdrop-filter: blur(3px);
+      overflow: hidden;
+      overscroll-behavior: contain;
+    }
+    .lb-body { padding: 1rem; }
+    .lb-art svg { display: block; width: 100%; height: auto; border-radius: 8px; }
+    .lb-foot {
+      display: flex; justify-content: space-between; align-items: center; gap: .75rem;
+      margin-top: .75rem;
+    }
+    .lb-foot h2 { margin: 0; font-size: 1.02rem; }
+    .lb-foot p { margin: .15rem 0 0; font-size: .82rem; color: var(--muted); }
+
+    footer { text-align: center; font-size: .82rem; color: var(--muted); margin-top: 1.75rem; }
+    footer a { color: var(--brand); }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; }
+    }
     @media print {
-      .cta, .aff-grid, .aff-card, button, .controls, .toast, #copy-toast { display: none !important; }
-      body { background: #fff !important; color: #000 !important; padding: 0.35cm !important; }
-      .card, section, article { break-inside: avoid; box-shadow: none !important; border-color: #999 !important; }
+      .hero-actions, .cta, .controls-panel, .copy-wrap, .tablist, .btn, button, .p-filter-row { display: none !important; }
+      body { background: #fff !important; color: #000 !important; }
+      main.wrap { padding: 0.3cm !important; }
+      .sandbox, .card, .section-card { break-inside: avoid; border-color: #999 !important; box-shadow: none !important; }
     }
   </style>
 </head>
@@ -104,57 +541,742 @@
   <div class="xhb-right"><span class="xhb-tag">Free Preview</span><a class="xhb-cta" href="https://payhip.com/b/2WVeA" target="_blank" rel="noopener">Get Pro (£19) ↗</a></div>
 </nav>
 
-  <main>
-    <header>
+  <main class="wrap">
+    <header class="hero">
       <h1>ZeroBuild Sites — 5-in-1 Static Template Kit</h1>
-      <p class="sub">Zero npm, zero build step, zero hosting cost. Edit one <code>site-config.js</code> file per template and deploy straight to Cloudflare Pages or GitHub Pages in 2 minutes.</p>
+      <p class="sub">Zero npm, zero build step, zero hosting cost. Test-drive all 5 templates live below and tweak brand text, accent colors, viewport width, and theme — then see the matching <code>site-config.js</code> update in real time.</p>
       <div class="pills">
-        <span class="pill">No Node / Vite / React Needed</span>
+        <span class="pill">Interactive Live Sandbox</span>
         <span class="pill">Single-File Config</span>
         <span class="pill">Responsive + Dark Mode</span>
         <span class="pill">Commercial Client License</span>
       </div>
-      <div style="margin-top:1.1rem;display:flex;flex-wrap:wrap;gap:.65rem;align-items:center;">
-        <a class="btn cta" href="https://payhip.com/b/2WVeA" target="_blank" rel="noopener" style="padding:.7rem 1.25rem;font-size:.95rem;background:#0f766e;color:#fff;">Get All 5 Templates + Commercial License (£19) →</a>
-        <a href="https://ko-fi.com/xclouduk" target="_blank" rel="noopener" style="color:var(--brand);font-size:.86rem;font-weight:600;text-decoration:none;">Or support on Ko-fi</a>
+      <div class="hero-actions">
+        <a class="btn primary cta" href="https://payhip.com/b/2WVeA" target="_blank" rel="noopener">Get All 5 Templates + License (£19) →</a>
+        <a class="btn" href="#sandbox">Jump to Sandbox ↓</a>
+        <a class="btn-ghost-link" href="https://ko-fi.com/xclouduk" target="_blank" rel="noopener">Support on Ko-fi</a>
       </div>
     </header>
 
-    <div class="grid">
-      <article class="card"><div><h2>01. Freelancer Portfolio</h2><p>Editorial hero, selected case studies, skills strip, and direct booking CTA. Ideal for developers, designers, and consultants.</p></div><a class="btn" href="https://payhip.com/b/2WVeA" target="_blank" rel="noopener">Included in Kit (£19) →</a></article>
-      <article class="card"><div><h2>02. Local Trades &amp; Services</h2><p>High-trust layout for plumbers, electricians, cleaners, and builders with service areas, trust badges, call CTA, and FAQ.</p></div><a class="btn" href="https://payhip.com/b/2WVeA" target="_blank" rel="noopener">Included in Kit (£19) →</a></article>
-      <article class="card"><div><h2>03. Photographer Gallery</h2><p>Category filter tabs + accessible native <code>&lt;dialog&gt;</code> lightbox gallery with keyboard Escape support.</p></div><a class="btn" href="https://payhip.com/b/2WVeA" target="_blank" rel="noopener">Included in Kit (£19) →</a></article>
-      <article class="card"><div><h2>04. SaaS Waitlist Landing Page</h2><p>Product pitch, features grid, pricing cards, serverless waitlist form hook (Formspree/Buttondown), and FAQ.</p></div><a class="btn" href="https://payhip.com/b/2WVeA" target="_blank" rel="noopener">Included in Kit (£19) →</a></article>
-      <article class="card"><div><h2>05. Link-in-Bio &amp; Digital CV</h2><p>Mobile-first bio links, experience timeline, social strip, and built-in print-to-PDF resume button.</p></div><a class="btn" href="https://payhip.com/b/2WVeA" target="_blank" rel="noopener">Included in Kit (£19) →</a></article>
-    </div>
+    <section class="sandbox" id="sandbox" aria-labelledby="sandbox-title">
+      <div class="sandbox-head">
+        <h2 id="sandbox-title">Interactive Template &amp; <code>site-config.js</code> Sandbox</h2>
+        <span class="sandbox-badge">Preview Sandbox • No External Requests</span>
+      </div>
 
-    <section class="faq cta-banner" aria-label="Buy the ZeroBuild Sites Kit" style="text-align:center;border:2px solid var(--brand);">
-      <h2>Ready to Ship Faster With Zero Build Tools?</h2>
-      <p style="color:var(--muted);margin:.3rem auto .9rem;max-width:56ch;">Instant zip download of all 5 responsive templates, single-file <code>site-config.js</code> customization, and an unlimited personal &amp; client-site license.</p>
-      <a class="btn cta" href="https://payhip.com/b/2WVeA" target="_blank" rel="noopener" style="padding:.72rem 1.35rem;font-size:.95rem;">Buy ZeroBuild Sites Kit (£19 One-Time) →</a>
+      <div class="tablist" role="tablist" aria-label="Choose a ZeroBuild template preview">
+        <button type="button" role="tab" id="tab-freelancer" aria-selected="true" data-tpl="freelancer">01. Freelancer Portfolio</button>
+        <button type="button" role="tab" id="tab-trades" aria-selected="false" tabindex="-1" data-tpl="trades">02. Local Trades</button>
+        <button type="button" role="tab" id="tab-photographer" aria-selected="false" tabindex="-1" data-tpl="photographer">03. Photographer Gallery</button>
+        <button type="button" role="tab" id="tab-saas" aria-selected="false" tabindex="-1" data-tpl="saas">04. SaaS Waitlist</button>
+        <button type="button" role="tab" id="tab-bio" aria-selected="false" tabindex="-1" data-tpl="bio">05. Link-in-Bio &amp; CV</button>
+      </div>
+
+      <div class="sandbox-layout">
+        <div class="controls-panel" aria-label="Live template customization controls">
+          <div class="ctrl-group">
+            <label for="ctrl-brand">Brand / Business Name</label>
+            <input id="ctrl-brand" type="text" maxlength="48" autocomplete="off">
+          </div>
+          <div class="ctrl-group">
+            <label for="ctrl-tagline">Tagline / Subtitle</label>
+            <input id="ctrl-tagline" type="text" maxlength="120" autocomplete="off">
+          </div>
+          <div class="ctrl-group">
+            <label for="ctrl-cta">Primary CTA Label</label>
+            <input id="ctrl-cta" type="text" maxlength="36" autocomplete="off">
+          </div>
+          <div class="ctrl-group">
+            <label for="ctrl-color">Accent Color</label>
+            <div class="color-row">
+              <input id="ctrl-color" type="color" value="#0f766e" aria-label="Pick accent color">
+              <button type="button" class="swatch" data-hex="#0f766e" style="background:#0f766e" aria-label="Teal swatch" aria-pressed="true"></button>
+              <button type="button" class="swatch" data-hex="#4f46e5" style="background:#4f46e5" aria-label="Indigo swatch" aria-pressed="false"></button>
+              <button type="button" class="swatch" data-hex="#b45309" style="background:#b45309" aria-label="Amber swatch" aria-pressed="false"></button>
+              <button type="button" class="swatch" data-hex="#be123c" style="background:#be123c" aria-label="Rose swatch" aria-pressed="false"></button>
+              <button type="button" class="swatch" data-hex="#047857" style="background:#047857" aria-label="Emerald swatch" aria-pressed="false"></button>
+            </div>
+          </div>
+          <div class="ctrl-group">
+            <label>Preview Viewport</label>
+            <div class="seg" role="group" aria-label="Preview viewport width">
+              <button type="button" data-vp="desktop" aria-pressed="true">Desktop</button>
+              <button type="button" data-vp="mobile" aria-pressed="false">Mobile</button>
+            </div>
+          </div>
+          <div class="ctrl-group">
+            <label>Preview Theme</label>
+            <div class="seg" role="group" aria-label="Preview color theme">
+              <button type="button" data-th="light" aria-pressed="true">Light</button>
+              <button type="button" data-th="dark" aria-pressed="false">Dark</button>
+            </div>
+          </div>
+          <button type="button" class="btn" id="ctrl-reset" style="width:100%;font-size:.8rem;padding:.45rem;">Reset Active Template Defaults</button>
+        </div>
+
+        <div class="stage-col">
+          <div class="browser-shell" role="tabpanel" id="preview-tabpanel" aria-labelledby="tab-freelancer">
+            <div class="browser-bar">
+              <span class="browser-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+              <span class="browser-url" id="preview-url">https://preview.example/01-freelancer-portfolio</span>
+              <span id="preview-meta">Desktop · Light</span>
+            </div>
+            <div class="preview-well">
+              <div class="preview-frame" id="preview-frame" data-viewport="desktop" data-theme="light"></div>
+            </div>
+          </div>
+
+          <div class="config-box" aria-label="Live site-config.js snippet preview">
+            <div class="config-head">
+              <span>site-config.js <span style="color:#94a3b8;font-weight:500;">(live sample snippet)</span></span>
+              <div class="copy-wrap">
+                <button type="button" class="copy-btn" id="copy-config-btn" aria-label="Copy site-config.js snippet">Copy Config Snippet</button>
+                <span class="copy-tip" role="status" aria-live="polite"></span>
+              </div>
+            </div>
+            <pre><code id="config-output"></code></pre>
+            <div class="config-note">Read-only sandbox snippet — full multi-file HTML/CSS/JS templates and complete configuration files are inside the £19 Kit.</div>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <section class="faq" aria-label="Frequently Asked Questions">
-      <h2>FAQ &amp; Deployment Troubleshooting</h2>
-      <details>
-        <summary>How do I customize text, colors, and contact links?</summary>
-        <p>Open the chosen template folder's <code>site-config.js</code> in any text editor (VS Code, Notepad, TextEdit). Change the values inside quotes, save, and refresh <code>index.html</code> — zero build command required.</p>
+    <div class="grid" aria-label="Included templates">
+      <article class="card">
+        <div>
+          <div class="card-num">Template 01</div>
+          <h2>Freelancer Portfolio</h2>
+          <p>Editorial hero, selected case studies, skills strip, and direct booking CTA for designers, developers, and consultants.</p>
+        </div>
+        <button type="button" class="btn" data-jump-tpl="freelancer">Preview Live Above ↑</button>
+      </article>
+      <article class="card">
+        <div>
+          <div class="card-num">Template 02</div>
+          <h2>Local Trades &amp; Services</h2>
+          <p>High-trust layout for plumbers, electricians, cleaners, and builders with trust badges, services grid, and FAQ accordion.</p>
+        </div>
+        <button type="button" class="btn" data-jump-tpl="trades">Preview Live Above ↑</button>
+      </article>
+      <article class="card">
+        <div>
+          <div class="card-num">Template 03</div>
+          <h2>Photographer Gallery</h2>
+          <p>Category filter pills + native accessible <code>&lt;dialog&gt;</code> lightbox gallery with keyboard Escape and click-outside dismiss.</p>
+        </div>
+        <button type="button" class="btn" data-jump-tpl="photographer">Preview Live Above ↑</button>
+      </article>
+      <article class="card">
+        <div>
+          <div class="card-num">Template 04</div>
+          <h2>SaaS Waitlist Landing Page</h2>
+          <p>Product pitch, feature strip, Monthly/Annual pricing toggle, and static waitlist form hook (Formspree/Buttondown ready).</p>
+        </div>
+        <button type="button" class="btn" data-jump-tpl="saas">Preview Live Above ↑</button>
+      </article>
+      <article class="card">
+        <div>
+          <div class="card-num">Template 05</div>
+          <h2>Link-in-Bio &amp; Digital CV</h2>
+          <p>Mobile-first bio links, social strip, compact experience timeline, and print-to-PDF friendly resume layout.</p>
+        </div>
+        <button type="button" class="btn" data-jump-tpl="bio">Preview Live Above ↑</button>
+      </article>
+    </div>
+
+    <section class="section-card" aria-labelledby="compare-heading">
+      <h2 id="compare-heading">Free Live Sandbox vs. £19 5-Template Commercial Kit</h2>
+      <div class="tbl-wrap">
+        <table>
+          <caption>Compare what is available in this free browser preview versus the one-time commercial download.</caption>
+          <thead>
+            <tr>
+              <th scope="col">Feature</th>
+              <th scope="col">Free Live Sandbox</th>
+              <th scope="col">£19 Commercial Kit</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Interactive preview of all 5 layouts</th>
+              <td>Yes — live in browser</td>
+              <td>Yes — full standalone files</td>
+            </tr>
+            <tr>
+              <th scope="row">Sample <code>site-config.js</code> snippet</th>
+              <td>Yes — copyable starter snippet</td>
+              <td>Yes — complete schemas for all 5 sites</td>
+            </tr>
+            <tr>
+              <th scope="row">Production HTML / CSS / JS source folders</th>
+              <td>Not included (preview only)</td>
+              <td>Yes — all 5 ready-to-deploy folders</td>
+            </tr>
+            <tr>
+              <th scope="row">SEO meta, Open Graph, print CSS &amp; deploy guide</th>
+              <td>Preview only</td>
+              <td>Yes — Cloudflare &amp; GitHub Pages ready</td>
+            </tr>
+            <tr>
+              <th scope="row">Unlimited personal &amp; paid client end-sites</th>
+              <td>—</td>
+              <td>Yes — one-time commercial license</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="hero-actions">
+        <a class="btn primary cta" href="https://payhip.com/b/2WVeA" target="_blank" rel="noopener">Buy ZeroBuild Sites Kit (£19 One-Time) →</a>
+      </div>
+    </section>
+
+    <section class="section-card" aria-labelledby="faq-heading">
+      <h2 id="faq-heading">FAQ &amp; Deployment Notes</h2>
+      <details class="faq-item">
+        <summary>How do I customize text, colors, and contact links in the full kit?</summary>
+        <p>Open the chosen template folder's <code>site-config.js</code> in any text editor (VS Code, Notepad, TextEdit). Change values inside quotes, save, and refresh <code>index.html</code> — zero build command required.</p>
       </details>
-      <details>
+      <details class="faq-item">
         <summary>Where can I host these templates for £0/month?</summary>
-        <p>Drag and drop any single template folder onto <strong>Cloudflare Pages Direct Upload</strong> or push to a <strong>GitHub Pages</strong> repo. Both serve fast global HTTPS free of charge.</p>
+        <p>Drag and drop any single template folder onto <strong>Cloudflare Pages Direct Upload</strong> or push to a <strong>GitHub Pages</strong> repository. Both serve fast global HTTPS free of charge.</p>
       </details>
-      <details>
-        <summary>Why doesn't the waitlist form store emails automatically?</summary>
-        <p>Static HTML cannot run a database server. Paste your free Formspree, Web3Forms, or Buttondown endpoint into <code>site-config.js</code> to receive submissions in 60 seconds.</p>
+      <details class="faq-item">
+        <summary>Does the sandbox waitlist form send or store my email?</summary>
+        <p>No — the sandbox performs client-side format validation only and never sends network requests. In the full kit, paste your Formspree, Web3Forms, or Buttondown endpoint into <code>site-config.js</code>.</p>
       </details>
-      <details>
+      <details class="faq-item">
         <summary>Can I use these templates for paid client websites?</summary>
         <p>Yes — unlimited personal and client end-sites are covered. Do not resell the unmodified template kit as a competing template pack.</p>
       </details>
     </section>
 
-    <footer>ZeroBuild Sites v1.0 • <a href="privacy.html">Privacy</a> • <a href="terms.html">Terms</a></footer>
+    <footer>ZeroBuild Sites v1.0 • <a href="privacy.html">Privacy</a> • <a href="terms.html">Terms</a> • <a href="../">All 36 Tools</a></footer>
   </main>
+
+  <dialog id="photo-lightbox" closedby="any" aria-labelledby="lb-title">
+    <div class="lb-body">
+      <div class="lb-art" id="lb-art"></div>
+      <div class="lb-foot">
+        <div>
+          <h2 id="lb-title">Photo Preview</h2>
+          <p id="lb-meta"></p>
+        </div>
+        <form method="dialog">
+          <button type="submit" class="btn">Close</button>
+        </form>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    (() => {
+      const DEFAULTS = {
+        freelancer: {
+          slug: '01-freelancer-portfolio',
+          eyebrow: 'Product Designer & Frontend Dev',
+          brand: 'Maya Chen',
+          tagline: 'Fast, accessible web products built cleanly without framework bloat.',
+          cta: 'Book a Discovery Call',
+          accent: '#0f766e'
+        },
+        trades: {
+          slug: '02-local-trades',
+          eyebrow: '24/7 Local Heating & Plumbing',
+          brand: 'Northgate Plumbing',
+          tagline: 'Transparent fixed quotes across Greater Manchester — no call-out surprises.',
+          cta: 'Request a Free Quote',
+          accent: '#b45309'
+        },
+        photographer: {
+          slug: '03-photographer-gallery',
+          eyebrow: 'Editorial & Street Photography',
+          brand: 'Owen Hale Studio',
+          tagline: 'Natural light portraits, architectural studies, and quiet city scenes.',
+          cta: 'Check Shoot Availability',
+          accent: '#4f46e5'
+        },
+        saas: {
+          slug: '04-saas-waitlist',
+          eyebrow: 'Early Access • Beta Cohort',
+          brand: 'PulseSheet',
+          tagline: 'Turn raw CSV exports into shareable executive dashboards in 30 seconds.',
+          cta: 'Join the Waitlist',
+          accent: '#047857'
+        },
+        bio: {
+          slug: '05-link-in-bio-cv',
+          eyebrow: 'Senior Systems Engineer • UK',
+          brand: 'Samira Patel',
+          tagline: 'Writing practical essays on resilient web tooling, CSS architecture, and calm software.',
+          cta: 'Download CV (Print PDF)',
+          accent: '#be123c'
+        }
+      };
+
+      const PHOTOS = [
+        { id: 'p1', title: 'Golden Hour Overpass', cat: 'Architecture', meta: '35mm · f/4 · 1/250s', c1: '#1e293b', c2: '#f59e0b', kind: 'arch' },
+        { id: 'p2', title: 'Rain on Station Glass', cat: 'Street', meta: '50mm · f/2 · 1/125s', c1: '#0f172a', c2: '#38bdf8', kind: 'street' },
+        { id: 'p3', title: 'Studio Rim Light', cat: 'Portrait', meta: '85mm · f/1.8 · 1/400s', c1: '#312e81', c2: '#f472b6', kind: 'portrait' },
+        { id: 'p4', title: 'Concrete Stairwell', cat: 'Architecture', meta: '24mm · f/8 · 1/60s', c1: '#334155', c2: '#cbd5e1', kind: 'arch' },
+        { id: 'p5', title: 'Northern Market Dusk', cat: 'Street', meta: '28mm · f/2.8 · 1/100s', c1: '#111827', c2: '#fb7185', kind: 'street' },
+        { id: 'p6', title: 'Window Silhouette', cat: 'Portrait', meta: '50mm · f/2.2 · 1/320s', c1: '#134e4a', c2: '#5eead4', kind: 'portrait' }
+      ];
+
+      const state = {
+        active: 'freelancer',
+        viewport: 'desktop',
+        theme: 'light',
+        photoFilter: 'All',
+        billing: 'monthly',
+        waitlistMsg: '',
+        actionNote: '',
+        data: Object.fromEntries(Object.entries(DEFAULTS).map(([k, v]) => [k, { ...v }]))
+      };
+
+      const tabs = Array.from(document.querySelectorAll('[role="tab"][data-tpl]'));
+      const tabpanel = document.getElementById('preview-tabpanel');
+      const frame = document.getElementById('preview-frame');
+      const previewUrl = document.getElementById('preview-url');
+      const previewMeta = document.getElementById('preview-meta');
+      const configOut = document.getElementById('config-output');
+      const ctrlBrand = document.getElementById('ctrl-brand');
+      const ctrlTagline = document.getElementById('ctrl-tagline');
+      const ctrlCta = document.getElementById('ctrl-cta');
+      const ctrlColor = document.getElementById('ctrl-color');
+      const swatches = Array.from(document.querySelectorAll('.swatch'));
+      const lb = document.getElementById('photo-lightbox');
+      const lbArt = document.getElementById('lb-art');
+      const lbTitle = document.getElementById('lb-title');
+      const lbMeta = document.getElementById('lb-meta');
+
+      function el(tag, attrs = {}, children = []) {
+        const node = document.createElement(tag);
+        for (const [k, v] of Object.entries(attrs)) {
+          if (v === undefined || v === null) continue;
+          if (k === 'className') node.className = v;
+          else if (k === 'text') node.textContent = v;
+          else if (k.startsWith('on') && typeof v === 'function') node.addEventListener(k.slice(2), v);
+          else node.setAttribute(k, String(v));
+        }
+        for (const c of children) {
+          if (c) node.append(c);
+        }
+        return node;
+      }
+
+      function makePhotoSvg(photo) {
+        const NS = 'http://www.w3.org/2000/svg';
+        const svg = document.createElementNS(NS, 'svg');
+        svg.setAttribute('viewBox', '0 0 320 240');
+        svg.setAttribute('role', 'img');
+        svg.setAttribute('aria-label', photo.title + ' artwork');
+        const defs = document.createElementNS(NS, 'defs');
+        const grad = document.createElementNS(NS, 'linearGradient');
+        const gid = 'g-' + photo.id + '-' + Math.random().toString(36).slice(2, 6);
+        grad.setAttribute('id', gid);
+        grad.setAttribute('x1', '0%'); grad.setAttribute('y1', '0%');
+        grad.setAttribute('x2', '100%'); grad.setAttribute('y2', '100%');
+        const s1 = document.createElementNS(NS, 'stop');
+        s1.setAttribute('offset', '0%'); s1.setAttribute('stop-color', photo.c1);
+        const s2 = document.createElementNS(NS, 'stop');
+        s2.setAttribute('offset', '100%'); s2.setAttribute('stop-color', photo.c2);
+        grad.append(s1, s2); defs.append(grad); svg.append(defs);
+
+        const add = (tag, attrs) => {
+          const n = document.createElementNS(NS, tag);
+          for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, String(v));
+          svg.append(n);
+        };
+        add('rect', { width: 320, height: 240, fill: `url(#${gid})` });
+        if (photo.kind === 'arch') {
+          add('polygon', { points: '0,240 120,75 215,240', fill: 'rgba(15,23,42,0.52)' });
+          add('polygon', { points: '140,240 245,45 320,175 320,240', fill: 'rgba(255,255,255,0.16)' });
+          add('line', { x1: 0, y1: 185, x2: 320, y2: 185, stroke: 'rgba(255,255,255,0.35)', 'stroke-width': 2 });
+        } else if (photo.kind === 'street') {
+          add('circle', { cx: 230, cy: 76, r: 28, fill: 'rgba(255,255,255,0.75)' });
+          add('rect', { x: 0, y: 155, width: 320, height: 85, fill: 'rgba(15,23,42,0.58)' });
+          add('rect', { x: 35, y: 95, width: 52, height: 145, fill: 'rgba(15,23,42,0.45)' });
+          add('rect', { x: 105, y: 118, width: 38, height: 122, fill: 'rgba(15,23,42,0.35)' });
+          add('line', { x1: 0, y1: 196, x2: 320, y2: 196, stroke: 'rgba(255,255,255,0.4)', 'stroke-dasharray': '12 10', 'stroke-width': 3 });
+        } else {
+          add('circle', { cx: 160, cy: 96, r: 42, fill: 'rgba(255,255,255,0.22)' });
+          add('circle', { cx: 160, cy: 94, r: 28, fill: 'rgba(15,23,42,0.68)' });
+          add('path', { d: 'M92,240 C98,162 222,162 228,240 Z', fill: 'rgba(15,23,42,0.68)' });
+        }
+        return svg;
+      }
+
+      function safeStr(s) {
+        return JSON.stringify(String(s || ''));
+      }
+
+      function updateConfig() {
+        const d = state.data[state.active];
+        const lines = [
+          `// Preview snippet for ${d.slug}/site-config.js`,
+          `window.SITE_CONFIG = {`,
+          `  template: ${safeStr(state.active)},`,
+          `  brand: ${safeStr(d.brand)},`,
+          `  tagline: ${safeStr(d.tagline)},`,
+          `  ctaLabel: ${safeStr(d.cta)},`,
+          `  theme: {`,
+          `    accent: ${safeStr(d.accent)},`,
+          `    defaultMode: ${safeStr(state.theme)}`,
+          `  }`,
+          `  // + full page sections, links & SEO keys in £19 Kit`,
+          `};`
+        ];
+        configOut.textContent = lines.join('\n');
+      }
+
+      function renderFreelancer(d) {
+        const status = el('div', { className: 'p-status', 'aria-live': 'polite', text: state.actionNote });
+        const cta = el('button', {
+          type: 'button', className: 'p-btn', text: d.cta,
+          onclick: () => { state.actionNote = 'Sandbox preview: opens mailto / booking link in the full kit.'; renderPreview(); }
+        });
+        return [
+          el('div', { className: 'p-eyebrow', text: d.eyebrow }),
+          el('h3', { text: d.brand }),
+          el('p', { className: 'p-sub', text: d.tagline }),
+          cta,
+          status,
+          el('div', { className: 'p-grid-2' }, [
+            el('div', { className: 'p-card' }, [
+              el('h4', { text: 'Ledgerly Checkout Redesign' }),
+              el('p', { text: 'SaaS · Collapsed 4-step billing flow into one screen, lifting trial conversion cleanly.' })
+            ]),
+            el('div', { className: 'p-card' }, [
+              el('h4', { text: 'PeakFit Offline Web App' }),
+              el('p', { text: 'HealthTech · Pure HTML/CSS/JS timer & log (<35 KB total bundle, zero dependencies).' })
+            ])
+          ]),
+          el('div', { className: 'p-strip' }, ['Design Systems', 'HTML / CSS / JS', 'WCAG A11y', 'Perf Audits'].map(s => el('span', { className: 'p-chip', text: s })))
+        ];
+      }
+
+      function renderTrades(d) {
+        const status = el('div', { className: 'p-status', 'aria-live': 'polite', text: state.actionNote });
+        const mkFaq = (q, a) => el('details', { className: 'p-faq' }, [
+          el('summary', { text: q }),
+          el('p', { text: a })
+        ]);
+        return [
+          el('div', { className: 'p-trust' }, [
+            el('span', { text: '✓ Fully Insured' }),
+            el('span', { text: '✓ 4.9★ Local Reviews' }),
+            el('span', { text: '✓ Upfront Fixed Pricing' })
+          ]),
+          el('div', { className: 'p-eyebrow', text: d.eyebrow }),
+          el('h3', { text: d.brand }),
+          el('p', { className: 'p-sub', text: d.tagline }),
+          el('button', {
+            type: 'button', className: 'p-btn', text: d.cta,
+            onclick: () => { state.actionNote = 'Sandbox preview: links to phone dialer or quote email.'; renderPreview(); }
+          }),
+          status,
+          el('div', { className: 'p-grid-3' }, [
+            el('div', { className: 'p-card' }, [el('h4', { text: 'Boiler Repairs' }), el('p', { text: 'Same-day diagnostics & servicing.' })]),
+            el('div', { className: 'p-card' }, [el('h4', { text: 'Leak Detection' }), el('p', { text: 'Fast pipe repair with zero mess.' })]),
+            el('div', { className: 'p-card' }, [el('h4', { text: 'Bathrooms' }), el('p', { text: 'Full plumbing & tiling fit-outs.' })])
+          ]),
+          el('div', { style: 'margin-top:.9rem;' }, [
+            mkFaq('Do you charge a call-out fee during business hours?', 'No — all daytime inspections include a free written quote before work begins.'),
+            mkFaq('Which postcodes do you cover?', 'Greater Manchester, Stockport, Trafford, and Salford within 45 minutes.')
+          ])
+        ];
+      }
+
+      function openLightbox(photo) {
+        lbArt.replaceChildren(makePhotoSvg(photo));
+        lbTitle.textContent = photo.title;
+        lbMeta.textContent = `${photo.cat} · ${photo.meta} (press Esc or click outside to close)`;
+        lb.showModal();
+      }
+
+      function renderPhotographer(d) {
+        const cats = ['All', 'Portrait', 'Street', 'Architecture'];
+        const filterRow = el('div', { className: 'p-filter-row', role: 'group', 'aria-label': 'Filter gallery category' },
+          cats.map(cat => el('button', {
+            type: 'button',
+            className: 'p-pill-btn',
+            'aria-pressed': String(state.photoFilter === cat),
+            text: cat,
+            onclick: () => { state.photoFilter = cat; renderPreview(); }
+          }))
+        );
+        const visible = state.photoFilter === 'All' ? PHOTOS : PHOTOS.filter(p => p.cat === state.photoFilter);
+        const grid = el('div', { className: 'p-grid-3' },
+          visible.map(photo => el('button', {
+            type: 'button',
+            className: 'photo-tile',
+            'aria-label': `Enlarge ${photo.title}`,
+            onclick: () => openLightbox(photo)
+          }, [makePhotoSvg(photo), el('span', { text: `${photo.title} · ${photo.cat}` })]))
+        );
+        return [
+          el('div', { className: 'p-eyebrow', text: d.eyebrow }),
+          el('h3', { text: d.brand }),
+          el('p', { className: 'p-sub', text: d.tagline }),
+          filterRow,
+          grid,
+          el('p', { className: 'p-status', text: 'Click any frame above to test the native <dialog> lightbox.' })
+        ];
+      }
+
+      function renderSaas(d) {
+        const isAnnual = state.billing === 'annual';
+        const form = el('form', {
+          className: 'waitlist-row',
+          novalidate: '',
+          onsubmit: (e) => {
+            e.preventDefault();
+            const val = input.value.trim();
+            const ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val);
+            state.waitlistMsg = ok
+              ? `Valid email format (${val}) — demo only, never sent or stored.`
+              : 'Please enter a valid email address (e.g. you@company.com).';
+            renderPreview();
+          }
+        });
+        const input = el('input', {
+          type: 'email', placeholder: 'you@company.com', 'aria-label': 'Email address for waitlist preview'
+        });
+        const submit = el('button', { type: 'submit', className: 'p-btn', text: d.cta });
+        form.append(input, submit);
+
+        return [
+          el('div', { className: 'p-eyebrow', text: d.eyebrow }),
+          el('h3', { text: d.brand }),
+          el('p', { className: 'p-sub', text: d.tagline }),
+          form,
+          el('div', { className: 'p-status', role: 'status', 'aria-live': 'polite', text: state.waitlistMsg || 'Client-side validation preview — zero data leaves your browser.' }),
+          el('div', { className: 'p-grid-3' }, [
+            el('div', { className: 'p-card' }, [el('h4', { text: 'CSV Auto-Schema' }), el('p', { text: 'Detects metrics & dates locally.' })]),
+            el('div', { className: 'p-card' }, [el('h4', { text: 'Shareable Links' }), el('p', { text: 'Export static HTML or PDF reports.' })]),
+            el('div', { className: 'p-card' }, [el('h4', { text: 'Zero Lock-In' }), el('p', { text: 'Host anywhere with no vendor fee.' })])
+          ]),
+          el('div', { className: 'billing-bar', role: 'group', 'aria-label': 'Toggle pricing cadence' }, [
+            el('button', {
+              type: 'button', className: 'billing-btn', 'aria-pressed': String(!isAnnual), text: 'Monthly',
+              onclick: () => { state.billing = 'monthly'; renderPreview(); }
+            }),
+            el('button', {
+              type: 'button', className: 'billing-btn', 'aria-pressed': String(isAnnual), text: 'Annual (Save 20%)',
+              onclick: () => { state.billing = 'annual'; renderPreview(); }
+            })
+          ]),
+          el('div', { className: 'p-grid-2' }, [
+            el('div', { className: 'p-card' }, [
+              el('h4', { text: 'Starter' }),
+              el('div', { className: 'price-val', text: isAnnual ? '£9/mo' : '£12/mo' }),
+              el('p', { text: isAnnual ? 'Billed £108/yr · 3 workspaces' : 'Billed monthly · 3 workspaces' })
+            ]),
+            el('div', { className: 'p-card' }, [
+              el('h4', { text: 'Team Pro' }),
+              el('div', { className: 'price-val', text: isAnnual ? '£23/mo' : '£29/mo' }),
+              el('p', { text: isAnnual ? 'Billed £276/yr · Unlimited exports' : 'Billed monthly · Unlimited exports' })
+            ])
+          ])
+        ];
+      }
+
+      function renderBio(d) {
+        const initials = (d.brand || 'SP').split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0].toUpperCase()).join('') || 'CV';
+        const links = ['Latest Essay: CSS Grid Sub-Layouts', 'Open-Source Toolkit (GitHub)', 'Book 30-Min Advisory Slot', d.cta];
+        return [
+          el('div', { className: 'bio-wrap' }, [
+            el('div', { className: 'bio-avatar', 'aria-hidden': 'true', text: initials }),
+            el('div', { className: 'p-eyebrow', text: d.eyebrow }),
+            el('h3', { text: d.brand }),
+            el('p', { className: 'p-sub', style: 'margin-inline:auto;', text: d.tagline }),
+            el('div', { className: 'p-strip', style: 'justify-content:center;margin-bottom:.65rem;' },
+              ['GitHub', 'Bluesky', 'LinkedIn', 'Email'].map(s => el('span', { className: 'p-chip', text: s }))
+            ),
+            ...links.map(label => el('button', {
+              type: 'button', className: 'bio-link', text: label,
+              onclick: () => { state.actionNote = `Sandbox click preview: "${label}"`; renderPreview(); }
+            })),
+            el('div', { className: 'p-status', 'aria-live': 'polite', text: state.actionNote }),
+            el('div', { className: 'bio-timeline' }, [
+              el('div', { className: 'bio-role' }, [el('strong', { text: 'Staff Engineer · Harbour Labs' }), el('span', { text: '2024–Now' })]),
+              el('div', { className: 'bio-role' }, [el('strong', { text: 'Senior Frontend · Northstar Pay' }), el('span', { text: '2021–2024' })]),
+              el('div', { className: 'bio-role' }, [el('strong', { text: 'UI Developer · Civic Digital' }), el('span', { text: '2018–2021' })])
+            ])
+          ])
+        ];
+      }
+
+      function renderPreview() {
+        const d = state.data[state.active];
+        frame.style.setProperty('--p-accent', d.accent);
+        frame.setAttribute('data-viewport', state.viewport);
+        frame.setAttribute('data-theme', state.theme);
+        previewUrl.textContent = `https://preview.example/${d.slug}`;
+        previewMeta.textContent = `${state.viewport === 'desktop' ? 'Desktop' : 'Mobile 375px'} · ${state.theme === 'light' ? 'Light' : 'Dark'}`;
+
+        const nodes =
+          state.active === 'freelancer' ? renderFreelancer(d) :
+          state.active === 'trades' ? renderTrades(d) :
+          state.active === 'photographer' ? renderPhotographer(d) :
+          state.active === 'saas' ? renderSaas(d) :
+          renderBio(d);
+        frame.replaceChildren(...nodes);
+        updateConfig();
+      }
+
+      function syncInputs() {
+        const d = state.data[state.active];
+        ctrlBrand.value = d.brand;
+        ctrlTagline.value = d.tagline;
+        ctrlCta.value = d.cta;
+        ctrlColor.value = d.accent;
+        swatches.forEach(s => s.setAttribute('aria-pressed', String(s.dataset.hex.toLowerCase() === d.accent.toLowerCase())));
+      }
+
+      function selectTab(tplKey, shouldScroll = false) {
+        if (!DEFAULTS[tplKey]) return;
+        state.active = tplKey;
+        state.actionNote = '';
+        state.waitlistMsg = '';
+        tabs.forEach(t => {
+          const sel = t.dataset.tpl === tplKey;
+          t.setAttribute('aria-selected', String(sel));
+          t.tabIndex = sel ? 0 : -1;
+          if (sel) {
+            tabpanel.setAttribute('aria-labelledby', t.id);
+            t.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+          }
+        });
+        syncInputs();
+        renderPreview();
+        if (shouldScroll) {
+          document.getElementById('sandbox').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+
+      tabs.forEach((tab, idx) => {
+        tab.addEventListener('click', () => selectTab(tab.dataset.tpl));
+        tab.addEventListener('keydown', (e) => {
+          let next = idx;
+          if (e.key === 'ArrowRight') next = (idx + 1) % tabs.length;
+          else if (e.key === 'ArrowLeft') next = (idx - 1 + tabs.length) % tabs.length;
+          else if (e.key === 'Home') next = 0;
+          else if (e.key === 'End') next = tabs.length - 1;
+          else return;
+          e.preventDefault();
+          tabs[next].focus();
+          selectTab(tabs[next].dataset.tpl);
+        });
+      });
+
+      [ctrlBrand, ctrlTagline, ctrlCta].forEach((input, i) => {
+        const key = ['brand', 'tagline', 'cta'][i];
+        input.addEventListener('input', () => {
+          state.data[state.active][key] = input.value;
+          renderPreview();
+        });
+      });
+
+      ctrlColor.addEventListener('input', () => {
+        state.data[state.active].accent = ctrlColor.value;
+        swatches.forEach(s => s.setAttribute('aria-pressed', String(s.dataset.hex.toLowerCase() === ctrlColor.value.toLowerCase())));
+        renderPreview();
+      });
+
+      swatches.forEach(sw => sw.addEventListener('click', () => {
+        const hex = sw.dataset.hex;
+        state.data[state.active].accent = hex;
+        ctrlColor.value = hex;
+        swatches.forEach(s => s.setAttribute('aria-pressed', String(s === sw)));
+        renderPreview();
+      }));
+
+      document.querySelectorAll('[data-vp]').forEach(btn => btn.addEventListener('click', () => {
+        state.viewport = btn.dataset.vp;
+        document.querySelectorAll('[data-vp]').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+        renderPreview();
+      }));
+
+      document.querySelectorAll('[data-th]').forEach(btn => btn.addEventListener('click', () => {
+        state.theme = btn.dataset.th;
+        document.querySelectorAll('[data-th]').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+        renderPreview();
+      }));
+
+      document.getElementById('ctrl-reset').addEventListener('click', () => {
+        state.data[state.active] = { ...DEFAULTS[state.active] };
+        state.actionNote = 'Defaults restored.';
+        state.waitlistMsg = '';
+        state.photoFilter = 'All';
+        syncInputs();
+        renderPreview();
+      });
+
+      document.querySelectorAll('[data-jump-tpl]').forEach(btn => btn.addEventListener('click', () => {
+        selectTab(btn.dataset.jumpTpl, true);
+      }));
+
+      // Dialog light-dismiss fallback for browsers without closedby (Safari)
+      if (!('closedBy' in HTMLDialogElement.prototype)) {
+        const outside = (e, dialog) => {
+          const r = dialog.getBoundingClientRect();
+          return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+        };
+        let pressedOutside = false;
+        lb.addEventListener('pointerdown', (e) => { pressedOutside = outside(e, lb); });
+        lb.addEventListener('pointerup', (e) => { if (pressedOutside && outside(e, lb)) lb.close(); });
+      }
+
+      // Accessible copy button with fallback + VoiceOver repeat dedupe
+      let lastMsg = '';
+      const copyTimers = new WeakMap();
+      function legacyCopy(text) {
+        const prev = document.activeElement;
+        const ta = Object.assign(document.createElement('textarea'), { value: text });
+        ta.setAttribute('readonly', '');
+        ta.style.cssText = 'position:fixed;inset-block-start:0;opacity:0';
+        document.body.append(ta);
+        ta.select();
+        try { return document.execCommand('copy'); }
+        finally { ta.remove(); prev?.focus({ preventScroll: true }); }
+      }
+      function reportCopy(btn, ok) {
+        const tip = btn.nextElementSibling;
+        clearTimeout(copyTimers.get(btn));
+        btn.removeAttribute('data-copied');
+        btn.removeAttribute('data-failed');
+        let msg = ok ? 'Copied' : 'Copy failed';
+        if (msg === lastMsg) msg += '\u00A0';
+        lastMsg = msg;
+        tip.textContent = '';
+        void btn.offsetWidth;
+        btn.setAttribute(ok ? 'data-copied' : 'data-failed', '');
+        requestAnimationFrame(() => { tip.textContent = msg; });
+        copyTimers.set(btn, setTimeout(() => {
+          btn.removeAttribute('data-copied');
+          btn.removeAttribute('data-failed');
+          tip.textContent = '';
+        }, 2000));
+      }
+      document.getElementById('copy-config-btn').addEventListener('click', async (e) => {
+        const btn = e.currentTarget;
+        const text = configOut.textContent;
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(text);
+          } else if (!legacyCopy(text)) {
+            throw new Error('copy unavailable');
+          }
+          reportCopy(btn, true);
+        } catch {
+          reportCopy(btn, legacyCopy(text));
+        }
+      });
+
+      syncInputs();
+      renderPreview();
+    })();
+  </script>
 </body>
 </html>

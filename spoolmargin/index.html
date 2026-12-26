@@ -203,7 +203,7 @@
             </div>
             <div class="field">
               <label for="waste-pct">Purge / Support Waste (%)</label>
-              <input type="number" id="waste-pct" min="0" max="200" step="1" value="8">
+              <input type="number" id="waste-pct" min="0" max="100" step="1" value="8">
             </div>
             <div class="field">
               <label for="print-hours">Print Time (hours)</label>
@@ -231,7 +231,7 @@
             </div>
             <div class="field">
               <label for="failure-pct">Failed Print Risk Buffer (%)</label>
-              <input type="number" id="failure-pct" min="0" max="100" step="1" value="5">
+              <input type="number" id="failure-pct" min="0" max="95" step="1" value="5">
             </div>
             <div class="field" id="resin-consumables-field" style="display:none;">
               <label for="resin-consumables">IPA / Gloves / FEP / Cure (<span class="cur-sym">£</span> / unit)</label>
@@ -351,11 +351,6 @@
             <button type="button" class="btn" id="export-csv-btn">Export CSV</button>
           </div>
         </section>
-
-        <!-- Non-intrusive Ad Slot Placeholder -->
-        <div class="ad-slot no-print" aria-label="Advertisement slot placeholder">
-          Sponsor / Ad Slot (Replace with Google AdSense or EthicalAds tag during deployment)
-        </div>
       </aside>
     </div>
 

@@ -3,12 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1.0">
-  <title>RetroDeck — Agile Sprint Retrospective Card Drawer (No Signup)</title>
+  <title>RetroDeck — Agile Sprint Retrospective Card Drawer (12-Card Free Sampler)</title>
+  <link rel="canonical" href="https://xClouDuk.github.io/retrodeck/">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <meta name="description" content="Free zero-login sprint retrospective prompt drawer with 36 curated cards across Reflect, Unblock, Appreciate, and Experiment. Printable A4 &amp; US Letter PDF deck available.">
+  <meta name="description" content="Free zero-login sprint retrospective prompt drawer sampler with 12 curated cards across Reflect, Unblock, Appreciate, and Experiment, plus a built-in facilitation timebox timer. Unlock all 36 cards + printable A4 &amp; US Letter PDF deck.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="RetroDeck — Free Sprint Retrospective Card Drawer">
-  <meta property="og:description" content="Shuffle 36 retrospective questions with facilitator cues and timeboxes. Screen-share live or print the A4/Letter PDF deck.">
+  <meta property="og:title" content="RetroDeck — Free 12-Card Sprint Retrospective Sampler">
+  <meta property="og:description" content="Preview 12 retrospective questions with facilitator cues, timebox countdown timer, and no-repeat shuffle. Unlock all 36 cards in the printable A4/Letter PDF deck.">
   <meta name="twitter:card" content="summary">
   <script type="application/ld+json">
   {
@@ -21,34 +22,54 @@
   }
   </script>
   <style>
-    :root { color-scheme: light dark; --bg:#f1f5f9; --card:#fff; --text:#0f172a; --muted:#475569; --border:#cbd5e1; --accent:#2563eb; --soft:#eff6ff; }
-    @media(prefers-color-scheme:dark){ :root { --bg:#0b1120; --card:#131c31; --text:#f1f5f9; --muted:#94a3b8; --border:#273449; --accent:#60a5fa; --soft:rgba(96,165,250,.14); } }
+    :root { color-scheme: light dark; --bg:#f1f5f9; --card:#fff; --text:#0f172a; --muted:#475569; --border:#cbd5e1; --accent:#2563eb; --soft:#eff6ff; --warn-bg:#fffbeb; --warn-bd:#fcd34d; --warn-tx:#78350f; }
+    @media(prefers-color-scheme:dark){ :root { --bg:#0b1120; --card:#131c31; --text:#f1f5f9; --muted:#94a3b8; --border:#273449; --accent:#60a5fa; --soft:rgba(96,165,250,.14); --warn-bg:rgba(245,158,11,.14); --warn-bd:#d97706; --warn-tx:#fde68a; } }
     * { box-sizing:border-box; }
-    body { margin:0; font-family:system-ui,-apple-system,Segoe UI,sans-serif; background:var(--bg); color:var(--text); line-height:1.5; padding:1.25rem 1rem 2.5rem; }
-    .wrap { max-width:780px; margin:0 auto; }
-    header { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:.75rem; margin-bottom:1.1rem; }
+    body { margin:0; padding:0; font-family:system-ui,-apple-system,Segoe UI,sans-serif; background:var(--bg); color:var(--text); line-height:1.5; overflow-x:hidden; }
+    .wrap { max-width:780px; margin:0 auto; padding:1.25rem 1rem 2.5rem; }
+    header { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:.75rem; margin-bottom:1rem; }
     h1 { margin:0; font-size:clamp(1.35rem,3vw,1.9rem); color:var(--accent); }
     .sub { margin:.15rem 0 0; color:var(--muted); font-size:.9rem; }
-    .cta { padding:.55rem .95rem; border-radius:999px; background:var(--accent); color:#fff; font-weight:700; font-size:.82rem; text-decoration:none; }
+    .cta { display:inline-block; padding:.55rem .95rem; border-radius:999px; background:var(--accent); color:#fff; font-weight:700; font-size:.82rem; text-decoration:none; }
     @media(prefers-color-scheme:dark){ .cta { color:#0b1120; } }
+    .sampler-banner { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.5rem .85rem; background:var(--soft); border:1px solid var(--border); border-left:4px solid var(--accent); border-radius:10px; padding:.6rem .9rem; margin-bottom:1rem; font-size:.84rem; color:var(--text); }
+    .sampler-banner a { color:var(--accent); font-weight:700; text-decoration:none; white-space:nowrap; }
+    .sampler-banner a:hover { text-decoration:underline; }
     .filters { display:flex; flex-wrap:wrap; gap:.45rem; margin-bottom:.9rem; align-items:center; }
-    .pill { border:1px solid var(--border); background:var(--card); color:var(--text); padding:.4rem .75rem; border-radius:999px; cursor:pointer; font-weight:600; font-size:.82rem; }
+    .pill { border:1px solid var(--border); background:var(--card); color:var(--text); padding:.4rem .75rem; border-radius:999px; cursor:pointer; font-weight:600; font-size:.82rem; min-block-size:34px; }
     .pill.active { background:var(--accent); border-color:var(--accent); color:#fff; }
     @media(prefers-color-scheme:dark){ .pill.active { color:#0b1120; } }
     .rem { margin-left:auto; font-size:.82rem; color:var(--muted); font-variant-numeric:tabular-nums; }
-    .stage { background:var(--card); border:1px solid var(--border); border-radius:16px; overflow:hidden; box-shadow:0 8px 28px rgba(15,23,42,.08); min-height:260px; display:flex; flex-direction:column; }
+    @media(max-width:520px){ .rem { margin-left:0; width:100%; } }
+    .stage { background:var(--card); border:1px solid var(--border); border-radius:16px; overflow:hidden; box-shadow:0 8px 28px rgba(15,23,42,.08); min-height:250px; display:flex; flex-direction:column; }
     .card-top { background:#2563eb; color:#fff; padding:.75rem 1.2rem; display:flex; justify-content:space-between; font-weight:700; font-size:.86rem; letter-spacing:.04em; }
-    .card-body { padding:1.6rem 1.3rem 1.2rem; flex:1; display:flex; flex-direction:column; justify-content:center; }
+    .card-body { padding:1.55rem 1.3rem 1.2rem; flex:1; display:flex; flex-direction:column; justify-content:center; }
     #c-prompt { margin:0 0 1.15rem; font-size:clamp(1.18rem,2.7vw,1.52rem); line-height:1.35; }
     .cue-box { border-top:1px solid var(--border); padding-top:.85rem; }
     .cue-lbl { font-size:.72rem; font-weight:800; letter-spacing:.06em; color:var(--muted); text-transform:uppercase; }
     #c-cue { margin:.2rem 0 0; font-size:.92rem; color:var(--muted); }
     .card-foot { background:var(--soft); padding:.65rem 1.2rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:.5rem; font-size:.82rem; color:var(--muted); font-weight:600; }
-    .actions { display:flex; flex-wrap:wrap; gap:.6rem; margin-top:1rem; }
-    .btn { padding:.65rem 1.1rem; border-radius:10px; border:1px solid var(--border); background:var(--card); color:var(--text); font-weight:700; font-size:.9rem; cursor:pointer; }
+    .timer-bar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.65rem; margin-top:.85rem; padding:.75rem 1rem; background:var(--card); border:1px solid var(--border); border-radius:12px; }
+    .timer-bar.is-done { background:var(--warn-bg); border-color:var(--warn-bd); }
+    .timer-left { display:flex; align-items:center; gap:.75rem; flex-wrap:wrap; }
+    .timer-lbl { font-size:.75rem; font-weight:800; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); }
+    .timer-display { font-size:1.45rem; font-weight:800; font-variant-numeric:tabular-nums; letter-spacing:.02em; color:var(--text); line-height:1.1; }
+    .timer-bar.is-done .timer-display { color:var(--warn-tx); }
+    .timer-status { font-size:.8rem; font-weight:700; color:var(--warn-tx); min-height:1em; }
+    .timer-controls { display:flex; flex-wrap:wrap; gap:.45rem; }
+    .actions { display:flex; flex-wrap:wrap; align-items:center; gap:.6rem; margin-top:.9rem; }
+    .btn { padding:.62rem 1.05rem; border-radius:10px; border:1px solid var(--border); background:var(--card); color:var(--text); font-weight:700; font-size:.88rem; cursor:pointer; min-block-size:40px; }
+    .btn.sm { padding:.42rem .8rem; font-size:.82rem; min-block-size:34px; border-radius:8px; }
     .btn.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
     @media(prefers-color-scheme:dark){ .btn.primary { color:#0b1120; } }
-    .faq { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:1rem; margin-top:1.3rem; }
+    .copy-wrap { display:inline-flex; align-items:center; gap:.45rem; }
+    .sr-tip { font-size:.8rem; font-weight:700; color:var(--accent); opacity:0; transition:opacity .15s; }
+    .sr-tip.show { opacity:1; }
+    .sr-tip.fail { color:#dc2626; opacity:1; }
+    .locked-teaser { margin-top:1.15rem; background:var(--card); border:1px solid var(--border); border-left:4px solid var(--accent); border-radius:12px; padding:1rem 1.15rem; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.85rem; }
+    .locked-teaser h2 { margin:0 0 .2rem; font-size:1rem; }
+    .locked-teaser p { margin:0; font-size:.85rem; color:var(--muted); max-width:54ch; }
+    .faq { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:1rem; margin-top:1.15rem; }
     .faq h2 { margin:0 0 .5rem; font-size:1rem; }
     details { border-top:1px solid var(--border); padding:.55rem 0; }
     details:first-of-type { border-top:none; }
@@ -56,13 +77,15 @@
     details p { margin:.3rem 0 0; font-size:.86rem; color:var(--muted); }
     footer { margin-top:1.4rem; text-align:center; font-size:.8rem; color:var(--muted); }
     footer a { color:var(--accent); }
+    @media (prefers-reduced-motion: reduce) { .sr-tip { transition:none; } }
   </style>
   <style id="a11y-print-polish">
     :focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }
     @media print {
-      .cta, .aff-grid, .aff-card, button, .controls, .toast, #copy-toast { display: none !important; }
-      body { background: #fff !important; color: #000 !important; padding: 0.35cm !important; }
-      .card, section, article { break-inside: avoid; box-shadow: none !important; border-color: #999 !important; }
+      .cta, .sampler-banner, .locked-teaser, .filters, .actions, .timer-controls, .sr-tip, button, .controls, .toast, #copy-toast { display: none !important; }
+      body { background: #fff !important; color: #000 !important; padding: 0 !important; }
+      .wrap { padding: 0.35cm !important; }
+      .stage, .timer-bar, .faq { break-inside: avoid; box-shadow: none !important; border-color: #999 !important; }
     }
   </style>
 </head>
@@ -119,18 +142,23 @@
     <header>
       <div>
         <h1>RetroDeck</h1>
-        <p class="sub">36 Sprint Retrospective Prompt Cards — zero login, no-repeat deck shuffle, ready to screen-share.</p>
+        <p class="sub">12-Card Free Sampler — zero login, no-repeat shuffle, built-in timebox timer, ready to screen-share.</p>
       </div>
-      <a class="cta" href="https://payhip.com/b/1xFzh" target="_blank" rel="noopener">Printable A4 + Letter PDF Deck (£11)</a>
+      <a class="cta" href="https://payhip.com/b/1xFzh" target="_blank" rel="noopener">Unlock All 36 Cards + PDF Deck (£11)</a>
     </header>
 
+    <div class="sampler-banner" role="region" aria-label="Sampler notice">
+      <span><strong>12-Card Free Sampler</strong> · 3 preview prompts per category (24 more cards + cut-out A4/Letter PDF in the full deck).</span>
+      <a href="https://payhip.com/b/1xFzh" target="_blank" rel="noopener">Get Full 36-Card Deck (£11) →</a>
+    </div>
+
     <div class="filters" role="region" aria-label="Filter by category">
-      <button class="pill active" type="button" data-cat="All">All (36)</button>
-      <button class="pill" type="button" data-cat="Reflect">Reflect (9)</button>
-      <button class="pill" type="button" data-cat="Unblock">Unblock (9)</button>
-      <button class="pill" type="button" data-cat="Appreciate">Appreciate (9)</button>
-      <button class="pill" type="button" data-cat="Experiment">Experiment (9)</button>
-      <span class="rem" id="rem">Remaining: 36 / 36</span>
+      <button class="pill active" type="button" data-cat="All">All (12 Preview)</button>
+      <button class="pill" type="button" data-cat="Reflect">Reflect (3)</button>
+      <button class="pill" type="button" data-cat="Unblock">Unblock (3)</button>
+      <button class="pill" type="button" data-cat="Appreciate">Appreciate (3)</button>
+      <button class="pill" type="button" data-cat="Experiment">Experiment (3)</button>
+      <span class="rem" id="rem">Remaining: 12 / 12</span>
     </div>
 
     <section class="stage" aria-live="polite" aria-label="Current retrospective card">
@@ -143,26 +171,55 @@
         </div>
       </div>
       <div class="card-foot">
-        <span id="c-time">Timebox: —</span>
+        <span id="c-time">Suggested Timebox: —</span>
         <span>Press Space for next card</span>
+      </div>
+    </section>
+
+    <section class="timer-bar" id="timer-bar" aria-label="Facilitation timebox countdown timer">
+      <div class="timer-left">
+        <div>
+          <div class="timer-lbl">Timebox Timer</div>
+          <div class="timer-display" id="timer-display">08:00</div>
+        </div>
+        <span class="timer-status" id="timer-status" role="status" aria-live="polite"></span>
+      </div>
+      <div class="timer-controls">
+        <button class="btn sm primary" type="button" id="btn-timer-toggle">Start</button>
+        <button class="btn sm" type="button" id="btn-timer-reset">Reset</button>
       </div>
     </section>
 
     <div class="actions">
       <button class="btn primary" type="button" id="btn-draw">Draw Next Card</button>
-      <button class="btn" type="button" id="btn-copy">Copy Prompt</button>
+      <span class="copy-wrap">
+        <button class="btn" type="button" id="btn-copy">Copy Prompt</button>
+        <span class="sr-tip" id="copy-tip" role="status" aria-live="polite"></span>
+      </span>
       <button class="btn" type="button" id="btn-reset">Reshuffle Deck</button>
     </div>
+
+    <aside class="locked-teaser" aria-label="Unlock full 36-card deck">
+      <div>
+        <h2>12-Card Free Sampler · Unlock all 36 cards (24 more prompts)</h2>
+        <p>Get the complete <strong>36-card RetroDeck</strong> (9 cards per category) plus the <strong>Printable A4 &amp; US Letter Cut-Out PDF Deck</strong> with crop marks, crisp vector typography, and full team reuse rights — one-time purchase, zero SaaS fees.</p>
+      </div>
+      <a class="cta" href="https://payhip.com/b/1xFzh" target="_blank" rel="noopener">Unlock All 36 Cards + PDF (£11) →</a>
+    </aside>
 
     <section class="faq" aria-label="FAQ">
       <h2>FAQ</h2>
       <details>
-        <summary>How does the no-repeat shuffle work?</summary>
-        <p>Every card in the active category filter is placed into a shuffled deck using the Fisher-Yates algorithm. You will never see a duplicate until all cards have been drawn, at which point it automatically reshuffles.</p>
+        <summary>What is included in this free online sampler?</summary>
+        <p>You can screen-share and shuffle 12 curated preview prompts (3 each from Reflect, Unblock, Appreciate, and Experiment) with facilitator cues, copy-to-clipboard, and the wall-clock countdown timer — completely offline with no account needed.</p>
       </details>
       <details>
-        <summary>Why buy the printable A4 &amp; US Letter PDF bundle?</summary>
-        <p>For in-person workshops and table retros, the 9-page print-ready PDFs include cut guides, crisp vector typography, and full commercial team reuse rights — one-time purchase with no monthly SaaS seat fees.</p>
+        <summary>How does the no-repeat shuffle work?</summary>
+        <p>Every card in the active category filter is placed into a shuffled deck using the Fisher-Yates algorithm. When the deck runs empty and auto-reshuffles, the last card you viewed is never drawn twice back-to-back.</p>
+      </details>
+      <details>
+        <summary>Why unlock the full 36-card A4 &amp; US Letter PDF bundle (£11)?</summary>
+        <p>For recurring sprints and in-person workshops, the full bundle adds 24 more battle-tested prompts plus 9-page print-ready A4 and US Letter PDFs with cut guides, vector typography, and lifetime team reuse rights.</p>
       </details>
     </section>
 
@@ -170,11 +227,34 @@
   </div>
 
   <script>
-    const FALLBACK = [];
-    let allCards = [];
+    const SAMPLER_CARDS = [
+      { id: '01', category: 'Reflect', prompt: 'What one moment last sprint gave this team the most momentum?', cue: '2 min silent write, then cluster themes.', timebox: '5–8 min', color: '#2563EB' },
+      { id: '02', category: 'Reflect', prompt: 'Which assumption turned out to be wrong — and how early could we have spotted it?', cue: 'Focus on feedback loops, never blame.', timebox: '8 min', color: '#2563EB' },
+      { id: '05', category: 'Reflect', prompt: 'Where did we deliver real user value versus merely staying busy?', cue: 'Map top 3 shipped items to user outcomes.', timebox: '8 min', color: '#2563EB' },
+      { id: '10', category: 'Unblock', prompt: 'What waited longest for a review, approval, or hand-off?', cue: 'Measure queue time, not working time.', timebox: '8 min', color: '#DC2626' },
+      { id: '13', category: 'Unblock', prompt: 'What flaky tool, build, or environment tax interrupted focus repeatedly?', cue: 'Estimate minutes lost per person this sprint.', timebox: '7 min', color: '#DC2626' },
+      { id: '18', category: 'Unblock', prompt: "What friction is everyone silently tolerating because 'it's always been that way'?", cue: 'Invite candid, zero-penalty observations.', timebox: '8 min', color: '#DC2626' },
+      { id: '19', category: 'Appreciate', prompt: 'Who stepped up quietly to unblock someone else this sprint?', cue: 'Name the specific action and its impact.', timebox: '5 min', color: '#059669' },
+      { id: '20', category: 'Appreciate', prompt: 'Give one crisp shout-out for a thoughtful code review, doc, or bug report.', cue: 'Keep praise specific to behaviour, not traits.', timebox: '5 min', color: '#059669' },
+      { id: '24', category: 'Appreciate', prompt: 'What small improvement from a past retro is noticeably paying off now?', cue: 'Close the loop so retros keep credibility.', timebox: '6 min', color: '#059669' },
+      { id: '28', category: 'Experiment', prompt: 'What tiny 1-sprint experiment could cut our review turnaround in half?', cue: 'Assign 1 owner and a measurable signal.', timebox: '8 min', color: '#7C3AED' },
+      { id: '29', category: 'Experiment', prompt: 'If we had to drop 20% of our current process tomorrow, what goes first?', cue: 'Trial removing one ritual for one sprint.', timebox: '7 min', color: '#7C3AED' },
+      { id: '31', category: 'Experiment', prompt: 'How could we test our riskiest story on Day 2 instead of Day 8?', cue: 'Define a concrete Day-2 demo or prototype.', timebox: '7 min', color: '#7C3AED' }
+    ];
+
     let filterCat = 'All';
     let deck = [];
     let current = null;
+
+    // Timer state (wall-clock anchored via Date.now() to prevent background-tab drift)
+    let timerDurationMs = 8 * 60 * 1000;
+    let timerRemainingMs = timerDurationMs;
+    let timerEndAt = null;
+    let timerInterval = null;
+
+    // Copy feedback state
+    let copyResetTimer = null;
+    let lastCopyMsg = '';
 
     function shuffle(arr) {
       const a = arr.slice();
@@ -186,12 +266,91 @@
     }
 
     function filtered() {
-      return filterCat === 'All' ? allCards : allCards.filter((c) => c.category === filterCat);
+      return filterCat === 'All' ? SAMPLER_CARDS : SAMPLER_CARDS.filter((c) => c.category === filterCat);
     }
 
-    function rebuildDeck() {
-      deck = shuffle(filtered());
-      draw();
+    function refillDeck(avoidId) {
+      const next = shuffle(filtered());
+      // deck.pop() draws from the end, so keep avoidId out of the final slot
+      if (next.length > 1 && avoidId && next[next.length - 1].id === avoidId) {
+        const swapIdx = Math.floor(Math.random() * (next.length - 1));
+        [next[swapIdx], next[next.length - 1]] = [next[next.length - 1], next[swapIdx]];
+      }
+      return next;
+    }
+
+    function parseMinutes(timebox) {
+      const m = String(timebox || '').match(/(\d+)(?:\s*[–-]\s*(\d+))?/);
+      if (!m) return 5;
+      const mins = Number(m[2] || m[1]);
+      return Number.isFinite(mins) && mins > 0 ? mins : 5;
+    }
+
+    function formatMMSS(ms) {
+      const totalSec = Math.max(0, Math.ceil(ms / 1000));
+      const mm = Math.floor(totalSec / 60);
+      const ss = totalSec % 60;
+      return `${String(mm).padStart(2, '0')}:${String(ss).padStart(2, '0')}`;
+    }
+
+    function stopTimerLoop() {
+      if (timerInterval !== null) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+    }
+
+    function updateTimerUI() {
+      const bar = document.getElementById('timer-bar');
+      const disp = document.getElementById('timer-display');
+      const toggle = document.getElementById('btn-timer-toggle');
+      const status = document.getElementById('timer-status');
+      disp.textContent = formatMMSS(timerRemainingMs);
+      if (timerEndAt !== null) {
+        toggle.textContent = 'Pause';
+        bar.classList.remove('is-done');
+        status.textContent = '';
+      } else if (timerRemainingMs <= 0) {
+        toggle.textContent = 'Start';
+        bar.classList.add('is-done');
+        status.textContent = "Time's up!";
+      } else {
+        toggle.textContent = 'Start';
+        bar.classList.remove('is-done');
+        status.textContent = '';
+      }
+    }
+
+    function tickTimer() {
+      if (timerEndAt === null) return;
+      timerRemainingMs = Math.max(0, timerEndAt - Date.now());
+      if (timerRemainingMs <= 0) {
+        timerEndAt = null;
+        stopTimerLoop();
+      }
+      updateTimerUI();
+    }
+
+    function resetTimerForCard(card) {
+      stopTimerLoop();
+      timerEndAt = null;
+      timerDurationMs = parseMinutes(card ? card.timebox : '5 min') * 60 * 1000;
+      timerRemainingMs = timerDurationMs;
+      updateTimerUI();
+    }
+
+    function toggleTimer() {
+      if (timerEndAt !== null) {
+        timerRemainingMs = Math.max(0, timerEndAt - Date.now());
+        timerEndAt = null;
+        stopTimerLoop();
+      } else {
+        if (timerRemainingMs <= 0) timerRemainingMs = timerDurationMs;
+        timerEndAt = Date.now() + timerRemainingMs;
+        stopTimerLoop();
+        timerInterval = setInterval(tickTimer, 200);
+      }
+      updateTimerUI();
     }
 
     function render() {
@@ -206,21 +365,75 @@
     }
 
     function draw() {
-      if (deck.length === 0) deck = shuffle(filtered());
+      if (deck.length === 0) {
+        deck = refillDeck(current ? current.id : null);
+      }
       current = deck.pop();
       render();
+      resetTimerForCard(current);
+    }
+
+    function rebuildDeck() {
+      deck = refillDeck(current ? current.id : null);
+      draw();
+    }
+
+    function legacyCopy(text) {
+      const prev = document.activeElement;
+      const field = Object.assign(document.createElement('textarea'), { value: text });
+      field.setAttribute('readonly', '');
+      field.style.cssText = 'position:fixed;inset-block-start:0;opacity:0';
+      document.body.append(field);
+      field.select();
+      try {
+        return document.execCommand('copy');
+      } catch (_) {
+        return false;
+      } finally {
+        field.remove();
+        prev?.focus({ preventScroll: true });
+      }
+    }
+
+    function reportCopy(ok) {
+      const btn = document.getElementById('btn-copy');
+      const tip = document.getElementById('copy-tip');
+      clearTimeout(copyResetTimer);
+      btn.textContent = ok ? 'Copied!' : 'Copy failed';
+      let msg = ok ? 'Copied!' : 'Copy failed';
+      if (msg === lastCopyMsg) msg += '\u00A0';
+      lastCopyMsg = msg;
+      tip.textContent = '';
+      tip.className = ok ? 'sr-tip show' : 'sr-tip fail';
+      requestAnimationFrame(() => { tip.textContent = msg; });
+      copyResetTimer = setTimeout(() => {
+        btn.textContent = 'Copy Prompt';
+        tip.className = 'sr-tip';
+        tip.textContent = '';
+      }, 1600);
     }
 
     document.getElementById('btn-draw').addEventListener('click', draw);
     document.getElementById('btn-reset').addEventListener('click', rebuildDeck);
+    document.getElementById('btn-timer-toggle').addEventListener('click', toggleTimer);
+    document.getElementById('btn-timer-reset').addEventListener('click', () => resetTimerForCard(current));
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && timerEndAt !== null) tickTimer();
+    });
+
     document.getElementById('btn-copy').addEventListener('click', async () => {
       if (!current) return;
       const text = `[${current.category} #${current.id}] ${current.prompt} — (${current.timebox})`;
       try {
-        await navigator.clipboard.writeText(text);
-        document.getElementById('btn-copy').textContent = 'Copied!';
-        setTimeout(() => { document.getElementById('btn-copy').textContent = 'Copy Prompt'; }, 1200);
-      } catch (_) {}
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+          reportCopy(true);
+        } else {
+          reportCopy(legacyCopy(text));
+        }
+      } catch (_) {
+        reportCopy(legacyCopy(text));
+      }
     });
 
     document.querySelectorAll('.pill').forEach((btn) => {
@@ -233,16 +446,14 @@
     });
 
     document.addEventListener('keydown', (e) => {
-      if (e.code === 'Space' && e.target.tagName !== 'BUTTON' && e.target.tagName !== 'SUMMARY') {
+      const tag = e.target && e.target.tagName;
+      if (e.code === 'Space' && tag !== 'BUTTON' && tag !== 'SUMMARY' && tag !== 'A') {
         e.preventDefault();
         draw();
       }
     });
 
-    fetch('deck_data.json')
-      .then((r) => r.json())
-      .then((data) => { allCards = data; rebuildDeck(); })
-      .catch(() => { document.getElementById('c-prompt').textContent = 'Serve over HTTP to load deck_data.json.'; });
+    rebuildDeck();
   </script>
 </body>
 </html>

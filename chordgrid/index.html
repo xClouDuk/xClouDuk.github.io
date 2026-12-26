@@ -3,62 +3,78 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
   <title>ChordGrid — Guitar Chord Transposer, Best Capo Finder &amp; Chord Diagrams</title>
+  <link rel="canonical" href="https://xClouDuk.github.io/chordgrid/">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <meta name="description" content="Transpose guitar and ukulele chord charts instantly (including slash chords like D/F#), find the easiest capo fret automatically, and view crisp SVG fretboard diagrams.">
+  <meta name="description" content="Transpose guitar and ukulele chord charts instantly (including slash chords like D/F# and m7 chords), skip lyrics with Chord-Lines Only mode, find the easiest capo fret, and view SVG diagrams.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="ChordGrid — Free Guitar Chord Transposer &amp; Capo Finder">
-  <meta property="og:description" content="Shift keys -6 to +6 semitones, auto-find the easiest open-chord capo fret, and inspect SVG guitar chord diagrams free.">
+  <meta property="og:description" content="Shift keys -6 to +6 semitones, auto-find and apply the easiest open-chord capo fret, and inspect SVG guitar chord diagrams free.">
+  <meta property="og:url" content="https://xClouDuk.github.io/chordgrid/">
   <meta name="twitter:card" content="summary">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "ChordGrid Guitar Chord Transposer & Capo Finder",
+    "url": "https://xClouDuk.github.io/chordgrid/",
     "applicationCategory": "MultimediaApplication",
     "operatingSystem": "Any (Web Browser)",
-    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "GBP" }
+    "offers": { "@type": "Offer", "price": "6", "priceCurrency": "GBP" }
   }
   </script>
   <style>
-    :root { color-scheme: light dark; --bg:#f8fafc; --card:#fff; --text:#0f172a; --muted:#475569; --border:#cbd5e1; --accent:#0d9488; --soft:#f0fdfa; }
-    @media(prefers-color-scheme:dark){ :root { --bg:#0b1120; --card:#131c31; --text:#f8fafc; --muted:#94a3b8; --border:#334155; --accent:#2dd4bf; --soft:rgba(45,212,191,.13); } }
-    *{box-sizing:border-box}
-    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--text);line-height:1.5;padding:1.25rem 1rem 2rem}
-    .wrap{max-width:980px;margin:0 auto}
-    header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.75rem;margin-bottom:1rem}
-    h1{margin:0;font-size:clamp(1.35rem,3vw,1.9rem);color:var(--accent)}
-    .sub{margin:.15rem 0 0;color:var(--muted);font-size:.92rem}
-    .cta-pill{padding:.55rem .95rem;border-radius:999px;background:var(--accent);color:#fff;font-weight:700;font-size:.84rem;text-decoration:none}
-    @media(prefers-color-scheme:dark){.cta-pill{color:#042f2e}}
-    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem}
-    .card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.05rem;min-width:0}
-    .card h2{margin:0 0 .65rem;font-size:1.02rem}
-    textarea{width:100%;min-height:130px;padding:.65rem;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);font-family:ui-monospace,monospace;font-size:.9rem}
-    .ctrl-bar{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.75rem 0}
-    .btn{min-block-size:36px;padding:.4rem .85rem;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-weight:700;cursor:pointer}
-    .btn-primary{background:var(--accent);color:#fff;border-color:var(--accent)}
-    @media(prefers-color-scheme:dark){.btn-primary{color:#042f2e}}
-    .shift-badge{font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums;padding:0 .35rem}
-    pre{margin:0;padding:.75rem;border-radius:8px;background:var(--soft);color:var(--text);font-family:ui-monospace,monospace;font-size:.9rem;white-space:pre-wrap;overflow-x:auto;border:1px solid var(--border)}
-    .capo-box{margin-top:.75rem;padding:.6rem .8rem;border-radius:8px;background:var(--soft);font-size:.88rem}
-    .diag-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(108px,1fr));gap:.65rem;margin-top:.6rem}
-    .diag-card{border:1px solid var(--border);border-radius:8px;padding:.45rem;text-align:center;background:var(--bg)}
-    .diag-card strong{display:block;font-size:.88rem;color:var(--accent);margin-bottom:.2rem}
-    button:focus-visible,textarea:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-    .faq{margin-top:1rem}
-    details{border-top:1px solid var(--border);padding:.65rem 0}
-    details:first-of-type{border-top:none}
-    summary{cursor:pointer;font-weight:700;font-size:.92rem}
-    details p{margin:.4rem 0 0;font-size:.88rem;color:var(--muted)}
-    footer{margin-top:1.5rem;text-align:center;font-size:.8rem;color:var(--muted)}
-    footer a{color:var(--accent)}
+    :root { color-scheme: light dark; --bg: #f8fafc; --card: #fff; --text: #0f172a; --muted: #475569; --border: #cbd5e1; --accent: #0d9488; --soft: #f0fdfa; }
+    @media (prefers-color-scheme: dark) { :root { --bg: #0b1120; --card: #131c31; --text: #f8fafc; --muted: #94a3b8; --border: #334155; --accent: #2dd4bf; --soft: rgba(45, 212, 191, .13); } }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 0; font-family: system-ui, -apple-system, Segoe UI, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 1.25rem 1rem 2.5rem; }
+    header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .75rem; margin-bottom: 1rem; }
+    h1 { margin: 0; font-size: clamp(1.35rem, 3vw, 1.9rem); color: var(--accent); }
+    .sub { margin: .15rem 0 0; color: var(--muted); font-size: .92rem; }
+    .cta-pill { padding: .55rem .95rem; border-radius: 999px; background: var(--accent); color: #fff; font-weight: 700; font-size: .84rem; text-decoration: none; white-space: nowrap; }
+    @media (prefers-color-scheme: dark) { .cta-pill { color: #042f2e; } }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 1rem; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.05rem; min-width: 0; }
+    .card h2 { margin: 0 0 .6rem; font-size: 1.02rem; }
+    .preset-row { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: .6rem; }
+    .preset-btn { padding: .3rem .62rem; border-radius: 999px; border: 1px solid var(--border); background: var(--soft); color: var(--text); font-size: .78rem; font-weight: 700; cursor: pointer; }
+    .preset-btn:hover { border-color: var(--accent); }
+    textarea { width: 100%; min-height: 132px; padding: .65rem; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--text); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .9rem; }
+    .ctrl-bar { display: flex; flex-wrap: wrap; gap: .45rem; align-items: center; margin: .7rem 0; }
+    .toggle-row { display: flex; flex-wrap: wrap; gap: .9rem; align-items: center; font-size: .83rem; font-weight: 600; margin-bottom: .55rem; }
+    .toggle-row label { display: inline-flex; align-items: center; gap: .38rem; cursor: pointer; }
+    .btn { min-block-size: 36px; padding: .38rem .8rem; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-weight: 700; font-size: .84rem; cursor: pointer; }
+    .btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    @media (prefers-color-scheme: dark) { .btn-primary { color: #042f2e; } }
+    .shift-badge { font-weight: 800; color: var(--accent); font-variant-numeric: tabular-nums; padding: 0 .35rem; }
+    pre { margin: 0; padding: .75rem; border-radius: 8px; background: var(--soft); color: var(--text); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .9rem; white-space: pre-wrap; overflow-x: auto; border: 1px solid var(--border); }
+    .capo-box { margin-top: .7rem; padding: .65rem .8rem; border-radius: 8px; background: var(--soft); font-size: .86rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .5rem; border: 1px solid var(--border); }
+    .diag-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(108px, 1fr)); gap: .65rem; margin-top: .6rem; }
+    .diag-card { border: 1px solid var(--border); border-radius: 8px; padding: .45rem; text-align: center; background: var(--bg); }
+    .diag-card strong { display: block; font-size: .88rem; color: var(--accent); margin-bottom: .15rem; }
+    .diag-card small { display: block; font-size: .7rem; color: var(--muted); }
+    .empty-state { grid-column: 1 / -1; padding: .85rem; border-radius: 8px; border: 1px dashed var(--border); background: var(--soft); font-size: .88rem; color: var(--muted); }
+    .tbl-wrap { overflow-x: auto; margin-top: .55rem; }
+    table { width: 100%; border-collapse: collapse; font-size: .84rem; font-variant-numeric: tabular-nums; }
+    th, td { padding: .44rem .55rem; border-bottom: 1px solid var(--border); text-align: left; }
+    th { font-size: .75rem; text-transform: uppercase; color: var(--muted); background: var(--soft); }
+    button:focus-visible, textarea:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    .faq { margin-top: 1rem; }
+    details { border-top: 1px solid var(--border); padding: .65rem 0; }
+    details:first-of-type { border-top: none; }
+    summary { cursor: pointer; font-weight: 700; font-size: .92rem; }
+    details p { margin: .4rem 0 0; font-size: .88rem; color: var(--muted); }
+    footer { margin-top: 1.5rem; text-align: center; font-size: .8rem; color: var(--muted); }
+    footer a { color: var(--accent); }
   </style>
   <style id="a11y-print-polish">
     @media print {
-      .cta, .aff-grid, .aff-card, button, .controls, .toast, #copy-toast { display: none !important; }
-      body { background: #fff !important; color: #000 !important; padding: 0.35cm !important; }
-      .card, section, article { break-inside: avoid; box-shadow: none !important; border-color: #999 !important; }
+      .cta, .cta-pill, .preset-row, .toggle-row, .aff-grid, .aff-card, button, .controls, .toast, #copy-toast, footer a { display: none !important; }
+      body { background: #fff !important; color: #000 !important; padding: 0 !important; }
+      .wrap { padding: 0.35cm !important; }
+      .card, section, article { break-inside: avoid; box-shadow: none !important; border-color: #999 !important; background: #fff !important; }
     }
   </style>
 </head>
@@ -117,12 +133,17 @@
         <h1>ChordGrid</h1>
         <p class="sub">Guitar Chord Transposer, Best Capo Finder &amp; Crisp SVG Fretboard Diagrams.</p>
       </div>
-      <a class="cta-pill" href="https://payhip.com/b/bZfAl" target="_blank" rel="noopener">Printable Capo Chart PDF (£6)</a>
+      <a class="cta-pill" href="https://payhip.com/b/bZfAl" target="_blank" rel="noopener">Printable Capo Matrix PDF (£6)</a>
     </header>
 
     <div class="grid">
       <section class="card" aria-label="Chord Input">
         <h2>1. Paste Chord Line or Chart</h2>
+        <div class="preset-row" role="group" aria-label="Quick progression presets">
+          <button type="button" class="preset-btn" data-preset="pop">Pop I–V–vi–IV</button>
+          <button type="button" class="preset-btn" data-preset="blues">12-Bar Blues in A</button>
+          <button type="button" class="preset-btn" data-preset="folk">Folk G–D/F#–Em–C</button>
+        </div>
         <textarea id="input-chords" aria-label="Input chords">G  D/F#  Em  C
 G  D  C  G</textarea>
         <div class="ctrl-bar">
@@ -130,15 +151,19 @@ G  D  C  G</textarea>
           <span class="shift-badge" id="shift-val">0 st</span>
           <button type="button" class="btn" id="btn-up" aria-label="Transpose up 1 semitone">+1</button>
           <button type="button" class="btn" id="btn-reset">Reset</button>
-          <label style="display:flex;align-items:center;gap:.35rem;font-size:.82rem;font-weight:600;margin-left:auto;">
-            <input type="checkbox" id="use-flats"> Use flats (♭)
-          </label>
         </div>
-        <div class="capo-box" id="capo-rec" aria-live="polite">Best Capo: —</div>
+        <div class="toggle-row">
+          <label><input type="checkbox" id="chord-lines-only" checked> Chord-Lines Only (protect lyrics)</label>
+          <label><input type="checkbox" id="use-flats"> Use flats (♭)</label>
+        </div>
+        <div class="capo-box" aria-live="polite">
+          <span id="capo-rec">Best Capo: —</span>
+          <button type="button" class="btn btn-primary" id="btn-apply-capo" hidden>Apply Best Capo</button>
+        </div>
       </section>
 
       <section class="card" aria-label="Transposed Output">
-        <h2>2. Transposed Chords</h2>
+        <h2 id="out-heading">2. Transposed Chords</h2>
         <pre><code id="output-chords"></code></pre>
         <div class="ctrl-bar">
           <button type="button" class="btn btn-primary" id="btn-copy">Copy Chords</button>
@@ -152,22 +177,48 @@ G  D  C  G</textarea>
       <div class="diag-grid" id="diag-grid"></div>
     </section>
 
+    <section class="card" style="margin-top:1rem;" aria-label="Printable Capo Matrix PDF preview">
+      <h2>Inside the £6 A4 Guitar-Case Capo Matrix PDF</h2>
+      <p class="sub" style="margin:0;font-size:.88rem;">Keep an instant no-battery reference taped inside your guitar case. Below is a small teaser of 3 keys — the full PDF covers all 12 keys × Capo frets 1–7, Circle of Fifths, and common open-chord voicings.</p>
+      <div class="tbl-wrap">
+        <table>
+          <caption>Sample teaser of the 12-key Capo Matrix</caption>
+          <thead>
+            <tr><th scope="col">Sounding Key</th><th scope="col">Capo 1</th><th scope="col">Capo 2</th><th scope="col">Capo 3</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>G# / Ab</strong></td><td>Play G</td><td>Play F#</td><td>Play F</td></tr>
+            <tr><td><strong>A</strong></td><td>Play Ab</td><td>Play G</td><td>Play F#</td></tr>
+            <tr><td><strong>Bb</strong></td><td>Play A</td><td>Play Ab</td><td>Play G</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="margin-top:.75rem;">
+        <a class="cta-pill" style="display:inline-block;" href="https://payhip.com/b/bZfAl" target="_blank" rel="noopener">Get Full A4 Capo Matrix PDF (£6)</a>
+      </div>
+    </section>
+
     <section class="card faq" aria-label="FAQ">
       <h2>FAQ</h2>
       <details>
-        <summary>How does Best Capo Finder choose a fret?</summary>
-        <p>It checks capo frets 0 through 7 and picks the fret that turns the highest number of your chords into beginner-friendly open shapes (C, G, D, A, E, Am, Em, Dm).</p>
+        <summary>How does Chord-Lines Only protect song lyrics?</summary>
+        <p>When enabled (default ON), lines containing regular prose words like “A brighter morning” or “Am I lost?” are skipped completely so only genuine chord lines transpose.</p>
       </details>
       <details>
-        <summary>Are slash chords like D/F# supported?</summary>
-        <p>Yes — both the chord root and the bass note transpose accurately (e.g., <code>D/F#</code> shifted −3 semitones becomes <code>B/D#</code>).</p>
+        <summary>How does Best Capo Finder choose a fret?</summary>
+        <p>It checks capo frets 0 through 7 and picks the fret turning the highest number of chords into beginner-friendly open shapes (C, G, D, A, E, Am, Em, Dm). Click <strong>Apply Best Capo</strong> to view those exact open fingerings.</p>
+      </details>
+      <details>
+        <summary>Are sharp keys like F# and extensions like m7 supported?</summary>
+        <p>Yes — lookaround boundaries handle sharps, flats, slash bass notes (like <code>D/F#</code>), and chord extensions (<code>m7</code>, <code>maj7</code>, <code>sus4</code>, <code>add9</code>, <code>dim7</code>) cleanly.</p>
       </details>
     </section>
 
-    <footer>ChordGrid — 100% client-side musician tool • <a href="privacy.html">Privacy</a> • <a href="terms.html">Terms</a></footer>
+    <footer>ChordGrid — 100% client-side musician tool • <a href="privacy.html">Privacy</a> • <a href="terms.html">Terms</a> • <a href="../">All 36 Tools</a></footer>
   </div>
 
   <script>
+    const PREF_KEY = 'chordgrid_prefs_v1';
     const SHARPS = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
     const FLATS  = ['C', 'Db', 'D', 'Eb', 'E', 'F', 'Gb', 'G', 'Ab', 'A', 'Bb', 'B'];
     const NOTE_MAP = { C:0,'C#':1,Db:1,D:2,'D#':3,Eb:3,E:4,F:5,'F#':6,Gb:6,G:7,'G#':8,Ab:8,A:9,'A#':10,Bb:10,B:11 };
@@ -176,44 +227,106 @@ G  D  C  G</textarea>
       C: [-1,3,2,0,1,0], G: [3,2,0,0,0,3], D: [-1,-1,0,2,3,2], A: [-1,0,2,2,2,0],
       E: [0,2,2,1,0,0], F: [1,3,3,2,1,1], Am: [-1,0,2,2,1,0], Em: [0,2,2,0,0,0],
       Dm: [-1,-1,0,2,3,1], Bm: [-1,2,4,4,3,2], B: [-1,2,4,4,4,2],
+      Am7: [-1,0,2,0,1,0], Em7: [0,2,0,0,0,0], Dm7: [-1,-1,0,2,1,1],
+      A7: [-1,0,2,0,2,0], E7: [0,2,0,1,0,0], D7: [-1,-1,0,2,1,2],
+      G7: [3,2,0,0,0,1], C7: [-1,3,2,3,1,0]
     };
-    const CHORD_RE = /\b([A-G](?:#|b)?)(m|maj7|min7|sus2|sus4|dim|aug|add9|7|6|9)?(?:\/([A-G](?:#|b)?))?\b/g;
+    const PRESETS = {
+      pop: 'G  D/F#  Em  C\nG  D  C  G',
+      blues: 'A7  A7  A7  A7\nD7  D7  A7  A7\nE7  D7  A7  E7',
+      folk: '[Verse]\nG          D/F#       Em         C\nAm I walking down a quiet morning road\nG          D          C          G\nA brighter tune awaits across the lane'
+    };
+
+    const CHORD_PAT = '(?<![A-Za-z#b])([A-G][#b]?)(maj9|maj7|m7b5|m7|m9|m6|dim7|dim|aug|7sus4|sus[24]|add9|m|7|6|9)?(?:\\/([A-G][#b]?))?(?![A-Za-z0-9#b])';
+    const CHORD_RE = new RegExp(CHORD_PAT, 'g');
+    const FULL_CHORD_RE = new RegExp('^' + CHORD_PAT + '$');
 
     let shift = 0;
+    let appliedCapo = 0;
+    let suggestedCapo = 0;
     const $ = (id) => document.getElementById(id);
+
+    try {
+      const saved = JSON.parse(localStorage.getItem(PREF_KEY) || '{}');
+      if (typeof saved.flats === 'boolean') $('use-flats').checked = saved.flats;
+      if (typeof saved.chordLinesOnly === 'boolean') $('chord-lines-only').checked = saved.chordLinesOnly;
+    } catch {}
+
+    function savePrefs() {
+      try {
+        localStorage.setItem(PREF_KEY, JSON.stringify({
+          flats: $('use-flats').checked,
+          chordLinesOnly: $('chord-lines-only').checked
+        }));
+      } catch {}
+    }
+
+    function isChordLine(line) {
+      const trimmed = line.trim();
+      if (!trimmed) return false;
+      if (/^\[.*\]$/.test(trimmed)) return false;
+      const tokens = trimmed.split(/\s+/).map((t) => t.replace(/^[|(]+|[|),]+$/g, '')).filter((t) => t && !/^x\d+$/i.test(t));
+      if (!tokens.length) return false;
+      return tokens.every((t) => FULL_CHORD_RE.test(t));
+    }
 
     function transposeNote(n, semi, useFlats) {
       if (!(n in NOTE_MAP)) return n;
       const idx = (NOTE_MAP[n] + semi + 120) % 12;
       return (useFlats ? FLATS : SHARPS)[idx];
     }
-    function transposeText(text, semi, useFlats) {
-      return text.replace(CHORD_RE, (m, root, qual = '', bass) => {
-        const nr = transposeNote(root, semi, useFlats);
-        const nb = bass ? '/' + transposeNote(bass, semi, useFlats) : '';
-        return nr + qual + nb;
-      });
+
+    function transposeText(text, semi, useFlats, chordLinesOnly) {
+      return text.split('\n').map((line) => {
+        if (chordLinesOnly && !isChordLine(line)) return line;
+        return line.replace(new RegExp(CHORD_PAT, 'g'), (m, root, qual = '', bass) => {
+          const nr = transposeNote(root, semi, useFlats);
+          const nb = bass ? '/' + transposeNote(bass, semi, useFlats) : '';
+          return nr + qual + nb;
+        });
+      }).join('\n');
     }
-    function findBestCapo(text) {
+
+    function collectChords(text, chordLinesOnly) {
       const found = [];
-      text.replace(CHORD_RE, (m, r, q = '') => { found.push([r, q === 'm' ? 'm' : '']); return m; });
-      if (!found.length) return 'Best Capo: paste chords above';
+      text.split('\n').forEach((line) => {
+        if (chordLinesOnly && !isChordLine(line)) return;
+        line.replace(new RegExp(CHORD_PAT, 'g'), (m, r, q = '') => {
+          found.push([r, q]);
+          return m;
+        });
+      });
+      return found;
+    }
+
+    function isMinorQual(q) {
+      return q.startsWith('m') && !q.startsWith('maj');
+    }
+
+    function findBestCapo(text, chordLinesOnly) {
+      const found = collectChords(text, chordLinesOnly);
+      if (!found.length) return { fret: 0, text: 'Best Capo: paste chords above' };
       let best = { fret: 0, score: -1, shapes: [] };
       for (let fret = 0; fret <= 7; fret++) {
         let score = 0;
         const shapes = [];
         found.forEach(([r, q]) => {
-          const shape = transposeNote(r, -fret, false) + q;
-          if (OPEN_FRIENDLY.has(shape)) score++;
-          shapes.push(shape);
+          const baseShape = transposeNote(r, -fret, false) + (isMinorQual(q) ? 'm' : '');
+          if (OPEN_FRIENDLY.has(baseShape)) score++;
+          shapes.push(transposeNote(r, -fret, false) + q);
         });
         if (score > best.score) best = { fret, score, shapes };
       }
       const unique = [...new Set(best.shapes)].slice(0, 5).join(' ');
-      return best.fret === 0
-        ? `Best Capo: None needed (Open shapes: ${unique})`
-        : `Best Capo: Fret ${best.fret} (Play open shapes: ${unique} — ${best.score}/${found.length} easy)`;
+      if (best.fret === 0) {
+        return { fret: 0, text: `Best Capo: None needed (Open shapes: ${unique})` };
+      }
+      return {
+        fret: best.fret,
+        text: `Best Capo: Fret ${best.fret} (Play shapes: ${unique} — ${best.score}/${found.length} easy)`
+      };
     }
+
     function renderDiagramSvg(name, frets) {
       const lines = [];
       for (let i = 0; i < 6; i++) lines.push(`<line x1="${12 + i * 14}" y1="16" x2="${12 + i * 14}" y2="80" stroke="currentColor" stroke-width="1"/>`);
@@ -226,35 +339,102 @@ G  D  C  G</textarea>
       }).join('');
       return `<svg viewBox="0 0 94 90" width="94" height="90" role="img" aria-label="${name} guitar chord diagram">${lines.join('')}${marks}</svg>`;
     }
+
     function render() {
       const src = $('input-chords').value;
       const useFlats = $('use-flats').checked;
-      const out = transposeText(src, shift, useFlats);
-      $('output-chords').textContent = out;
+      const chordLinesOnly = $('chord-lines-only').checked;
+
+      // Sounding chords represent the target key after user's transpose shift
+      const soundingOut = transposeText(src, shift, useFlats, chordLinesOnly);
+      const displayOut = appliedCapo > 0
+        ? transposeText(src, shift - appliedCapo, useFlats, chordLinesOnly)
+        : soundingOut;
+
+      $('output-chords').textContent = displayOut;
       $('shift-val').textContent = `${shift > 0 ? '+' : ''}${shift} st`;
-      $('capo-rec').textContent = findBestCapo(out);
+      $('out-heading').textContent = appliedCapo > 0
+        ? `2. Shapes to Play (Capo Fret ${appliedCapo})`
+        : '2. Transposed Chords';
+
+      const best = findBestCapo(soundingOut, chordLinesOnly);
+      suggestedCapo = best.fret;
+      const applyBtn = $('btn-apply-capo');
+
+      if (appliedCapo > 0) {
+        $('capo-rec').textContent = `Capo Fret ${appliedCapo} applied — showing open shapes for sounding key (${shift > 0 ? '+' : ''}${shift} st).`;
+        applyBtn.hidden = false;
+        applyBtn.textContent = 'Remove Capo';
+      } else {
+        $('capo-rec').textContent = best.text;
+        applyBtn.hidden = best.fret === 0;
+        applyBtn.textContent = `Apply Best Capo (Fret ${best.fret})`;
+      }
 
       const seen = new Set();
       const grid = $('diag-grid');
       grid.innerHTML = '';
-      out.replace(CHORD_RE, (m, r, q = '') => {
-        const key = transposeNote(r, 0, false) + (q === 'm' ? 'm' : '');
-        if (!seen.has(key) && DIAGRAMS[key]) {
-          seen.add(key);
+      const diagChords = collectChords(displayOut, chordLinesOnly);
+      let renderedCount = 0;
+
+      diagChords.forEach(([r, q]) => {
+        const sharpRoot = transposeNote(r, 0, false);
+        const exactKey = sharpRoot + q;
+        const baseKey = sharpRoot + (isMinorQual(q) ? 'm' : '');
+        const matchKey = DIAGRAMS[exactKey] ? exactKey : DIAGRAMS[baseKey] ? baseKey : null;
+        if (matchKey && !seen.has(matchKey)) {
+          seen.add(matchKey);
+          renderedCount++;
           const card = document.createElement('div');
           card.className = 'diag-card';
-          card.innerHTML = `<strong>${key}</strong>${renderDiagramSvg(key, DIAGRAMS[key])}`;
+          const title = document.createElement('strong');
+          title.textContent = matchKey;
+          card.appendChild(title);
+          const svgWrap = document.createElement('div');
+          svgWrap.innerHTML = renderDiagramSvg(matchKey, DIAGRAMS[matchKey]);
+          card.appendChild(svgWrap);
+          if (matchKey !== exactKey) {
+            const sub = document.createElement('small');
+            sub.textContent = `Base for ${exactKey}`;
+            card.appendChild(sub);
+          }
           grid.appendChild(card);
         }
-        return m;
       });
+
+      if (renderedCount === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'empty-state';
+        empty.textContent = diagChords.length === 0
+          ? 'Paste chord symbols above to inspect open guitar fingering diagrams.'
+          : suggestedCapo > 0 && appliedCapo === 0
+            ? `No open diagrams match this transposed key directly — click "Apply Best Capo (Fret ${suggestedCapo})" above to play beginner-friendly open shapes.`
+            : 'No standard open chord diagrams match this exact key (barre chords or non-standard voicings).';
+        grid.appendChild(empty);
+      }
+      savePrefs();
     }
 
-    $('btn-down').addEventListener('click', () => { shift = Math.max(-6, shift - 1); render(); });
-    $('btn-up').addEventListener('click', () => { shift = Math.min(6, shift + 1); render(); });
-    $('btn-reset').addEventListener('click', () => { shift = 0; render(); });
+    $('btn-down').addEventListener('click', () => { shift = Math.max(-6, shift - 1); appliedCapo = 0; render(); });
+    $('btn-up').addEventListener('click', () => { shift = Math.min(6, shift + 1); appliedCapo = 0; render(); });
+    $('btn-reset').addEventListener('click', () => { shift = 0; appliedCapo = 0; render(); });
+    $('btn-apply-capo').addEventListener('click', () => {
+      if (appliedCapo > 0) { appliedCapo = 0; } else { appliedCapo = suggestedCapo; }
+      render();
+    });
     $('use-flats').addEventListener('change', render);
-    $('input-chords').addEventListener('input', render);
+    $('chord-lines-only').addEventListener('change', render);
+    $('input-chords').addEventListener('input', () => { appliedCapo = 0; render(); });
+
+    document.querySelectorAll('.preset-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        $('input-chords').value = PRESETS[btn.dataset.preset] || '';
+        shift = 0;
+        appliedCapo = 0;
+        render();
+      });
+    });
+
     $('btn-copy').addEventListener('click', async () => {
       try {
         await navigator.clipboard.writeText($('output-chords').textContent);
@@ -264,6 +444,7 @@ G  D  C  G</textarea>
       }
       setTimeout(() => { $('copy-status').textContent = ''; }, 1800);
     });
+
     render();
   </script>
 </body>

@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1.0">
   <title>TypeScale — WCAG 1.4.4 Zoom-Safe Fluid CSS clamp() &amp; Typography Generator</title>
+  <link rel="canonical" href="https://xClouDuk.github.io/typescale/">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <meta name="description" content="Free fluid CSS clamp() typography calculator with live WCAG 1.4.4 200% browser zoom safety check, modular scale table, and 1-click CSS custom property export. Zero tracking.">
   <meta property="og:type" content="website">
@@ -21,30 +22,44 @@
   }
   </script>
   <style>
-    :root { color-scheme: light dark; --bg:#f8fafc; --card:#fff; --text:#0f172a; --muted:#475569; --border:#cbd5e1; --accent:#0f766e; --soft:#f0fdfa; --pass-bg:#dcfce7; --pass-tx:#14532d; --warn-bg:#fef3c7; --warn-tx:#78350f; }
-    @media(prefers-color-scheme:dark){ :root { --bg:#090e1a; --card:#111827; --text:#f8fafc; --muted:#94a3b8; --border:#334155; --accent:#2dd4bf; --soft:rgba(45,212,191,.1); --pass-bg:rgba(34,197,94,.18); --pass-tx:#86efac; --warn-bg:rgba(245,158,11,.18); --warn-tx:#fde68a; } }
+    :root { color-scheme: light dark; --bg:#f8fafc; --card:#fff; --text:#0f172a; --muted:#475569; --border:#cbd5e1; --accent:#0f766e; --soft:#f0fdfa; --pass-bg:#dcfce7; --pass-tx:#14532d; --warn-bg:#fef3c7; --warn-tx:#78350f; --err-bg:#fee2e2; --err-tx:#7f1d1d; --err-bd:#fca5a5; }
+    @media(prefers-color-scheme:dark){ :root { --bg:#090e1a; --card:#111827; --text:#f8fafc; --muted:#94a3b8; --border:#334155; --accent:#2dd4bf; --soft:rgba(45,212,191,.1); --pass-bg:rgba(34,197,94,.18); --pass-tx:#86efac; --warn-bg:rgba(245,158,11,.18); --warn-tx:#fde68a; --err-bg:rgba(239,68,68,.18); --err-tx:#fecaca; --err-bd:rgba(248,113,113,.45); } }
     * { box-sizing:border-box; }
-    body { margin:0; font-family:system-ui,-apple-system,Segoe UI,sans-serif; background:var(--bg); color:var(--text); line-height:1.45; padding:1.2rem 1rem 2.5rem; }
-    .wrap { max-width:960px; margin:0 auto; }
+    body { margin:0; padding:0; font-family:system-ui,-apple-system,Segoe UI,sans-serif; background:var(--bg); color:var(--text); line-height:1.45; }
+    .wrap { max-width:960px; margin:0 auto; padding:1.2rem 1rem 2.5rem; }
     header { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:.75rem; margin-bottom:1rem; }
     h1 { margin:0; font-size:clamp(1.35rem,3vw,1.9rem); color:var(--accent); }
     .sub { margin:.15rem 0 0; color:var(--muted); font-size:.88rem; }
-    .cta { padding:.55rem .95rem; border-radius:999px; background:#0f766e; color:#fff; font-weight:700; font-size:.82rem; text-decoration:none; }
-    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:1rem; margin-bottom:1rem; }
+    .cta { padding:.55rem .95rem; border-radius:999px; background:#0f766e; color:#fff; font-weight:700; font-size:.82rem; text-decoration:none; display:inline-block; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr)); gap:1rem; margin-bottom:1rem; }
     .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:1.05rem; min-width:0; }
     .fields { display:grid; grid-template-columns:1fr 1fr; gap:.65rem; }
     label { display:block; font-size:.78rem; font-weight:700; color:var(--muted); margin-bottom:.2rem; }
-    input, select { width:100%; padding:.48rem .58rem; border:1px solid var(--border); border-radius:8px; background:var(--bg); color:var(--text); font-size:.92rem; }
+    input, select { width:100%; max-width:100%; padding:.48rem .58rem; border:1px solid var(--border); border-radius:8px; background:var(--bg); color:var(--text); font-size:.92rem; }
+    input[type="range"] { padding:0; accent-color:var(--accent); }
+    .warn-msg { margin:.65rem 0 0; padding:.45rem .65rem; border-radius:8px; background:var(--err-bg); color:var(--err-tx); border:1px solid var(--err-bd); font-size:.8rem; font-weight:600; }
     .badge { display:inline-block; padding:.38rem .7rem; border-radius:999px; font-weight:700; font-size:.8rem; margin:.35rem 0 .65rem; }
     .badge.pass { background:var(--pass-bg); color:var(--pass-tx); }
     .badge.warn { background:var(--warn-bg); color:var(--warn-tx); }
     pre { background:var(--soft); padding:.75rem; border-radius:8px; font-size:.8rem; overflow-x:auto; margin:.4rem 0 .6rem; }
     .btn { padding:.5rem .9rem; border-radius:8px; border:1px solid var(--border); background:var(--card); color:var(--text); font-weight:700; font-size:.84rem; cursor:pointer; }
+    .sim-box { margin-top:.75rem; padding:.65rem .75rem; border-radius:10px; background:var(--soft); border:1px solid var(--border); }
+    .sim-readout { display:flex; flex-wrap:wrap; gap:.5rem .9rem; font-size:.82rem; font-variant-numeric:tabular-nums; margin:.35rem 0 0; }
+    .sim-readout strong { color:var(--accent); }
     .tbl-wrap { overflow-x:auto; }
     table { width:100%; border-collapse:collapse; font-size:.82rem; font-variant-numeric:tabular-nums; }
     th, td { padding:.45rem .5rem; border-bottom:1px solid var(--border); text-align:left; white-space:nowrap; }
     th { font-size:.75rem; text-transform:uppercase; color:var(--muted); }
-    .specimen { margin-top:.65rem; border-top:1px solid var(--border); padding-top:.75rem; overflow-wrap:anywhere; }
+    .specimen { margin-top:.65rem; border-top:1px solid var(--border); padding-top:.75rem; overflow-wrap:anywhere; line-height:1.35; }
+    .kit-preview-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr)); gap:1rem; margin-top:.65rem; align-items:start; }
+    .pairing-sample { background:var(--soft); border:1px solid var(--border); border-radius:12px; padding:1rem; }
+    .pairing-sample h3 { margin:.2rem 0 .35rem; font-family:Georgia, 'Iowan Old Style', 'Palatino Linotype', serif; font-size:1.35rem; line-height:1.2; letter-spacing:-0.02em; }
+    .pairing-sample p { margin:0; font-size:.9rem; line-height:1.58; color:var(--muted); }
+    .kit-list { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr)); gap:.4rem .65rem; margin:.4rem 0 .7rem; padding:0; list-style:none; font-size:.81rem; }
+    .kit-list li { padding:.3rem .52rem; background:var(--bg); border:1px solid var(--border); border-radius:7px; }
+    .kit-list li span { display:block; font-size:.73rem; color:var(--muted); }
+    .slot-pills { display:flex; flex-wrap:wrap; gap:.35rem; margin:.35rem 0 .75rem; }
+    .slot-pills code { font-size:.75rem; padding:.18rem .46rem; background:var(--bg); border:1px solid var(--border); border-radius:6px; }
     details { border-top:1px solid var(--border); padding:.5rem 0; }
     details:first-of-type { border-top:none; }
     summary { font-weight:700; cursor:pointer; font-size:.9rem; }
@@ -55,8 +70,9 @@
   <style id="a11y-print-polish">
     :focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }
     @media print {
-      .cta, .aff-grid, .aff-card, button, .controls, .toast, #copy-toast { display: none !important; }
-      body { background: #fff !important; color: #000 !important; padding: 0.35cm !important; }
+      .cta, .cta-pill, .aff-grid, .aff-card, button, .controls, .toast, #copy-toast { display: none !important; }
+      body { background: #fff !important; color: #000 !important; padding: 0 !important; }
+      .wrap { padding: 0.35cm !important; }
       .card, section, article { break-inside: avoid; box-shadow: none !important; border-color: #999 !important; }
     }
   </style>
@@ -123,10 +139,10 @@
       <section class="card" aria-label="Scale inputs">
         <h2 style="margin:0 0 .65rem;font-size:1.05rem;">1. Fluid Bounds &amp; Viewport</h2>
         <div class="fields">
-          <div><label for="min-px">Min Font Size (px)</label><input id="min-px" type="number" value="18" min="10" max="120" step="0.5"></div>
-          <div><label for="max-px">Max Font Size (px)</label><input id="max-px" type="number" value="36" min="10" max="160" step="0.5"></div>
-          <div><label for="min-vw">Min Viewport (px)</label><input id="min-vw" type="number" value="360" min="240" max="1200" step="10"></div>
-          <div><label for="max-vw">Max Viewport (px)</label><input id="max-vw" type="number" value="1280" min="480" max="2560" step="10"></div>
+          <div><label for="min-px">Min Font Size (px)</label><input id="min-px" type="number" value="16" min="8" max="200" step="0.5"></div>
+          <div><label for="max-px">Max Font Size (px)</label><input id="max-px" type="number" value="20" min="8" max="200" step="0.5"></div>
+          <div><label for="min-vw">Min Viewport (px)</label><input id="min-vw" type="number" value="360" min="240" max="3840" step="10"></div>
+          <div><label for="max-vw">Max Viewport (px)</label><input id="max-vw" type="number" value="1280" min="240" max="3840" step="10"></div>
           <div><label for="root-px">Root Font Size (px)</label><input id="root-px" type="number" value="16" min="10" max="24" step="1"></div>
           <div>
             <label for="scale-ratio">Modular Scale Ratio</label>
@@ -139,13 +155,24 @@
             </select>
           </div>
         </div>
+        <p class="warn-msg" id="vw-warn" role="alert" hidden></p>
       </section>
 
       <section class="card" aria-live="polite" aria-label="Generated clamp output">
         <h2 style="margin:0 0 .25rem;font-size:1.05rem;">2. CSS <code>clamp()</code> &amp; Zoom Audit</h2>
-        <div class="badge pass" id="zoom-badge">WCAG 1.4.4 PASS — max/min = 2.00× (≤ 2.5× safe)</div>
+        <div class="badge pass" id="zoom-badge">WCAG 1.4.4 PASS — max/min = 1.25× (≤ 2.5× safe)</div>
         <pre id="clamp-out"></pre>
         <button class="btn" type="button" id="btn-copy">Copy clamp() CSS</button>
+
+        <div class="sim-box">
+          <label for="sim-vw">Simulated Viewport: <strong id="sim-vw-val">1280px</strong></label>
+          <input id="sim-vw" type="range" min="360" max="1440" step="10" value="1280">
+          <div class="sim-readout">
+            <span>100% zoom: <strong id="sim-100">20.0 px</strong></span>
+            <span>200% zoom: <strong id="sim-200">34.4 px</strong> (<strong id="sim-zratio">1.72×</strong>)</span>
+          </div>
+        </div>
+
         <div class="specimen" id="specimen">Fluid typography specimen scales smoothly between viewports.</div>
       </section>
     </div>
@@ -160,6 +187,47 @@
           <thead><tr><th>Token</th><th>Min → Max (px)</th><th>max/min</th><th>Zoom Check</th><th>CSS clamp()</th></tr></thead>
           <tbody id="scale-rows"></tbody>
         </table>
+      </div>
+    </section>
+
+    <section class="card" style="margin-bottom:1rem;" aria-label="12 Zero-CLS Font-Stack Kits preview">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.6rem;">
+        <h2 style="margin:0;font-size:1.05rem;">12 Zero-CLS Font-Stack Kits (£8)</h2>
+        <a class="cta" href="https://payhip.com/b/3rWgl" target="_blank" rel="noopener">Get All 12 Kits (£8) ↗</a>
+      </div>
+      <p style="margin:.35rem 0 0;font-size:.86rem;color:var(--muted);">Production CSS &amp; JSON system-font pairings with zero CDN requests and verified WCAG 1.4.4 zoom-safe fluid scales — commercial license included.</p>
+      <div class="kit-preview-grid">
+        <div class="pairing-sample" aria-label="Single pairing visual preview">
+          <span style="font-size:.74rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.03em;">Sample Pairing: Editorial Serif</span>
+          <h3>Readable at every viewport width</h3>
+          <p>Instant paint, zero layout shift, GDPR-friendly local stacks — preview 1 of 12 ready-to-paste pairings shipped in CSS + JSON.</p>
+        </div>
+        <div>
+          <strong style="font-size:.8rem;color:var(--muted);display:block;">Token Keys per Kit (CSS + JSON)</strong>
+          <div class="slot-pills">
+            <code>--font-heading</code>
+            <code>--font-body</code>
+            <code>--lh-body</code>
+            <code>--tracking-heading</code>
+            <code>--step-sm .. --step-3xl</code>
+            <code>slug · name · useCase · measure · steps</code>
+          </div>
+          <strong style="font-size:.8rem;color:var(--muted);display:block;">All 12 Included Kits</strong>
+          <ul class="kit-list">
+            <li><strong>Editorial Serif</strong><span>Newsletters, essays, legal &amp; long-form blogs</span></li>
+            <li><strong>Modern SaaS</strong><span>Web apps, dashboards, B2B landing pages</span></li>
+            <li><strong>Neo-Grotesque Clean</strong><span>Product docs, marketing sites, agencies</span></li>
+            <li><strong>Swiss Tight</strong><span>Portfolios, architecture, design studios</span></li>
+            <li><strong>Humanist Warm</strong><span>Nonprofits, healthcare, education, civic</span></li>
+            <li><strong>Classic Book</strong><span>Publishing, fiction, journals, academic</span></li>
+            <li><strong>Technical Docs</strong><span>Developer portals, RFCs, API docs</span></li>
+            <li><strong>Geometric Bold</strong><span>Startup launches, fintech, event sites</span></li>
+            <li><strong>Transitional Authority</strong><span>Finance, advisory, consulting, policy</span></li>
+            <li><strong>Friendly Product</strong><span>Edtech, consumer apps, family products</span></li>
+            <li><strong>High-Density App UI</strong><span>Analytics consoles, CRMs, tables</span></li>
+            <li><strong>Mono Industrial</strong><span>CLI tools, indie games, brutalist sites</span></li>
+          </ul>
+        </div>
       </div>
     </section>
 
@@ -184,16 +252,40 @@
 
   <script>
     const fmt = (n, d = 3) => Number(n.toFixed(d)).toString();
+    function readClamped(id, min, max, fallback) {
+      const raw = document.getElementById(id).value.trim();
+      const n = raw === '' ? NaN : Number(raw);
+      if (!Number.isFinite(n)) return { value: fallback, clamped: false };
+      const value = Math.min(max, Math.max(min, n));
+      return { value, clamped: value !== n };
+    }
+
     function buildClamp(minPx, maxPx, minVw, maxVw, rootPx) {
-      let lo = minPx, hi = maxPx;
+      let lo = Math.max(1, minPx);
+      let hi = Math.max(1, maxPx);
       if (hi < lo) [lo, hi] = [hi, lo];
-      const vSpan = Math.max(1, maxVw - minVw);
+      const invalidSpan = minVw >= maxVw;
+      if (invalidSpan) {
+        return {
+          lo, hi,
+          slope: 0,
+          interceptPx: lo,
+          invalidSpan: true,
+          ratio: lo > 0 ? hi / lo : 1,
+          expr: `${(lo / rootPx).toFixed(3)}rem`
+        };
+      }
+      const vSpan = maxVw - minVw;
       const slope = (hi - lo) / vSpan;
-      const interceptRem = (lo - slope * minVw) / rootPx;
+      const interceptPx = lo - slope * minVw;
+      const interceptRem = interceptPx / rootPx;
       const vw = slope * 100;
       const sign = vw >= 0 ? '+' : '-';
       return {
         lo, hi,
+        slope,
+        interceptPx,
+        invalidSpan: false,
         ratio: lo > 0 ? hi / lo : 1,
         expr: `clamp(${(lo / rootPx).toFixed(3)}rem, ${interceptRem.toFixed(4)}rem ${sign} ${Math.abs(vw).toFixed(4)}vw, ${(hi / rootPx).toFixed(3)}rem)`
       };
@@ -201,38 +293,72 @@
 
     let lastRootBlock = '';
     function update() {
-      const minPx = Number(document.getElementById('min-px').value) || 18;
-      const maxPx = Number(document.getElementById('max-px').value) || 36;
-      const minVw = Number(document.getElementById('min-vw').value) || 360;
-      const maxVw = Number(document.getElementById('max-vw').value) || 1280;
-      const rootPx = Math.max(10, Number(document.getElementById('root-px').value) || 16);
-      const scale = Number(document.getElementById('scale-ratio').value) || 1.25;
+      const minPxR = readClamped('min-px', 8, 200, 16);
+      const maxPxR = readClamped('max-px', 8, 200, 20);
+      const minVwR = readClamped('min-vw', 240, 3840, 360);
+      const maxVwR = readClamped('max-vw', 240, 3840, 1280);
+      const rootPxR = readClamped('root-px', 10, 24, 16);
+      const scaleRaw = Number(document.getElementById('scale-ratio').value);
+      const scale = Number.isFinite(scaleRaw) ? scaleRaw : 1.25;
+
+      const minPx = minPxR.value;
+      const maxPx = maxPxR.value;
+      const minVw = minVwR.value;
+      const maxVw = maxVwR.value;
+      const rootPx = rootPxR.value;
+      const simVw = Number(document.getElementById('sim-vw').value) || 1280;
+      document.getElementById('sim-vw-val').textContent = `${simVw}px`;
+
+      const warnEl = document.getElementById('vw-warn');
+      const notes = [];
+      if (minVw >= maxVw) {
+        notes.push(`Min Viewport (${minVw}px) must be smaller than Max Viewport (${maxVw}px). Fluid slope is paused until fixed.`);
+      }
+      if (minPxR.clamped || maxPxR.clamped) notes.push('Font sizes clamped to 8–200 px.');
+      if (minVwR.clamped || maxVwR.clamped) notes.push('Viewports clamped to 240–3840 px.');
+      if (rootPxR.clamped) notes.push('Root font size clamped to 10–24 px.');
+      warnEl.hidden = notes.length === 0;
+      warnEl.textContent = notes.join(' ');
 
       const main = buildClamp(minPx, maxPx, minVw, maxVw, rootPx);
-      const ok = main.ratio <= 2.5;
+      const ok = !main.invalidSpan && main.ratio <= 2.5;
       const badge = document.getElementById('zoom-badge');
       badge.className = `badge ${ok ? 'pass' : 'warn'}`;
-      badge.textContent = ok
-        ? `WCAG 1.4.4 PASS — max/min = ${main.ratio.toFixed(2)}× (≤ 2.5× safe)`
-        : `WCAG 1.4.4 WARN — max/min = ${main.ratio.toFixed(2)}× (> 2.5×, lower max or raise min)`;
+      badge.textContent = main.invalidSpan
+        ? 'INVALID VIEWPORT RANGE — Min Viewport must be < Max Viewport'
+        : ok
+          ? `WCAG 1.4.4 PASS — max/min = ${main.ratio.toFixed(2)}× (≤ 2.5× safe)`
+          : `WCAG 1.4.4 WARN — max/min = ${main.ratio.toFixed(2)}× (> 2.5×, lower max or raise min)`;
 
       const cssLine = `font-size: ${main.expr};`;
       document.getElementById('clamp-out').textContent = cssLine;
+
+      // Simulated viewport 100% vs 200% browser zoom:
+      // At 200% zoom, 2 * clamp(lo, intercept + slope*(vw/2), hi) === clamp(2*lo, 2*intercept + slope*vw, 2*hi)
+      const pref100 = main.invalidSpan ? main.lo : main.interceptPx + main.slope * simVw;
+      const px100 = Math.min(main.hi, Math.max(main.lo, pref100));
+      const pref200 = main.invalidSpan ? main.lo * 2 : (main.interceptPx * 2) + main.slope * simVw;
+      const px200 = Math.min(main.hi * 2, Math.max(main.lo * 2, pref200));
+      const zRatio = px100 > 0 ? px200 / px100 : 1;
+      document.getElementById('sim-100').textContent = `${px100.toFixed(1)} px`;
+      document.getElementById('sim-200').textContent = `${px200.toFixed(1)} px`;
+      document.getElementById('sim-zratio').textContent = `${zRatio.toFixed(2)}×`;
+
       const spec = document.getElementById('specimen');
-      spec.style.fontSize = main.expr;
+      spec.style.fontSize = `${Math.min(72, Math.max(10, px100)).toFixed(2)}px`;
 
       const steps = [['sm', -1], ['base', 0], ['lg', 1], ['xl', 2], ['2xl', 3], ['3xl', 4]];
       const tbody = document.getElementById('scale-rows');
       tbody.innerHTML = '';
       const rootLines = [':root {'];
       steps.forEach(([name, p]) => {
-        const sMin = Number((minPx * Math.pow(Math.max(1.08, scale - 0.06), p)).toFixed(2));
-        const sMax = Number((maxPx * Math.pow(scale, p)).toFixed(2));
+        const sMin = Math.max(8, Number((minPx * Math.pow(Math.max(1.08, scale - 0.06), p)).toFixed(2)));
+        const sMax = Math.max(8, Number((maxPx * Math.pow(scale, p)).toFixed(2)));
         const c = buildClamp(sMin, sMax, minVw, maxVw, rootPx);
-        const sOk = c.ratio <= 2.5;
+        const sOk = !c.invalidSpan && c.ratio <= 2.5;
         rootLines.push(`  --step-${name}: ${c.expr};`);
         const tr = document.createElement('tr');
-        tr.innerHTML = `<td><code>--step-${name}</code></td><td>${fmt(c.lo, 1)} → ${fmt(c.hi, 1)}</td><td>${c.ratio.toFixed(2)}×</td><td style="font-weight:700;color:${sOk ? 'var(--pass-tx)' : 'var(--warn-tx)'};">${sOk ? 'PASS' : 'WARN'}</td><td><code>${c.expr}</code></td>`;
+        tr.innerHTML = `<td><code>--step-${name}</code></td><td>${fmt(c.lo, 1)} → ${fmt(c.hi, 1)}</td><td>${c.ratio.toFixed(2)}×</td><td style="font-weight:700;color:${sOk ? 'var(--pass-tx)' : 'var(--warn-tx)'};">${c.invalidSpan ? 'FIX VW' : sOk ? 'PASS' : 'WARN'}</td><td><code>${c.expr}</code></td>`;
         tbody.appendChild(tr);
       });
       rootLines.push('}');
@@ -248,7 +374,7 @@
       setTimeout(() => { btn.textContent = orig; }, 1200);
     }
 
-    ['min-px', 'max-px', 'min-vw', 'max-vw', 'root-px', 'scale-ratio'].forEach((id) => {
+    ['min-px', 'max-px', 'min-vw', 'max-vw', 'root-px', 'scale-ratio', 'sim-vw'].forEach((id) => {
       document.getElementById(id).addEventListener('input', update);
       document.getElementById(id).addEventListener('change', update);
     });

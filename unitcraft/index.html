@@ -4,11 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1.0">
   <title>UnitCraft — Free Seamless SVG &amp; CSS Background Pattern Generator</title>
+  <link rel="canonical" href="https://xClouDuk.github.io/unitcraft/">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <meta name="description" content="Create seamless geometric SVG and pure CSS background patterns live in your browser. Copy data-URI CSS, download SVG or 512px PNG — free, zero login, zero ads clutter.">
+  <meta name="description" content="Generate seamless geometric SVG and pure CSS background patterns live in your browser. 5 core patterns free with SVG/PNG/CSS export, plus live Pro previews for 7 architectural patterns.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="UnitCraft — Free Seamless SVG &amp; CSS Pattern Generator">
-  <meta property="og:description" content="12 geometric pattern generators with live color, scale, stroke, opacity, and rotation controls. Instant CSS data-URI, SVG, and PNG export.">
+  <meta property="og:description" content="5 free core patterns (CSS, SVG, seamless PNG export) + 7 live-customizable Pro pattern previews. Commercial 24-SVG pack available.">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="UnitCraft — Free Seamless SVG &amp; CSS Pattern Generator">
   <meta name="twitter:description" content="Create crisp, repeatable SVG and CSS backgrounds in seconds with zero account required.">
@@ -33,6 +34,8 @@
       --accent: #0f766e;
       --accent-hover: #115e59;
       --accent-soft: #f0fdfa;
+      --pro-bg: #fef3c7;
+      --pro-fg: #92400e;
       --code-bg: #0f172a;
       --code-fg: #e2e8f0;
       --radius: 12px;
@@ -47,6 +50,8 @@
         --accent: #2dd4bf;
         --accent-hover: #5eead4;
         --accent-soft: rgba(45, 212, 191, 0.12);
+        --pro-bg: rgba(245, 158, 11, 0.2);
+        --pro-fg: #fcd34d;
         --code-bg: #020617;
         --code-fg: #e2e8f0;
       }
@@ -54,13 +59,14 @@
     * { box-sizing: border-box; }
     body {
       margin: 0;
+      padding: 0;
       font-family: system-ui, -apple-system, Segoe UI, sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.5;
-      padding: 1.25rem 1rem 2rem;
+      overflow-x: hidden;
     }
-    .wrap { max-width: 1120px; margin: 0 auto; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 1.25rem 1rem 2rem; }
     header {
       display: flex;
       justify-content: space-between;
@@ -106,10 +112,16 @@
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 0.45rem;
-      margin-bottom: 0.9rem;
+      margin-bottom: 0.5rem;
     }
     .pat-btn {
-      min-block-size: 38px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.12rem;
+      min-block-size: 42px;
       padding: 0.35rem 0.25rem;
       border: 1px solid var(--border);
       border-radius: 8px;
@@ -123,6 +135,23 @@
       border-color: var(--accent);
       background: var(--accent-soft);
       color: var(--accent);
+    }
+    .pro-badge {
+      display: inline-block;
+      font-size: 0.6rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 0.05rem 0.3rem;
+      border-radius: 4px;
+      background: var(--pro-bg);
+      color: var(--pro-fg);
+      line-height: 1.25;
+    }
+    .pat-note {
+      margin: 0 0 0.9rem;
+      font-size: 0.76rem;
+      color: var(--muted);
     }
     .field { margin-bottom: 0.75rem; }
     .field-row {
@@ -165,6 +194,9 @@
     input[type="checkbox"] { accent-color: var(--accent); width: 16px; height: 16px; }
     .btn-row { display: flex; flex-wrap: wrap; gap: 0.5rem; }
     .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       min-block-size: 36px;
       padding: 0.45rem 0.85rem;
       border-radius: 8px;
@@ -174,15 +206,18 @@
       font-weight: 600;
       font-size: 0.83rem;
       cursor: pointer;
+      text-decoration: none;
     }
     .btn-primary {
       background: var(--accent);
       border-color: var(--accent);
       color: #fff;
     }
+    .btn-primary:hover { background: var(--accent-hover); }
     @media (prefers-color-scheme: dark) { .btn-primary { color: #042f2e; } }
+    .btn[hidden], .pro-dl-cta[hidden], #svg-locked-note[hidden], pre[hidden], .copy[hidden] { display: none !important; }
     button:focus-visible, a:focus-visible, input:focus-visible, summary:focus-visible {
-      outline: 2px solid var(--accent);
+      outline: 3px solid var(--accent);
       outline-offset: 2px;
     }
 
@@ -199,7 +234,7 @@
       background-position: 0 0;
     }
     .preview-meta {
-      background: color-mix(in srgb, var(--surface) 90%, transparent);
+      background: color-mix(in srgb, var(--surface) 92%, transparent);
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 0.35rem 0.65rem;
@@ -212,12 +247,15 @@
       flex-wrap: wrap;
       gap: 0.5rem;
       margin: 0.85rem 0;
+      align-items: center;
     }
     .code-wrap { margin-top: 0.75rem; }
     .code-hdr {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
+      gap: 0.35rem;
       margin-bottom: 0.35rem;
       font-size: 0.82rem;
       font-weight: 700;
@@ -257,6 +295,16 @@
       overflow-x: auto;
       max-height: 150px;
     }
+    .locked-note {
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+      padding: 0.85rem;
+      background: var(--bg);
+      font-size: 0.83rem;
+      color: var(--muted);
+    }
+    .locked-note strong { color: var(--text); }
+    .locked-note a { color: var(--accent); font-weight: 700; }
     .faq { margin-top: 1rem; }
     details { border-top: 1px solid var(--border); padding: 0.65rem 0; }
     details:first-of-type { border-top: none; }
@@ -275,8 +323,9 @@
   </style>
   <style id="a11y-print-polish">
     @media print {
-      .cta, .aff-grid, .aff-card, button, .controls, .toast, #copy-toast { display: none !important; }
-      body { background: #fff !important; color: #000 !important; padding: 0.35cm !important; }
+      .cta, .pill-cta, .export-bar, .copy, .btn-row, .aff-grid, .aff-card, button, .controls, .toast, #copy-toast { display: none !important; }
+      body { background: #fff !important; color: #000 !important; padding: 0 !important; }
+      .wrap { padding: 0.35cm !important; }
       .card, section, article { break-inside: avoid; box-shadow: none !important; border-color: #999 !important; }
     }
   </style>
@@ -334,7 +383,7 @@
     <header>
       <div>
         <h1>UnitCraft<span class="brand-dot">.</span> Seamless SVG &amp; CSS Pattern Generator</h1>
-        <p class="sub">Zero-login geometric pattern maker — export data-URI CSS, crisp vector SVG, or 512px PNG instantly.</p>
+        <p class="sub">5 core patterns free (CSS, SVG &amp; seamless PNG) · 7 architectural patterns open for live customization &amp; CSS preview.</p>
       </div>
       <a class="pill-cta" href="https://payhip.com/b/XDWYf" target="_blank" rel="noopener">Get 24 Commercial SVGs (£12)</a>
     </header>
@@ -343,6 +392,7 @@
       <section class="card" aria-label="Pattern Controls">
         <h2>1. Choose Pattern</h2>
         <div class="patterns" id="pattern-grid" role="group" aria-label="Pattern style"></div>
+        <p class="pat-note"><strong>Free (5):</strong> Grid, Dots, Stripes, Crosshatch, Plus · <strong>Pro preview (7):</strong> live canvas + CSS inspection.</p>
 
         <h2>2. Customize</h2>
         <div class="colors-grid">
@@ -383,17 +433,18 @@
       <section class="card" aria-label="Preview and Export">
         <h2>Live Seamless Preview</h2>
         <div class="preview-box" id="preview">
-          <span class="preview-meta" id="meta-info">grid • 40px • 0 bytes</span>
+          <span class="preview-meta" id="meta-info">grid • 40×40px • 0 bytes</span>
         </div>
 
         <div class="export-bar">
           <button type="button" class="btn btn-primary" id="dl-svg">Download .SVG</button>
-          <button type="button" class="btn" id="dl-png">Download 512px .PNG</button>
+          <button type="button" class="btn" id="dl-png">Download .PNG (520×520px)</button>
+          <a class="btn btn-primary pro-dl-cta" id="pro-dl-cta" href="https://payhip.com/b/XDWYf" target="_blank" rel="noopener" hidden>Download Clean Vector SVG + Commercial License (£12) →</a>
         </div>
 
         <div class="code-wrap">
           <div class="code-hdr">
-            <span>CSS Background Snippet (data URI)</span>
+            <span id="css-hdr-label">CSS Background Snippet (data URI)</span>
             <span class="copy">
               <button type="button" class="copy-button" command="--copy" commandfor="css-out" aria-label="Copy CSS background snippet">Copy CSS</button>
               <span class="tip" role="status"></span>
@@ -405,12 +456,15 @@
         <div class="code-wrap">
           <div class="code-hdr">
             <span>Raw Seamless SVG Tile</span>
-            <span class="copy">
+            <span class="copy" id="copy-svg-wrap">
               <button type="button" class="copy-button" command="--copy" commandfor="svg-out" aria-label="Copy raw SVG code">Copy SVG</button>
               <span class="tip" role="status"></span>
             </span>
           </div>
-          <pre><code id="svg-out"></code></pre>
+          <pre id="svg-out-pre"><code id="svg-out"></code></pre>
+          <div class="locked-note" id="svg-locked-note" hidden>
+            <strong>Pro Preview Pattern:</strong> Customize it live on the canvas and inspect the CSS preview above. Raw clean vector <code>.SVG</code> / seamless <code>.PNG</code> downloads and commercial rights are included in the <a href="https://payhip.com/b/XDWYf" target="_blank" rel="noopener">£12 Commercial 24-SVG Pack →</a> (<strong>Nordic Light</strong> + <strong>Terracotta Editorial</strong> with formal <code>LICENSE.txt</code>).
+          </div>
         </div>
       </section>
     </main>
@@ -418,16 +472,20 @@
     <section class="card faq" aria-label="Frequently Asked Questions">
       <h2>FAQ &amp; Commercial Use</h2>
       <details>
-        <summary>Can I use patterns generated here on commercial websites and client work?</summary>
-        <p>Yes — patterns you generate in UnitCraft are free for personal and commercial web/UI projects with no attribution required. If you want a ready-made offline pack of 24 curated geometric tiles with a formal LICENSE.txt for Figma, Illustrator, and Cricut, grab the Commercial SVG Bundle above.</p>
+        <summary>Which patterns are free vs. included in the £12 Commercial 24-SVG Pack?</summary>
+        <p>The <strong>5 core patterns</strong> (<em>Grid, Dots, Diagonal Stripes, Crosshatch, and Plus</em>) are 100% free with CSS Copy, SVG Copy, <code>.SVG</code> download, and seamless <code>.PNG</code> download for <strong>personal web projects</strong>. The <strong>7 architectural/editorial patterns</strong> (<em>Diamonds, Chevrons, Scallop, Isometric, Hexagons, Herringbone, and Basketweave</em>) can be fully customized and inspected in CSS right here, while raw clean vector <code>.SVG</code>/<code>.PNG</code> file downloads and commercial use require the <strong>£12 Commercial 24-SVG Pack</strong> — containing both the <em>Nordic Light</em> and <em>Terracotta Editorial</em> palettes plus a formal <code>LICENSE.txt</code> for Cricut, client deliverables, and SaaS products.</p>
       </details>
       <details>
-        <summary>Why use an inline SVG data-URI instead of a PNG background?</summary>
-        <p>Inline SVG data-URIs add zero extra HTTP requests, weigh only ~250–600 bytes, and render razor-sharp on retina and 4K displays.</p>
+        <summary>How does the seamless .PNG export size work?</summary>
+        <p>Rather than cropping at an arbitrary 512px (which breaks repeating edges), UnitCraft snaps the canvas width and height to the exact integer multiple of the tile dimensions nearest 512px so exported PNGs tile cleanly edge-to-edge.</p>
+      </details>
+      <details>
+        <summary>Why do Isometric and Hexagons use a 48×84 viewBox?</summary>
+        <p>Offset hexagonal honeycombs and isometric cubes repeat vertically across two staggered rows. Using a <code>48×84</code> repeating unit (with matching aspect-ratio tile height) eliminates bottom clipping and blank row gaps mathematically.</p>
       </details>
       <details>
         <summary>Why do some rotated patterns show subtle seams?</summary>
-        <p>At 0°, 90°, and 180° every pattern tiles mathematically seamlessly. Intermediate angles apply SVG pattern-transform rotation inside the square tile, which works best on symmetrical styles like Dots, Grid, Crosshatch, and Stripes.</p>
+        <p>At 0°, 90°, and 180° every pattern tiles seamlessly. Intermediate angles rotate the artwork inside the tile bounding box, which works best on centered styles like Dots and Crosshatch.</p>
       </details>
       <details>
         <summary>Is any design or tracking data sent to a server?</summary>
@@ -440,18 +498,18 @@
 
   <script>
     const PATTERNS = [
-      { id: 'grid', label: 'Grid', size: 40 },
-      { id: 'dots', label: 'Dots', size: 40 },
-      { id: 'diagonal-stripes', label: 'Stripes', size: 40 },
-      { id: 'crosshatch', label: 'Crosshatch', size: 40 },
-      { id: 'diamonds', label: 'Diamonds', size: 40 },
-      { id: 'chevrons', label: 'Chevrons', size: 40 },
-      { id: 'plus', label: 'Plus', size: 40 },
-      { id: 'scallop', label: 'Scallop', size: 40 },
-      { id: 'isometric', label: 'Isometric', size: 48 },
-      { id: 'hexagons', label: 'Hexagons', size: 48 },
-      { id: 'herringbone', label: 'Herringbone', size: 40 },
-      { id: 'basketweave', label: 'Basketweave', size: 40 },
+      { id: 'grid', label: 'Grid', w: 40, h: 40, pro: false },
+      { id: 'dots', label: 'Dots', w: 40, h: 40, pro: false },
+      { id: 'diagonal-stripes', label: 'Stripes', w: 40, h: 40, pro: false },
+      { id: 'crosshatch', label: 'Crosshatch', w: 40, h: 40, pro: false },
+      { id: 'plus', label: 'Plus', w: 40, h: 40, pro: false },
+      { id: 'diamonds', label: 'Diamonds', w: 40, h: 40, pro: true },
+      { id: 'chevrons', label: 'Chevrons', w: 40, h: 40, pro: true },
+      { id: 'scallop', label: 'Scallop', w: 40, h: 40, pro: true },
+      { id: 'isometric', label: 'Isometric', w: 48, h: 84, pro: true },
+      { id: 'hexagons', label: 'Hexagons', w: 48, h: 84, pro: true },
+      { id: 'herringbone', label: 'Herringbone', w: 40, h: 40, pro: true },
+      { id: 'basketweave', label: 'Basketweave', w: 40, h: 40, pro: true },
     ];
 
     const PALETTES = [
@@ -478,6 +536,22 @@
 
     const $ = (id) => document.getElementById(id);
 
+    function currentPattern() {
+      return PATTERNS.find((x) => x.id === state.pid) || PATTERNS[0];
+    }
+
+    function tileDims(p) {
+      const tileW = state.scale;
+      const tileH = Math.max(1, Math.round((state.scale * p.h) / p.w));
+      return { tileW, tileH };
+    }
+
+    function pngCanvasDims(tileW, tileH) {
+      const cols = Math.max(1, Math.round(512 / tileW));
+      const rows = Math.max(1, Math.round(512 / tileH));
+      return { cols, rows, outW: cols * tileW, outH: rows * tileH };
+    }
+
     function patternBody(pid, fg, sw, op) {
       const a = `stroke="${fg}" stroke-width="${sw}" stroke-opacity="${op}" fill="none"`;
       const af = `fill="${fg}" fill-opacity="${op}"`;
@@ -499,9 +573,11 @@
         case 'scallop':
           return `<path d="M0,20 A20,20 0 0,1 40,20" ${a}/><path d="M-20,40 A20,20 0 0,1 20,40" ${a}/><path d="M20,40 A20,20 0 0,1 60,40" ${a}/><path d="M-20,0 A20,20 0 0,1 20,0" ${a}/><path d="M20,0 A20,20 0 0,1 60,0" ${a}/>`;
         case 'isometric':
-          return `<polygon points="24,0 48,14 48,42 24,56 0,42 0,14" ${a}/><path d="M0,14 L24,28 L48,14 M24,28 V56" ${a}/>`;
+          // Exact 2-row seamless isometric cube tile in 48x84 (dx=24, slant=14, side=28, pitch=42)
+          return `<polygon points="24,0 48,14 48,42 24,56 0,42 0,14" ${a}/><path d="M0,14 L24,28 L48,14 M24,28 V56 M24,56 V84 M0,70 L24,56 M48,70 L24,56 M0,0 V14 M48,0 V14 M0,70 V84 M48,70 V84" ${a}/>`;
         case 'hexagons':
-          return `<path d="M28,12 L14,0 L0,12 L0,28 L14,40 L28,28 Z" ${a}/><path d="M28,12 H48 M28,28 H48" ${a}/>`;
+          // Exact 2-row seamless pointy-top honeycomb tile in 48x84
+          return `<polygon points="24,0 48,14 48,42 24,56 0,42 0,14" ${a}/><path d="M24,56 V84" ${a}/>`;
         case 'herringbone':
           return `<path d="M0,10 L20,0 L40,10 M0,20 L20,10 L40,20 M0,30 L20,20 L40,30 M0,40 L20,30 L40,40 M20,0 V40 M0,0 V40 M40,0 V40" ${a}/>`;
         case 'basketweave':
@@ -512,17 +588,20 @@
     }
 
     function buildSvgString() {
-      const p = PATTERNS.find((x) => x.id === state.pid) || PATTERNS[0];
-      const base = p.size;
+      const p = currentPattern();
+      const { tileW, tileH } = tileDims(p);
       const body = patternBody(state.pid, state.fg, state.stroke, state.opacity);
       const inner = state.rotate
-        ? `<g transform="rotate(${state.rotate} ${base / 2} ${base / 2})">${body}</g>`
+        ? `<g transform="rotate(${state.rotate} ${p.w / 2} ${p.h / 2})">${body}</g>`
         : body;
-      const bgRect = state.transparent ? '' : `<rect width="${base}" height="${base}" fill="${state.bg}"/>`;
-      return `<svg xmlns="http://www.w3.org/2000/svg" width="${state.scale}" height="${state.scale}" viewBox="0 0 ${base} ${base}">${bgRect}${inner}</svg>`;
+      const bgRect = state.transparent ? '' : `<rect width="${p.w}" height="${p.h}" fill="${state.bg}"/>`;
+      return `<svg xmlns="http://www.w3.org/2000/svg" width="${tileW}" height="${tileH}" viewBox="0 0 ${p.w} ${p.h}">${bgRect}${inner}</svg>`;
     }
 
     function render() {
+      const p = currentPattern();
+      const { tileW, tileH } = tileDims(p);
+      const { outW, outH } = pngCanvasDims(tileW, tileH);
       const svg = buildSvgString();
       const encoded = encodeURIComponent(svg)
         .replace(/'/g, '%27')
@@ -530,20 +609,31 @@
       const dataUri = `url("data:image/svg+xml,${encoded}")`;
 
       const bgLine = state.transparent ? 'background-color: transparent;\n' : `background-color: ${state.bg};\n`;
-      const css = `${bgLine}background-image: ${dataUri};\nbackground-repeat: repeat;\nbackground-size: ${state.scale}px ${state.scale}px;`;
+      const css = `${bgLine}background-image: ${dataUri};\nbackground-repeat: repeat;\nbackground-size: ${tileW}px ${tileH}px;`;
 
       const prev = $('preview');
       prev.style.backgroundColor = state.transparent ? 'transparent' : state.bg;
       prev.style.backgroundImage = dataUri;
-      prev.style.backgroundSize = `${state.scale}px ${state.scale}px`;
+      prev.style.backgroundSize = `${tileW}px ${tileH}px`;
 
       $('css-out').textContent = css;
-      $('svg-out').textContent = svg;
-      $('v-scale').textContent = `${state.scale}px`;
+      $('svg-out').textContent = p.pro ? '' : svg;
+      $('dl-svg').hidden = p.pro;
+      $('dl-png').hidden = p.pro;
+      $('dl-png').textContent = `Download .PNG (${outW}×${outH}px)`;
+      $('pro-dl-cta').hidden = !p.pro;
+      $('svg-out-pre').hidden = p.pro;
+      $('copy-svg-wrap').hidden = p.pro;
+      $('svg-locked-note').hidden = !p.pro;
+      $('css-hdr-label').textContent = p.pro
+        ? 'CSS Preview Snippet (data URI)'
+        : 'CSS Background Snippet (data URI)';
+
+      $('v-scale').textContent = `${tileW}×${tileH}px`;
       $('v-stroke').textContent = `${state.stroke}px`;
       $('v-opacity').textContent = `${Math.round(state.opacity * 100)}%`;
       $('v-rotate').textContent = `${state.rotate}°`;
-      $('meta-info').textContent = `${state.pid} • ${state.scale}px • ${svg.length} bytes`;
+      $('meta-info').textContent = `${p.label}${p.pro ? ' (Pro preview)' : ' (Free)'} • ${tileW}×${tileH}px • ${svg.length} bytes`;
     }
 
     // Build pattern selector buttons
@@ -552,9 +642,18 @@
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'pat-btn';
-      btn.textContent = p.label;
       btn.dataset.pid = p.id;
       btn.setAttribute('aria-pressed', String(p.id === state.pid));
+      const lbl = document.createElement('span');
+      lbl.textContent = p.label;
+      btn.appendChild(lbl);
+      if (p.pro) {
+        const badge = document.createElement('span');
+        badge.className = 'pro-badge';
+        badge.textContent = 'Pro';
+        btn.appendChild(badge);
+        btn.setAttribute('aria-label', `${p.label} (Pro preview)`);
+      }
       btn.addEventListener('click', () => {
         state.pid = p.id;
         grid.querySelectorAll('.pat-btn').forEach((b) =>
@@ -590,8 +689,9 @@
       render();
     });
 
-    // Downloads
+    // Downloads (free core patterns only)
     $('dl-svg').addEventListener('click', () => {
+      if (currentPattern().pro) return;
       const blob = new Blob([buildSvgString()], { type: 'image/svg+xml;charset=utf-8' });
       const url = URL.createObjectURL(blob);
       const a = Object.assign(document.createElement('a'), { href: url, download: `unitcraft-${state.pid}.svg` });
@@ -602,9 +702,13 @@
     });
 
     $('dl-png').addEventListener('click', () => {
+      const p = currentPattern();
+      if (p.pro) return;
+      const { tileW, tileH } = tileDims(p);
+      const { cols, rows, outW, outH } = pngCanvasDims(tileW, tileH);
       const canvas = document.createElement('canvas');
-      canvas.width = 512;
-      canvas.height = 512;
+      canvas.width = outW;
+      canvas.height = outH;
       const ctx = canvas.getContext('2d');
       const img = new Image();
       const blob = new Blob([buildSvgString()], { type: 'image/svg+xml;charset=utf-8' });
@@ -612,15 +716,17 @@
       img.onload = () => {
         if (!state.transparent) {
           ctx.fillStyle = state.bg;
-          ctx.fillRect(0, 0, 512, 512);
+          ctx.fillRect(0, 0, outW, outH);
         }
-        const pat = ctx.createPattern(img, 'repeat');
-        ctx.fillStyle = pat;
-        ctx.fillRect(0, 0, 512, 512);
+        for (let r = 0; r < rows; r++) {
+          for (let c = 0; c < cols; c++) {
+            ctx.drawImage(img, c * tileW, r * tileH, tileW, tileH);
+          }
+        }
         URL.revokeObjectURL(url);
         const a = Object.assign(document.createElement('a'), {
           href: canvas.toDataURL('image/png'),
-          download: `unitcraft-${state.pid}-512.png`,
+          download: `unitcraft-${state.pid}-${outW}x${outH}.png`,
         });
         document.body.append(a);
         a.click();

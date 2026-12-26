@@ -25,12 +25,19 @@
     return { phase: 'focus', completedFocusSessions };
   }
 
-  function durationForPhase(phase, cfg) {
-    const c = cfg || { focusMin: 25, shortMin: 5, longMin: 15 };
-    if (phase === 'short') return Math.max(1, Number(c.shortMin) || 5) * 60;
-    if (phase === 'long') return Math.max(1, Number(c.longMin) || 15) * 60;
-    return Math.max(1, Number(c.focusMin) || 25) * 60;
+  function clampMinutes(val, fallback) {
+    if (val === '' || val === null || val === undefined) return fallback;
+    const n = Number(val);
+    if (!Number.isFinite(n)) return fallback;
+    return Math.min(120, Math.max(1, Math.round(n)));
   }
 
-  return { formatMMSS, nextPhase, durationForPhase };
+  function durationForPhase(phase, cfg) {
+    const c = cfg || { focusMin: 25, shortMin: 5, longMin: 15 };
+    if (phase === 'short') return clampMinutes(c.shortMin, 5) * 60;
+    if (phase === 'long') return clampMinutes(c.longMin, 15) * 60;
+    return clampMinutes(c.focusMin, 25) * 60;
+  }
+
+  return { formatMMSS, nextPhase, durationForPhase, clampMinutes };
 });

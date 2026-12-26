@@ -58,29 +58,35 @@
   }
 
   function readInputs() {
+    const nn = (id, fallback = 0) => {
+      const raw = $(id).value;
+      if (raw === '' || raw === null || raw === undefined) return fallback;
+      const n = parseFloat(raw);
+      return Number.isFinite(n) ? Math.max(0, n) : fallback;
+    };
     return {
       mode: state.mode,
-      weightGrams: parseFloat($('weight-grams').value) || 0,
-      materialPricePerKg: parseFloat($('material-price').value) || 0,
-      wastePct: parseFloat($('waste-pct').value) || 0,
-      printHours: parseFloat($('print-hours').value) || 0,
-      watts: parseFloat($('watts').value) || 0,
-      kwhRate: parseFloat($('kwh-rate').value) || 0,
-      printerPrice: parseFloat($('printer-price').value) || 0,
-      printerLifespanHours: parseFloat($('printer-lifespan').value) || 3000,
-      maintenancePerHour: parseFloat($('maintenance-hr').value) || 0,
-      failurePct: parseFloat($('failure-pct').value) || 0,
-      resinConsumables: parseFloat($('resin-consumables').value) || 0,
-      setupMinutes: parseFloat($('setup-minutes').value) || 0,
-      postProcessMinutes: parseFloat($('post-minutes').value) || 0,
-      hourlyLaborRate: parseFloat($('labor-rate').value) || 0,
-      hardwareCost: parseFloat($('hardware-cost').value) || 0,
-      packagingCost: parseFloat($('packaging-cost').value) || 0,
-      marketplacePctFee: parseFloat($('fee-pct').value) || 0,
-      marketplaceFlatFee: parseFloat($('fee-flat').value) || 0,
-      listingFee: parseFloat($('fee-listing').value) || 0,
-      taxRatePct: parseFloat($('tax-pct').value) || 0,
-      targetMarginPct: parseFloat($('target-margin').value) || 0,
+      weightGrams: nn('weight-grams', 0),
+      materialPricePerKg: nn('material-price', 0),
+      wastePct: Math.min(100, nn('waste-pct', 0)),
+      printHours: nn('print-hours', 0),
+      watts: nn('watts', 0),
+      kwhRate: nn('kwh-rate', 0),
+      printerPrice: nn('printer-price', 0),
+      printerLifespanHours: Math.max(1, nn('printer-lifespan', 3000) || 3000),
+      maintenancePerHour: nn('maintenance-hr', 0),
+      failurePct: Math.min(95, nn('failure-pct', 0)),
+      resinConsumables: nn('resin-consumables', 0),
+      setupMinutes: nn('setup-minutes', 0),
+      postProcessMinutes: nn('post-minutes', 0),
+      hourlyLaborRate: nn('labor-rate', 0),
+      hardwareCost: nn('hardware-cost', 0),
+      packagingCost: nn('packaging-cost', 0),
+      marketplacePctFee: Math.min(90, nn('fee-pct', 0)),
+      marketplaceFlatFee: nn('fee-flat', 0),
+      listingFee: nn('fee-listing', 0),
+      taxRatePct: Math.min(50, nn('tax-pct', 0)),
+      targetMarginPct: Math.min(90, nn('target-margin', 0)),
     };
   }
 
@@ -354,6 +360,10 @@
       `Print Hours,${inputs.printHours}`,
       `Total Unit Cost,${res.totalUnitCost.toFixed(2)}`,
       `Suggested Price (Pre-Tax),${res.pricePreTax.toFixed(2)}`,
+      ...(inputs.taxRatePct > 0 ? [
+        `Tax (${inputs.taxRatePct}%),${res.taxAmount.toFixed(2)}`,
+        `Suggested Price (Inc. Tax),${res.priceWithTax.toFixed(2)}`,
+      ] : []),
       `Platform Fees,${res.platformFees.toFixed(2)}`,
       `Net Profit per Unit,${res.netProfit.toFixed(2)}`,
     ];
@@ -372,11 +382,14 @@
     const res = render();
     const part = $('part-name').value || '3D Printed Part';
     const inputs = readInputs();
+    const priceLine = inputs.taxRatePct > 0
+      ? `Suggested Unit Price: ${fmtMoney(res.priceWithTax)} (inc. ${inputs.taxRatePct}% tax; pre-tax ${fmtMoney(res.pricePreTax)}) | Net Profit: ${fmtMoney(res.netProfit)} (${res.effectiveMarginPct.toFixed(1)}%)`
+      : `Suggested Unit Price: ${fmtMoney(res.pricePreTax)} | Net Profit: ${fmtMoney(res.netProfit)} (${res.effectiveMarginPct.toFixed(1)}%)`;
     const text = [
       `SpoolMargin Quote — ${part}`,
       `Mode: ${state.mode.toUpperCase()} | Weight: ${inputs.weightGrams} g | Time: ${inputs.printHours} hrs`,
       `Total Unit Cost: ${fmtMoney(res.totalUnitCost)} | Platform Fees: ${fmtMoney(res.platformFees)}`,
-      `Suggested Unit Price: ${fmtMoney(res.pricePreTax)} | Net Profit: ${fmtMoney(res.netProfit)} (${res.effectiveMarginPct.toFixed(1)}%)`,
+      priceLine,
       `5-unit bulk price: ${fmtMoney(res.batchTable[1].unitPrice)}/ea | 10-unit: ${fmtMoney(res.batchTable[2].unitPrice)}/ea`,
     ].join('\n');
     if (navigator.clipboard && navigator.clipboard.writeText) {

@@ -3,10 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
   <title>TokenForge — Free VTT Token Border Maker &amp; 36-Token RPG Gallery</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="canonical" href="https://xClouDuk.github.io/tokenforge/">
   <meta name="description" content="Create custom 512×512 transparent circular VTT tokens for Roll20, Foundry VTT &amp; Owlbear Rodeo directly in your browser. Zero upload, zero login, zero AI.">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://xClouDuk.github.io/tokenforge/">
   <meta property="og:title" content="TokenForge — Custom VTT Token Maker &amp; 36-Token Pack">
   <meta property="og:description" content="Free client-side Canvas VTT token maker plus 36 procedural zero-AI 512×512 PNG tabletop RPG tokens.">
   <meta name="twitter:card" content="summary">
@@ -15,51 +18,85 @@
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "TokenForge VTT Token Maker",
+    "url": "https://xClouDuk.github.io/tokenforge/",
     "applicationCategory": "DesignApplication",
     "operatingSystem": "Any (Web Browser)",
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "GBP" }
   }
   </script>
   <style>
-    :root { color-scheme: light dark; --bg:#f8fafc; --card:#fff; --text:#0f172a; --muted:#475569; --border:#cbd5e1; --accent:#b45309; --soft:#fef3c7; }
-    @media(prefers-color-scheme:dark){ :root { --bg:#0f172a; --card:#1e293b; --text:#f1f5f9; --muted:#94a3b8; --border:#334155; --accent:#f59e0b; --soft:rgba(245,158,11,.15); } }
+    :root {
+      color-scheme: light dark;
+      --bg:#f8fafc; --card:#fff; --text:#0f172a; --muted:#475569;
+      --border:#cbd5e1; --accent:#b45309; --accent-ink:#fff; --soft:#fef3c7;
+    }
+    @media(prefers-color-scheme:dark){
+      :root {
+        --bg:#0f172a; --card:#1e293b; --text:#f1f5f9; --muted:#94a3b8;
+        --border:#334155; --accent:#f59e0b; --accent-ink:#0f172a; --soft:rgba(245,158,11,.15);
+      }
+    }
     * { box-sizing:border-box; }
-    body { margin:0; font-family:system-ui,-apple-system,Segoe UI,sans-serif; background:var(--bg); color:var(--text); line-height:1.45; padding:1.25rem 1rem 2.5rem; }
-    .wrap { max-width:1080px; margin:0 auto; }
+    body { margin:0; padding:0; font-family:system-ui,-apple-system,Segoe UI,sans-serif; background:var(--bg); color:var(--text); line-height:1.45; }
+    .wrap { max-width:1080px; margin:0 auto; padding:1.25rem 1rem 2.5rem; }
     header { display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:.8rem; margin-bottom:1.1rem; }
     h1 { margin:0; font-size:clamp(1.4rem,3vw,2rem); color:var(--accent); }
     .sub { margin:.15rem 0 0; color:var(--muted); font-size:.9rem; }
-    .cta { background:var(--accent); color:#fff; padding:.55rem .95rem; border-radius:999px; font-weight:700; font-size:.82rem; text-decoration:none; }
-    @media(prefers-color-scheme:dark){ .cta { color:#0f172a; } }
-    .maker { display:grid; grid-template-columns:minmax(0,300px) minmax(0,1fr); gap:1rem; background:var(--card); border:1px solid var(--border); border-radius:14px; padding:1.1rem; margin-bottom:1.3rem; }
+    .cta, .cta-pill { display:inline-flex; align-items:center; background:var(--accent); color:var(--accent-ink); padding:.55rem .95rem; border-radius:999px; font-weight:700; font-size:.82rem; text-decoration:none; white-space:nowrap; }
+    .maker { display:grid; grid-template-columns:minmax(0,280px) minmax(0,1fr); gap:1rem; background:var(--card); border:1px solid var(--border); border-radius:14px; padding:1.1rem; margin-bottom:1.3rem; }
     @media(max-width:740px){ .maker { grid-template-columns:minmax(0,1fr); } }
     .preview { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.65rem; }
-    canvas { width:240px; height:240px; border-radius:12px; background:repeating-conic-gradient(#cbd5e1 0% 25%,transparent 0% 50%) 50%/16px 16px; }
+    canvas { width:min(240px,100%); height:auto; aspect-ratio:1/1; border-radius:12px; background:repeating-conic-gradient(#cbd5e1 0% 25%,transparent 0% 50%) 50%/16px 16px; }
     @media(prefers-color-scheme:dark){ canvas { background:repeating-conic-gradient(#334155 0% 25%,transparent 0% 50%) 50%/16px 16px; } }
-    .ctrl-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(175px,1fr)); gap:.7rem; }
-    label { display:block; font-size:.8rem; font-weight:700; color:var(--muted); margin-bottom:.2rem; }
-    input,select { width:100%; padding:.46rem .6rem; border:1px solid var(--border); border-radius:8px; background:var(--bg); color:var(--text); font-size:.9rem; }
-    input[type="color"] { height:38px; padding:2px; }
-    .btn { padding:.6rem 1.05rem; border-radius:9px; border:none; background:var(--accent); color:#fff; font-weight:700; cursor:pointer; font-size:.88rem; }
-    @media(prefers-color-scheme:dark){ .btn { color:#0f172a; } }
-    .bar { display:flex; flex-wrap:wrap; gap:.5rem; margin-bottom:.85rem; align-items:center; }
-    .pill { border:1px solid var(--border); background:var(--card); color:var(--text); padding:.38rem .75rem; border-radius:999px; cursor:pointer; font-weight:600; font-size:.82rem; }
-    .pill.active { background:var(--accent); border-color:var(--accent); color:#fff; }
-    @media(prefers-color-scheme:dark){ .pill.active { color:#0f172a; } }
-    .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(152px,1fr)); gap:.75rem; }
-    .tok { background:var(--card); border:1px solid var(--border); border-radius:11px; padding:.6rem; text-align:center; }
-    .tok img { width:112px; height:112px; display:block; margin:0 auto .4rem; }
-    .tok h3 { margin:0; font-size:.86rem; }
-    .tok span { font-size:.7rem; color:var(--muted); text-transform:uppercase; }
-    footer { margin-top:1.6rem; text-align:center; font-size:.8rem; color:var(--muted); }
+    .maker-actions { display:flex; flex-wrap:wrap; gap:.45rem; justify-content:center; width:100%; }
+    .ctrl-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:.7rem; }
+    label { display:flex; justify-content:space-between; font-size:.79rem; font-weight:700; color:var(--muted); margin-bottom:.2rem; font-variant-numeric:tabular-nums; }
+    input,select { width:100%; padding:.46rem .6rem; border:1px solid var(--border); border-radius:8px; background:var(--bg); color:var(--text); font-size:.88rem; font-family:inherit; }
+    input[type="color"] { height:38px; padding:2px; cursor:pointer; }
+    input[type="range"] { padding:0; cursor:pointer; }
+    .rim-presets { display:flex; flex-wrap:wrap; gap:.4rem; align-items:center; margin-top:.8rem; }
+    .row-label { font-size:.74rem; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:.03em; margin-right:.15rem; }
+    .swatch-btn { display:inline-flex; align-items:center; gap:.35rem; min-block-size:32px; padding:.28rem .62rem; border-radius:999px; border:1px solid var(--border); background:var(--bg); color:var(--text); font-size:.76rem; font-weight:700; cursor:pointer; font-family:inherit; }
+    .swatch-btn:hover { border-color:var(--accent); }
+    .swatch-btn[aria-pressed="true"] { border-color:var(--accent); background:var(--soft); }
+    .dot { width:11px; height:11px; border-radius:50%; border:1px solid rgba(0,0,0,.25); display:inline-block; flex-shrink:0; }
+    .btn { min-block-size:36px; padding:.52rem .92rem; border-radius:9px; border:none; background:var(--accent); color:var(--accent-ink); font-weight:700; cursor:pointer; font-size:.84rem; font-family:inherit; }
+    .btn.secondary { background:var(--bg); color:var(--text); border:1px solid var(--border); }
+    .status-line { font-size:.78rem; color:var(--muted); min-height:1.1em; text-align:center; }
+    .roster-hdr { display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:.5rem; margin-bottom:.5rem; }
+    .roster-hdr h2 { margin:0; font-size:1.12rem; color:var(--accent); }
+    .roster-banner { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:.85rem 1rem; margin-bottom:.85rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:.75rem; font-size:.86rem; }
+    .roster-banner p { margin:.15rem 0 0; color:var(--muted); }
+    .bar { display:flex; flex-wrap:wrap; gap:.45rem; margin-bottom:.85rem; align-items:center; }
+    .pill { min-block-size:34px; border:1px solid var(--border); background:var(--card); color:var(--text); padding:.36rem .75rem; border-radius:999px; cursor:pointer; font-weight:600; font-size:.82rem; font-family:inherit; }
+    .pill.active, .pill[aria-pressed="true"] { background:var(--accent); border-color:var(--accent); color:var(--accent-ink); }
+    .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(160px,1fr)); gap:.7rem; }
+    .tok { background:var(--card); border:1px solid var(--border); border-radius:11px; padding:.72rem .65rem; text-align:center; min-width:0; }
+    .tok-ring { width:52px; height:52px; margin:0 auto .45rem; border-radius:50%; display:grid; place-items:center; font-weight:800; font-size:.95rem; letter-spacing:.03em; color:#f8fafc; background:#1e293b; border:4px solid var(--ring,#d4af37); box-shadow:inset 0 0 0 1px rgba(255,255,255,.25); }
+    .tok-ring.heroes { --ring:#d4af37; background:#1e3a8a; }
+    .tok-ring.monsters { --ring:#b91c1c; background:#450a0a; }
+    .tok-ring.npcs { --ring:#059669; background:#064e3b; }
+    .tok-ring.hazards { --ring:#7c3aed; background:#2e1065; }
+    .tok h3 { margin:0; font-size:.88rem; }
+    .tok-cat { display:inline-block; margin:.2rem 0 .32rem; font-size:.69rem; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; }
+    .tok-tags { display:flex; flex-wrap:wrap; justify-content:center; gap:.25rem; }
+    .tag { font-size:.68rem; padding:.08rem .36rem; border-radius:4px; background:var(--soft); color:var(--text); border:1px solid var(--border); }
+    .faq-card { margin:1.25rem 0; padding:1rem; border:1px solid var(--border); border-radius:12px; background:var(--card); }
+    .faq-card details { border-top:1px solid var(--border); padding:.45rem 0; }
+    .faq-card details:first-of-type { border-top:none; }
+    .faq-card summary { cursor:pointer; font-weight:700; font-size:.9rem; }
+    .faq-card p { margin:.25rem 0 0; font-size:.86rem; color:var(--muted); }
+    footer { margin-top:1.5rem; text-align:center; font-size:.8rem; color:var(--muted); }
     footer a { color:var(--accent); }
   </style>
   <style id="a11y-print-polish">
     :focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }
     @media print {
-      .cta, .aff-grid, .aff-card, button, .controls, .toast, #copy-toast { display: none !important; }
-      body { background: #fff !important; color: #000 !important; padding: 0.35cm !important; }
-      .card, section, article { break-inside: avoid; box-shadow: none !important; border-color: #999 !important; }
+      .cta, .cta-pill, .aff-grid, .aff-card, button, .controls, .maker-actions, .rim-presets, .bar, .toast, #copy-toast { display: none !important; }
+      body { background: #fff !important; color: #000 !important; padding: 0 !important; }
+      .wrap { max-width: 100% !important; padding: 0.35cm !important; }
+      .card, section, article, .maker, .faq-card { break-inside: avoid; box-shadow: none !important; border-color: #999 !important; background: #fff !important; }
+      footer a { display: none !important; }
     }
   </style>
 </head>
@@ -112,7 +149,7 @@
   <div class="xhb-right"><span class="xhb-tag">Free Preview</span><a class="xhb-cta" href="https://payhip.com/b/oxSOD" target="_blank" rel="noopener">Get Pro (£5) ↗</a></div>
 </nav>
 
-  <div class="wrap">
+  <main class="wrap">
     <header>
       <div>
         <h1>TokenForge</h1>
@@ -123,48 +160,85 @@
 
     <section class="maker" aria-label="Custom VTT Token Maker">
       <div class="preview">
-        <canvas id="cv" width="512" height="512"></canvas>
-        <button class="btn" type="button" id="btn-dl">Download 512×512 PNG</button>
+        <canvas id="cv" width="512" height="512" aria-label="Live preview of custom 512 by 512 VTT token"></canvas>
+        <div class="maker-actions">
+          <button class="btn" type="button" id="btn-dl">Download 512×512 PNG</button>
+          <button class="btn secondary" type="button" id="btn-clear-img">Clear Portrait</button>
+        </div>
+        <div class="status-line" id="maker-status" role="status">Monogram mode active</div>
       </div>
+
       <div>
         <h2 style="margin:0 0 .7rem;font-size:1.05rem;">Custom Token Maker (Zero Upload)</h2>
         <div class="ctrl-grid">
           <div><label for="tk-name">Ribbon Label</label><input id="tk-name" type="text" value="PALADIN" maxlength="16"></div>
-          <div><label for="tk-mono">Center Monogram (no image)</label><input id="tk-mono" type="text" value="PL" maxlength="3"></div>
+          <div><label for="tk-mono">Center Monogram</label><input id="tk-mono" type="text" value="PL" maxlength="3"></div>
           <div><label for="tk-bg">Background Color</label><input id="tk-bg" type="color" value="#1e3a8a"></div>
           <div><label for="tk-rim">Metallic Rim Color</label><input id="tk-rim" type="color" value="#d4af37"></div>
           <div><label for="tk-img">Optional Local Portrait</label><input id="tk-img" type="file" accept="image/*"></div>
-          <div><label for="tk-zoom">Portrait Zoom</label><input id="tk-zoom" type="range" min="1" max="2.5" step="0.05" value="1"></div>
+          <div><label for="tk-zoom"><span>Portrait Zoom</span><span id="zoom-val">1.00×</span></label><input id="tk-zoom" type="range" min="1" max="2.5" step="0.05" value="1"></div>
+          <div><label for="tk-panx"><span>Portrait Pan X</span><span id="panx-val">0 px</span></label><input id="tk-panx" type="range" min="-150" max="150" step="2" value="0"></div>
+          <div><label for="tk-pany"><span>Portrait Pan Y</span><span id="pany-val">0 px</span></label><input id="tk-pany" type="range" min="-150" max="150" step="2" value="0"></div>
         </div>
+
+        <div class="rim-presets" role="group" aria-label="Quick rim color presets">
+          <span class="row-label">Rim Presets:</span>
+          <button class="swatch-btn" type="button" data-rim="#d4af37" aria-pressed="true"><span class="dot" style="background:#d4af37;"></span>Hero Gold</button>
+          <button class="swatch-btn" type="button" data-rim="#b91c1c" aria-pressed="false"><span class="dot" style="background:#b91c1c;"></span>Monster Crimson</button>
+          <button class="swatch-btn" type="button" data-rim="#059669" aria-pressed="false"><span class="dot" style="background:#059669;"></span>NPC Emerald</button>
+          <button class="swatch-btn" type="button" data-rim="#7c3aed" aria-pressed="false"><span class="dot" style="background:#7c3aed;"></span>Hazard Violet</button>
+        </div>
+
         <p style="margin:.75rem 0 0;font-size:.82rem;color:var(--muted);">Images stay 100% on your device inside HTML5 Canvas. Exported <code>512×512</code> RGBA PNGs drop straight into Foundry VTT, Roll20, and Owlbear Rodeo.</p>
       </div>
     </section>
 
-    <h2 style="margin:0 0 .6rem;font-size:1.08rem;">Included 36-Token Gallery</h2>
-    <div class="bar" role="region" aria-label="Filter token gallery">
-      <button class="pill active" type="button" data-cat="all">All (36)</button>
-      <button class="pill" type="button" data-cat="heroes">Heroes (9)</button>
-      <button class="pill" type="button" data-cat="monsters">Monsters (9)</button>
-      <button class="pill" type="button" data-cat="npcs">NPCs (9)</button>
-      <button class="pill" type="button" data-cat="hazards">Hazards (9)</button>
-      <span id="shown" style="margin-left:auto;font-size:.82rem;color:var(--muted);">Showing 36 / 36</span>
-    </div>
-    <main class="grid" id="gallery"></main>
+    <section aria-label="36-token metadata roster">
+      <div class="roster-hdr">
+        <h2>Inside the 36-Token Pro Pack (£5)</h2>
+        <span id="shown" style="font-size:.82rem;color:var(--muted);" aria-live="polite">Showing 36 / 36</span>
+      </div>
 
-    <section style="margin:1.25rem 0;padding:1rem;border:1px solid var(--border);border-radius:12px;background:var(--card);">
-      <h2 style="margin:0 0 .45rem;font-size:1.05rem;">Quick FAQ &amp; VTT Import Guide</h2>
-      <details style="padding:.35rem 0;"><summary style="cursor:pointer;font-weight:700;font-size:.9rem;">Do these 512×512 PNGs work in Foundry VTT, Roll20, and Owlbear Rodeo?</summary><p style="margin:.25rem 0 0;font-size:.86rem;color:var(--muted);">Yes — every token is a transparent circular 512×512 RGBA PNG. Upload directly to Roll20, Owlbear Rodeo, or Foundry VTT's token library with 1×1 grid scaling.</p></details>
-      <details style="padding:.35rem 0;"><summary style="cursor:pointer;font-weight:700;font-size:.9rem;">Are uploaded portraits sent to a server when using the Border Maker?</summary><p style="margin:.25rem 0 0;font-size:.86rem;color:var(--muted);">No. The Token Border Maker renders strictly on an HTML5 Canvas inside your browser — zero uploads, accounts, or watermarks.</p></details>
-      <details style="padding:.35rem 0;"><summary style="cursor:pointer;font-weight:700;font-size:.9rem;">Was generative AI used?</summary><p style="margin:.25rem 0 0;font-size:.86rem;color:var(--muted);">No. All 36 included tokens were drawn procedurally with deterministic Python/Pillow geometry, qualifying for itch.io's "No AI" filter.</p></details>
+      <div class="roster-banner">
+        <div>
+          <strong>36 Hand-Crafted Procedural VTT Tokens (512×512 RGBA PNG)</strong>
+          <p>Includes <strong>Heroes, Monsters, NPCs &amp; Hazards</strong> (9 per category) — metadata roster below. Zero generative AI; full PNG pack + commercial license included in download.</p>
+        </div>
+        <a class="cta" href="https://payhip.com/b/oxSOD" target="_blank" rel="noopener">Unlock 36-Token Pack (£5) ↗</a>
+      </div>
+
+      <div class="bar" role="group" aria-label="Filter token roster">
+        <button class="pill active" type="button" data-cat="all" aria-pressed="true">All 36</button>
+        <button class="pill" type="button" data-cat="heroes" aria-pressed="false">Heroes 9</button>
+        <button class="pill" type="button" data-cat="monsters" aria-pressed="false">Monsters 9</button>
+        <button class="pill" type="button" data-cat="npcs" aria-pressed="false">NPCs 9</button>
+        <button class="pill" type="button" data-cat="hazards" aria-pressed="false">Hazards 9</button>
+      </div>
+
+      <div class="grid" id="gallery"></div>
     </section>
 
-    <footer>TokenForge v1.0 • Pure procedural art (No generative AI) • <a href="privacy.html">Privacy</a> • <a href="terms.html">Terms</a></footer>
-  </div>
+    <section class="faq-card" aria-label="FAQ and VTT import guide">
+      <h2 style="margin:0 0 .45rem;font-size:1.05rem;">Quick FAQ &amp; VTT Import Guide</h2>
+      <details><summary>Do these 512×512 PNGs work in Foundry VTT, Roll20, and Owlbear Rodeo?</summary><p>Yes — every token is a transparent circular 512×512 RGBA PNG. Upload directly to Roll20, Owlbear Rodeo, or Foundry VTT’s token library with 1×1 grid scaling.</p></details>
+      <details><summary>Are uploaded portraits sent to a server when using the Border Maker?</summary><p>No. The Token Border Maker renders strictly on an HTML5 Canvas inside your browser — zero uploads, accounts, or watermarks.</p></details>
+      <details><summary>Was generative AI used?</summary><p>No. All 36 included tokens were drawn procedurally with deterministic geometry, qualifying for itch.io’s “No AI” filter.</p></details>
+    </section>
+
+    <footer>TokenForge v1.0 • Pure procedural art (No generative AI) • <a href="privacy.html">Privacy</a> • <a href="terms.html">Terms</a> • <a href="../">All 36 Tools</a></footer>
+  </main>
 
   <script>
     const cv = document.getElementById('cv');
     const ctx = cv.getContext('2d');
     let userImg = null;
+
+    function syncRimPresetButtons(hex) {
+      const norm = hex.toLowerCase();
+      document.querySelectorAll('[data-rim]').forEach((b) => {
+        b.setAttribute('aria-pressed', b.dataset.rim.toLowerCase() === norm ? 'true' : 'false');
+      });
+    }
 
     function draw() {
       ctx.clearRect(0, 0, 512, 512);
@@ -173,20 +247,25 @@
       const lbl = document.getElementById('tk-name').value.trim().toUpperCase();
       const mono = document.getElementById('tk-mono').value.trim().toUpperCase();
       const zoom = parseFloat(document.getElementById('tk-zoom').value) || 1;
+      const panX = parseFloat(document.getElementById('tk-panx').value) || 0;
+      const panY = parseFloat(document.getElementById('tk-pany').value) || 0;
 
-      // Outer rim
+      document.getElementById('zoom-val').textContent = zoom.toFixed(2) + '×';
+      document.getElementById('panx-val').textContent = (panX > 0 ? '+' : '') + panX + ' px';
+      document.getElementById('pany-val').textContent = (panY > 0 ? '+' : '') + panY + ' px';
+      syncRimPresetButtons(rim);
+
       ctx.beginPath(); ctx.arc(256, 256, 246, 0, Math.PI * 2); ctx.fillStyle = '#0f172a'; ctx.fill();
       ctx.beginPath(); ctx.arc(256, 256, 238, 0, Math.PI * 2); ctx.fillStyle = rim; ctx.fill();
       ctx.beginPath(); ctx.arc(256, 256, 212, 0, Math.PI * 2); ctx.fillStyle = '#ffffff44'; ctx.fill();
 
-      // Clipped interior
       ctx.save();
       ctx.beginPath(); ctx.arc(256, 256, 206, 0, Math.PI * 2); ctx.clip();
       ctx.fillStyle = bg; ctx.fillRect(0, 0, 512, 512);
       if (userImg) {
         const s = Math.max(412 / userImg.width, 412 / userImg.height) * zoom;
         const w = userImg.width * s, h = userImg.height * s;
-        ctx.drawImage(userImg, 256 - w / 2, 256 - h / 2, w, h);
+        ctx.drawImage(userImg, 256 - w / 2 + panX, 256 - h / 2 + panY, w, h);
       } else {
         ctx.fillStyle = '#ffffff';
         ctx.font = 'bold 148px system-ui, sans-serif';
@@ -211,57 +290,108 @@
       }
     }
 
-    ['tk-name','tk-mono','tk-bg','tk-rim','tk-zoom'].forEach((id) => {
+    ['tk-name','tk-mono','tk-bg','tk-rim','tk-zoom','tk-panx','tk-pany'].forEach((id) => {
       document.getElementById(id).addEventListener('input', draw);
     });
+
+    document.querySelectorAll('[data-rim]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.getElementById('tk-rim').value = btn.dataset.rim;
+        draw();
+      });
+    });
+
     document.getElementById('tk-img').addEventListener('change', (e) => {
       const f = e.target.files[0];
       if (!f) return;
       const r = new FileReader();
       r.onload = () => {
         const im = new Image();
-        im.onload = () => { userImg = im; draw(); };
+        im.onload = () => {
+          userImg = im;
+          document.getElementById('maker-status').textContent = 'Portrait loaded locally — adjust Zoom & Pan X/Y';
+          draw();
+        };
         im.src = r.result;
       };
       r.readAsDataURL(f);
     });
+
+    document.getElementById('btn-clear-img').addEventListener('click', () => {
+      userImg = null;
+      document.getElementById('tk-img').value = '';
+      document.getElementById('tk-zoom').value = '1';
+      document.getElementById('tk-panx').value = '0';
+      document.getElementById('tk-pany').value = '0';
+      document.getElementById('maker-status').textContent = 'Portrait cleared — monogram mode active';
+      draw();
+    });
+
     document.getElementById('btn-dl').addEventListener('click', () => {
       const a = document.createElement('a');
-      a.download = `token-${(document.getElementById('tk-name').value || 'custom').toLowerCase().replace(/[^a-z0-9]+/g,'-')}.png`;
+      a.download = 'token-' + (document.getElementById('tk-name').value || 'custom').toLowerCase().replace(/[^a-z0-9]+/g, '-') + '.png';
       a.href = cv.toDataURL('image/png');
       a.click();
     });
     draw();
 
-    // Load 36-token CSV gallery
+    // 36-token metadata roster (metadata only — PNG artwork is inside the paid pack)
+    const items = [{"cat": "heroes", "title": "Paladin", "tags": "tank,shield,holy"}, {"cat": "heroes", "title": "Ranger", "tags": "bow,scout,woodland"}, {"cat": "heroes", "title": "Arcane Mage", "tags": "spell,staff,star"}, {"cat": "heroes", "title": "Shadow Rogue", "tags": "dagger,stealth,thief"}, {"cat": "heroes", "title": "Cleric", "tags": "heal,sun,divine"}, {"cat": "heroes", "title": "Berserker", "tags": "axe,rage,warrior"}, {"cat": "heroes", "title": "Bard", "tags": "song,music,support"}, {"cat": "heroes", "title": "Druid", "tags": "nature,leaf,wild"}, {"cat": "heroes", "title": "Monk", "tags": "ki,martial,balance"}, {"cat": "monsters", "title": "Young Dragon", "tags": "boss,fire,winged"}, {"cat": "monsters", "title": "Skeleton Guard", "tags": "undead,bone,crypt"}, {"cat": "monsters", "title": "Goblin Raider", "tags": "horde,ambush,green"}, {"cat": "monsters", "title": "Crypt Lich", "tags": "boss,necromancer,magic"}, {"cat": "monsters", "title": "Acid Ooze", "tags": "blob,acid,dungeon"}, {"cat": "monsters", "title": "Stone Golem", "tags": "construct,heavy,armor"}, {"cat": "monsters", "title": "Imp Fiend", "tags": "fiend,fire,horn"}, {"cat": "monsters", "title": "Giant Spider", "tags": "beast,web,poison"}, {"cat": "monsters", "title": "Dire Wolf", "tags": "beast,pack,forest"}, {"cat": "npcs", "title": "Merchant", "tags": "shop,gold,trade"}, {"cat": "npcs", "title": "City Guard", "tags": "watch,spear,law"}, {"cat": "npcs", "title": "Tavern Keeper", "tags": "inn,rumor,host"}, {"cat": "npcs", "title": "Noble Lord", "tags": "court,crown,quest"}, {"cat": "npcs", "title": "Archivist", "tags": "lore,book,sage"}, {"cat": "npcs", "title": "Blacksmith", "tags": "forge,gear,anvil"}, {"cat": "npcs", "title": "Apothecary", "tags": "potion,herb,alchemist"}, {"cat": "npcs", "title": "Ship Captain", "tags": "sea,compass,travel"}, {"cat": "npcs", "title": "Scout Courier", "tags": "letter,quest,road"}, {"cat": "hazards", "title": "Fire Trap", "tags": "flame,aoe,burn"}, {"cat": "hazards", "title": "Poison Cloud", "tags": "gas,toxic,area"}, {"cat": "hazards", "title": "Spike Pit", "tags": "trap,pierce,floor"}, {"cat": "hazards", "title": "Arcane Portal", "tags": "warp,gate,magic"}, {"cat": "hazards", "title": "Loot Chest", "tags": "treasure,mimic,reward"}, {"cat": "hazards", "title": "Cursed Altar", "tags": "ritual,shrine,rune"}, {"cat": "hazards", "title": "Frost Hazard", "tags": "cold,slip,area"}, {"cat": "hazards", "title": "Storm Rune", "tags": "lightning,shock,trap"}, {"cat": "hazards", "title": "Campfire Marker", "tags": "rest,camp,safe"}];
     let activeCat = 'all';
-    let items = [];
+
+    function initials(title) {
+      const parts = title.split(/\s+/).filter(Boolean);
+      if (parts.length >= 2) return (parts[0][0] + parts[1][0]).toUpperCase();
+      return title.slice(0, 2).toUpperCase();
+    }
+
     function renderGallery() {
-      if (!items.length) return;
       const g = document.getElementById('gallery');
       const list = activeCat === 'all' ? items : items.filter((i) => i.cat === activeCat);
-      g.innerHTML = list.map((i) =>
-        `<article class="tok"><img src="${i.rel}" alt="${i.title} VTT token" loading="lazy"><h3>${i.title}</h3><span>${i.cat}</span></article>`
-      ).join('');
-      document.getElementById('shown').textContent = `Showing ${list.length} / ${items.length}`;
+      g.textContent = '';
+      list.forEach((i) => {
+        const card = document.createElement('article');
+        card.className = 'tok';
+
+        const ring = document.createElement('div');
+        ring.className = 'tok-ring ' + i.cat;
+        ring.setAttribute('aria-hidden', 'true');
+        ring.textContent = initials(i.title);
+
+        const h3 = document.createElement('h3');
+        h3.textContent = i.title;
+
+        const cat = document.createElement('span');
+        cat.className = 'tok-cat';
+        cat.textContent = i.cat;
+
+        const tags = document.createElement('div');
+        tags.className = 'tok-tags';
+        i.tags.split(',').forEach((t) => {
+          const sp = document.createElement('span');
+          sp.className = 'tag';
+          sp.textContent = t.trim();
+          tags.appendChild(sp);
+        });
+
+        card.append(ring, h3, cat, tags);
+        g.appendChild(card);
+      });
+      document.getElementById('shown').textContent = 'Showing ' + list.length + ' / ' + items.length;
     }
+
     document.querySelectorAll('.pill').forEach((b) => b.addEventListener('click', () => {
-      document.querySelectorAll('.pill').forEach((x) => x.classList.remove('active'));
-      b.classList.add('active'); activeCat = b.dataset.cat; renderGallery();
+      document.querySelectorAll('.pill').forEach((x) => {
+        x.classList.remove('active');
+        x.setAttribute('aria-pressed', 'false');
+      });
+      b.classList.add('active');
+      b.setAttribute('aria-pressed', 'true');
+      activeCat = b.dataset.cat;
+      renderGallery();
     }));
-    function parseCsvLine(line) {
-      const out = []; let cur = ''; let q = false;
-      for (let i = 0; i < line.length; i++) {
-        const ch = line[i];
-        if (ch === '"') q = !q;
-        else if (ch === ',' && !q) { out.push(cur); cur = ''; }
-        else cur += ch;
-      }
-      out.push(cur);
-      return out;
-    }
-    document.getElementById('gallery').innerHTML = `<article class="tok" style="grid-column:1 / -1;text-align:center;padding:1.25rem;"><h3>36 Hand-Crafted Procedural VTT Tokens (512×512 RGBA PNG)</h3><span style="display:block;margin:.35rem 0 .75rem;">Includes Heroes, Undead, Monsters, Bosses &amp; NPCs — zero generative AI, ready for Foundry VTT, Roll20 &amp; Owlbear Rodeo.</span><a class="cta" href="https://payhip.com/b/oxSOD" target="_blank" rel="noopener">Unlock Full 36-Token Pack on Payhip (£5) →</a></article>`;
-    document.getElementById('shown').textContent = '36 Tokens in Pack';
+
+    renderGallery();
   </script>
 </body>
 </html>

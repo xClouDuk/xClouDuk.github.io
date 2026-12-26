@@ -3,55 +3,98 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
   <title>TankFlow — Aquarium Volume, Substrate, Heater &amp; Filter Flow Calculator</title>
+  <link rel="canonical" href="https://xClouDuk.github.io/tankflow/">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <meta name="description" content="Calculate fish tank volume (L/US gal), filled water weight, substrate kg, heater wattage, filter turnover L/hr, and weekly water-change volume free with zero sign-up.">
+  <meta name="description" content="Calculate fish tank gross/net volume (L/US gal), substrate displacement, ΔT heater wattage, filter turnover L/hr, weekly water-change volume, and ammonia/nitrite/nitrate safety free.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="TankFlow — Free Aquarium Volume, Heater &amp; Substrate Calculator">
-  <meta property="og:description" content="All-in-one freshwater &amp; planted aquarium sizing calculator — no sign-up, instant metric/gallon outputs.">
+  <meta property="og:description" content="All-in-one freshwater & planted aquarium sizing calculator with cm/in toggle, tank presets, ΔT heater sizing, and water parameter safety checker.">
+  <meta property="og:url" content="https://xClouDuk.github.io/tankflow/">
   <meta name="twitter:card" content="summary">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "TankFlow Aquarium Calculator",
+    "url": "https://xClouDuk.github.io/tankflow/",
     "applicationCategory": "UtilitiesApplication",
     "operatingSystem": "Any (Web Browser)",
-    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "GBP" }
+    "offers": { "@type": "Offer", "price": "6", "priceCurrency": "GBP" }
   }
   </script>
   <style>
-    :root { color-scheme: light dark; --bg:#f0f9ff; --card:#fff; --text:#0c4a6e; --muted:#475569; --border:#bae6fd; --accent:#0284c7; --soft:#e0f2fe; }
-    @media(prefers-color-scheme:dark){ :root { --bg:#082f49; --card:#0c3b5e; --text:#f0f9ff; --muted:#bae6fd; --border:#0369a1; --accent:#38bdf8; --soft:rgba(56,189,248,.16); } }
-    *{box-sizing:border-box}
-    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--text);line-height:1.5;padding:1.25rem 1rem 2rem}
-    .wrap{max-width:940px;margin:0 auto}
-    header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.75rem;margin-bottom:1rem}
-    h1{margin:0;font-size:clamp(1.35rem,3vw,1.9rem);color:var(--accent)}
-    .sub{margin:.15rem 0 0;color:var(--muted);font-size:.92rem}
-    .cta-pill{padding:.55rem .95rem;border-radius:999px;background:var(--accent);color:#fff;font-weight:700;font-size:.84rem;text-decoration:none}
-    @media(prefers-color-scheme:dark){.cta-pill{color:#082f49}}
-    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem}
-    .card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.05rem;min-width:0}
-    .card h2{margin:0 0 .7rem;font-size:1.02rem}
-    label{display:block;font-size:.82rem;font-weight:700;color:var(--muted);margin:.55rem 0 .2rem}
-    input,select{width:100%;padding:.48rem .65rem;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);font-size:.94rem}
-    .kpi{background:var(--soft);border-radius:8px;padding:.6rem .8rem;margin-bottom:.55rem;display:flex;justify-content:space-between;align-items:center;gap:.5rem;flex-wrap:wrap}
-    .kpi strong{font-size:1.1rem;color:var(--accent);font-variant-numeric:tabular-nums}
-    button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-    .faq{margin-top:1rem}
-    details{border-top:1px solid var(--border);padding:.65rem 0}
-    details:first-of-type{border-top:none}
-    summary{cursor:pointer;font-weight:700;font-size:.92rem}
-    details p{margin:.4rem 0 0;font-size:.88rem;color:var(--muted)}
-    footer{margin-top:1.5rem;text-align:center;font-size:.8rem;color:var(--muted)}
-    footer a{color:var(--accent)}
+    :root {
+      color-scheme: light dark;
+      --bg: #f0f9ff; --card: #fff; --text: #0c4a6e; --muted: #475569;
+      --border: #bae6fd; --accent: #0284c7; --soft: #e0f2fe;
+      --ok-bg: #dcfce7; --ok-fg: #14532d;
+      --warn-bg: #fef3c7; --warn-fg: #92400e; --warn-bd: #f59e0b;
+      --bad-bg: #fee2e2; --bad-fg: #7f1d1d;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #082f49; --card: #0c3b5e; --text: #f0f9ff; --muted: #bae6fd;
+        --border: #0369a1; --accent: #38bdf8; --soft: rgba(56, 189, 248, .16);
+        --ok-bg: rgba(34, 197, 94, .2); --ok-fg: #86efac;
+        --warn-bg: rgba(245, 158, 11, .2); --warn-fg: #fde68a; --warn-bd: rgba(245, 158, 11, .5);
+        --bad-bg: rgba(239, 68, 68, .22); --bad-fg: #fca5a5;
+      }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 0; font-family: system-ui, -apple-system, Segoe UI, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 1.25rem 1rem 2.5rem; }
+    header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .75rem; margin-bottom: 1rem; }
+    h1 { margin: 0; font-size: clamp(1.35rem, 3vw, 1.9rem); color: var(--accent); }
+    .sub { margin: .15rem 0 0; color: var(--muted); font-size: .92rem; }
+    .cta-pill { padding: .55rem .95rem; border-radius: 999px; background: var(--accent); color: #fff; font-weight: 700; font-size: .84rem; text-decoration: none; white-space: nowrap; }
+    @media (prefers-color-scheme: dark) { .cta-pill { color: #082f49; } }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 1rem; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.05rem; min-width: 0; }
+    .card-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .5rem; margin-bottom: .6rem; }
+    .card h2 { margin: 0 0 .65rem; font-size: 1.02rem; }
+    .card-head h2 { margin: 0; }
+    .unit-toggle { display: inline-flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: var(--bg); }
+    .unit-toggle button { border: 0; background: transparent; color: var(--text); font-weight: 800; font-size: .8rem; padding: .35rem .65rem; cursor: pointer; }
+    .unit-toggle button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+    @media (prefers-color-scheme: dark) { .unit-toggle button[aria-pressed="true"] { color: #082f49; } }
+    .preset-row { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: .65rem; }
+    .preset-btn { padding: .3rem .6rem; border-radius: 999px; border: 1px solid var(--border); background: var(--soft); color: var(--text); font-size: .78rem; font-weight: 700; cursor: pointer; }
+    .preset-btn:hover { border-color: var(--accent); }
+    .sub-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 130px), 1fr)); gap: .55rem; }
+    label { display: block; font-size: .8rem; font-weight: 700; color: var(--muted); margin: .45rem 0 .2rem; }
+    input, select { width: 100%; padding: .48rem .65rem; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--text); font-size: .92rem; }
+    .kpi { background: var(--soft); border-radius: 8px; padding: .56rem .8rem; margin-bottom: .5rem; display: flex; justify-content: space-between; align-items: center; gap: .5rem; flex-wrap: wrap; }
+    .kpi strong { font-size: 1.04rem; color: var(--accent); font-variant-numeric: tabular-nums; }
+    .note-banner { margin-top: .6rem; padding: .5rem .7rem; border-radius: 8px; font-size: .82rem; font-weight: 600; background: var(--warn-bg); color: var(--warn-fg); border: 1px solid var(--warn-bd); }
+    .param-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr)); gap: .75rem; margin-top: .5rem; }
+    .param-box { background: var(--soft); border: 1px solid var(--border); border-radius: 10px; padding: .65rem .75rem; }
+    .badge { display: inline-block; font-size: .76rem; font-weight: 800; padding: .18rem .52rem; border-radius: 6px; margin-top: .45rem; }
+    .badge.safe { background: var(--ok-bg); color: var(--ok-fg); }
+    .badge.caution { background: var(--warn-bg); color: var(--warn-fg); }
+    .badge.toxic { background: var(--bad-bg); color: var(--bad-fg); }
+    .overall-box { margin-top: .75rem; padding: .65rem .85rem; border-radius: 10px; font-size: .88rem; font-weight: 700; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .5rem; }
+    .overall-box.safe { background: var(--ok-bg); color: var(--ok-fg); }
+    .overall-box.caution { background: var(--warn-bg); color: var(--warn-fg); }
+    .overall-box.toxic { background: var(--bad-bg); color: var(--bad-fg); }
+    .cta-inline { display: inline-block; padding: .48rem .9rem; border-radius: 999px; background: var(--accent); color: #fff; font-weight: 700; font-size: .82rem; text-decoration: none; white-space: nowrap; }
+    @media (prefers-color-scheme: dark) { .cta-inline { color: #082f49; } }
+    button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    .faq { margin-top: 1rem; }
+    details { border-top: 1px solid var(--border); padding: .65rem 0; }
+    details:first-of-type { border-top: none; }
+    summary { cursor: pointer; font-weight: 700; font-size: .92rem; }
+    details p { margin: .4rem 0 0; font-size: .88rem; color: var(--muted); }
+    footer { margin-top: 1.5rem; text-align: center; font-size: .8rem; color: var(--muted); }
+    footer a { color: var(--accent); }
   </style>
   <style id="a11y-print-polish">
     @media print {
-      .cta, .aff-grid, .aff-card, button, .controls, .toast, #copy-toast { display: none !important; }
-      body { background: #fff !important; color: #000 !important; padding: 0.35cm !important; }
-      .card, section, article { break-inside: avoid; box-shadow: none !important; border-color: #999 !important; }
+      .cta, .cta-pill, .cta-inline, .unit-toggle, .preset-row, .aff-grid, .aff-card, button, .controls, .toast, #copy-toast, footer a { display: none !important; }
+      body { background: #fff !important; color: #000 !important; padding: 0 !important; }
+      .wrap { padding: 0.35cm !important; }
+      .card, section, article { break-inside: avoid; box-shadow: none !important; border-color: #999 !important; background: #fff !important; }
     }
   </style>
 </head>
@@ -108,82 +151,252 @@
     <header>
       <div>
         <h1>TankFlow</h1>
-        <p class="sub">Aquarium Volume, Water Weight, Substrate, Heater Wattage &amp; Filter Flow Calculator.</p>
+        <p class="sub">Aquarium Volume, Substrate Displacement, ΔT Heater Wattage, Filter Flow &amp; Water Safety Checker.</p>
       </div>
-      <a class="cta-pill" href="https://payhip.com/b/lgj3K" target="_blank" rel="noopener">Printable Maintenance Log PDF (£6)</a>
+      <a class="cta-pill" href="https://payhip.com/b/lgj3K" target="_blank" rel="noopener">18-Week Maintenance Log PDF (£6)</a>
     </header>
 
     <div class="grid">
       <section class="card" aria-label="Tank Dimensions">
-        <h2>1. Tank Setup</h2>
-        <label for="t-len">Length (cm)</label><input type="number" id="t-len" value="80" min="10" step="1">
-        <label for="t-wid">Width / Depth (cm)</label><input type="number" id="t-wid" value="35" min="10" step="1">
-        <label for="t-hgt">Water Height (cm)</label><input type="number" id="t-hgt" value="40" min="10" step="1">
-        <label for="t-sub">Substrate Depth (cm)</label><input type="number" id="t-sub" value="5" min="0" step="0.5">
+        <div class="card-head">
+          <h2>1. Tank Setup</h2>
+          <div class="unit-toggle" role="group" aria-label="Dimension unit">
+            <button type="button" data-unit="cm" aria-pressed="true">cm</button>
+            <button type="button" data-unit="in" aria-pressed="false">in</button>
+          </div>
+        </div>
+        <div class="preset-row" role="group" aria-label="Standard tank presets">
+          <button type="button" class="preset-btn" data-l="40" data-w="20" data-h="25">5G</button>
+          <button type="button" class="preset-btn" data-l="50" data-w="25" data-h="30">10G</button>
+          <button type="button" class="preset-btn" data-l="76" data-w="30" data-h="30">20G Long</button>
+          <button type="button" class="preset-btn" data-l="60" data-w="30" data-h="36">60P</button>
+          <button type="button" class="preset-btn" data-l="100" data-w="35" data-h="35">120L</button>
+          <button type="button" class="preset-btn" data-l="120" data-w="40" data-h="50">240L</button>
+        </div>
+        <div class="sub-grid">
+          <div><label for="t-len">Length (<span class="u-lbl">cm</span>)</label><input type="number" id="t-len" value="80" min="0" step="0.5"></div>
+          <div><label for="t-wid">Width (<span class="u-lbl">cm</span>)</label><input type="number" id="t-wid" value="35" min="0" step="0.5"></div>
+          <div><label for="t-hgt">Water Height (<span class="u-lbl">cm</span>)</label><input type="number" id="t-hgt" value="40" min="0" step="0.5"></div>
+          <div><label for="t-sub">Substrate (<span class="u-lbl">cm</span>)</label><input type="number" id="t-sub" value="5" min="0" step="0.5"></div>
+        </div>
         <label for="t-dens">Substrate Material Density (kg/L)</label>
         <select id="t-dens">
           <option value="1.5" selected>Aquarium Gravel / Quartz (1.5 kg/L)</option>
           <option value="1.6">Play / Pool Filter Sand (1.6 kg/L)</option>
           <option value="1.0">Active Aquasoil (1.0 kg/L)</option>
         </select>
-        <label for="t-wc">Weekly Water Change (%)</label><input type="number" id="t-wc" value="25" min="5" max="80" step="5">
+        <div class="sub-grid" style="margin-top:.3rem;">
+          <div><label for="t-room">Room Temp (°C)</label><input type="number" id="t-room" value="20" min="0" max="40" step="0.5"></div>
+          <div><label for="t-target">Target Temp (°C)</label><input type="number" id="t-target" value="25" min="0" max="40" step="0.5"></div>
+        </div>
+        <label for="t-wc">Weekly Water Change (%)</label><input type="number" id="t-wc" value="25" min="0" max="100" step="5">
+        <div id="sub-note" class="note-banner" hidden></div>
       </section>
 
       <section class="card" aria-label="Equipment & Volume Outputs" aria-live="polite">
         <h2>2. Tank &amp; Equipment Spec</h2>
-        <div class="kpi"><span>Gross Water Volume (L)</span><strong id="o-l">112 L</strong></div>
-        <div class="kpi"><span>Gross Volume (US gal)</span><strong id="o-gal">29.6 gal</strong></div>
+        <div class="kpi"><span>Gross Tank Volume</span><strong id="o-gross">112.0 L (29.6 gal)</strong></div>
+        <div class="kpi"><span>Net Water Volume (after substrate)</span><strong id="o-net">98.0 L (25.9 gal)</strong></div>
         <div class="kpi"><span>Substrate Volume &amp; Weight</span><strong id="o-sub">14.0 L / 21.0 kg</strong></div>
-        <div class="kpi"><span>Est. Filled Weight (Water + Sub)</span><strong id="o-wt">133 kg</strong></div>
-        <div class="kpi"><span>Heater Wattage (~1 W/L)</span><strong id="o-ht">125 W</strong></div>
-        <div class="kpi"><span>Target Filter Flow (5×–10× / hr)</span><strong id="o-fl">560 – 1,120 L/hr</strong></div>
-        <div class="kpi"><span>Weekly Water Change Volume</span><strong id="o-wc">28.0 L (7.4 gal)</strong></div>
+        <div class="kpi"><span>Est. Filled Weight (Net Water + Sub)</span><strong id="o-wt">119 kg</strong></div>
+        <div class="kpi"><span id="o-ht-lbl">Heater Wattage (ΔT +5°C)</span><strong id="o-ht">100 W</strong></div>
+        <div class="kpi"><span>Target Filter Flow (5×–10× Net / hr)</span><strong id="o-fl">490 – 980 L/hr</strong></div>
+        <div class="kpi"><span>Weekly Water Change Volume</span><strong id="o-wc">24.5 L (6.5 gal)</strong></div>
       </section>
     </div>
+
+    <section class="card" style="margin-top:1rem;" aria-label="1-Check Water Parameter Safety Checker">
+      <h2>3. 1-Check Water Parameter Safety Checker (Freshwater)</h2>
+      <p class="sub" style="margin:0;font-size:.86rem;">Spot cycling spikes quickly before logging them weekly. Enter your liquid test-kit readings in ppm (mg/L).</p>
+      <div class="param-grid">
+        <div class="param-box">
+          <label for="p-nh3" style="margin-top:0;">Ammonia NH3/NH4 (ppm)</label>
+          <input type="number" id="p-nh3" value="0" min="0" max="8" step="0.05">
+          <span class="badge safe" id="b-nh3">Safe</span>
+        </div>
+        <div class="param-box">
+          <label for="p-no2" style="margin-top:0;">Nitrite NO2 (ppm)</label>
+          <input type="number" id="p-no2" value="0" min="0" max="10" step="0.05">
+          <span class="badge safe" id="b-no2">Safe</span>
+        </div>
+        <div class="param-box">
+          <label for="p-no3" style="margin-top:0;">Nitrate NO3 (ppm)</label>
+          <input type="number" id="p-no3" value="10" min="0" max="160" step="5">
+          <span class="badge safe" id="b-no3">Safe</span>
+        </div>
+      </div>
+      <div class="overall-box safe" id="p-overall" aria-live="polite">
+        <span id="p-overall-txt">Overall: Safe — Parameters look healthy for established freshwater tanks.</span>
+        <a class="cta-inline" href="https://payhip.com/b/lgj3K" target="_blank" rel="noopener">Track in 18-Week Log PDF (£6)</a>
+      </div>
+    </section>
 
     <section class="card faq" aria-label="FAQ">
       <h2>FAQ</h2>
       <details>
-        <summary>Why check filled weight before placing a tank?</summary>
-        <p>1 litre of water weighs 1 kg — a 112 L tank with substrate alone weighs ~133 kg plus glass/stand/rocks! Always verify floor/cabinet load capacity before filling.</p>
+        <summary>Why does TankFlow subtract substrate displacement from net water volume?</summary>
+        <p>Substrate physically displaces water. Using Net Water Volume (Gross minus Substrate) avoids over-dosing fertilizers/conditioners and gives a more accurate filled weight (Water + Substrate) before adding glass, stand, or hardscape.</p>
       </details>
       <details>
-        <summary>How is heater wattage estimated?</summary>
-        <p>The baseline rule of thumb is roughly 1 W per litre of tank volume (~3.8 W per US gal) for a 5–6 °C rise above room temperature, rounded up to standard commercial heater ratings.</p>
+        <summary>How does Room-to-Tank ΔT adjust heater wattage?</summary>
+        <p>Maintaining 5°C above room temperature uses ~1 W/L. Larger ΔT gaps (e.g. cold rooms at 16°C heated to 26°C, ΔT = 10°C) require higher wattage density (1.3–2.0 W/L), rounded up to standard commercial heater ratings.</p>
+      </details>
+      <details>
+        <summary>What is inside the £6 Printable 18-Week Maintenance &amp; Dosing Log PDF?</summary>
+        <p>Structured print-ready log sheets to track NH3/NO2/NO3 trends, weekly water changes, filter media schedules, fertilizer dosing, and livestock notes across 18 weeks.</p>
       </details>
     </section>
 
-    <footer>TankFlow — Planning estimates only; verify floor load &amp; species care locally • <a href="privacy.html">Privacy</a> • <a href="terms.html">Terms</a></footer>
+    <footer>TankFlow — Planning estimates only; verify floor load &amp; species care locally • <a href="privacy.html">Privacy</a> • <a href="terms.html">Terms</a> • <a href="../">All 36 Tools</a></footer>
   </div>
   <script>
+    const UNIT_KEY = 'tankflow_unit_v1';
+    const CM_PER_IN = 2.54;
     const $ = (id) => document.getElementById(id);
-    function calc() {
-      const l = Math.max(1, parseFloat($('t-len').value) || 0);
-      const w = Math.max(1, parseFloat($('t-wid').value) || 0);
-      const h = Math.max(1, parseFloat($('t-hgt').value) || 0);
-      const subD = Math.max(0, parseFloat($('t-sub').value) || 0);
-      const dens = parseFloat($('t-dens').value) || 1.5;
-      const wcPct = Math.max(0, Math.min(100, parseFloat($('t-wc').value) || 25)) / 100;
+    let unit = 'cm';
+    try {
+      const saved = localStorage.getItem(UNIT_KEY);
+      if (saved === 'cm' || saved === 'in') unit = saved;
+    } catch {}
 
-      const volL = (l * w * h) / 1000;
-      const volGal = volL / 3.78541;
+    function parseNonNeg(id) {
+      const v = parseFloat($(id).value);
+      return Number.isFinite(v) ? Math.max(0, v) : 0;
+    }
+
+    function applyUnitUi() {
+      document.querySelectorAll('.u-lbl').forEach((el) => { el.textContent = unit; });
+      document.querySelectorAll('.unit-toggle button').forEach((btn) => {
+        btn.setAttribute('aria-pressed', btn.dataset.unit === unit ? 'true' : 'false');
+      });
+    }
+
+    function convertUnit(nextUnit) {
+      if (nextUnit === unit) return;
+      const factor = nextUnit === 'in' ? 1 / CM_PER_IN : CM_PER_IN;
+      ['t-len', 't-wid', 't-hgt', 't-sub'].forEach((id) => {
+        const cur = parseNonNeg(id);
+        const conv = cur * factor;
+        $(id).value = nextUnit === 'in' ? conv.toFixed(1) : Math.round(conv * 2) / 2;
+      });
+      unit = nextUnit;
+      try { localStorage.setItem(UNIT_KEY, unit); } catch {}
+      applyUnitUi();
+      calc();
+    }
+
+    function calc() {
+      const toCm = unit === 'in' ? CM_PER_IN : 1;
+      const l = parseNonNeg('t-len') * toCm;
+      const w = parseNonNeg('t-wid') * toCm;
+      const h = parseNonNeg('t-hgt') * toCm;
+      const rawSubD = parseNonNeg('t-sub') * toCm;
+      const maxSubD = h * 0.5;
+      const subClamped = rawSubD > maxSubD;
+      const subD = Math.min(rawSubD, maxSubD);
+
+      const dens = parseNonNeg('t-dens') || 1.5;
+      const wcRaw = parseFloat($('t-wc').value);
+      const wcPct = (Number.isFinite(wcRaw) ? Math.max(0, Math.min(100, wcRaw)) : 0) / 100;
+
+      const roomC = Number.isFinite(parseFloat($('t-room').value)) ? parseFloat($('t-room').value) : 20;
+      const targetC = Number.isFinite(parseFloat($('t-target').value)) ? parseFloat($('t-target').value) : 25;
+      const deltaT = Math.max(0, targetC - roomC);
+
+      const grossL = (l * w * h) / 1000;
+      const grossGal = grossL / 3.78541;
+      const netWaterL = Math.max(0, (l * w * (h - subD)) / 1000);
+      const netGal = netWaterL / 3.78541;
       const subL = (l * w * subD) / 1000;
       const subKg = subL * dens;
-      const totKg = volL + subKg;
+      const totKg = netWaterL + subKg;
+
+      const subNote = $('sub-note');
+      if (subClamped && h > 0) {
+        subNote.hidden = false;
+        const shownMax = unit === 'in' ? (maxSubD / CM_PER_IN).toFixed(1) + ' in' : maxSubD.toFixed(1) + ' cm';
+        subNote.textContent = `Substrate depth clamped to 50% of water height (${shownMax}) for displacement math.`;
+      } else {
+        subNote.hidden = true;
+      }
+
       const stdHeaters = [25, 50, 75, 100, 125, 150, 200, 250, 300, 400, 500];
-      const ht = stdHeaters.find((x) => x >= volL) || Math.ceil(volL / 50) * 50;
-      const wcL = volL * wcPct;
+      let ht = 0;
+      if (netWaterL > 0 && deltaT > 0) {
+        const wPerL = deltaT <= 5 ? 1.0 : deltaT <= 8 ? 1.3 : deltaT <= 11 ? 1.6 : 2.0;
+        const reqW = netWaterL * wPerL;
+        ht = stdHeaters.find((x) => x >= reqW) || Math.ceil(reqW / 50) * 50;
+      }
+
+      const wcL = netWaterL * wcPct;
       const wcGal = wcL / 3.78541;
 
-      $('o-l').textContent = `${Math.round(volL)} L`;
-      $('o-gal').textContent = `${volGal.toFixed(1)} gal`;
+      $('o-gross').textContent = `${grossL.toFixed(1)} L (${grossGal.toFixed(1)} gal)`;
+      $('o-net').textContent = `${netWaterL.toFixed(1)} L (${netGal.toFixed(1)} gal)`;
       $('o-sub').textContent = `${subL.toFixed(1)} L / ${subKg.toFixed(1)} kg`;
       $('o-wt').textContent = `${Math.round(totKg)} kg`;
+      $('o-ht-lbl').textContent = `Heater Wattage (ΔT +${deltaT.toFixed(1).replace(/\.0$/, '')}°C)`;
       $('o-ht').textContent = `${ht} W`;
-      $('o-fl').textContent = `${Math.round(volL * 5)} – ${Math.round(volL * 10)} L/hr`;
+      $('o-fl').textContent = `${Math.round(netWaterL * 5).toLocaleString('en-GB')} – ${Math.round(netWaterL * 10).toLocaleString('en-GB')} L/hr`;
       $('o-wc').textContent = `${wcL.toFixed(1)} L (${wcGal.toFixed(1)} gal)`;
+
+      checkWater();
     }
-    document.querySelectorAll('input,select').forEach((e) => { e.addEventListener('input', calc); e.addEventListener('change', calc); });
+
+    function gradeParam(val, cautionMax, toxicAbove) {
+      if (val <= cautionMax) return 'safe';
+      if (val <= toxicAbove) return 'caution';
+      return 'toxic';
+    }
+
+    function checkWater() {
+      const nh3 = parseNonNeg('p-nh3');
+      const no2 = parseNonNeg('p-no2');
+      const no3 = parseNonNeg('p-no3');
+
+      const sNh3 = gradeParam(nh3, 0, 0.25);
+      const sNo2 = gradeParam(no2, 0, 0.25);
+      const sNo3 = gradeParam(no3, 20, 40);
+
+      const labelMap = { safe: 'Safe', caution: 'Caution', toxic: 'Toxic' };
+      $('b-nh3').textContent = labelMap[sNh3]; $('b-nh3').className = 'badge ' + sNh3;
+      $('b-no2').textContent = labelMap[sNo2]; $('b-no2').className = 'badge ' + sNo2;
+      $('b-no3').textContent = labelMap[sNo3]; $('b-no3').className = 'badge ' + sNo3;
+
+      const states = [sNh3, sNo2, sNo3];
+      const overall = states.includes('toxic') ? 'toxic' : states.includes('caution') ? 'caution' : 'safe';
+      const box = $('p-overall');
+      box.className = 'overall-box ' + overall;
+      if (overall === 'toxic') {
+        $('p-overall-txt').textContent = 'Overall: Toxic — Perform an immediate 50% water change & re-test.';
+      } else if (overall === 'caution') {
+        $('p-overall-txt').textContent = 'Overall: Caution — Elevated reading; schedule a partial water change & monitor daily.';
+      } else {
+        $('p-overall-txt').textContent = 'Overall: Safe — Parameters look healthy for established freshwater tanks.';
+      }
+    }
+
+    document.querySelectorAll('.unit-toggle button').forEach((btn) => {
+      btn.addEventListener('click', () => convertUnit(btn.dataset.unit));
+    });
+
+    document.querySelectorAll('.preset-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const div = unit === 'in' ? CM_PER_IN : 1;
+        const fmtDim = (cm) => unit === 'in' ? (cm / div).toFixed(1) : cm;
+        $('t-len').value = fmtDim(parseFloat(btn.dataset.l));
+        $('t-wid').value = fmtDim(parseFloat(btn.dataset.w));
+        $('t-hgt').value = fmtDim(parseFloat(btn.dataset.h));
+        calc();
+      });
+    });
+
+    document.querySelectorAll('input,select').forEach((e) => {
+      e.addEventListener('input', calc);
+      e.addEventListener('change', calc);
+    });
+
+    applyUnitUi();
     calc();
   </script>
 </body>

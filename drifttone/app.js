@@ -3,10 +3,12 @@
   const T = window.DriftTimer;
   const engine = new window.DriftAudioEngine();
   const STORE_KEY = 'drifttone_mix_v1';
+  const BASE_TITLE = document.title;
   const $ = (id) => document.getElementById(id);
 
   let phase = 'focus';
   let remaining = 25 * 60;
+  let targetEndMs = null;
   let running = false;
   let completed = 0;
   let intervalId = null;
@@ -18,27 +20,56 @@
     wind: { brown: 0.45, pink: 0.0, white: 0.0, rain: 0.0, wind: 0.65, drone: 0.15 },
   };
 
+  function clampDur(id, fallback) {
+    const raw = $(id).value;
+    if (T.clampMinutes) return T.clampMinutes(raw, fallback);
+    if (raw === '' || raw === null || raw === undefined) return fallback;
+    const n = Number(raw);
+    return Number.isFinite(n) ? Math.min(120, Math.max(1, Math.round(n))) : fallback;
+  }
+
   function getCfg() {
     return {
-      focusMin: parseInt($('dur-focus').value, 10) || 25,
-      shortMin: parseInt($('dur-short').value, 10) || 5,
-      longMin: parseInt($('dur-long').value, 10) || 15,
+      focusMin: clampDur('dur-focus', 25),
+      shortMin: clampDur('dur-short', 5),
+      longMin: clampDur('dur-long', 15),
     };
   }
 
-  function renderClock() {
-    $('clock-display').textContent = T.formatMMSS(remaining);
-    $('session-count').textContent = `Completed focus blocks: ${completed}`;
+  function phaseLabel(p) {
+    if (p === 'short') return 'Short Break';
+    if (p === 'long') return 'Long Break';
+    return 'Focus';
+  }
+
+  function renderPhaseLabels() {
+    const cfg = getCfg();
+    const map = {
+      focus: `Focus (${cfg.focusMin}m)`,
+      short: `Short Break (${cfg.shortMin}m)`,
+      long: `Long Break (${cfg.longMin}m)`,
+    };
     document.querySelectorAll('.phase-tabs .pill').forEach((b) => {
+      if (map[b.dataset.phase]) b.textContent = map[b.dataset.phase];
       b.classList.toggle('active', b.dataset.phase === phase);
     });
   }
 
+  function renderClock() {
+    const formatted = T.formatMMSS(remaining);
+    $('clock-display').textContent = formatted;
+    $('session-count').textContent = `Completed focus blocks: ${completed}`;
+    renderPhaseLabels();
+    document.title = running ? `${formatted} • ${phaseLabel(phase)} — DriftTone` : BASE_TITLE;
+  }
+
   function stopTimer() {
     running = false;
+    targetEndMs = null;
     clearInterval(intervalId);
     intervalId = null;
     $('timer-start-btn').textContent = phase === 'focus' ? 'Start Focus' : 'Start Break';
+    document.title = BASE_TITLE;
   }
 
   function setPhase(nextP) {
@@ -49,15 +80,22 @@
   }
 
   function tick() {
-    remaining -= 1;
-    if (remaining <= 0) {
+    if (!running || targetEndMs === null) return;
+    const left = Math.max(0, Math.ceil((targetEndMs - Date.now()) / 1000));
+    if (left <= 0) {
       engine.playChime();
       const res = T.nextPhase(phase, completed);
       phase = res.phase;
       completed = res.completedFocusSessions;
       remaining = T.durationForPhase(phase, getCfg());
+      targetEndMs = Date.now() + remaining * 1000;
+      renderClock();
+      return;
     }
-    renderClock();
+    if (left !== remaining) {
+      remaining = left;
+      renderClock();
+    }
   }
 
   function applyMix(mix) {
@@ -71,9 +109,15 @@
   function currentMix() {
     const out = {};
     document.querySelectorAll('input[data-ch]').forEach((el) => {
-      out[el.dataset.ch] = parseFloat(el.value) || 0;
+      const n = parseFloat(el.value);
+      out[el.dataset.ch] = Number.isFinite(n) ? n : 0;
     });
     return out;
+  }
+
+  function getMasterVal() {
+    const n = parseFloat($('master-vol').value);
+    return Number.isFinite(n) ? Math.max(0, Math.min(1, n)) : 0.7;
   }
 
   function renderCustomMix() {
@@ -93,33 +137,51 @@
     renderClock();
     renderCustomMix();
 
+    if ('serviceWorker' in navigator && (location.protocol === 'http:' || location.protocol === 'https:')) {
+      navigator.serviceWorker.register('sw.js').catch(() => {});
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (running) tick();
+    });
+
     document.querySelectorAll('.phase-tabs .pill').forEach((btn) => {
       btn.addEventListener('click', () => setPhase(btn.dataset.phase));
     });
 
     $('timer-start-btn').addEventListener('click', () => {
       if (running) {
+        tick();
         stopTimer();
+        renderClock();
       } else {
         running = true;
+        targetEndMs = Date.now() + remaining * 1000;
         $('timer-start-btn').textContent = 'Pause';
-        intervalId = setInterval(tick, 1000);
+        renderClock();
+        intervalId = setInterval(tick, 250);
       }
     });
 
     $('timer-reset-btn').addEventListener('click', () => setPhase(phase));
     $('chime-test-btn').addEventListener('click', () => engine.playChime());
     ['dur-focus', 'dur-short', 'dur-long'].forEach((id) => {
-      $(id).addEventListener('change', () => { if (!running) setPhase(phase); });
+      $(id).addEventListener('input', renderPhaseLabels);
+      $(id).addEventListener('change', () => {
+        if (!running) setPhase(phase);
+        else renderPhaseLabels();
+      });
     });
 
     $('audio-toggle-btn').addEventListener('click', async () => {
       try {
         if (!audioOn) {
-          await engine.resume();
+          await engine.resume(getMasterVal(), currentMix());
           audioOn = true;
           $('audio-toggle-btn').textContent = 'Pause Audio';
-          $('audio-status').textContent = 'Playing live synthesized soundscape (0 network usage).';
+          $('audio-status').textContent = engine.muted
+            ? 'Audio active (currently muted — click Unmute to hear).'
+            : 'Playing live synthesized soundscape (0 network usage).';
         } else {
           await engine.pause();
           audioOn = false;
@@ -132,8 +194,13 @@
     });
 
     $('mute-btn').addEventListener('click', () => {
-      const muted = engine.toggleMute(parseFloat($('master-vol').value) || 0.7);
+      const muted = engine.toggleMute(getMasterVal());
       $('mute-btn').textContent = muted ? 'Unmute' : 'Mute';
+      if (audioOn) {
+        $('audio-status').textContent = muted
+          ? 'Audio muted.'
+          : 'Playing live synthesized soundscape (0 network usage).';
+      }
     });
 
     document.querySelectorAll('input[data-ch]').forEach((el) => {

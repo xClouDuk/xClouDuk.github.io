@@ -27,11 +27,11 @@
         <td><input type="number" class="it-qty num" min="0" step="0.25" value="${it.qty}" aria-label="Quantity"></td>
         <td><input type="number" class="it-rate num" step="0.5" value="${it.rate}" aria-label="Rate"></td>
         <td style="text-align:center;"><input type="checkbox" class="it-tax" ${it.taxable !== false ? 'checked' : ''} aria-label="Taxable"></td>
-        <td class="num line-total">${C.formatMoney((Number(it.qty) || 0) * (Number(it.rate) || 0), cur)}</td>
+        <td class="num line-total">${C.formatMoney(Math.max(0, Number(it.qty) || 0) * (Number(it.rate) || 0), cur)}</td>
         <td class="col-del"><button type="button" class="btn btn-danger it-del" aria-label="Remove item">×</button></td>
       `;
       tr.querySelector('.it-desc').addEventListener('input', (e) => { items[idx].description = e.target.value; });
-      tr.querySelector('.it-qty').addEventListener('input', (e) => { items[idx].qty = parseFloat(e.target.value) || 0; updateTotals(tr, idx); });
+      tr.querySelector('.it-qty').addEventListener('input', (e) => { items[idx].qty = Math.max(0, parseFloat(e.target.value) || 0); updateTotals(tr, idx); });
       tr.querySelector('.it-rate').addEventListener('input', (e) => { items[idx].rate = parseFloat(e.target.value) || 0; updateTotals(tr, idx); });
       tr.querySelector('.it-tax').addEventListener('change', (e) => { items[idx].taxable = e.target.checked; updateTotals(tr, idx); });
       tr.querySelector('.it-del').addEventListener('click', () => {
@@ -47,15 +47,16 @@
   function updateTotals(rowEl, rowIdx) {
     const cur = $('currency-select').value;
     if (rowEl && rowIdx !== undefined) {
-      const lt = (Number(items[rowIdx].qty) || 0) * (Number(items[rowIdx].rate) || 0);
+      const lt = Math.max(0, Number(items[rowIdx].qty) || 0) * (Number(items[rowIdx].rate) || 0);
       rowEl.querySelector('.line-total').textContent = C.formatMoney(lt, cur);
     }
-    const taxRatePct = parseFloat($('tax-rate').value) || 0;
+    const rawTax = parseFloat($('tax-rate').value);
+    const taxRatePct = Math.max(0, Math.min(50, Number.isFinite(rawTax) ? rawTax : 0));
     const res = C.calculateTotals(items, {
       taxRatePct,
       discountType: $('discount-type').value,
-      discountVal: parseFloat($('discount-val').value) || 0,
-      amountPaid: parseFloat($('amount-paid').value) || 0,
+      discountVal: Math.max(0, parseFloat($('discount-val').value) || 0),
+      amountPaid: Math.max(0, parseFloat($('amount-paid').value) || 0),
     });
     $('out-subtotal').textContent = C.formatMoney(res.subtotal, cur);
     $('out-discount').textContent = `-${C.formatMoney(res.discountAmount, cur)}`;
@@ -109,6 +110,28 @@
     $('amount-paid').value = d.amountPaid ?? 0;
     if (Array.isArray(d.items) && d.items.length > 0) items = d.items;
     renderItems();
+    syncPrintMirrors();
+  }
+
+  const CSS_STORE_KEY = 'swiftbill_pro_css_v1';
+  function syncPrintMirrors() {
+    document.querySelectorAll('.print-mirror[data-for]').forEach((mirror) => {
+      const src = $(mirror.dataset.for);
+      if (src) mirror.textContent = src.value;
+    });
+  }
+  function applyProCss(css, save) {
+    const styleEl = $('pro-theme-style');
+    if (styleEl) styleEl.textContent = String(css || '');
+    if (save) {
+      try {
+        if (css) localStorage.setItem(CSS_STORE_KEY, css);
+        else localStorage.removeItem(CSS_STORE_KEY);
+      } catch { msg('Browser storage full or blocked.'); }
+    }
+  }
+  function loadProCss() {
+    try { return localStorage.getItem(CSS_STORE_KEY) || ''; } catch { return ''; }
   }
 
   function getSaved() {
@@ -156,6 +179,33 @@
     $('due-date').value = todayStr(14);
     renderItems();
     renderSaved();
+    syncPrintMirrors();
+
+    const savedCss = loadProCss();
+    if (savedCss && $('pro-theme-css')) {
+      $('pro-theme-css').value = savedCss;
+      applyProCss(savedCss, false);
+    }
+
+    document.querySelectorAll('textarea.has-mirror').forEach((ta) => {
+      ta.addEventListener('input', syncPrintMirrors);
+    });
+    window.addEventListener('beforeprint', syncPrintMirrors);
+
+    if ($('apply-pro-css-btn')) {
+      $('apply-pro-css-btn').addEventListener('click', () => {
+        const css = $('pro-theme-css').value;
+        applyProCss(css, true);
+        msg(css.trim() ? 'Pro Theme CSS applied & saved locally.' : 'Custom CSS cleared.');
+      });
+    }
+    if ($('clear-pro-css-btn')) {
+      $('clear-pro-css-btn').addEventListener('click', () => {
+        $('pro-theme-css').value = '';
+        applyProCss('', true);
+        msg('Custom CSS cleared.');
+      });
+    }
 
     $('theme-select').addEventListener('change', (e) => { document.body.dataset.theme = e.target.value; });
     $('currency-select').addEventListener('change', () => renderItems());
@@ -174,7 +224,7 @@
       updateTotals();
       msg(`Ready for ${$('doc-number').value}`);
     });
-    $('print-btn').addEventListener('click', () => window.print());
+    $('print-btn').addEventListener('click', () => { syncPrintMirrors(); window.print(); });
     $('save-doc-btn').addEventListener('click', () => {
       const snap = snapshotDoc();
       const list = getSaved();

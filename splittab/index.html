@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1.0">
   <title>SplitTab — Unlimited Offline Group Expense Splitter (No Limits, No Login)</title>
+  <link rel="canonical" href="https://xClouDuk.github.io/splittab/">
   <meta name="description" content="Free offline-first group trip expense splitter with zero daily limits and zero ads. Automatically computes minimum-transfer debt settlements with CSV export.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="SplitTab — Unlimited Group Expense Splitter">
@@ -24,25 +25,25 @@
   }
   </script>
   <style>
-    :root { color-scheme: light dark; --bg:#f0fdfa; --card:#fff; --text:#0f172a; --muted:#475569; --border:#99f6e4; --accent:#0f766e; --soft:#ccfbf1; }
-    @media(prefers-color-scheme:dark){ :root { --bg:#042f2e; --card:#0d3b38; --text:#f0fdfa; --muted:#99f6e4; --border:#0d9488; --accent:#2dd4bf; --soft:rgba(45,212,191,.14); } }
+    :root { color-scheme: light dark; --bg:#f0fdfa; --card:#fff; --text:#0f172a; --muted:#475569; --border:#99f6e4; --accent:#0f766e; --soft:#ccfbf1; --pos:#166534; --neg:#b91c1c; }
+    @media(prefers-color-scheme:dark){ :root { --bg:#042f2e; --card:#0d3b38; --text:#f0fdfa; --muted:#99f6e4; --border:#0d9488; --accent:#2dd4bf; --soft:rgba(45,212,191,.14); --pos:#86efac; --neg:#fca5a5; } }
     * { box-sizing:border-box; }
-    body { margin:0; font-family:system-ui,-apple-system,Segoe UI,sans-serif; background:var(--bg); color:var(--text); line-height:1.45; padding:1.25rem 1rem 2.5rem; }
-    .wrap { max-width:980px; margin:0 auto; }
+    body { margin:0; padding:0; font-family:system-ui,-apple-system,Segoe UI,sans-serif; background:var(--bg); color:var(--text); line-height:1.45; }
+    .wrap { max-width:980px; margin:0 auto; padding:1.25rem 1rem 2.5rem; }
     header { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:.75rem; margin-bottom:1rem; }
     h1 { margin:0; font-size:clamp(1.35rem,3vw,1.9rem); color:var(--accent); }
     .sub { margin:.15rem 0 0; color:var(--muted); font-size:.9rem; }
-    .cta { padding:.55rem .95rem; border-radius:999px; background:var(--accent); color:#fff; font-weight:700; font-size:.82rem; text-decoration:none; }
+    .cta { padding:.55rem .95rem; border-radius:999px; background:var(--accent); color:#fff; font-weight:700; font-size:.82rem; text-decoration:none; display:inline-block; }
     @media(prefers-color-scheme:dark){ .cta { color:#042f2e; } }
-    .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:.7rem; margin-bottom:.9rem; }
+    .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr)); gap:.7rem; margin-bottom:.9rem; }
     .kpi { background:var(--card); border:1px solid var(--border); border-radius:11px; padding:.75rem .9rem; }
     .kpi span { display:block; font-size:.76rem; font-weight:700; color:var(--muted); }
     .kpi strong { font-size:1.3rem; color:var(--accent); font-variant-numeric:tabular-nums; }
-    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:.9rem; margin-bottom:.9rem; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); gap:.9rem; margin-bottom:.9rem; }
     .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:1rem; min-width:0; }
     .card h2 { margin:0 0 .65rem; font-size:1.02rem; }
     .row { display:flex; flex-wrap:wrap; gap:.45rem; align-items:center; margin-bottom:.65rem; }
-    input,select { padding:.46rem .6rem; border:1px solid var(--border); border-radius:8px; background:var(--bg); color:var(--text); font-size:.88rem; min-width:0; }
+    input,select { padding:.46rem .6rem; border:1px solid var(--border); border-radius:8px; background:var(--bg); color:var(--text); font-size:.88rem; min-width:0; max-width:100%; }
     .btn { padding:.46rem .8rem; border-radius:8px; border:1px solid var(--border); background:var(--card); color:var(--text); font-weight:700; font-size:.82rem; cursor:pointer; }
     .btn.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
     @media(prefers-color-scheme:dark){ .btn.primary { color:#042f2e; } }
@@ -50,21 +51,29 @@
     .chip { background:var(--soft); border-radius:999px; padding:.22rem .6rem; font-size:.8rem; font-weight:600; display:inline-flex; gap:.35rem; align-items:center; }
     .chip button { border:none; background:transparent; color:#dc2626; font-weight:800; cursor:pointer; padding:0; }
     @media(prefers-color-scheme:dark){ .chip button { color:#fca5a5; } }
-    .transfer { background:var(--soft); border-radius:9px; padding:.55rem .8rem; margin-bottom:.45rem; display:flex; justify-content:space-between; align-items:center; font-weight:700; font-variant-numeric:tabular-nums; }
+    .balance-strip { display:flex; flex-wrap:wrap; gap:.45rem; margin-bottom:.75rem; }
+    .bal-item { background:var(--bg); border:1px solid var(--border); border-radius:8px; padding:.38rem .6rem; font-size:.79rem; font-variant-numeric:tabular-nums; }
+    .bal-item strong { display:inline; margin-right:.25rem; }
+    .bal-pos { color:var(--pos); font-weight:700; }
+    .bal-neg { color:var(--neg); font-weight:700; }
+    .note-muted { margin:.35rem 0 0; font-size:.78rem; color:var(--muted); }
+    .transfer { background:var(--soft); border-radius:9px; padding:.55rem .8rem; margin-bottom:.45rem; display:flex; justify-content:space-between; align-items:center; gap:.5rem; font-weight:700; font-variant-numeric:tabular-nums; flex-wrap:wrap; }
     .table-wrap { overflow-x:auto; }
     table { width:100%; border-collapse:collapse; font-size:.86rem; }
     th, td { text-align:left; padding:.45rem .5rem; border-bottom:1px solid var(--border); }
     th { font-size:.76rem; text-transform:uppercase; color:var(--muted); }
     td.num { text-align:right; font-variant-numeric:tabular-nums; }
     .del { border:none; background:transparent; color:#dc2626; font-weight:800; cursor:pointer; }
+    @media(prefers-color-scheme:dark){ .del { color:#fca5a5; } }
     footer { text-align:center; font-size:.8rem; color:var(--muted); margin-top:1.4rem; }
     footer a { color:var(--accent); }
   </style>
   <style id="a11y-print-polish">
     :focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }
     @media print {
-      .cta, .aff-grid, .aff-card, button, .controls, .toast, #copy-toast { display: none !important; }
-      body { background: #fff !important; color: #000 !important; padding: 0.35cm !important; }
+      .cta, .cta-pill, .aff-grid, .aff-card, button, .controls, .toast, #copy-toast, #p-msg, #copy-msg { display: none !important; }
+      body { background: #fff !important; color: #000 !important; padding: 0 !important; }
+      .wrap { padding: 0.35cm !important; }
       .card, section, article { break-inside: avoid; box-shadow: none !important; border-color: #999 !important; }
     }
   </style>
@@ -143,10 +152,11 @@
             <option value="$">$ USD</option>
             <option value="€">€ EUR</option>
           </select>
-          <input id="p-name" type="text" placeholder="Add person..." style="flex:1 1 130px;">
+          <input id="p-name" type="text" placeholder="Add person (Enter)..." aria-label="New person name" style="flex:1 1 130px;">
           <button class="btn primary" type="button" id="btn-add-p">+ Person</button>
         </div>
         <div class="chips" id="people-chips"></div>
+        <p class="note-muted" id="p-msg" role="status" aria-live="polite" hidden></p>
 
         <h2 style="margin-top:.85rem;">2. Add Shared Expense</h2>
         <form id="exp-form" class="row">
@@ -159,12 +169,15 @@
 
       <section class="card" aria-live="polite" aria-label="Minimum settlement transfers">
         <h2>3. Minimum Settlement Transfers</h2>
+        <div class="balance-strip" id="balance-strip" aria-label="Per-person paid and net balance"></div>
         <div id="transfers"></div>
-        <div class="row" style="margin-top:.75rem;">
+        <p class="note-muted" id="rounding-note" hidden></p>
+        <div class="row" style="margin-top:.75rem;margin-bottom:0;">
           <button class="btn" type="button" id="btn-copy">Copy Summary</button>
           <button class="btn" type="button" id="btn-csv">Export CSV</button>
           <button class="btn" type="button" id="btn-reset">Reset Sample</button>
         </div>
+        <p class="note-muted" id="copy-msg" role="status" aria-live="polite" hidden></p>
       </section>
     </div>
 
@@ -198,32 +211,48 @@
         { id: 2, desc: 'Groceries', who: 'Bob', amt: 30 },
       ],
     };
+    const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     let state;
-    try { state = JSON.parse(localStorage.getItem(KEY)) || structuredClone(DEFAULT); }
-    catch (_) { state = structuredClone(DEFAULT); }
+    try {
+      const parsed = JSON.parse(localStorage.getItem(KEY));
+      state = parsed && Array.isArray(parsed.people) && Array.isArray(parsed.expenses)
+        ? parsed
+        : structuredClone(DEFAULT);
+    } catch (_) { state = structuredClone(DEFAULT); }
     const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (_) {} };
     const money = (v) => `${state.cur}${v.toFixed(2)}`;
+    const signedMoney = (v) => `${v >= 0 ? '+' : '−'}${state.cur}${Math.abs(v).toFixed(2)}`;
+
+    function flash(id, text) {
+      const el = document.getElementById(id);
+      el.textContent = text;
+      el.hidden = !text;
+      if (text) setTimeout(() => { el.hidden = true; }, 2600);
+    }
 
     function computeSettlements() {
       const n = state.people.length;
-      if (n === 0) return { total: 0, share: 0, txs: [] };
+      if (n === 0) return { total: 0, share: 0, remainderCents: 0, balances: [], txs: [] };
       const paid = {};
       state.people.forEach((p) => { paid[p] = 0; });
       let totalCents = 0;
       for (const e of state.expenses) {
         const c = Math.round(Number(e.amt) * 100);
-        if (c > 0 && Object.prototype.hasOwnProperty.call(paid, e.who)) {
+        if (Number.isFinite(c) && c > 0 && Object.prototype.hasOwnProperty.call(paid, e.who)) {
           paid[e.who] += c;
           totalCents += c;
         }
       }
       const shareExact = totalCents / n;
+      const remainderCents = totalCents % n;
+      const balances = [];
       const debtors = [];
       const creditors = [];
       for (const p of state.people) {
-        const net = Math.round(paid[p] - shareExact);
-        if (net < -0.5) debtors.push({ name: p, amt: -net });
-        else if (net > 0.5) creditors.push({ name: p, amt: net });
+        const netCents = Math.round(paid[p] - shareExact);
+        balances.push({ name: p, paid: paid[p] / 100, net: netCents / 100 });
+        if (netCents < -0.5) debtors.push({ name: p, amt: -netCents });
+        else if (netCents > 0.5) creditors.push({ name: p, amt: netCents });
       }
       debtors.sort((a, b) => b.amt - a.amt);
       creditors.sort((a, b) => b.amt - a.amt);
@@ -237,27 +266,38 @@
         if (debtors[i].amt < 1) i++;
         if (creditors[j].amt < 1) j++;
       }
-      return { total: totalCents / 100, share: shareExact / 100, txs };
+      return { total: totalCents / 100, share: shareExact / 100, remainderCents, balances, txs };
     }
 
     function render() {
       document.getElementById('cur').value = state.cur;
-      document.getElementById('people-chips').innerHTML = state.people.map((p) =>
-        `<span class="chip">${p.replace(/</g,'&lt;')}<button type="button" data-del-p="${p.replace(/"/g,'&quot;')}" aria-label="Remove ${p}">×</button></span>`
-      ).join('');
+      document.getElementById('people-chips').innerHTML = state.people.map((p) => {
+        const safe = esc(p);
+        return `<span class="chip">${safe}<button type="button" data-del-p="${safe}" aria-label="Remove ${safe}">×</button></span>`;
+      }).join('');
       document.querySelectorAll('[data-del-p]').forEach((b) => b.addEventListener('click', () => {
         const name = b.dataset.delP;
-        if (state.people.length <= 1) return;
+        if (state.people.length <= 1) {
+          flash('p-msg', 'Keep at least 1 person in the group.');
+          return;
+        }
+        const owned = state.expenses.filter((e) => e.who === name);
+        if (owned.length > 0 && !window.confirm(`Remove ${name} and their ${owned.length} logged expense${owned.length === 1 ? '' : 's'}?`)) {
+          return;
+        }
         state.people = state.people.filter((x) => x !== name);
         state.expenses = state.expenses.filter((e) => e.who !== name);
         save(); render();
       }));
 
       const sel = document.getElementById('e-who');
-      sel.innerHTML = state.people.map((p) => `<option value="${p.replace(/"/g,'&quot;')}">${p.replace(/</g,'&lt;')}</option>`).join('');
+      sel.innerHTML = state.people.map((p) => {
+        const safe = esc(p);
+        return `<option value="${safe}">${safe}</option>`;
+      }).join('');
 
       document.getElementById('exp-rows').innerHTML = state.expenses.map((e) =>
-        `<tr><td>${e.desc.replace(/</g,'&lt;')}</td><td>${e.who.replace(/</g,'&lt;')}</td><td class="num">${money(Number(e.amt))}</td><td><button class="del" type="button" data-del-e="${e.id}" aria-label="Delete expense">×</button></td></tr>`
+        `<tr><td>${esc(e.desc)}</td><td>${esc(e.who)}</td><td class="num">${money(Number(e.amt))}</td><td><button class="del" type="button" data-del-e="${e.id}" aria-label="Delete ${esc(e.desc)}">×</button></td></tr>`
       ).join('');
       document.querySelectorAll('[data-del-e]').forEach((b) => b.addEventListener('click', () => {
         const id = Number(b.dataset.delE);
@@ -265,49 +305,107 @@
         save(); render();
       }));
 
-      const { total, share, txs } = computeSettlements();
+      const { total, share, remainderCents, balances, txs } = computeSettlements();
       document.getElementById('k-total').textContent = money(total);
       document.getElementById('k-share').textContent = money(share);
       document.getElementById('k-people').textContent = String(state.people.length);
       document.getElementById('k-tx').textContent = String(txs.length);
+
+      document.getElementById('balance-strip').innerHTML = balances.map((b) => {
+        const cls = b.net > 0.005 ? 'bal-pos' : b.net < -0.005 ? 'bal-neg' : '';
+        return `<div class="bal-item"><strong>${esc(b.name)}</strong> paid ${money(b.paid)} (<span class="${cls}">${signedMoney(b.net)}</span>)</div>`;
+      }).join('');
+
       document.getElementById('transfers').innerHTML = txs.length
-        ? txs.map((t) => `<div class="transfer"><span>${t.from.replace(/</g,'&lt;')} → ${t.to.replace(/</g,'&lt;')}</span><strong>${money(t.amt)}</strong></div>`).join('')
+        ? txs.map((t) => `<div class="transfer"><span>${esc(t.from)} → ${esc(t.to)}</span><strong>${money(t.amt)}</strong></div>`).join('')
         : '<p style="margin:0;color:var(--muted);font-size:.9rem;">Everyone is settled up!</p>';
+
+      const rNote = document.getElementById('rounding-note');
+      if (state.people.length > 0 && remainderCents !== 0) {
+        const unit = state.cur === '£' ? 'p' : '¢';
+        rNote.textContent = `Note: ${money(total)} ÷ ${state.people.length} leaves a ${remainderCents}${unit} rounding remainder — transfers are rounded to the nearest 1${unit}.`;
+        rNote.hidden = false;
+      } else {
+        rNote.hidden = true;
+      }
+    }
+
+    function addPerson() {
+      const inp = document.getElementById('p-name');
+      const v = inp.value.trim();
+      if (!v) return;
+      if (state.people.includes(v)) {
+        flash('p-msg', `${v} is already in the group.`);
+        return;
+      }
+      state.people.push(v);
+      inp.value = '';
+      flash('p-msg', '');
+      save(); render();
     }
 
     document.getElementById('cur').addEventListener('change', (e) => { state.cur = e.target.value; save(); render(); });
-    document.getElementById('btn-add-p').addEventListener('click', () => {
-      const inp = document.getElementById('p-name');
-      const v = inp.value.trim();
-      if (!v || state.people.includes(v)) return;
-      state.people.push(v); inp.value = ''; save(); render();
+    document.getElementById('btn-add-p').addEventListener('click', addPerson);
+    document.getElementById('p-name').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') { e.preventDefault(); addPerson(); }
     });
     document.getElementById('exp-form').addEventListener('submit', (e) => {
       e.preventDefault();
       const desc = document.getElementById('e-desc').value.trim();
       const who = document.getElementById('e-who').value;
-      const amt = parseFloat(document.getElementById('e-amt').value) || 0;
-      if (!desc || !who || amt <= 0) return;
-      state.expenses.push({ id: Date.now(), desc, who, amt });
+      const amt = Number(document.getElementById('e-amt').value);
+      if (!desc || !who || !Number.isFinite(amt) || amt <= 0) return;
+      state.expenses.push({ id: Date.now() + Math.floor(Math.random() * 1000), desc, who, amt });
       e.target.reset(); save(); render();
     });
     document.getElementById('btn-reset').addEventListener('click', () => { state = structuredClone(DEFAULT); save(); render(); });
+
+    async function copyTextSafe(text) {
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+          return true;
+        }
+      } catch (_) {}
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        const ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        return ok;
+      } catch (_) {
+        return false;
+      }
+    }
+
     document.getElementById('btn-copy').addEventListener('click', async () => {
       const { total, share, txs } = computeSettlements();
-      const lines = [`SplitTab Settlement (Total ${money(total)}, ${money(share)}/person):`, ...txs.map((t) => `- ${t.from} pays ${t.to}: ${money(t.amt)}`)];
-      try {
-        await navigator.clipboard.writeText(lines.join('\n'));
-        document.getElementById('btn-copy').textContent = 'Copied!';
-        setTimeout(() => { document.getElementById('btn-copy').textContent = 'Copy Summary'; }, 1200);
-      } catch (_) {}
+      const body = txs.length ? txs.map((t) => `- ${t.from} pays ${t.to}: ${money(t.amt)}`) : ['Everyone is settled up!'];
+      const lines = [`SplitTab Settlement (Total ${money(total)}, ${money(share)}/person):`, ...body];
+      const ok = await copyTextSafe(lines.join('\n'));
+      const btn = document.getElementById('btn-copy');
+      if (ok) {
+        btn.textContent = 'Copied!';
+        flash('copy-msg', 'Settlement summary copied to clipboard.');
+        setTimeout(() => { btn.textContent = 'Copy Summary'; }, 1200);
+      } else {
+        flash('copy-msg', 'Clipboard blocked — use Export CSV or copy from the screen.');
+      }
     });
     document.getElementById('btn-csv').addEventListener('click', () => {
-      const csv = 'Description,PaidBy,Amount\n' + state.expenses.map((e) => `"${e.desc.replace(/"/g,'""')}","${e.who.replace(/"/g,'""')}",${Number(e.amt).toFixed(2)}`).join('\n');
+      const csv = 'Description,PaidBy,Amount\n' + state.expenses.map((e) => `"${String(e.desc).replace(/"/g,'""')}","${String(e.who).replace(/"/g,'""')}",${Number(e.amt).toFixed(2)}`).join('\n');
       const a = document.createElement('a');
-      a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
-      a.download = 'splittab-expenses.csv'; a.click();
+      const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+      a.href = url;
+      a.download = 'splittab-expenses.csv';
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
     });
-    if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});
     render();
   </script>
 </body>

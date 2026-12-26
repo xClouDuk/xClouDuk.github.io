@@ -14,6 +14,7 @@
   <meta property="og:description" content="Instant PDF invoices, quotes, and receipts. Everything saves locally in your browser—no account needed.">
   <meta property="og:type" content="website">
   <link rel="stylesheet" href="styles.css">
+  <style id="pro-theme-style"></style>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -132,11 +133,13 @@
         <div class="parties">
           <div class="field">
             <label for="sender-details">Your Address / Email / Tax ID</label>
-            <textarea id="sender-details" placeholder="Street address, email, phone, company/VAT reg">14 High Street, Bristol BS1 2AA&#10;alex@example.com • Reg: 12345678</textarea>
+            <textarea id="sender-details" class="has-mirror" placeholder="Street address, email, phone, company/VAT reg">14 High Street, Bristol BS1 2AA&#10;alex@example.com • Reg: 12345678</textarea>
+            <span class="print-mirror" data-for="sender-details"></span>
           </div>
           <div class="field">
             <label for="client-details">Bill To (Client)</label>
-            <textarea id="client-details" placeholder="Client name, company, address, email">Northstar Media Ltd&#10;22 King Road, London SW1A 1AA&#10;accounts@northstar.example</textarea>
+            <textarea id="client-details" class="has-mirror" placeholder="Client name, company, address, email">Northstar Media Ltd&#10;22 King Road, London SW1A 1AA&#10;accounts@northstar.example</textarea>
+            <span class="print-mirror" data-for="client-details"></span>
           </div>
         </div>
 
@@ -161,11 +164,13 @@
           <div>
             <div class="field" style="margin-bottom:0.75rem;">
               <label for="payment-notes">Payment Instructions / Bank Details</label>
-              <textarea id="payment-notes" placeholder="Sort code, account number, IBAN, PayPal, or payment terms">Bank Transfer (Net 14)&#10;Account: Alex Rivera • Sort: 00-00-00 • Acct: 12345678&#10;Please include invoice number as reference.</textarea>
+              <textarea id="payment-notes" class="has-mirror" placeholder="Sort code, account number, IBAN, PayPal, or payment terms">Bank Transfer (Net 14)&#10;Account: Alex Rivera • Sort: 00-00-00 • Acct: 12345678&#10;Please include invoice number as reference.</textarea>
+              <span class="print-mirror" data-for="payment-notes"></span>
             </div>
             <div class="field">
               <label for="footer-notes">Terms &amp; Notes</label>
-              <textarea id="footer-notes" placeholder="Thank you for your business!">Thank you for your business. Late payments may be subject to statutory terms.</textarea>
+              <textarea id="footer-notes" class="has-mirror" placeholder="Thank you for your business!">Thank you for your business. Late payments may be subject to statutory terms.</textarea>
+              <span class="print-mirror" data-for="footer-notes"></span>
             </div>
           </div>
 
@@ -210,13 +215,19 @@
 
         <div class="side-card">
           <h2>Pro Template Pack (£9)</h2>
-          <p style="font-size:0.82rem;color:var(--muted);margin:0 0 0.6rem;">Upgrade with printable Letterhead, Time-Log Annex, Late-Payment Reminder Email Scripts &amp; 5 extra CSS themes.</p>
+          <p style="font-size:0.82rem;color:var(--muted);margin:0 0 0.6rem;">Upgrade with 5 Pro CSS Themes + 4 Late-Payment Reminder Email Scripts.</p>
           <a href="https://payhip.com/b/B27ni" target="_blank" rel="noopener" class="btn btn-primary" style="width:100%;justify-content:center;">Get Pro Pack (£9)</a>
         </div>
 
-        <div class="side-card" style="background:#f8fafc;border-style:dashed;text-align:center;font-size:0.78rem;color:var(--muted);">
-          Affiliate / Ad Slot Placeholder (e.g. Wise Business / Accounting tools — replace before launch)
-        </div>
+        <details class="side-card" id="pro-css-details">
+          <summary style="font-size:0.9rem;font-weight:700;cursor:pointer;">Apply Pro Theme CSS</summary>
+          <p style="font-size:0.78rem;color:var(--muted);margin:0.45rem 0;">Paste CSS from your <code>Pro_Invoice_Themes.css</code> pack to apply it live inside this editor (saved locally).</p>
+          <textarea id="pro-theme-css" placeholder="/* Paste custom CSS theme rules here */" style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:0.75rem;min-height:92px;"></textarea>
+          <div style="display:flex;gap:0.4rem;margin-top:0.45rem;">
+            <button type="button" class="btn btn-primary" id="apply-pro-css-btn" style="flex:1;justify-content:center;">Apply CSS</button>
+            <button type="button" class="btn" id="clear-pro-css-btn">Clear</button>
+          </div>
+        </details>
       </aside>
     </div>
 

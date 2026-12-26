@@ -4,109 +4,303 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1.0">
   <meta name="color-scheme" content="light dark">
-  <title>PixelForge — 16×16 Dungeon Tileset & RPG UI Asset Pack</title>
-  <meta name="description" content="Preview crisp 16×16 pixel-art dungeon tiles, RPG items, and UI frames (1×/2×/3× nearest-neighbor zoom). Commercial license, zero generative AI.">
+  <title>PixelForge — Interactive 16×16 Tileset &amp; RPG HUD Sandbox</title>
   <link rel="canonical" href="https://xClouDuk.github.io/pixelforge/">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <meta name="description" content="Inspect 16×16 pixel-art dungeon tiles at true 1×/2×/3× integer zoom with a 16×16 grid overlay, live 9-slice RPG HUD tester, and Godot/Unity/RPG Maker import snippet generator.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="PixelForge — 16×16 Dungeon Tileset & RPG UI Asset Pack">
-  <meta property="og:description" content="Preview crisp 16×16 pixel-art dungeon tiles, RPG items, and UI frames (1×/2×/3× nearest-neighbor zoom). Commercial license, zero generative AI.">
+  <meta property="og:title" content="PixelForge — 16×16 Dungeon Tileset &amp; RPG UI Asset Pack">
+  <meta property="og:description" content="Interactive pixel-zoom viewer, 9-slice RPG HUD dialogue tester, and game engine import config generator. 100% deterministic pixel art, zero AI.">
   <meta property="og:url" content="https://xClouDuk.github.io/pixelforge/">
   <meta name="twitter:card" content="summary">
-  <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <script type="application/ld+json">{
-  "@context": "https://schema.org",
-  "@type": "WebApplication",
-  "name": "PixelForge",
-  "url": "https://xClouDuk.github.io/pixelforge/",
-  "applicationCategory": "UtilitiesApplication",
-  "operatingSystem": "Any (Web Browser)",
-  "offers": {
-    "@type": "Offer",
-    "price": "5",
-    "priceCurrency": "GBP"
-  },
-  "description": "Preview crisp 16\u00d716 pixel-art dungeon tiles, RPG items, and UI frames (1\u00d7/2\u00d7/3\u00d7 nearest-neighbor zoom). Commercial license, zero generative AI."
-}</script>
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "PixelForge Sandbox & Asset Pack",
+    "url": "https://xClouDuk.github.io/pixelforge/",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any (Web Browser)",
+    "offers": {
+      "@type": "Offer",
+      "price": "5",
+      "priceCurrency": "GBP"
+    },
+    "description": "Preview crisp 16×16 pixel-art dungeon tiles, RPG items, and 9-slice UI panels with integer zoom, pixel grid overlay, HUD tester, and engine import snippets."
+  }</script>
   <style>
-:root {
-  color-scheme: light dark;
-  --bg-l: #f1f5f9; --bg-d: #0b1120;
-  --card-l: #ffffff; --card-d: #111827;
-  --text-l: #0f172a; --text-d: #f1f5f9;
-  --muted-l: #475569; --muted-d: #94a3b8;
-  --bd-l: #cbd5e1; --bd-d: #263244;
-  --ac-l: #b45309; --ac-d: #f59e0b;
-  --soft-l: #f8fafc; --soft-d: #172033;
+    :root {
+      color-scheme: light dark;
+      --bg-l: #f1f5f9; --bg-d: #0b1120;
+      --card-l: #ffffff; --card-d: #111827;
+      --text-l: #0f172a; --text-d: #f1f5f9;
+      --muted-l: #475569; --muted-d: #94a3b8;
+      --bd-l: #cbd5e1; --bd-d: #263244;
+      --ac-l: #b45309; --ac-d: #f59e0b;
+      --soft-l: #f8fafc; --soft-d: #172033;
 
-  --bg: var(--bg-l); --card: var(--card-l); --text: var(--text-l);
-  --muted: var(--muted-l); --bd: var(--bd-l); --ac: var(--ac-l); --soft: var(--soft-l);
-  --accent-ui: var(--ac-l);
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: var(--bg-d); --card: var(--card-d); --text: var(--text-d);
-    --muted: var(--muted-d); --bd: var(--bd-d); --ac: var(--ac-d); --soft: var(--soft-d);
-    --accent-ui: var(--ac-d);
-  }
-}
-@supports (color: light-dark(white, black)) {
-  :root {
-    --bg: light-dark(var(--bg-l), var(--bg-d));
-    --card: light-dark(var(--card-l), var(--card-d));
-    --text: light-dark(var(--text-l), var(--text-d));
-    --muted: light-dark(var(--muted-l), var(--muted-d));
-    --bd: light-dark(var(--bd-l), var(--bd-d));
-    --ac: light-dark(var(--ac-l), var(--ac-d));
-    --soft: light-dark(var(--soft-l), var(--soft-d));
-    --accent-ui: light-dark(var(--ac-l), var(--ac-d));
-  }
-}
-html { accent-color: var(--accent-ui); }
-* { box-sizing: border-box; }
-body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, sans-serif; background: var(--bg); color: var(--text); line-height: 1.55; }
-:focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }
-.topbar { background: #111827; color: #f8fafc; border-bottom: 4px solid #f59e0b; padding: 1.2rem 1rem; }
-.topbar-in { max-width: 1000px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
-.brand h1 { margin: 0; font-size: clamp(1.35rem, 2.8vw, 1.85rem); letter-spacing: -.02em; }
-.brand p { margin: .2rem 0 0; font-size: .9rem; color: #cbd5e1; max-width: 58ch; }
-.actions { display: flex; flex-wrap: wrap; gap: .55rem; align-items: center; }
-.cta { display: inline-block; background: #f59e0b; color: #0f172a; font-weight: 800; font-size: .88rem; padding: .62rem 1.05rem; border-radius: 999px; text-decoration: none; white-space: nowrap; }
-.cta.light { color: #ffffff; }
-.ghost { display: inline-block; border: 1.5px solid #94a3b8; color: #f8fafc; font-weight: 700; font-size: .84rem; padding: .52rem .9rem; border-radius: 999px; text-decoration: none; white-space: nowrap; }
-.wrap { max-width: 1000px; margin: 0 auto; padding: 1.25rem 1rem 3rem; display: grid; gap: 1rem; }
-article.card, section.accordion { background: var(--card); border: 1px solid var(--bd); border-radius: 12px; padding: 1.15rem; min-width: 0; }
-article.card > h2, section.accordion > h2 { margin: 0 0 .5rem; font-size: 1.08rem; color: var(--ac); }
-.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: .75rem; }
-.kpi-box { background: var(--soft); border: 1px solid var(--bd); border-radius: 10px; padding: .7rem .85rem; }
-.kpi-box .kl { font-size: .72rem; text-transform: uppercase; font-weight: 700; color: var(--muted); letter-spacing: .03em; }
-.kpi-box .kv { font-size: 1.35rem; font-weight: 800; font-variant-numeric: tabular-nums; margin-top: .15rem; }
-label { display: block; font-size: .78rem; font-weight: 700; color: var(--muted); margin-bottom: .2rem; }
-input, select, textarea { width: 100%; padding: .5rem .6rem; border: 1px solid var(--bd); border-radius: 8px; background: var(--soft); color: var(--text); font-size: .9rem; font-family: inherit; }
-button.btn { padding: .52rem .9rem; border-radius: 8px; border: 1px solid var(--bd); background: var(--soft); color: var(--text); font-weight: 700; font-size: .85rem; cursor: pointer; }
-button.btn.primary { background: var(--ac); color: #ffffff; border-color: transparent; }
-@media (prefers-color-scheme: dark) { button.btn.primary { color: #0b1120; } }
-.btn-row { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .65rem; }
-.sub-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: .6rem; }
-.accordion details { border-top: 1px solid var(--bd); padding: .55rem 0; }
-.accordion details:first-of-type { border-top: none; }
-.accordion summary { cursor: pointer; font-weight: 700; font-size: .92rem; }
-.accordion details p { margin: .32rem 0 0; color: var(--muted); font-size: .88rem; }
-.pill-row { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .5rem; }
-.pill { background: var(--soft); border: 1px solid var(--bd); color: var(--text); padding: .22rem .65rem; border-radius: 999px; font-size: .78rem; font-weight: 700; }
-.muted { color: var(--muted); font-size: .88rem; }
-.tbl-wrap { overflow-x: auto; }
-table { width: 100%; border-collapse: collapse; font-size: .85rem; font-variant-numeric: tabular-nums; }
-th, td { padding: .48rem .55rem; border-bottom: 1px solid var(--bd); text-align: left; }
-th { font-size: .75rem; text-transform: uppercase; color: var(--muted); background: var(--soft); }
-footer.site-ftr { text-align: center; font-size: .8rem; color: var(--muted); padding: 1.2rem 1rem 2rem; }
-footer.site-ftr a { color: var(--ac); }
-@media print {
-  .actions, .btn-row, .site-ftr a { display: none !important; }
-  body { background: #fff !important; color: #000 !important; }
-  .topbar { background: #111827 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  article.card, section.accordion { break-inside: avoid; border-color: #999 !important; }
-}
-</style>
+      --bg: var(--bg-l); --card: var(--card-l); --text: var(--text-l);
+      --muted: var(--muted-l); --bd: var(--bd-l); --ac: var(--ac-l); --soft: var(--soft-l);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: var(--bg-d); --card: var(--card-d); --text: var(--text-d);
+        --muted: var(--muted-d); --bd: var(--bd-d); --ac: var(--ac-d); --soft: var(--soft-d);
+      }
+    }
+    @supports (color: light-dark(white, black)) {
+      :root {
+        --bg: light-dark(var(--bg-l), var(--bg-d));
+        --card: light-dark(var(--card-l), var(--card-d));
+        --text: light-dark(var(--text-l), var(--text-d));
+        --muted: light-dark(var(--muted-l), var(--muted-d));
+        --bd: light-dark(var(--bd-l), var(--bd-d));
+        --ac: light-dark(var(--ac-l), var(--ac-d));
+        --soft: light-dark(var(--soft-l), var(--soft-d));
+      }
+    }
+    html { accent-color: var(--ac); }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: var(--bg); color: var(--text);
+      line-height: 1.55; overflow-x: hidden;
+    }
+    :focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }
+    .topbar { background: #111827; color: #f8fafc; border-bottom: 4px solid #f59e0b; padding: 1.25rem 1rem; }
+    .topbar-in { max-width: 1060px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .brand h1 { margin: 0; font-size: clamp(1.4rem, 3vw, 1.95rem); letter-spacing: -0.02em; }
+    .brand p { margin: .25rem 0 0; font-size: .92rem; color: #cbd5e1; max-width: 60ch; }
+    .cta {
+      display: inline-flex; align-items: center; justify-content: center; gap: .35rem;
+      background: #f59e0b; color: #0f172a; font-weight: 800; font-size: .88rem;
+      padding: .62rem 1.1rem; border-radius: 999px; text-decoration: none;
+      text-align: center; max-width: 100%;
+    }
+    .cta:hover { filter: brightness(1.06); }
+
+    main.wrap { max-width: 1060px; margin: 0 auto; padding: 1.25rem 1rem 3rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+    article.card, section.accordion {
+      background: var(--card); border: 1px solid var(--bd);
+      border-radius: 14px; padding: 1.15rem; min-width: 0; max-width: 100%;
+    }
+    article.card > h2, section.accordion > h2 { margin: 0 0 .5rem; font-size: 1.08rem; color: var(--ac); }
+    .muted { color: var(--muted); font-size: .86rem; margin: 0; }
+    code { background: var(--soft); padding: .1rem .32rem; border-radius: 4px; font-size: .84em; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    pre code { background: transparent; padding: 0; border-radius: 0; font-size: inherit; }
+
+    /* Controls */
+    .toolbar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: .6rem; margin-bottom: .75rem;
+    }
+    .btn-row { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; }
+    button.btn {
+      padding: .44rem .82rem; border-radius: 8px; border: 1px solid var(--bd);
+      background: var(--soft); color: var(--text); font-weight: 700; font-size: .82rem;
+      cursor: pointer; font-family: inherit;
+    }
+    button.btn:hover { border-color: var(--ac); }
+    button.btn[aria-pressed="true"], button.btn.primary {
+      background: var(--ac); color: #ffffff; border-color: transparent;
+    }
+    @media (prefers-color-scheme: dark) {
+      button.btn[aria-pressed="true"], button.btn.primary { color: #0b1120; }
+    }
+    .zoom-readout { font-size: .78rem; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+    /* Pixel Viewer Stage */
+    .pixel-stage {
+      overflow-x: auto;
+      border-radius: 10px;
+      border: 1px solid var(--bd);
+      padding: .85rem;
+      text-align: center;
+      color-scheme: dark;
+      background-color: #0f172a;
+    }
+    .pixel-stage[data-bg="dark"] { background-color: #0f172a; background-image: none; }
+    .pixel-stage[data-bg="slate"] { background-color: #334155; background-image: none; }
+    .pixel-stage[data-bg="checker"] {
+      background-color: #1f2937;
+      background-image:
+        linear-gradient(45deg, #2d3748 25%, transparent 25%),
+        linear-gradient(-45deg, #2d3748 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #2d3748 75%),
+        linear-gradient(-45deg, transparent 75%, #2d3748 75%);
+      background-size: 24px 24px;
+      background-position: 0 0, 0 12px, 12px -12px, -12px 0;
+    }
+    .img-wrap { position: relative; display: inline-block; line-height: 0; vertical-align: top; }
+    #pf-img {
+      display: block;
+      width: 960px;
+      max-width: none;
+      height: auto;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+    }
+    #pf-grid {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      display: none;
+      background-image:
+        linear-gradient(to right, rgba(56, 189, 248, 0.42) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 189, 248, 0.42) 1px, transparent 1px);
+      background-size: 16px 16px;
+    }
+    #pf-grid.on { display: block; }
+
+    /* 9-Slice RPG HUD & Dialogue Tester */
+    .hud-layout {
+      display: grid; grid-template-columns: minmax(240px, 310px) minmax(0, 1fr);
+      gap: 1rem; align-items: start;
+    }
+    @media (max-width: 820px) { .hud-layout { grid-template-columns: minmax(0, 1fr); } }
+    .hud-controls {
+      background: var(--soft); border: 1px solid var(--bd);
+      border-radius: 10px; padding: .85rem; display: grid; gap: .68rem; min-width: 0;
+    }
+    .slider-row label {
+      display: flex; justify-content: space-between; font-size: .78rem;
+      font-weight: 700; color: var(--muted); margin-bottom: .18rem; font-variant-numeric: tabular-nums;
+    }
+    .slider-row input[type="range"] { width: 100%; cursor: pointer; }
+    .hud-controls input[type="text"],
+    .hud-controls textarea {
+      width: 100%; padding: .46rem .6rem; border: 1px solid var(--bd); border-radius: 8px;
+      background: var(--card); color: var(--text); font-size: .86rem; font-family: inherit;
+    }
+    .hud-stage {
+      overflow-x: auto;
+      min-width: 0;
+      max-width: 100%;
+      background: #141926;
+      background-image: radial-gradient(circle at 20% 20%, rgba(245, 158, 11, 0.12), transparent 55%),
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: auto, 16px 16px, 16px 16px;
+      border: 1px solid var(--bd); border-radius: 10px; padding: 1.15rem;
+      color-scheme: dark;
+      display: block;
+      min-height: 250px;
+    }
+
+    /* Pixel-styled 9-slice RPG panel themes matching promo_showcase.png */
+    .rpg-panel {
+      --p-fill: #242b3d;
+      --p-outer: #0c0f17;
+      --p-rim: #5c6b8a;
+      --p-hi: #8fa0bf;
+      --p-text: #f8fafc;
+      --p-name: #f5b942;
+      background: var(--p-fill);
+      color: var(--p-text);
+      border: 3px solid var(--p-rim);
+      box-shadow:
+        inset 2px 2px 0 var(--p-hi),
+        inset -2px -2px 0 var(--p-outer),
+        0 0 0 3px var(--p-outer),
+        0 8px 0 rgba(0, 0, 0, 0.35);
+      image-rendering: pixelated;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      padding: .75rem .85rem;
+    }
+    .rpg-panel[data-style="gold"] { --p-fill: #171c2b; --p-rim: #eab308; --p-hi: #fde047; --p-name: #fde047; }
+    .rpg-panel[data-style="wood"] { --p-fill: #543321; --p-rim: #8f5838; --p-hi: #c0835d; --p-name: #fcd34d; }
+    .rpg-panel[data-style="parchment"] { --p-fill: #e8dcc2; --p-rim: #9c8660; --p-hi: #fff8e7; --p-text: #2a1e12; --p-name: #8c2d19; }
+
+    .rpg-bars { display: grid; gap: .45rem; width: 100%; max-width: 340px; margin: 0 auto 1rem; }
+    .rpg-bar-row { display: grid; grid-template-columns: 32px minmax(0, 1fr) 44px; gap: .5rem; align-items: center; font-size: .78rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .rpg-track {
+      position: relative; height: 14px; background: #0e131e;
+      border: 2px solid #0c0f17; box-shadow: inset 0 2px 0 rgba(0,0,0,0.6), 0 0 0 1px #475569;
+      overflow: hidden;
+    }
+    .rpg-fill {
+      height: 100%; width: 50%; transition: width .08s linear;
+      background-image: repeating-linear-gradient(to right, transparent 0, transparent 10px, rgba(0,0,0,0.28) 10px, rgba(0,0,0,0.28) 12px);
+    }
+    .rpg-fill.hp { background-color: #e13b4a; }
+    .rpg-fill.mp { background-color: #3b9eff; }
+    .rpg-fill.xp { background-color: #f5b942; }
+
+    .rpg-dialog {
+      display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: .75rem;
+      align-items: start; width: 420px; max-width: none; margin: 0 auto;
+    }
+    .rpg-portrait {
+      width: 56px; height: 56px; background: #141926;
+      border: 2px solid var(--p-rim); box-shadow: inset 0 0 0 2px #0c0f17;
+      display: grid; place-items: center; flex: none;
+    }
+    .rpg-speaker { font-size: .76rem; font-weight: 800; color: var(--p-name); letter-spacing: .04em; text-transform: uppercase; margin-bottom: .2rem; }
+    .rpg-text { font-size: .82rem; line-height: 1.45; margin: 0; word-break: break-word; }
+
+    /* Tabs + Snippet Generator */
+    .tablist {
+      display: flex; flex-wrap: nowrap; gap: .25rem; overflow-x: auto;
+      border-bottom: 1px solid var(--bd); padding-bottom: 1px; margin-bottom: .75rem;
+    }
+    .tablist [role="tab"] {
+      position: relative; flex: none; border: none; background: transparent; color: var(--muted);
+      padding: .52rem .85rem; font-size: .84rem; font-weight: 700; font-family: inherit;
+      cursor: pointer; white-space: nowrap; border-radius: 8px 8px 0 0;
+    }
+    .tablist [role="tab"]:hover { color: var(--text); background: var(--soft); }
+    .tablist [role="tab"][aria-selected="true"] { color: var(--ac); }
+    .tablist [role="tab"][aria-selected="true"]::after {
+      content: ""; position: absolute; inset: auto 0 0; border-block-end: 3px solid var(--ac);
+    }
+    .snippet-box {
+      border: 1px solid var(--bd); border-radius: 10px; overflow: hidden;
+      background: #0f172a; color: #e2e8f0; color-scheme: dark;
+    }
+    .snippet-head {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: .5rem; padding: .48rem .78rem; background: #1e293b; border-bottom: 1px solid #334155;
+      font-size: .78rem; font-weight: 700; color: #f8fafc;
+    }
+    #snippet-label { min-width: 0; word-break: break-all; }
+    .copy-wrap { display: inline-flex; align-items: center; gap: .45rem; }
+    .copy-btn {
+      min-inline-size: 24px; min-block-size: 28px;
+      padding: .25rem .68rem; border-radius: 7px; font-size: .76rem; font-weight: 700;
+      border: 1px solid #475569; background: #0f172a; color: #f8fafc; cursor: pointer; font-family: inherit;
+    }
+    .copy-btn:hover { border-color: #f59e0b; color: #f59e0b; }
+    .copy-btn[data-copied] { border-color: #34d399; color: #34d399; }
+    .copy-btn[data-failed] { border-color: #fb7185; color: #fb7185; }
+    .copy-tip { font-size: .75rem; font-weight: 700; color: #34d399; opacity: 0; transition: opacity .15s; min-width: 48px; }
+    .copy-btn[data-copied] + .copy-tip, .copy-btn[data-failed] + .copy-tip { opacity: 1; }
+    .copy-btn[data-failed] + .copy-tip { color: #fb7185; }
+    .snippet-box pre { margin: 0; padding: .85rem; overflow-x: auto; font-size: .8rem; line-height: 1.5; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+
+    /* Manifest Table & KPIs */
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: .65rem; margin-bottom: .9rem; }
+    .kpi-box { background: var(--soft); border: 1px solid var(--bd); border-radius: 10px; padding: .68rem .82rem; }
+    .kpi-box .kl { font-size: .72rem; text-transform: uppercase; font-weight: 700; color: var(--muted); }
+    .kpi-box .kv { font-size: 1.25rem; font-weight: 800; font-variant-numeric: tabular-nums; margin-top: .1rem; }
+    .tbl-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: .85rem; font-variant-numeric: tabular-nums; }
+    th, td { padding: .52rem .58rem; border-bottom: 1px solid var(--bd); text-align: left; vertical-align: top; }
+    thead th { font-size: .74rem; text-transform: uppercase; color: var(--muted); background: var(--soft); }
+
+    .accordion details { border-top: 1px solid var(--bd); padding: .55rem 0; }
+    .accordion details:first-of-type { border-top: none; }
+    .accordion summary { cursor: pointer; font-weight: 700; font-size: .92rem; }
+    .accordion details p { margin: .32rem 0 0; color: var(--muted); font-size: .88rem; }
+
+    footer.site-ftr { text-align: center; font-size: .8rem; color: var(--muted); padding: 1.2rem 1rem 2rem; }
+    footer.site-ftr a { color: var(--ac); }
+    @media print {
+      .toolbar, .hud-controls, .tablist, .copy-wrap, .cta { display: none !important; }
+      body { background: #fff !important; color: #000 !important; }
+      .topbar { background: #111827 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      article.card, section.accordion { break-inside: avoid; border-color: #999 !important; }
+    }
+  </style>
 </head>
 <body>
 
@@ -161,53 +355,416 @@ footer.site-ftr a { color: var(--ac); }
     <div class="topbar-in">
       <div class="brand">
         <h1>PixelForge</h1>
-        <p>Handcrafted procedural 16×16 dungeon tiles, spritesheets, RPG UI & Tiled .tmj map — Zero AI.</p>
+        <p>Handcrafted procedural 16×16 dungeon tiles, RPG icons, 9-slice UI panels &amp; Tiled <code>.tmj</code> map — 100% Zero AI.</p>
       </div>
-      <div class="actions">
-        <a class="cta" href="https://payhip.com/b/au6dD" target="_blank" rel="noopener">Get Commercial Pack (£5)</a>
-        
-      </div>
+      <a class="cta" href="https://payhip.com/b/au6dD" target="_blank" rel="noopener">Get Commercial Pack (£5) →</a>
     </div>
   </header>
+
   <main class="wrap">
-    <article class="card">
-      <h2>Crisp Pixel-Zoom Showcase</h2>
-      <div class="btn-row" style="margin:0 0 .75rem;">
-        <button class="btn primary" type="button" data-z="1">1× Native</button>
-        <button class="btn" type="button" data-z="2">2× Zoom</button>
-        <button class="btn" type="button" data-z="3">3× Inspect</button>
+    <article class="card" aria-labelledby="zoom-heading">
+      <h2 id="zoom-heading">True Integer Pixel-Zoom Showcase</h2>
+      <div class="toolbar">
+        <div class="btn-row" role="group" aria-label="Integer zoom level">
+          <button class="btn" type="button" data-z="1" aria-pressed="true">1× Native</button>
+          <button class="btn" type="button" data-z="2" aria-pressed="false">2× Zoom</button>
+          <button class="btn" type="button" data-z="3" aria-pressed="false">3× Inspect</button>
+          <button class="btn" type="button" id="toggle-grid" aria-pressed="false">16×16 Grid Overlay</button>
+        </div>
+        <div class="btn-row" role="group" aria-label="Preview backdrop">
+          <button class="btn" type="button" data-bg="dark" aria-pressed="true">Dark</button>
+          <button class="btn" type="button" data-bg="slate" aria-pressed="false">Slate</button>
+          <button class="btn" type="button" data-bg="checker" aria-pressed="false">Checkerboard</button>
+        </div>
       </div>
-      <div style="overflow-x:auto;background:#0f172a;border-radius:10px;padding:.75rem;text-align:center;">
-        <img id="pf-img" src="promo_showcase.png" alt="PixelForge 16x16 dungeon tileset and RPG UI preview sheet" style="image-rendering:pixelated;image-rendering:crisp-edges;max-width:none;height:auto;width:100%;">
+      <div class="zoom-readout" id="zoom-readout" style="margin-bottom:.45rem;">960 × 540 px · 1× native integer scale (scroll sideways on narrow screens)</div>
+      <div class="pixel-stage" id="pixel-stage" data-bg="dark">
+        <div class="img-wrap">
+          <img id="pf-img" src="promo_showcase.png" width="960" height="540" alt="PixelForge 16x16 dungeon tileset, 9-slice UI kit, and 32 RPG icons preview showcase">
+          <div id="pf-grid" aria-hidden="true"></div>
+        </div>
       </div>
-      <p class="muted" style="margin:.6rem 0 0;">Showcase preview only — purchase on Payhip to download full uncompressed PNG spritesheets, 9-slice RPG UI elements, and Tiled <code>.tmj</code> sample map.</p>
+      <p class="muted" style="margin-top:.6rem;">Compressed showcase preview only — purchase the £5 pack on Payhip for full uncompressed transparent RGBA PNG spritesheets, 9-slice UI kit, and Tiled <code>.tmj</code> sample map.</p>
     </article>
-    <article class="card">
-      <h2>What’s Included in v1.0</h2>
-      <div class="grid">
-        <div class="kpi-box"><div class="kl">Tile Size</div><div class="kv">16 × 16 px</div></div>
+
+    <article class="card" aria-labelledby="hud-heading">
+      <h2 id="hud-heading">Interactive 9-Slice RPG HUD &amp; Dialogue Tester</h2>
+      <p class="muted" style="margin-bottom:.8rem;">Simulate PixelForge's 4 panel themes (Slate, Gold, Wood, Parchment), segmented stat bars, and resizing dialogue boxes at crisp pixel edges.</p>
+      <div class="hud-layout">
+        <div class="hud-controls">
+          <div class="btn-row" role="group" aria-label="9-slice panel theme" style="margin-bottom:.1rem;">
+            <button type="button" class="btn" data-pstyle="slate" aria-pressed="true">Slate</button>
+            <button type="button" class="btn" data-pstyle="gold" aria-pressed="false">Gold</button>
+            <button type="button" class="btn" data-pstyle="wood" aria-pressed="false">Wood</button>
+            <button type="button" class="btn" data-pstyle="parchment" aria-pressed="false">Parchment</button>
+          </div>
+          <div class="slider-row">
+            <label for="s-hp"><span>HP %</span><output id="o-hp" for="s-hp">78%</output></label>
+            <input id="s-hp" type="range" min="0" max="100" value="78">
+          </div>
+          <div class="slider-row">
+            <label for="s-mp"><span>MP %</span><output id="o-mp" for="s-mp">54%</output></label>
+            <input id="s-mp" type="range" min="0" max="100" value="54">
+          </div>
+          <div class="slider-row">
+            <label for="s-xp"><span>XP %</span><output id="o-xp" for="s-xp">42%</output></label>
+            <input id="s-xp" type="range" min="0" max="100" value="42">
+          </div>
+          <div class="slider-row">
+            <label for="s-dw"><span>Dialogue Width</span><output id="o-dw" for="s-dw">420px</output></label>
+            <input id="s-dw" type="range" min="260" max="540" value="420">
+          </div>
+          <div>
+            <label for="i-speaker" style="display:block;font-size:.76rem;font-weight:700;color:var(--muted);margin-bottom:.2rem;">Speaker Name</label>
+            <input id="i-speaker" type="text" maxlength="32" value="Aria the Scout">
+          </div>
+          <div>
+            <label for="i-dialogue" style="display:block;font-size:.76rem;font-weight:700;color:var(--muted);margin-bottom:.2rem;">Dialogue Text</label>
+            <textarea id="i-dialogue" rows="2" maxlength="180">The brass key sits behind the mossy pillar. Check your potions before descending!</textarea>
+          </div>
+        </div>
+
+        <div class="hud-stage" aria-label="Live RPG HUD preview">
+          <div class="rpg-panel rpg-bars" id="hud-bars-panel" data-style="slate">
+            <div class="rpg-bar-row"><span>HP</span><div class="rpg-track"><div class="rpg-fill hp" id="bar-hp" style="width:78%"></div></div><span id="val-hp">78%</span></div>
+            <div class="rpg-bar-row"><span>MP</span><div class="rpg-track"><div class="rpg-fill mp" id="bar-mp" style="width:54%"></div></div><span id="val-mp">54%</span></div>
+            <div class="rpg-bar-row"><span>XP</span><div class="rpg-track"><div class="rpg-fill xp" id="bar-xp" style="width:42%"></div></div><span id="val-xp">42%</span></div>
+          </div>
+
+          <div class="rpg-panel rpg-dialog" id="hud-dialog-panel" data-style="slate">
+            <div class="rpg-portrait" aria-hidden="true">
+              <svg viewBox="0 0 16 16" width="44" height="44" style="image-rendering:pixelated;shape-rendering:crispEdges;">
+                <rect x="4" y="2" width="8" height="2" fill="#2f251f"/>
+                <rect x="4" y="4" width="8" height="4" fill="#f2c9a0"/>
+                <rect x="5" y="5" width="2" height="2" fill="#0f172a"/>
+                <rect x="9" y="5" width="2" height="2" fill="#0f172a"/>
+                <rect x="3" y="8" width="10" height="5" fill="#2563eb"/>
+                <rect x="5" y="8" width="6" height="1" fill="#eab308"/>
+                <rect x="4" y="13" width="3" height="2" fill="#5c3a21"/>
+                <rect x="9" y="13" width="3" height="2" fill="#5c3a21"/>
+              </svg>
+            </div>
+            <div>
+              <div class="rpg-speaker" id="out-speaker">Aria the Scout</div>
+              <p class="rpg-text" id="out-dialogue">The brass key sits behind the mossy pillar. Check your potions before descending!</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="card" aria-labelledby="engine-heading">
+      <h2 id="engine-heading">Game Engine Import Config Generator</h2>
+      <p class="muted" style="margin-bottom:.75rem;">Grab crisp Nearest/Point filtering configs so 16×16 tiles and 9-slice panels never blur on import.</p>
+      <div class="tablist" role="tablist" aria-label="Select game engine import snippet">
+        <button type="button" role="tab" id="tab-godot" aria-selected="true" data-eng="godot">Godot 4 .import</button>
+        <button type="button" role="tab" id="tab-unity" aria-selected="false" tabindex="-1" data-eng="unity">Unity TextureImporter C#</button>
+        <button type="button" role="tab" id="tab-rpgmaker" aria-selected="false" tabindex="-1" data-eng="rpgmaker">RPG Maker MZ/MV Tips</button>
+      </div>
+      <div class="btn-row" role="group" aria-label="Target asset type" style="margin-bottom:.7rem;">
+        <button type="button" class="btn" data-asset="tileset" aria-pressed="true">dungeon_tileset_16x16.png</button>
+        <button type="button" class="btn" data-asset="icons" aria-pressed="false">rpg_icons_16x16.png</button>
+        <button type="button" class="btn" data-asset="uikit" aria-pressed="false">rpg_ui_kit.png</button>
+      </div>
+      <div class="snippet-box" role="tabpanel" id="engine-panel" aria-labelledby="tab-godot">
+        <div class="snippet-head">
+          <span id="snippet-label">res://assets/dungeon_tileset_16x16.png.import</span>
+          <div class="copy-wrap">
+            <button type="button" class="copy-btn" id="copy-snippet-btn" aria-label="Copy engine import snippet">Copy Snippet</button>
+            <span class="copy-tip" role="status" aria-live="polite"></span>
+          </div>
+        </div>
+        <pre><code id="snippet-code"></code></pre>
+      </div>
+    </article>
+
+    <article class="card" aria-labelledby="manifest-heading">
+      <h2 id="manifest-heading">Exact Asset Manifest — v1.0 (£5 Commercial ZIP)</h2>
+      <div class="kpi-grid">
+        <div class="kpi-box"><div class="kl">Dungeon Tiles</div><div class="kv">48 (16×16)</div></div>
+        <div class="kpi-box"><div class="kl">RPG Icons</div><div class="kv">32 (16×16)</div></div>
+        <div class="kpi-box"><div class="kl">9-Slice UI</div><div class="kv">4× Panels/Bars</div></div>
         <div class="kpi-box"><div class="kl">AI Policy</div><div class="kv">100% No-AI</div></div>
-        <div class="kpi-box"><div class="kl">Engines</div><div class="kv">Godot / Unity</div></div>
-        <div class="kpi-box"><div class="kl">License</div><div class="kv">Commercial</div></div>
+      </div>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">ZIP Asset</th>
+              <th scope="col">Dimensions / Spec</th>
+              <th scope="col">Contents</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>assets/dungeon_tileset_16x16.png</code></td>
+              <td>128 × 96 px (8×6)</td>
+              <td><strong>48 dungeon tiles (16×16)</strong>: clean/cracked/moss/checkered floors, red carpets, walls, pillars, doors, stairs, water/lava/acid, props, 3 heroes, skeleton, slime &amp; pickups.</td>
+            </tr>
+            <tr>
+              <td><code>assets/rpg_icons_16x16.png</code></td>
+              <td>128 × 64 px (8×4)</td>
+              <td><strong>32 RPG icons (16×16)</strong>: swords, shield, bow, armor, helmet, boots, 4 potions, 4 gems, coins, keys, scroll, spellbook, ring, map, compass, food, torch, bomb, crown &amp; skull.</td>
+            </tr>
+            <tr>
+              <td><code>assets/rpg_ui_kit.png</code></td>
+              <td>256 × 160 px</td>
+              <td><strong>4× 9-slice UI panels (48×48)</strong>, 3-state buttons (Teal/Crimson/Slate), HP/MP/Stamina/XP bars &amp; 2 inventory slots.</td>
+            </tr>
+            <tr>
+              <td><code>tiled_sample/sample_dungeon.tmj</code></td>
+              <td>12 × 9 Grid</td>
+              <td>Valid Tiled JSON sample map featuring separate <code>Ground</code> and <code>Props</code> layers.</td>
+            </tr>
+            <tr>
+              <td><code>Sprite_Preview.html</code></td>
+              <td>Offline HTML</td>
+              <td>Self-contained browser preview sheet for inspecting sprites locally inside the zip.</td>
+            </tr>
+            <tr>
+              <td><code>LICENSE.txt</code></td>
+              <td>Commercial Indie</td>
+              <td>Commercial games &amp; prototypes permitted; unmodified raw spritesheet redistribution prohibited.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="margin-top:.95rem;display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;">
+        <a class="cta" href="https://payhip.com/b/au6dD" target="_blank" rel="noopener">Download Full Asset Pack (£5 One-Time) →</a>
+        <span class="muted">Instant zip download via Payhip. Raw spritesheets are not hosted publicly.</span>
       </div>
     </article>
+
     <section class="accordion" aria-labelledby="faq-heading">
       <h2 id="faq-heading">Frequently Asked Questions</h2>
-      <details><summary>Can I use PixelForge in commercial indie games?</summary><p>Yes — commercial games and prototypes are permitted (credit appreciated, not required). Do not resell the unmodified raw spritesheets.</p></details>
-      <details><summary>Was generative AI used?</summary><p>No. Every pixel was procedurally authored with deterministic Python/Pillow palettes.</p></details>
-      <details><summary>Does it work cleanly in Godot 4, Unity, and RPG Maker?</summary><p>Yes — set texture filtering to Nearest Neighbor / Point (no filter) for crisp pixel edges.</p></details>
+      <details><summary>Can I use PixelForge in commercial indie games?</summary><p>Yes — commercial games and prototypes are permitted (credit appreciated, not required). Do not resell or redistribute the unmodified raw spritesheets.</p></details>
+      <details><summary>Was generative AI used?</summary><p>No. Every pixel was procedurally authored with deterministic Python/Pillow palettes for sharp, cohesive pixel alignment.</p></details>
+      <details><summary>Why did 1× zoom look blurry on other viewers?</summary><p>Scaling a 960px showcase image down or up with fractional percentages causes bilinear blur. This viewer locks 1× to exact 960px native, 2× to 1920px, and 3× to 2880px with <code>image-rendering: pixelated</code>.</p></details>
     </section>
-    
   </main>
+
   <footer class="site-ftr">
     PixelForge • 100% browser-local &amp; privacy-first • <a href="privacy.html">Privacy</a> • <a href="terms.html">Terms</a> • <a href="../">All 36 Tools</a>
   </footer>
-  <script>const img = document.getElementById('pf-img');
-document.querySelectorAll('[data-z]').forEach(btn => btn.addEventListener('click', () => {
-  document.querySelectorAll('[data-z]').forEach(b => b.classList.remove('primary'));
-  btn.classList.add('primary');
-  const z = +btn.dataset.z;
-  img.style.width = z === 1 ? '100%' : (z * 100) + '%';
-}));</script>
+
+  <script>
+    (() => {
+      // 1. True integer zoom + 16x16 grid overlay + backdrop switcher
+      const img = document.getElementById('pf-img');
+      const grid = document.getElementById('pf-grid');
+      const stage = document.getElementById('pixel-stage');
+      const readout = document.getElementById('zoom-readout');
+      const toggleGrid = document.getElementById('toggle-grid');
+      let zoom = 1;
+      let gridOn = false;
+
+      function applyZoom() {
+        const w = 960 * zoom;
+        const h = 540 * zoom;
+        img.style.width = w + 'px';
+        img.style.maxWidth = 'none';
+        const step = 16 * zoom;
+        grid.style.backgroundSize = `${step}px ${step}px`;
+        grid.classList.toggle('on', gridOn);
+        readout.textContent = `${w} × ${h} px · ${zoom}× integer scale${gridOn ? ` · ${step}px grid (= 16×16 source px)` : ''}`;
+      }
+
+      document.querySelectorAll('[data-z]').forEach(btn => btn.addEventListener('click', () => {
+        zoom = +btn.dataset.z;
+        document.querySelectorAll('[data-z]').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+        applyZoom();
+      }));
+      toggleGrid.addEventListener('click', () => {
+        gridOn = !gridOn;
+        toggleGrid.setAttribute('aria-pressed', String(gridOn));
+        applyZoom();
+      });
+      document.querySelectorAll('[data-bg]').forEach(btn => btn.addEventListener('click', () => {
+        stage.setAttribute('data-bg', btn.dataset.bg);
+        document.querySelectorAll('[data-bg]').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+      }));
+
+      // 2. 9-Slice RPG HUD & Dialogue Tester
+      const barsPanel = document.getElementById('hud-bars-panel');
+      const dlgPanel = document.getElementById('hud-dialog-panel');
+      const outSpeaker = document.getElementById('out-speaker');
+      const outDialogue = document.getElementById('out-dialogue');
+
+      document.querySelectorAll('[data-pstyle]').forEach(btn => btn.addEventListener('click', () => {
+        const st = btn.dataset.pstyle;
+        barsPanel.setAttribute('data-style', st);
+        dlgPanel.setAttribute('data-style', st);
+        document.querySelectorAll('[data-pstyle]').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+      }));
+
+      [['hp', 'bar-hp', 'val-hp'], ['mp', 'bar-mp', 'val-mp'], ['xp', 'bar-xp', 'val-xp']].forEach(([k, barId, valId]) => {
+        const sl = document.getElementById('s-' + k);
+        const out = document.getElementById('o-' + k);
+        const bar = document.getElementById(barId);
+        const val = document.getElementById(valId);
+        sl.addEventListener('input', () => {
+          const v = sl.value + '%';
+          out.textContent = v;
+          bar.style.width = v;
+          val.textContent = v;
+        });
+      });
+
+      const sDw = document.getElementById('s-dw');
+      const oDw = document.getElementById('o-dw');
+      sDw.addEventListener('input', () => {
+        const px = sDw.value + 'px';
+        oDw.textContent = px;
+        dlgPanel.style.width = px;
+      });
+      document.getElementById('i-speaker').addEventListener('input', (e) => {
+        outSpeaker.textContent = e.target.value || 'Adventurer';
+      });
+      document.getElementById('i-dialogue').addEventListener('input', (e) => {
+        outDialogue.textContent = e.target.value || '…';
+      });
+
+      // 3. Game Engine Import Config Generator
+      const ASSETS = {
+        tileset: { file: 'dungeon_tileset_16x16.png', w: 128, h: 96, note: 'TileSet: 16×16 cell size (8×6 = 48 tiles)' },
+        icons: { file: 'rpg_icons_16x16.png', w: 128, h: 64, note: 'Sprite Sheet: 16×16 cell size (8×4 = 32 icons)' },
+        uikit: { file: 'rpg_ui_kit.png', w: 256, h: 160, note: 'NinePatchRect / 9-Slice: 4px border patch margins (48×48 panels)' }
+      };
+      let eng = 'godot';
+      let asset = 'tileset';
+      const engTabs = Array.from(document.querySelectorAll('[data-eng]'));
+      const engPanel = document.getElementById('engine-panel');
+      const snippetLabel = document.getElementById('snippet-label');
+      const snippetCode = document.getElementById('snippet-code');
+
+      function renderSnippet() {
+        const a = ASSETS[asset];
+        if (eng === 'godot') {
+          snippetLabel.textContent = `res://assets/${a.file}.import`;
+          snippetCode.textContent = `[remap]
+importer="texture"
+type="CompressedTexture2D"
+
+[deps]
+source_file="res://assets/${a.file}"
+
+[params]
+compress/mode=0
+mipmaps/generate=false
+process/fix_alpha_border=true
+process/premult_alpha=false
+# Project Settings -> Rendering -> Textures -> Default Texture Filter = Nearest
+# ${a.note}`;
+        } else if (eng === 'unity') {
+          snippetLabel.textContent = 'Editor/PixelForgeImporter.cs';
+          snippetCode.textContent = `using UnityEditor;
+using UnityEngine;
+
+public class PixelForgeImporter : AssetPostprocessor
+{
+    void OnPreprocessTexture()
+    {
+        if (!assetPath.EndsWith("${a.file}")) return;
+        var imp = (TextureImporter)assetImporter;
+        imp.textureType = TextureImporterType.Sprite;
+        imp.spriteImportMode = SpriteImportMode.Multiple;
+        imp.filterMode = FilterMode.Point;
+        imp.textureCompression = TextureImporterCompression.Uncompressed;
+        imp.spritePixelsPerUnit = 16f;
+        imp.mipmapEnabled = false;
+        // ${a.note}
+    }
+}`;
+        } else {
+          snippetLabel.textContent = `RPG Maker MZ/MV Checklist — ${a.file}`;
+          snippetCode.textContent = `Target file: ${a.file} (${a.w}×${a.h} px)
+
+1. RPG Maker MZ/MV uses 48×48 tiles natively (3× integer scale of 16×16).
+2. Scale UP by 300% using Nearest Neighbor (no smoothing) before importing:
+   ${a.w}×${a.h} -> ${a.w * 3}×${a.h * 3} px
+   (Example ImageMagick: magick ${a.file} -filter point -resize 300% out_48.png)
+3. Place tilesets in img/tilesets/ and icons in img/system/ (48×48 or 32×32 IconSet grid).
+4. ${a.note}`;
+        }
+      }
+
+      function selectEng(key) {
+        eng = key;
+        engTabs.forEach(t => {
+          const sel = t.dataset.eng === key;
+          t.setAttribute('aria-selected', String(sel));
+          t.tabIndex = sel ? 0 : -1;
+          if (sel) engPanel.setAttribute('aria-labelledby', t.id);
+        });
+        renderSnippet();
+      }
+      engTabs.forEach((tab, idx) => {
+        tab.addEventListener('click', () => selectEng(tab.dataset.eng));
+        tab.addEventListener('keydown', (e) => {
+          let next = idx;
+          if (e.key === 'ArrowRight') next = (idx + 1) % engTabs.length;
+          else if (e.key === 'ArrowLeft') next = (idx - 1 + engTabs.length) % engTabs.length;
+          else return;
+          e.preventDefault();
+          engTabs[next].focus();
+          selectEng(engTabs[next].dataset.eng);
+        });
+      });
+      document.querySelectorAll('[data-asset]').forEach(btn => btn.addEventListener('click', () => {
+        asset = btn.dataset.asset;
+        document.querySelectorAll('[data-asset]').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+        renderSnippet();
+      }));
+
+      // Accessible Copy Button with fallback
+      let lastMsg = '';
+      const timers = new WeakMap();
+      function legacyCopy(text) {
+        const prev = document.activeElement;
+        const ta = Object.assign(document.createElement('textarea'), { value: text });
+        ta.setAttribute('readonly', '');
+        ta.style.cssText = 'position:fixed;inset-block-start:0;opacity:0';
+        document.body.append(ta);
+        ta.select();
+        try { return document.execCommand('copy'); }
+        finally { ta.remove(); prev?.focus({ preventScroll: true }); }
+      }
+      function reportCopy(btn, ok) {
+        const tip = btn.nextElementSibling;
+        clearTimeout(timers.get(btn));
+        btn.removeAttribute('data-copied');
+        btn.removeAttribute('data-failed');
+        let msg = ok ? 'Copied' : 'Copy failed';
+        if (msg === lastMsg) msg += '\u00A0';
+        lastMsg = msg;
+        tip.textContent = '';
+        void btn.offsetWidth;
+        btn.setAttribute(ok ? 'data-copied' : 'data-failed', '');
+        requestAnimationFrame(() => { tip.textContent = msg; });
+        timers.set(btn, setTimeout(() => {
+          btn.removeAttribute('data-copied');
+          btn.removeAttribute('data-failed');
+          tip.textContent = '';
+        }, 2000));
+      }
+      document.getElementById('copy-snippet-btn').addEventListener('click', async (e) => {
+        const btn = e.currentTarget;
+        const text = snippetCode.textContent;
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(text);
+          } else if (!legacyCopy(text)) {
+            throw new Error('copy unavailable');
+          }
+          reportCopy(btn, true);
+        } catch {
+          reportCopy(btn, legacyCopy(text));
+        }
+      });
+
+      applyZoom();
+      renderSnippet();
+    })();
+  </script>
 </body>
 </html>

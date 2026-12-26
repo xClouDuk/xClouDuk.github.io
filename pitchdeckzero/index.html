@@ -3,48 +3,283 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1.0">
-  <title>PitchDeckZero — 3-in-1 No-Build HTML Slide Deck &amp; PDF Kit</title>
+  <meta name="color-scheme" content="light dark">
+  <title>PitchDeckZero — Interactive 3-Slide HTML Deck Stage</title>
+  <link rel="canonical" href="https://xClouDuk.github.io/pitchdeckzero/">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <meta name="description" content="Three standalone, Git-diffable HTML/CSS/JS slide decks with speaker notes (N), overview grid (G), touch swipe, and 1-click 16:9 Print-to-PDF. Zero SaaS lock-in.">
+  <meta name="description" content="Test-drive 3 standalone HTML/CSS/JS slide deck themes live with keyboard navigation, Grid Overview (G), Speaker Notes (N), and live Slide 1 customization.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="PitchDeckZero — Single-File HTML Slide Decks">
-  <meta property="og:description" content="Startup Pitch, Developer Tech Talk, and Client Workshop decks. Open directly in any browser — zero build step, zero watermarks.">
+  <meta property="og:description" content="Startup Pitch, Developer Tech Talk, and Workshop Brief HTML decks — preview live in your browser with zero SaaS lock-in.">
+  <meta property="og:url" content="https://xClouDuk.github.io/pitchdeckzero/">
   <meta name="twitter:card" content="summary">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Product",
-    "name": "PitchDeckZero 3-in-1 HTML Slide Deck Kit",
-    "description": "Three zero-build HTML/CSS/JS slide decks with Grid view, Speaker Notes, and 16:9 PDF print styles.",
+    "@type": "WebApplication",
+    "name": "PitchDeckZero 3-in-1 HTML Slide Deck Stage",
+    "url": "https://xClouDuk.github.io/pitchdeckzero/",
+    "applicationCategory": "PresentationApplication",
+    "operatingSystem": "Any (Web Browser)",
     "offers": { "@type": "Offer", "price": "14.00", "priceCurrency": "GBP" }
   }
   </script>
   <style>
-    :root { color-scheme: light dark; --bg:#f8fafc; --card:#fff; --text:#0f172a; --muted:#475569; --border:#cbd5e1; --accent:#4f46e5; }
-    @media(prefers-color-scheme:dark){ :root { --bg:#090d16; --card:#111827; --text:#f8fafc; --muted:#94a3b8; --border:#1f2937; --accent:#818cf8; } }
-    * { box-sizing:border-box; }
-    body { margin:0; font-family:system-ui,-apple-system,Segoe UI,sans-serif; background:var(--bg); color:var(--text); line-height:1.55; padding:2rem 1rem 3rem; }
-    .wrap { max-width:960px; margin:0 auto; }
-    header { text-align:center; margin-bottom:2rem; }
-    h1 { margin:0 0 .5rem; font-size:clamp(1.7rem,4vw,2.6rem); }
-    .sub { color:var(--muted); max-width:60ch; margin:0 auto 1.2rem; }
-    .cta { display:inline-block; background:var(--accent); color:#fff; padding:.7rem 1.3rem; border-radius:999px; font-weight:700; text-decoration:none; }
-    @media(prefers-color-scheme:dark){ .cta { color:#090d16; } }
-    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:1rem; margin-bottom:1.5rem; }
-    .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:1.2rem; display:flex; flex-direction:column; gap:.55rem; }
-    .tag { font-size:.72rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); }
-    .card h2 { margin:0; font-size:1.15rem; }
-    .card p { margin:0; color:var(--muted); font-size:.9rem; flex:1; }
-    .link { font-weight:700; color:var(--accent); text-decoration:none; }
-    footer { text-align:center; font-size:.82rem; color:var(--muted); margin-top:2rem; }
-    footer a { color:var(--accent); }
-  </style>
-  <style id="a11y-print-polish">
+    :root {
+      color-scheme: light dark;
+      --bg-l: #f8fafc; --bg-d: #090d16;
+      --card-l: #ffffff; --card-d: #111827;
+      --soft-l: #eef2ff; --soft-d: rgba(129, 140, 248, 0.14);
+      --text-l: #0f172a; --text-d: #f8fafc;
+      --muted-l: #475569; --muted-d: #94a3b8;
+      --border-l: #cbd5e1; --border-d: #1f2937;
+      --accent-l: #4f46e5; --accent-d: #818cf8;
+
+      --bg: var(--bg-l); --card: var(--card-l); --soft: var(--soft-l);
+      --text: var(--text-l); --muted: var(--muted-l); --border: var(--border-l);
+      --accent: var(--accent-l);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: var(--bg-d); --card: var(--card-d); --soft: var(--soft-d);
+        --text: var(--text-d); --muted: var(--muted-d); --border: var(--border-d);
+        --accent: var(--accent-d);
+      }
+    }
+    @supports (color: light-dark(white, black)) {
+      :root {
+        --bg: light-dark(var(--bg-l), var(--bg-d));
+        --card: light-dark(var(--card-l), var(--card-d));
+        --soft: light-dark(var(--soft-l), var(--soft-d));
+        --text: light-dark(var(--text-l), var(--text-d));
+        --muted: light-dark(var(--muted-l), var(--muted-d));
+        --border: light-dark(var(--border-l), var(--border-d));
+        --accent: light-dark(var(--accent-l), var(--accent-d));
+      }
+    }
+    html { accent-color: var(--accent); scroll-behavior: smooth; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: var(--bg); color: var(--text);
+      line-height: 1.55; overflow-x: hidden;
+    }
     :focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }
+    main.wrap { max-width: 1040px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+    header.hero { text-align: center; margin-bottom: 1.5rem; }
+    h1 { margin: 0 0 .45rem; font-size: clamp(1.7rem, 4vw, 2.5rem); letter-spacing: -0.025em; }
+    .sub { color: var(--muted); max-width: 62ch; margin: 0 auto 1.1rem; font-size: .98rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: .6rem; justify-content: center; align-items: center; }
+    a.btn, button.btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: .35rem;
+      padding: .58rem 1.05rem; border-radius: 999px; font-weight: 700; font-size: .86rem;
+      text-decoration: none; cursor: pointer; font-family: inherit;
+      border: 1px solid var(--border); background: var(--card); color: var(--text);
+      transition: transform .12s, filter .15s, border-color .15s;
+    }
+    a.btn:hover, button.btn:hover { border-color: var(--accent); }
+    a.btn.cta, button.btn.primary {
+      background: #4f46e5; color: #ffffff; border-color: transparent;
+    }
+    a.btn.cta:hover, button.btn.primary:hover { filter: brightness(1.08); }
+    button.btn[aria-pressed="true"], button.btn[aria-expanded="true"] {
+      background: var(--soft); color: var(--accent); border-color: var(--accent);
+    }
+    code, kbd {
+      background: var(--soft); color: var(--accent);
+      padding: .08rem .35rem; border-radius: 5px; font-size: .82em;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 700;
+    }
+
+    /* Interactive Deck Stage Card */
+    .stage-shell {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 1rem; margin-bottom: 1.5rem; min-width: 0;
+    }
+    .tablist {
+      display: flex; flex-wrap: nowrap; gap: .3rem;
+      overflow-x: auto; border-bottom: 1px solid var(--border);
+      padding-bottom: 1px; margin-bottom: .9rem;
+    }
+    .tablist [role="tab"] {
+      position: relative; flex: none; border: none; background: transparent;
+      color: var(--muted); padding: .58rem .9rem; font-size: .86rem; font-weight: 700;
+      font-family: inherit; cursor: pointer; white-space: nowrap; border-radius: 8px 8px 0 0;
+    }
+    .tablist [role="tab"]:hover { color: var(--text); background: var(--soft); }
+    .tablist [role="tab"][aria-selected="true"] { color: var(--accent); }
+    .tablist [role="tab"][aria-selected="true"]::after {
+      content: ""; position: absolute; inset: auto 0 0; border-block-end: 3px solid var(--accent);
+    }
+
+    .live-inputs {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem;
+      margin-bottom: .9rem;
+    }
+    @media (max-width: 640px) { .live-inputs { grid-template-columns: minmax(0, 1fr); } }
+    .field label {
+      display: block; font-size: .72rem; font-weight: 800; text-transform: uppercase;
+      letter-spacing: .05em; color: var(--muted); margin-bottom: .22rem;
+    }
+    .field input {
+      width: 100%; padding: .48rem .65rem; border: 1px solid var(--border);
+      border-radius: 8px; background: var(--bg); color: var(--text);
+      font-size: .88rem; font-family: inherit;
+    }
+
+    /* Slide Viewport (16:9 desktop, flexible height on narrow mobile so text never clips) */
+    .slide-frame {
+      position: relative; width: 100%; border-radius: 12px; overflow: hidden;
+      border: 1px solid var(--border);
+      aspect-ratio: 16 / 9;
+      display: flex; flex-direction: column; justify-content: space-between;
+      padding: clamp(1.1rem, 4vw, 2.75rem);
+      transition: background .2s ease, color .2s ease;
+    }
+    @media (max-width: 639px) {
+      .slide-frame { aspect-ratio: auto; min-height: 280px; padding: 1.1rem; }
+    }
+
+    /* Theme 1: Startup Pitch (Dark Slate + Indigo) */
+    .slide-frame[data-theme="startup"],
+    .thumb[data-theme="startup"] {
+      color-scheme: dark;
+      background: radial-gradient(circle at 88% 12%, rgba(99, 102, 241, 0.28), transparent 45%), #0b1120;
+      color: #f8fafc;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      --s-accent: #818cf8; --s-muted: #94a3b8; --s-card: rgba(30, 41, 59, 0.85); --s-bd: #334155;
+    }
+    /* Theme 2: Developer Tech Talk (Dark Mono + Emerald) */
+    .slide-frame[data-theme="techtalk"],
+    .thumb[data-theme="techtalk"] {
+      color-scheme: dark;
+      background: radial-gradient(circle at 85% 15%, rgba(16, 185, 129, 0.18), transparent 48%), #07100f;
+      color: #ecfdf5;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --s-accent: #34d399; --s-muted: #86b3a5; --s-card: rgba(12, 31, 29, 0.9); --s-bd: #1e4d45;
+    }
+    /* Theme 3: Workshop Brief (Warm Editorial Serif) */
+    .slide-frame[data-theme="workshop"],
+    .thumb[data-theme="workshop"] {
+      color-scheme: light;
+      background: #faf6ef;
+      color: #241c15;
+      font-family: Georgia, Cambria, "Times New Roman", serif;
+      --s-accent: #9a3412; --s-muted: #6b5848; --s-card: #f2ebe0; --s-bd: #d6c8b6;
+    }
+
+    .s-eyebrow {
+      font-size: clamp(.68rem, 1.3vw, .82rem); font-weight: 800;
+      letter-spacing: .09em; text-transform: uppercase; color: var(--s-accent);
+      margin-bottom: .45rem;
+    }
+    .s-title {
+      margin: 0 0 .5rem; font-size: clamp(1.3rem, 3.6vw, 2.55rem);
+      line-height: 1.12; letter-spacing: -0.02em;
+    }
+    .s-sub { margin: 0; font-size: clamp(.86rem, 1.8vw, 1.15rem); color: var(--s-muted); max-width: 58ch; }
+    .s-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .7rem; margin-top: 1rem; }
+    .s-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; margin-top: .9rem; }
+    @media (max-width: 639px) {
+      .s-grid, .s-grid-2 { grid-template-columns: minmax(0, 1fr); gap: .5rem; margin-top: .7rem; }
+    }
+    .s-box {
+      background: var(--s-card); border: 1px solid var(--s-bd);
+      border-radius: 10px; padding: clamp(.55rem, 1.4vw, .95rem);
+    }
+    .s-box h3 { margin: 0 0 .2rem; font-size: clamp(.82rem, 1.4vw, .98rem); color: var(--s-accent); }
+    .s-box p { margin: 0; font-size: clamp(.76rem, 1.25vw, .88rem); color: inherit; opacity: .9; }
+    .s-kpi { font-size: clamp(1.25rem, 3vw, 2rem); font-weight: 800; font-variant-numeric: tabular-nums; margin-bottom: .15rem; }
+    .s-code {
+      margin: .7rem 0 0; padding: .65rem .8rem; border-radius: 8px;
+      background: rgba(0, 0, 0, 0.35); border: 1px solid var(--s-bd);
+      font-size: clamp(.7rem, 1.2vw, .84rem); overflow-x: auto; white-space: pre;
+    }
+    .s-agenda-row {
+      display: flex; gap: .75rem; align-items: baseline; padding: .42rem 0;
+      border-bottom: 1px solid var(--s-bd); font-size: clamp(.78rem, 1.4vw, .95rem);
+    }
+    .s-agenda-row:last-child { border-bottom: none; }
+    .s-time { color: var(--s-accent); font-weight: 700; min-width: 58px; font-variant-numeric: tabular-nums; }
+    .s-foot {
+      display: flex; justify-content: space-between; align-items: center; gap: .5rem;
+      margin-top: .9rem; padding-top: .55rem; border-top: 1px solid var(--s-bd);
+      font-size: .72rem; color: var(--s-muted);
+    }
+
+    /* Overview Grid (G) */
+    .overview-grid {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem;
+    }
+    @media (max-width: 680px) { .overview-grid { grid-template-columns: minmax(0, 1fr); } }
+    .thumb {
+      display: flex; flex-direction: column; justify-content: space-between; text-align: left;
+      padding: .85rem; border-radius: 10px; border: 2px solid var(--s-bd);
+      cursor: pointer; min-height: 138px; transition: transform .12s, border-color .15s;
+    }
+    .thumb:hover { transform: translateY(-2px); border-color: var(--s-accent); }
+    .thumb[aria-current="true"] { border-color: var(--s-accent); box-shadow: 0 0 0 2px var(--s-accent); }
+    .thumb-num { font-size: .7rem; font-weight: 800; color: var(--s-accent); text-transform: uppercase; }
+    .thumb-title { font-size: .95rem; font-weight: 700; margin: .25rem 0; line-height: 1.25; }
+    .thumb-desc { font-size: .76rem; color: var(--s-muted); }
+
+    .preview-banner {
+      margin-top: .7rem; padding: .48rem .75rem; border-radius: 8px;
+      background: var(--soft); border: 1px solid var(--border);
+      font-size: .8rem; color: var(--text); text-align: center; font-weight: 600;
+    }
+    .stage-controls {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: .55rem; margin-top: .75rem;
+    }
+    .nav-group { display: flex; align-items: center; gap: .45rem; }
+    .slide-counter {
+      font-size: .86rem; font-weight: 800; font-variant-numeric: tabular-nums;
+      min-width: 46px; text-align: center;
+    }
+
+    /* Speaker Notes Drawer (N) */
+    .notes-drawer {
+      margin-top: .75rem; padding: .85rem 1rem; border-radius: 10px;
+      background: var(--bg); border: 1px solid var(--border);
+      border-inline-start: 4px solid var(--accent);
+    }
+    .notes-drawer h3 { margin: 0 0 .25rem; font-size: .86rem; color: var(--accent); }
+    .notes-drawer p { margin: 0; font-size: .88rem; color: var(--text); }
+    .notes-meta { font-size: .76rem; color: var(--muted); margin-top: .35rem; }
+
+    /* Deck Cards */
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 1.2rem; display: flex; flex-direction: column; gap: .55rem; min-width: 0;
+    }
+    .tag { font-size: .72rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+    .card h2 { margin: 0; font-size: 1.12rem; }
+    .card p { margin: 0; color: var(--muted); font-size: .89rem; flex: 1; }
+    .compare-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: .75rem; }
+    @media (max-width: 680px) { .compare-grid { grid-template-columns: minmax(0, 1fr); } }
+    .compare-col {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: .95rem;
+    }
+    .compare-col.pro { border: 2px solid var(--accent); }
+    .compare-col h3 { margin: 0 0 .45rem; font-size: .96rem; }
+    .compare-col ul { margin: 0; padding-left: 1.1rem; font-size: .86rem; color: var(--muted); }
+    .compare-col li { margin-bottom: .28rem; }
+
+    details.faq-item { border-top: 1px solid var(--border); padding: .52rem 0; }
+    details.faq-item:first-of-type { border-top: none; }
+    details.faq-item summary { cursor: pointer; font-weight: 700; font-size: .9rem; }
+    details.faq-item p { margin: .3rem 0 0; font-size: .86rem; color: var(--muted); }
+
+    footer { text-align: center; font-size: .82rem; color: var(--muted); margin-top: 1.75rem; }
+    footer a { color: var(--accent); }
     @media print {
-      .cta, .aff-grid, .aff-card, button, .controls, .toast, #copy-toast { display: none !important; }
-      body { background: #fff !important; color: #000 !important; padding: 0.35cm !important; }
-      .card, section, article { break-inside: avoid; box-shadow: none !important; border-color: #999 !important; }
+      .hero-actions, .stage-controls, .live-inputs, .tablist, .btn, button, .cta { display: none !important; }
+      body { background: #fff !important; color: #000 !important; }
+      main.wrap { padding: 0.3cm !important; }
+      .card, .stage-shell { break-inside: avoid; border-color: #999 !important; }
     }
   </style>
 </head>
@@ -97,47 +332,424 @@
   <div class="xhb-right"><span class="xhb-tag">Free Preview</span><a class="xhb-cta" href="https://payhip.com/b/Fm2bA" target="_blank" rel="noopener">Get Pro (£14) ↗</a></div>
 </nav>
 
-  <div class="wrap">
-    <header>
+  <main class="wrap">
+    <header class="hero">
       <h1>PitchDeckZero</h1>
-      <p class="sub">3 standalone, zero-build HTML/CSS/JS presentation decks — Git-diffable, offline-ready, zero watermarks, zero monthly SaaS fees.</p>
-      <a class="cta" href="https://payhip.com/b/Fm2bA" target="_blank" rel="noopener">Get Full 3-Deck Kit (£14 One-Time)</a>
+      <p class="sub">3 standalone, zero-build HTML/CSS/JS presentation decks — Git-diffable, offline-ready, zero watermarks, zero monthly SaaS fees. Test all 3 themes live right here.</p>
+      <div class="hero-actions">
+        <a class="btn cta" href="https://payhip.com/b/Fm2bA" target="_blank" rel="noopener">Get All 3 Full 8-Slide Decks (£14) →</a>
+        <a class="btn" href="#deck-stage">Test Live Stage ↓</a>
+      </div>
     </header>
 
-    <section class="grid" aria-label="Included decks">
+    <section class="stage-shell" id="deck-stage" aria-label="Interactive 3-slide live deck stage">
+      <div class="tablist" role="tablist" aria-label="Select slide deck theme">
+        <button type="button" role="tab" id="tab-startup" aria-selected="true" data-theme-tab="startup">Startup Pitch</button>
+        <button type="button" role="tab" id="tab-techtalk" aria-selected="false" tabindex="-1" data-theme-tab="techtalk">Developer Tech Talk</button>
+        <button type="button" role="tab" id="tab-workshop" aria-selected="false" tabindex="-1" data-theme-tab="workshop">Workshop Brief</button>
+      </div>
+
+      <div class="live-inputs">
+        <div class="field">
+          <label for="deck-title-input">Live Deck Title (updates Slide 1)</label>
+          <input id="deck-title-input" type="text" maxlength="64" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="deck-sub-input">Live Subtitle (updates Slide 1)</label>
+          <input id="deck-sub-input" type="text" maxlength="110" autocomplete="off">
+        </div>
+      </div>
+
+      <div id="stage-panel" role="tabpanel" aria-labelledby="tab-startup">
+        <div id="slide-view" class="slide-frame" data-theme="startup"></div>
+        <div id="overview-view" class="overview-grid" hidden></div>
+      </div>
+
+      <div class="preview-banner">
+        3-slide interactive preview — unlock all 3 full 8-slide HTML decks (24 slides + 16:9 Print-to-PDF) in the £14 Kit
+      </div>
+
+      <div class="stage-controls">
+        <div class="nav-group">
+          <button type="button" class="btn" id="btn-prev" aria-label="Previous slide">← Prev</button>
+          <span class="slide-counter" id="slide-counter" aria-live="polite">1 / 3</span>
+          <button type="button" class="btn" id="btn-next" aria-label="Next slide">Next →</button>
+        </div>
+        <div class="nav-group" style="flex-wrap:wrap;">
+          <button type="button" class="btn" id="btn-grid" aria-pressed="false">Grid <kbd>G</kbd></button>
+          <button type="button" class="btn" id="btn-notes" aria-expanded="false" aria-controls="notes-drawer">Notes <kbd>N</kbd></button>
+        </div>
+      </div>
+
+      <aside class="notes-drawer" id="notes-drawer" hidden aria-label="Speaker notes for current slide">
+        <h3 id="notes-heading">Speaker Notes — Slide 1</h3>
+        <p id="notes-body"></p>
+        <div class="notes-meta" id="notes-meta"></div>
+      </aside>
+    </section>
+
+    <section class="grid" aria-label="Included deck themes">
       <article class="card">
         <span class="tag">Dark Slate + Indigo</span>
         <h2>Startup Pitch Deck</h2>
-        <p>8-slide pre-seed / indie SaaS structure: Hook, Problem, Solution, Traction KPIs, Market Wedge, Business Model, Edge &amp; Ask.</p>
-        <a class="link" href="https://payhip.com/b/Fm2bA" target="_blank" rel="noopener">Open Live Deck →</a>
+        <p>Full 8-slide pre-seed / indie SaaS structure: Hook, Problem, Solution, Traction KPIs, Market Wedge, Business Model, Edge &amp; Ask.</p>
+        <button type="button" class="btn" data-load-theme="startup">Load Theme in Stage ↑</button>
       </article>
       <article class="card">
         <span class="tag">Monospace + Emerald</span>
         <h2>Developer Tech Talk</h2>
-        <p>8-slide conference/meetup deck featuring syntax-styled code blocks, architecture cards, 90-day results &amp; gotchas.</p>
-        <a class="link" href="https://payhip.com/b/Fm2bA" target="_blank" rel="noopener">Open Live Deck →</a>
+        <p>Full 8-slide conference / meetup deck featuring syntax-styled code blocks, architecture cards, 90-day results &amp; gotchas.</p>
+        <button type="button" class="btn" data-load-theme="techtalk">Load Theme in Stage ↑</button>
       </article>
       <article class="card">
         <span class="tag">Warm Editorial Serif</span>
         <h2>Workshop &amp; Client Brief</h2>
-        <p>8-slide facilitation deck with timed agenda, ground rules, strategic options, decision matrix &amp; action-owner table.</p>
-        <a class="link" href="https://payhip.com/b/Fm2bA" target="_blank" rel="noopener">Open Live Deck →</a>
+        <p>Full 8-slide facilitation deck with timed agenda, ground rules, strategic options, decision matrix &amp; action-owner table.</p>
+        <button type="button" class="btn" data-load-theme="workshop">Load Theme in Stage ↑</button>
       </article>
     </section>
 
-    <section class="card" style="margin-top:.5rem;">
-      <h2 style="font-size:1.05rem;">Built-In Controls (Every Deck)</h2>
-      <p><strong>← / → / Space</strong> navigate slides • <strong>G</strong> Overview Grid • <strong>N</strong> Speaker Notes drawer • <strong>Print PDF</strong> exports crisp 16:9 landscape handouts via browser print.</p>
+    <section class="card" aria-labelledby="compare-title">
+      <h2 id="compare-title">Free Preview Stage vs. Full 3-Deck Kit (£14)</h2>
+      <div class="compare-grid">
+        <div class="compare-col">
+          <h3>Free Interactive Preview</h3>
+          <ul>
+            <li>3 slides per theme (9 preview slides total)</li>
+            <li>Live Slide 1 title &amp; subtitle editor</li>
+            <li>Working <code>←</code>/<code>→</code>/<code>Space</code> nav, Grid (<code>G</code>) &amp; Notes (<code>N</code>)</li>
+            <li>In-browser stage preview only</li>
+          </ul>
+        </div>
+        <div class="compare-col pro">
+          <h3>£14 Commercial 3-Deck Kit</h3>
+          <ul>
+            <li>All 3 complete <strong>8-slide HTML decks (24 slides)</strong></li>
+            <li>Built-in 16:9 Landscape <strong>Print-to-PDF</strong> stylesheet</li>
+            <li>Editable standalone <code>.html</code> files (Git-diffable, zero npm)</li>
+            <li>Touch swipe support, offline use &amp; zero watermarks</li>
+          </ul>
+        </div>
+      </div>
+      <div class="hero-actions" style="margin-top:1rem;">
+        <a class="btn cta" href="https://payhip.com/b/Fm2bA" target="_blank" rel="noopener">Get All 3 Full 8-Slide Decks (£14) →</a>
+      </div>
     </section>
 
-    <section class="card" style="margin-top:1rem;">
-      <h2 style="margin:0 0 .45rem;font-size:1.05rem;">Quick FAQ — Presenting &amp; Exporting to PDF</h2>
-      <details style="padding:.35rem 0;"><summary style="cursor:pointer;font-weight:700;font-size:.9rem;">Which keyboard shortcuts control every slide deck?</summary><p style="margin:.25rem 0 0;font-size:.86rem;color:var(--muted);">Use <code>←</code> / <code>→</code> or <code>Space</code> to advance slides, <code>G</code> for overview grid jump, and <code>N</code> to toggle speaker notes — zero PowerPoint or Keynote required.</p></details>
-      <details style="padding:.35rem 0;"><summary style="cursor:pointer;font-weight:700;font-size:.9rem;">How do I export a clean 16:9 PDF handout?</summary><p style="margin:.25rem 0 0;font-size:.86rem;color:var(--muted);">Press <code>Ctrl/Cmd + P</code> in Chrome or Edge, choose <strong>Save as PDF</strong>, set orientation to <strong>Landscape</strong>, Margins to <strong>None</strong>, and enable <strong>Background graphics</strong>.</p></details>
-      <details style="padding:.35rem 0;"><summary style="cursor:pointer;font-weight:700;font-size:.9rem;">Do I need Node.js or a build tool to edit text and colors?</summary><p style="margin:.25rem 0 0;font-size:.86rem;color:var(--muted);">No. Open any deck's <code>.html</code> file in any text editor, tweak CSS variables at the top and slide text below, save, and refresh.</p></details>
+    <section class="card" style="margin-top:1rem;" aria-labelledby="faq-title">
+      <h2 id="faq-title" style="font-size:1.05rem;">Quick FAQ — Presenting &amp; Exporting to PDF</h2>
+      <details class="faq-item"><summary>Which keyboard shortcuts work inside the stage?</summary><p>Use <kbd>←</kbd> / <kbd>→</kbd> or <kbd>Space</kbd> to step slides, <kbd>G</kbd> to toggle the Grid overview, and <kbd>N</kbd> to toggle Speaker Notes. Shortcuts pause automatically while typing in inputs.</p></details>
+      <details class="faq-item"><summary>How do I export a clean 16:9 PDF handout from the full kit?</summary><p>Press <code>Ctrl/Cmd + P</code> in Chrome or Edge, choose <strong>Save as PDF</strong>, set orientation to <strong>Landscape</strong>, Margins to <strong>None</strong>, and enable <strong>Background graphics</strong>.</p></details>
+      <details class="faq-item"><summary>Do I need Node.js or a build tool to edit slides and colors?</summary><p>No. Open any deck's <code>.html</code> file in any text editor, tweak CSS variables at the top and slide text below, save, and refresh.</p></details>
     </section>
 
-    <footer>PitchDeckZero v1.0 • Zero build tools, zero tracking • <a href="privacy.html">Privacy</a> • <a href="terms.html">Terms</a></footer>
-  </div>
+    <footer>PitchDeckZero v1.0 • Zero build tools, zero tracking • <a href="privacy.html">Privacy</a> • <a href="terms.html">Terms</a> • <a href="../">All 36 Tools</a></footer>
+  </main>
+
+  <script>
+    (() => {
+      const DECKS = {
+        startup: {
+          label: 'Startup Pitch',
+          footer: 'Pre-Seed Deck · Illustrative Sample',
+          title: 'LedgerFlow — Automated Cashflow for Indie Studios',
+          subtitle: 'Real-time invoice forecasting built for 1–15 person agencies, with zero spreadsheet wrangling.',
+          eyebrow: 'Seed Pitch · 2026',
+          notes: [
+            { cue: 'Open with the pain in one crisp sentence before mentioning features. Pause 2 seconds on the title slide.', time: '0:00 – 0:45 · Transition: "Here is why small agencies lose sleep every Friday…"' },
+            { cue: 'Walk left-to-right from fragmented bank exports to instant 90-day runway visibility. Investors relate fastest to concrete wasted hours.', time: '0:45 – 2:00 · Transition: "That simplicity shows up early in our traction numbers…"' },
+            { cue: 'Clarify these are illustrative preview KPIs. Close with the specific milestone this raise unlocks and invite Q&A.', time: '2:00 – 3:15 · Ask: "18-month runway to reach £75k MRR."' }
+          ]
+        },
+        techtalk: {
+          label: 'Developer Tech Talk',
+          footer: 'tech-talk.html · mono + emerald',
+          title: 'Shipping Zero-Build Web Apps That Last 10 Years',
+          subtitle: 'How plain HTML, CSS custom properties, and tiny vanilla JS eliminate churn across side projects.',
+          eyebrow: '$ talk --no-bundler',
+          notes: [
+            { cue: 'Ask the room how many broken node_modules folders they hit last year—gets an instant nod before diving into the architecture.', time: '0:00 – 1:00 · Transition: "Here is the entire deployment pipeline in 3 boxes…"' },
+            { cue: 'Emphasize zero runtime transpilation and instant Git diffs. Point out native browser features like <dialog> and CSS Grid.', time: '1:00 – 3:30 · Transition: "Of course, no approach is magic—here are real gotchas…"' },
+            { cue: 'Share honest tradeoffs: when frameworks ARE worth it vs. when static zero-build files win outright.', time: '3:30 – 5:00 · Closing: link repo / handout PDF.' }
+          ]
+        },
+        workshop: {
+          label: 'Workshop Brief',
+          footer: 'Client Alignment Session · Editorial Serif',
+          title: 'Q1 Product Strategy & Prioritization Workshop',
+          subtitle: 'A focused 90-minute alignment session to pick our top three bets and retire low-impact work.',
+          eyebrow: 'Facilitation Brief · 90 Mins',
+          notes: [
+            { cue: 'Welcome everyone, confirm the scribe/timekeeper role, and set the expectation that we leave with three owned commitments.', time: '0:00 – 0:05 · Ground rule: "Disagree with data, commit once chosen."' },
+            { cue: 'Keep the first three blocks tightly timeboxed so the decision matrix gets a full 30 minutes rather than getting squeezed.', time: '0:05 – 0:10 · Transition: "Let us look at what success looks like on one page…"' },
+            { cue: 'Read out each owner and target date aloud before wrapping. Export this deck as a 16:9 PDF summary within the hour.', time: '1:20 – 1:30 · Next check-in: Friday async update.' }
+          ]
+        }
+      };
+
+      const state = {
+        theme: 'startup',
+        slide: 0,
+        grid: false,
+        notes: false,
+        titles: {
+          startup: DECKS.startup.title,
+          techtalk: DECKS.techtalk.title,
+          workshop: DECKS.workshop.title
+        },
+        subtitles: {
+          startup: DECKS.startup.subtitle,
+          techtalk: DECKS.techtalk.subtitle,
+          workshop: DECKS.workshop.subtitle
+        }
+      };
+
+      const tabs = Array.from(document.querySelectorAll('[data-theme-tab]'));
+      const stagePanel = document.getElementById('stage-panel');
+      const slideView = document.getElementById('slide-view');
+      const overviewView = document.getElementById('overview-view');
+      const counter = document.getElementById('slide-counter');
+      const btnPrev = document.getElementById('btn-prev');
+      const btnNext = document.getElementById('btn-next');
+      const btnGrid = document.getElementById('btn-grid');
+      const btnNotes = document.getElementById('btn-notes');
+      const notesDrawer = document.getElementById('notes-drawer');
+      const notesHeading = document.getElementById('notes-heading');
+      const notesBody = document.getElementById('notes-body');
+      const notesMeta = document.getElementById('notes-meta');
+      const titleInput = document.getElementById('deck-title-input');
+      const subInput = document.getElementById('deck-sub-input');
+
+      function el(tag, attrs = {}, children = []) {
+        const n = document.createElement(tag);
+        for (const [k, v] of Object.entries(attrs)) {
+          if (v === undefined || v === null) continue;
+          if (k === 'className') n.className = v;
+          else if (k === 'text') n.textContent = v;
+          else if (k.startsWith('on')) n.addEventListener(k.slice(2), v);
+          else n.setAttribute(k, String(v));
+        }
+        for (const c of children) if (c) n.append(c);
+        return n;
+      }
+
+      function slideSummary(theme, idx) {
+        if (idx === 0) return { label: 'Slide 1 · Title Hero', title: state.titles[theme], desc: 'Editable title & opening hook' };
+        if (theme === 'startup') return idx === 1
+          ? { label: 'Slide 2 · Problem', title: 'Agencies Fly Blind on 90-Day Cashflow', desc: '3 pain points vs. single solution' }
+          : { label: 'Slide 3 · Traction', title: 'Early Momentum & Seed Ask', desc: 'Illustrative KPI tiles + next step' };
+        if (theme === 'techtalk') return idx === 1
+          ? { label: 'Slide 2 · Architecture', title: 'Zero-Build Pipeline & Snippet', desc: 'Static flow + inline code block' }
+          : { label: 'Slide 3 · Demo & Gotchas', title: '90-Day Results & Honest Tradeoffs', desc: 'Benchmarks + practical takeaways' };
+        return idx === 1
+          ? { label: 'Slide 2 · Agenda', title: '90-Minute Timed Session Flow', desc: '4 structured facilitation blocks' }
+          : { label: 'Slide 3 · Next Steps', title: 'Decisions & Action Owners', desc: 'Alignment cards + owner milestones' };
+      }
+
+      function buildSlideContent(theme, idx) {
+        const deck = DECKS[theme];
+        const footer = el('div', { className: 's-foot' }, [
+          el('span', { text: deck.footer }),
+          el('span', { text: `Slide ${idx + 1} of 3 (Preview)` })
+        ]);
+
+        let body;
+        if (idx === 0) {
+          body = el('div', { style: 'margin-block:auto;' }, [
+            el('div', { className: 's-eyebrow', text: deck.eyebrow }),
+            el('h2', { className: 's-title', text: state.titles[theme] || 'Untitled Deck' }),
+            el('p', { className: 's-sub', text: state.subtitles[theme] || '' })
+          ]);
+        } else if (theme === 'startup' && idx === 1) {
+          body = el('div', {}, [
+            el('div', { className: 's-eyebrow', text: 'The Problem' }),
+            el('h2', { className: 's-title', style: 'font-size:clamp(1.2rem,2.7vw,1.9rem);', text: 'Agencies Fly Blind on 90-Day Cashflow' }),
+            el('div', { className: 's-grid' }, [
+              el('div', { className: 's-box' }, [el('h3', { text: '1. Manual Exports' }), el('p', { text: '6+ hrs/month stitching CSVs from banks, Stripe, and accounting tools.' })]),
+              el('div', { className: 's-box' }, [el('h3', { text: '2. Late Invoices' }), el('p', { text: 'Overdue retainers hide inside spreadsheets until payroll week.' })]),
+              el('div', { className: 's-box' }, [el('h3', { text: '3. One-View Fix' }), el('p', { text: 'Automated net-30 cash runway alerts in under 60 seconds.' })])
+            ])
+          ]);
+        } else if (theme === 'startup' && idx === 2) {
+          body = el('div', {}, [
+            el('div', { className: 's-eyebrow', text: 'Traction & Next Step (Sample Metrics)' }),
+            el('h2', { className: 's-title', style: 'font-size:clamp(1.2rem,2.7vw,1.9rem);', text: 'Early Momentum Before Paid Acquisition' }),
+            el('div', { className: 's-grid' }, [
+              el('div', { className: 's-box' }, [el('div', { className: 's-kpi', text: '£18.4k' }), el('p', { text: 'Illustrative MRR (+24% QoQ)' })]),
+              el('div', { className: 's-box' }, [el('div', { className: 's-kpi', text: '142' }), el('p', { text: 'Paying studio workspaces' })]),
+              el('div', { className: 's-box' }, [el('div', { className: 's-kpi', text: '3.8%' }), el('p', { text: 'Monthly logo churn' })])
+            ]),
+            el('p', { className: 's-sub', style: 'margin-top:.8rem;font-size:.88rem;', text: 'Next: Raising pre-seed extension to scale partner accounting integrations.' })
+          ]);
+        } else if (theme === 'techtalk' && idx === 1) {
+          body = el('div', {}, [
+            el('div', { className: 's-eyebrow', text: '// architecture' }),
+            el('h2', { className: 's-title', style: 'font-size:clamp(1.1rem,2.5vw,1.75rem);', text: 'Source -> Single HTML -> Browser & PDF' }),
+            el('div', { className: 's-grid' }, [
+              el('div', { className: 's-box' }, [el('h3', { text: '01_edit' }), el('p', { text: 'Semantic HTML + CSS variables in one diffable file.' })]),
+              el('div', { className: 's-box' }, [el('h3', { text: '02_ship' }), el('p', { text: 'Push straight to GitHub Pages or Cloudflare Pages.' })]),
+              el('div', { className: 's-box' }, [el('h3', { text: '03_print' }), el('p', { text: '@media print exports crisp 16:9 handouts.' })])
+            ]),
+            el('pre', { className: 's-code', text: '<link rel="stylesheet" href="deck.css">\n// Zero node_modules. Opens in 12ms offline.' })
+          ]);
+        } else if (theme === 'techtalk' && idx === 2) {
+          body = el('div', {}, [
+            el('div', { className: 's-eyebrow', text: '// demo_notes & gotchas' }),
+            el('h2', { className: 's-title', style: 'font-size:clamp(1.1rem,2.5vw,1.75rem);', text: '90-Day Field Notes & Takeaways' }),
+            el('div', { className: 's-grid-2' }, [
+              el('div', { className: 's-box' }, [el('h3', { text: 'What Won' }), el('p', { text: '100/100 Lighthouse baseline, instant clone-to-demo, trivial PR diffs in review.' })]),
+              el('div', { className: 's-box' }, [el('h3', { text: 'Watch Out For' }), el('p', { text: 'Escape user text with textContent; test @media print margins in Chromium.' })])
+            ])
+          ]);
+        } else if (theme === 'workshop' && idx === 1) {
+          body = el('div', {}, [
+            el('div', { className: 's-eyebrow', text: 'Timed Agenda' }),
+            el('h2', { className: 's-title', style: 'font-size:clamp(1.2rem,2.6vw,1.85rem);', text: '90-Minute Facilitation Flow' }),
+            el('div', { style: 'margin-top:.55rem;' }, [
+              el('div', { className: 's-agenda-row' }, [el('span', { className: 's-time', text: '00:00' }), el('span', { text: 'Context & North-Star Metrics Review' })]),
+              el('div', { className: 's-agenda-row' }, [el('span', { className: 's-time', text: '00:20' }), el('span', { text: 'Silent Brainstorm — Opportunities & Risks' })]),
+              el('div', { className: 's-agenda-row' }, [el('span', { className: 's-time', text: '00:50' }), el('span', { text: 'Impact vs. Effort Decision Matrix' })]),
+              el('div', { className: 's-agenda-row' }, [el('span', { className: 's-time', text: '01:20' }), el('span', { text: 'Commit Top 3 Bets & Assign Owners' })])
+            ])
+          ]);
+        } else {
+          body = el('div', {}, [
+            el('div', { className: 's-eyebrow', text: 'Next Steps & Owners' }),
+            el('h2', { className: 's-title', style: 'font-size:clamp(1.2rem,2.6vw,1.85rem);', text: 'Decision Summary & Delivery Cadence' }),
+            el('div', { className: 's-grid' }, [
+              el('div', { className: 's-box' }, [el('h3', { text: 'Bet A · Onboarding' }), el('p', { text: 'Owner: Product · Milestone: Week 3 prototype review.' })]),
+              el('div', { className: 's-box' }, [el('h3', { text: 'Bet B · Pricing Page' }), el('p', { text: 'Owner: Growth · Milestone: A/B copy test live Jan 18.' })]),
+              el('div', { className: 's-box' }, [el('h3', { text: 'Parking Lot' }), el('p', { text: 'Revisit mobile export after Q1 reliability OKR closes.' })])
+            ])
+          ]);
+        }
+        return [body, footer];
+      }
+
+      function render() {
+        slideView.setAttribute('data-theme', state.theme);
+        slideView.hidden = state.grid;
+        overviewView.hidden = !state.grid;
+
+        if (!state.grid) {
+          slideView.replaceChildren(...buildSlideContent(state.theme, state.slide));
+        } else {
+          const thumbs = [0, 1, 2].map(i => {
+            const info = slideSummary(state.theme, i);
+            return el('button', {
+              type: 'button',
+              className: 'thumb',
+              'data-theme': state.theme,
+              'aria-current': i === state.slide ? 'true' : null,
+              onclick: () => { state.slide = i; state.grid = false; render(); }
+            }, [
+              el('div', {}, [
+                el('div', { className: 'thumb-num', text: info.label }),
+                el('div', { className: 'thumb-title', text: info.title })
+              ]),
+              el('div', { className: 'thumb-desc', text: info.desc })
+            ]);
+          });
+          overviewView.replaceChildren(...thumbs);
+        }
+
+        counter.textContent = `${state.slide + 1} / 3`;
+        btnPrev.disabled = state.slide === 0;
+        btnNext.disabled = state.slide === 2;
+        btnGrid.setAttribute('aria-pressed', String(state.grid));
+        btnNotes.setAttribute('aria-expanded', String(state.notes));
+        notesDrawer.hidden = !state.notes;
+
+        const note = DECKS[state.theme].notes[state.slide];
+        notesHeading.textContent = `Speaker Notes — ${DECKS[state.theme].label} · Slide ${state.slide + 1}`;
+        notesBody.textContent = note.cue;
+        notesMeta.textContent = note.time;
+      }
+
+      function selectTheme(themeKey, shouldScroll = false) {
+        if (!DECKS[themeKey]) return;
+        state.theme = themeKey;
+        state.slide = 0;
+        state.grid = false;
+        tabs.forEach(t => {
+          const sel = t.dataset.themeTab === themeKey;
+          t.setAttribute('aria-selected', String(sel));
+          t.tabIndex = sel ? 0 : -1;
+          if (sel) {
+            stagePanel.setAttribute('aria-labelledby', t.id);
+            t.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+          }
+        });
+        titleInput.value = state.titles[themeKey];
+        subInput.value = state.subtitles[themeKey];
+        render();
+        if (shouldScroll) {
+          document.getElementById('deck-stage').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+
+      tabs.forEach((tab, idx) => {
+        tab.addEventListener('click', () => selectTheme(tab.dataset.themeTab));
+        tab.addEventListener('keydown', (e) => {
+          let next = idx;
+          if (e.key === 'ArrowRight') next = (idx + 1) % tabs.length;
+          else if (e.key === 'ArrowLeft') next = (idx - 1 + tabs.length) % tabs.length;
+          else if (e.key === 'Home') next = 0;
+          else if (e.key === 'End') next = tabs.length - 1;
+          else return;
+          e.preventDefault();
+          tabs[next].focus();
+          selectTheme(tabs[next].dataset.themeTab);
+        });
+      });
+
+      document.querySelectorAll('[data-load-theme]').forEach(btn => {
+        btn.addEventListener('click', () => selectTheme(btn.dataset.loadTheme, true));
+      });
+
+      titleInput.addEventListener('input', () => {
+        state.titles[state.theme] = titleInput.value;
+        render();
+      });
+      subInput.addEventListener('input', () => {
+        state.subtitles[state.theme] = subInput.value;
+        render();
+      });
+
+      btnPrev.addEventListener('click', () => { if (state.slide > 0) { state.slide--; state.grid = false; render(); } });
+      btnNext.addEventListener('click', () => { if (state.slide < 2) { state.slide++; state.grid = false; render(); } });
+      btnGrid.addEventListener('click', () => { state.grid = !state.grid; render(); });
+      btnNotes.addEventListener('click', () => { state.notes = !state.notes; render(); });
+
+      document.addEventListener('keydown', (e) => {
+        const tag = e.target && e.target.tagName ? e.target.tagName.toLowerCase() : '';
+        if (['input', 'textarea', 'select'].includes(tag) || (e.target && e.target.isContentEditable)) return;
+        if (e.metaKey || e.ctrlKey || e.altKey) return;
+
+        if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          if (state.slide < 2) { state.slide++; state.grid = false; render(); }
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          if (state.slide > 0) { state.slide--; state.grid = false; render(); }
+        } else if (e.key === ' ' && !['button', 'a', 'summary'].includes(tag)) {
+          e.preventDefault();
+          state.slide = (state.slide + 1) % 3;
+          state.grid = false;
+          render();
+        } else if (e.key === 'g' || e.key === 'G') {
+          e.preventDefault();
+          state.grid = !state.grid;
+          render();
+        } else if (e.key === 'n' || e.key === 'N') {
+          e.preventDefault();
+          state.notes = !state.notes;
+          render();
+        }
+      });
+
+      selectTheme('startup');
+    })();
+  </script>
 </body>
 </html>

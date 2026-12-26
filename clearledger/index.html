@@ -4,11 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1.0">
   <meta name="color-scheme" content="light dark">
-  <title>ClearLedger — Free 50/30/20 Budget & Debt Payoff Estimator</title>
+  <title>ClearLedger — Free 50/30/20 Budget &amp; Debt Payoff Estimator</title>
   <meta name="description" content="Estimate your 50/30/20 monthly budget split and compare Debt Snowball vs Avalanche interest savings in your browser. Upgrade to the 8-tab Excel/Sheets workbook.">
   <link rel="canonical" href="https://xClouDuk.github.io/clearledger/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="ClearLedger — Free 50/30/20 Budget & Debt Payoff Estimator">
+  <meta property="og:title" content="ClearLedger — Free 50/30/20 Budget &amp; Debt Payoff Estimator">
   <meta property="og:description" content="Estimate your 50/30/20 monthly budget split and compare Debt Snowball vs Avalanche interest savings in your browser. Upgrade to the 8-tab Excel/Sheets workbook.">
   <meta property="og:url" content="https://xClouDuk.github.io/clearledger/">
   <meta name="twitter:card" content="summary">
@@ -37,16 +37,34 @@
   --bd-l: #cbd5e1; --bd-d: #263244;
   --ac-l: #0f766e; --ac-d: #2dd4bf;
   --soft-l: #f8fafc; --soft-d: #172033;
+  --warn-bg-l: #fef3c7; --warn-fg-l: #92400e; --warn-bd-l: #f59e0b;
+  --warn-bg-d: rgba(245, 158, 11, 0.16); --warn-fg-d: #fcd34d; --warn-bd-d: rgba(245, 158, 11, 0.45);
+  --ok-bg-l: #dcfce7; --ok-fg-l: #166534;
+  --ok-bg-d: rgba(34, 197, 94, 0.18); --ok-fg-d: #86efac;
+  --bad-bg-l: #fee2e2; --bad-fg-l: #991b1b;
+  --bad-bg-d: rgba(239, 68, 68, 0.18); --bad-fg-d: #fca5a5;
 
   --bg: var(--bg-l); --card: var(--card-l); --text: var(--text-l);
   --muted: var(--muted-l); --bd: var(--bd-l); --ac: var(--ac-l); --soft: var(--soft-l);
+  --warn-bg: var(--warn-bg-l); --warn-fg: var(--warn-fg-l); --warn-bd: var(--warn-bd-l);
+  --ok-bg: var(--ok-bg-l); --ok-fg: var(--ok-fg-l);
+  --bad-bg: var(--bad-bg-l); --bad-fg: var(--bad-fg-l);
   --accent-ui: var(--ac-l);
+  --seg-needs: #0f766e;
+  --seg-wants: #2563eb;
+  --seg-save: #d97706;
 }
 @media (prefers-color-scheme: dark) {
   :root {
     --bg: var(--bg-d); --card: var(--card-d); --text: var(--text-d);
     --muted: var(--muted-d); --bd: var(--bd-d); --ac: var(--ac-d); --soft: var(--soft-d);
+    --warn-bg: var(--warn-bg-d); --warn-fg: var(--warn-fg-d); --warn-bd: var(--warn-bd-d);
+    --ok-bg: var(--ok-bg-d); --ok-fg: var(--ok-fg-d);
+    --bad-bg: var(--bad-bg-d); --bad-fg: var(--bad-fg-d);
     --accent-ui: var(--ac-d);
+    --seg-needs: #14b8a6;
+    --seg-wants: #60a5fa;
+    --seg-save: #f59e0b;
   }
 }
 @supports (color: light-dark(white, black)) {
@@ -58,12 +76,19 @@
     --bd: light-dark(var(--bd-l), var(--bd-d));
     --ac: light-dark(var(--ac-l), var(--ac-d));
     --soft: light-dark(var(--soft-l), var(--soft-d));
+    --warn-bg: light-dark(var(--warn-bg-l), var(--warn-bg-d));
+    --warn-fg: light-dark(var(--warn-fg-l), var(--warn-fg-d));
+    --warn-bd: light-dark(var(--warn-bd-l), var(--warn-bd-d));
+    --ok-bg: light-dark(var(--ok-bg-l), var(--ok-bg-d));
+    --ok-fg: light-dark(var(--ok-fg-l), var(--ok-fg-d));
+    --bad-bg: light-dark(var(--bad-bg-l), var(--bad-bg-d));
+    --bad-fg: light-dark(var(--bad-fg-l), var(--bad-fg-d));
     --accent-ui: light-dark(var(--ac-l), var(--ac-d));
   }
 }
 html { accent-color: var(--accent-ui); }
 * { box-sizing: border-box; }
-body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, sans-serif; background: var(--bg); color: var(--text); line-height: 1.55; }
+body { margin: 0; padding: 0; font-family: system-ui, -apple-system, Segoe UI, sans-serif; background: var(--bg); color: var(--text); line-height: 1.55; }
 :focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }
 .topbar { background: #0f172a; color: #f8fafc; border-bottom: 4px solid #14b8a6; padding: 1.2rem 1rem; }
 .topbar-in { max-width: 1000px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
@@ -71,40 +96,75 @@ body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, sans-serif; b
 .brand p { margin: .2rem 0 0; font-size: .9rem; color: #cbd5e1; max-width: 58ch; }
 .actions { display: flex; flex-wrap: wrap; gap: .55rem; align-items: center; }
 .cta { display: inline-block; background: #14b8a6; color: #0f172a; font-weight: 800; font-size: .88rem; padding: .62rem 1.05rem; border-radius: 999px; text-decoration: none; white-space: nowrap; }
-.cta.light { color: #ffffff; }
-.ghost { display: inline-block; border: 1.5px solid #94a3b8; color: #f8fafc; font-weight: 700; font-size: .84rem; padding: .52rem .9rem; border-radius: 999px; text-decoration: none; white-space: nowrap; }
 .wrap { max-width: 1000px; margin: 0 auto; padding: 1.25rem 1rem 3rem; display: grid; gap: 1rem; }
 article.card, section.accordion { background: var(--card); border: 1px solid var(--bd); border-radius: 12px; padding: 1.15rem; min-width: 0; }
 article.card > h2, section.accordion > h2 { margin: 0 0 .5rem; font-size: 1.08rem; color: var(--ac); }
-.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: .75rem; }
-.kpi-box { background: var(--soft); border: 1px solid var(--bd); border-radius: 10px; padding: .7rem .85rem; }
+.card-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .6rem; margin-bottom: .75rem; }
+.card-head h2 { margin: 0; font-size: 1.08rem; color: var(--ac); }
+.curr-toggle { display: inline-flex; border: 1px solid var(--bd); border-radius: 8px; overflow: hidden; background: var(--soft); }
+.curr-toggle button { border: 0; background: transparent; color: var(--text); font-weight: 800; font-size: .86rem; padding: .42rem .75rem; cursor: pointer; min-width: 40px; }
+.curr-toggle button[aria-pressed="true"] { background: var(--ac); color: #ffffff; }
+@media (prefers-color-scheme: dark) { .curr-toggle button[aria-pressed="true"] { color: #0b1120; } }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: .75rem; }
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: .75rem; }
+.kpi-box { background: var(--soft); border: 1px solid var(--bd); border-radius: 10px; padding: .7rem .85rem; min-width: 0; }
 .kpi-box .kl { font-size: .72rem; text-transform: uppercase; font-weight: 700; color: var(--muted); letter-spacing: .03em; }
-.kpi-box .kv { font-size: 1.35rem; font-weight: 800; font-variant-numeric: tabular-nums; margin-top: .15rem; }
+.kpi-box .kv { font-size: 1.28rem; font-weight: 800; font-variant-numeric: tabular-nums; margin-top: .15rem; overflow-wrap: anywhere; }
+.kpi-box .ks { font-size: .78rem; color: var(--muted); margin-top: .2rem; }
+.kpi-box.win { border-color: var(--ac); background: color-mix(in srgb, var(--ac) 10%, var(--soft)); }
 label { display: block; font-size: .78rem; font-weight: 700; color: var(--muted); margin-bottom: .2rem; }
 input, select, textarea { width: 100%; padding: .5rem .6rem; border: 1px solid var(--bd); border-radius: 8px; background: var(--soft); color: var(--text); font-size: .9rem; font-family: inherit; }
 button.btn { padding: .52rem .9rem; border-radius: 8px; border: 1px solid var(--bd); background: var(--soft); color: var(--text); font-weight: 700; font-size: .85rem; cursor: pointer; }
 button.btn.primary { background: var(--ac); color: #ffffff; border-color: transparent; }
 @media (prefers-color-scheme: dark) { button.btn.primary { color: #0b1120; } }
-.btn-row { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .65rem; }
-.sub-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: .6rem; }
+.btn-row { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin-top: .75rem; }
+.sub-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr)); gap: .6rem; }
+.bar-wrap { margin-top: .85rem; }
+.stacked-bar { display: flex; width: 100%; height: 28px; border-radius: 8px; overflow: hidden; border: 1px solid var(--bd); background: var(--soft); }
+.bar-seg { height: 100%; display: flex; align-items: center; justify-content: center; font-size: .75rem; font-weight: 800; color: #ffffff; transition: width .2s ease; overflow: hidden; white-space: nowrap; }
+@media (prefers-color-scheme: dark) { .bar-seg { color: #0b1120; } }
+.bar-seg.needs { background: var(--seg-needs); }
+.bar-seg.wants { background: var(--seg-wants); }
+.bar-seg.save { background: var(--seg-save); }
+.bar-legend { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: .45rem; font-size: .8rem; color: var(--muted); }
+.bar-legend span { display: inline-flex; align-items: center; gap: .35rem; font-weight: 600; }
+.dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+.dot.needs { background: var(--seg-needs); }
+.dot.wants { background: var(--seg-wants); }
+.dot.save { background: var(--seg-save); }
+.note-banner { margin-top: .65rem; padding: .55rem .75rem; border-radius: 8px; font-size: .86rem; font-weight: 600; }
+.note-banner.warn { background: var(--warn-bg); color: var(--warn-fg); border: 1px solid var(--warn-bd); }
+.note-banner.ok { background: var(--ok-bg); color: var(--ok-fg); }
+.note-banner.bad { background: var(--bad-bg); color: var(--bad-fg); }
+.debt-list { display: grid; gap: .6rem; margin-top: .5rem; }
+.debt-row { display: grid; grid-template-columns: 1.3fr 1fr .8fr 1fr; gap: .5rem; padding: .6rem; border: 1px solid var(--bd); border-radius: 10px; background: var(--soft); align-items: end; }
+@media (max-width: 640px) {
+  .debt-row { grid-template-columns: 1fr 1fr; }
+}
+.tab-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr)); gap: .45rem; margin-top: .7rem; }
+.wb-tab { display: flex; align-items: center; gap: .4rem; background: var(--soft); border: 1px solid var(--bd); border-top: 3px solid var(--ac); border-radius: 8px; padding: .48rem .6rem; font-size: .8rem; font-weight: 700; min-width: 0; }
+.wb-num { font-size: .7rem; color: var(--muted); font-variant-numeric: tabular-nums; flex-shrink: 0; }
 .accordion details { border-top: 1px solid var(--bd); padding: .55rem 0; }
 .accordion details:first-of-type { border-top: none; }
 .accordion summary { cursor: pointer; font-weight: 700; font-size: .92rem; }
 .accordion details p { margin: .32rem 0 0; color: var(--muted); font-size: .88rem; }
-.pill-row { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .5rem; }
+.pill-row { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .6rem; }
 .pill { background: var(--soft); border: 1px solid var(--bd); color: var(--text); padding: .22rem .65rem; border-radius: 999px; font-size: .78rem; font-weight: 700; }
 .muted { color: var(--muted); font-size: .88rem; }
-.tbl-wrap { overflow-x: auto; }
-table { width: 100%; border-collapse: collapse; font-size: .85rem; font-variant-numeric: tabular-nums; }
-th, td { padding: .48rem .55rem; border-bottom: 1px solid var(--bd); text-align: left; }
-th { font-size: .75rem; text-transform: uppercase; color: var(--muted); background: var(--soft); }
+.status-msg { font-size: .84rem; font-weight: 700; color: var(--ac); }
 footer.site-ftr { text-align: center; font-size: .8rem; color: var(--muted); padding: 1.2rem 1rem 2rem; }
 footer.site-ftr a { color: var(--ac); }
+@media (prefers-reduced-motion: reduce) {
+  .bar-seg { transition: none; }
+}
 @media print {
-  .actions, .btn-row, .site-ftr a { display: none !important; }
-  body { background: #fff !important; color: #000 !important; }
-  .topbar { background: #0f172a !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  article.card, section.accordion { break-inside: avoid; border-color: #999 !important; }
+  .actions, .btn-row, .curr-toggle, button, .cta, .cta-pill, .site-ftr a { display: none !important; }
+  body { background: #fff !important; color: #000 !important; padding: 0 !important; }
+  .wrap { padding: .5rem 0 !important; }
+  .topbar { background: #0f172a !important; color: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .bar-seg { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  article.card, section.accordion { break-inside: avoid; border-color: #999 !important; background: #fff !important; }
+  .kpi-box, .wb-tab, .debt-row { background: #f8fafc !important; color: #000 !important; }
 }
 </style>
 </head>
@@ -161,22 +221,41 @@ footer.site-ftr a { color: var(--ac); }
     <div class="topbar-in">
       <div class="brand">
         <h1>ClearLedger</h1>
-        <p>Plan your 50/30/20 budget and debt-free timeline privately — 100% browser-local.</p>
+        <p>Plan your 50/30/20 budget and compare Debt Snowball vs. Avalanche privately — 100% browser-local.</p>
       </div>
       <div class="actions">
         <a class="cta" href="https://payhip.com/b/VdUA1" target="_blank" rel="noopener">Get 8-Tab Workbook (£14)</a>
-        
       </div>
     </div>
   </header>
+
   <main class="wrap">
     <article class="card">
-      <h2>50/30/20 Monthly Budget Split</h2>
+      <div class="card-head">
+        <h2>50/30/20 Monthly Budget Split</h2>
+        <div class="curr-toggle" role="group" aria-label="Currency selector">
+          <button type="button" data-curr="GBP" aria-pressed="true">£</button>
+          <button type="button" data-curr="USD" aria-pressed="false">$</button>
+          <button type="button" data-curr="EUR" aria-pressed="false">€</button>
+        </div>
+      </div>
       <div class="sub-grid">
-        <div><label for="inc">Monthly Take-Home Pay (£)</label><input id="inc" type="number" value="2600" min="0" step="50"></div>
-        <div><label for="needs-pct">Needs (%)</label><input id="needs-pct" type="number" value="50" min="0" max="100"></div>
-        <div><label for="wants-pct">Wants (%)</label><input id="wants-pct" type="number" value="30" min="0" max="100"></div>
-        <div><label for="save-pct">Savings / Debt (%)</label><input id="save-pct" type="number" value="20" min="0" max="100"></div>
+        <div><label for="inc">Monthly Take-Home Pay (<span class="sym">£</span>)</label><input id="inc" type="number" value="2600" min="0" step="50"></div>
+        <div><label for="needs-pct">Needs (%)</label><input id="needs-pct" type="number" value="50" min="0" max="100" step="1"></div>
+        <div><label for="wants-pct">Wants (%)</label><input id="wants-pct" type="number" value="30" min="0" max="100" step="1"></div>
+        <div><label for="save-pct">Savings / Debt (%)</label><input id="save-pct" type="number" value="20" min="0" max="100" step="1"></div>
+      </div>
+      <div class="bar-wrap">
+        <div class="stacked-bar" role="img" id="split-bar" aria-label="50 percent needs, 30 percent wants, 20 percent savings and debt">
+          <div class="bar-seg needs" id="seg-needs" style="width:50%;">50%</div>
+          <div class="bar-seg wants" id="seg-wants" style="width:30%;">30%</div>
+          <div class="bar-seg save" id="seg-save" style="width:20%;">20%</div>
+        </div>
+        <div class="bar-legend">
+          <span><i class="dot needs" aria-hidden="true"></i> Needs</span>
+          <span><i class="dot wants" aria-hidden="true"></i> Wants</span>
+          <span><i class="dot save" aria-hidden="true"></i> Savings &amp; Debt</span>
+        </div>
       </div>
       <div class="grid" style="margin-top:.85rem;" aria-live="polite">
         <div class="kpi-box"><div class="kl">Needs</div><div class="kv" id="k-needs">£1,300</div></div>
@@ -185,28 +264,92 @@ footer.site-ftr a { color: var(--ac); }
       </div>
       <p class="muted" id="split-note" style="margin:.55rem 0 0;"></p>
     </article>
+
     <article class="card">
-      <h2>Quick Debt Payoff Estimator</h2>
+      <h2>Quick Single-Debt Payoff Estimator</h2>
       <div class="sub-grid">
-        <div><label for="debt">Total Balance (£)</label><input id="debt" type="number" value="4500" min="0" step="100"></div>
+        <div><label for="debt">Total Balance (<span class="sym">£</span>)</label><input id="debt" type="number" value="4500" min="0" step="100"></div>
         <div><label for="apr">Avg APR (%)</label><input id="apr" type="number" value="19.9" min="0" max="100" step="0.1"></div>
-        <div><label for="pmt">Monthly Payment (£)</label><input id="pmt" type="number" value="250" min="1" step="25"></div>
+        <div><label for="pmt">Monthly Payment (<span class="sym">£</span>)</label><input id="pmt" type="number" value="250" min="0" step="25"></div>
       </div>
       <div class="grid" style="margin-top:.85rem;" aria-live="polite">
         <div class="kpi-box"><div class="kl">Est. Payoff Time</div><div class="kv" id="k-months">—</div></div>
         <div class="kpi-box"><div class="kl">Est. Interest Paid</div><div class="kv" id="k-int">—</div></div>
         <div class="kpi-box"><div class="kl">Total Repaid</div><div class="kv" id="k-tot">—</div></div>
       </div>
+      <div id="debt-note" class="note-banner warn" hidden></div>
     </article>
+
     <article class="card">
-      <h2>Upgrade to ClearLedger 8-Tab Master Workbook (£14 One-Time)</h2>
-      <p class="muted">Track 12 months of actuals vs. budget, savings goals, sinking funds, net worth trajectory, and multi-debt Snowball vs. Avalanche schedules automatically in Excel or Google Sheets — zero subscriptions, zero bank logins.</p>
-      <div class="pill-row"><span class="pill">8 Linked Tabs</span><span class="pill">Zero Macros</span><span class="pill">Excel + Google Sheets</span><span class="pill">One-Time Purchase</span></div>
+      <h2>Mini Debt Snowball vs. Avalanche Comparator (Up to 3 Debts)</h2>
+      <p class="muted" style="margin:0 0 .5rem;">Compare paying off the smallest balance first (<strong>Snowball</strong>) against the highest APR first (<strong>Avalanche</strong>) with automatic minimum rollover. Leave a balance at 0 to compare 2 debts.</p>
+      <div class="debt-list">
+        <div class="debt-row">
+          <div><label for="d0-name">Debt 1 Name</label><input id="d0-name" type="text" value="Store Card" maxlength="24"></div>
+          <div><label for="d0-bal">Balance (<span class="sym">£</span>)</label><input id="d0-bal" type="number" value="900" min="0" step="50"></div>
+          <div><label for="d0-apr">APR (%)</label><input id="d0-apr" type="number" value="11.9" min="0" max="100" step="0.1"></div>
+          <div><label for="d0-min">Min / mo (<span class="sym">£</span>)</label><input id="d0-min" type="number" value="35" min="0" step="5"></div>
+        </div>
+        <div class="debt-row">
+          <div><label for="d1-name">Debt 2 Name</label><input id="d1-name" type="text" value="Retail Card" maxlength="24"></div>
+          <div><label for="d1-bal">Balance (<span class="sym">£</span>)</label><input id="d1-bal" type="number" value="2200" min="0" step="50"></div>
+          <div><label for="d1-apr">APR (%)</label><input id="d1-apr" type="number" value="26.9" min="0" max="100" step="0.1"></div>
+          <div><label for="d1-min">Min / mo (<span class="sym">£</span>)</label><input id="d1-min" type="number" value="70" min="0" step="5"></div>
+        </div>
+        <div class="debt-row">
+          <div><label for="d2-name">Debt 3 Name</label><input id="d2-name" type="text" value="Credit Card" maxlength="24"></div>
+          <div><label for="d2-bal">Balance (<span class="sym">£</span>)</label><input id="d2-bal" type="number" value="3600" min="0" step="50"></div>
+          <div><label for="d2-apr">APR (%)</label><input id="d2-apr" type="number" value="21.9" min="0" max="100" step="0.1"></div>
+          <div><label for="d2-min">Min / mo (<span class="sym">£</span>)</label><input id="d2-min" type="number" value="100" min="0" step="5"></div>
+        </div>
+      </div>
+      <div class="sub-grid" style="margin-top:.75rem;max-width:280px;">
+        <div><label for="d-extra">Extra Monthly Payment (<span class="sym">£</span>)</label><input id="d-extra" type="number" value="150" min="0" step="25"></div>
+      </div>
+      <div class="grid-2" style="margin-top:.85rem;" aria-live="polite">
+        <div class="kpi-box" id="box-snow">
+          <div class="kl">Snowball (Smallest Balance First)</div>
+          <div class="kv" id="snow-int">—</div>
+          <div class="ks" id="snow-meta">—</div>
+        </div>
+        <div class="kpi-box" id="box-aval">
+          <div class="kl">Avalanche (Highest APR First)</div>
+          <div class="kv" id="aval-int">—</div>
+          <div class="ks" id="aval-meta">—</div>
+        </div>
+      </div>
+      <div id="cmp-banner" class="note-banner ok" aria-live="polite"></div>
+      <div class="btn-row">
+        <button class="btn primary" type="button" id="copy-summary">Copy Summary</button>
+        <span class="status-msg" id="copy-status" role="status"></span>
+      </div>
     </article>
+
+    <article class="card">
+      <h2>8 Tabs Inside the £14 Pro Workbook</h2>
+      <p class="muted" style="margin:0;">Track 12 months of actuals vs. budget, savings goals, net worth, and up to 8 debts automatically in Excel or Google Sheets — zero subscriptions, zero bank logins, zero macros.</p>
+      <div class="tab-strip" aria-label="Included workbook tabs">
+        <div class="wb-tab"><span class="wb-num">01</span> Start Here</div>
+        <div class="wb-tab"><span class="wb-num">02</span> Dashboard</div>
+        <div class="wb-tab"><span class="wb-num">03</span> Budget Setup</div>
+        <div class="wb-tab"><span class="wb-num">04</span> Transactions</div>
+        <div class="wb-tab"><span class="wb-num">05</span> Monthly Summary</div>
+        <div class="wb-tab"><span class="wb-num">06</span> Net Worth</div>
+        <div class="wb-tab"><span class="wb-num">07</span> Debt Payoff (8 debts)</div>
+        <div class="wb-tab"><span class="wb-num">08</span> Sinking Funds</div>
+      </div>
+      <div class="pill-row">
+        <span class="pill">8 Linked Tabs</span>
+        <span class="pill">Zero Macros</span>
+        <span class="pill">Excel + Google Sheets</span>
+        <span class="pill">One-Time £14</span>
+      </div>
+    </article>
+
     <section class="accordion" aria-labelledby="faq-heading">
       <h2 id="faq-heading">Frequently Asked Questions</h2>
       <details><summary>Does this connect to my bank account?</summary><p>No. ClearLedger is 100% private and offline — zero logins, bank APIs, or telemetry.</p></details>
-      <details><summary>Snowball vs. Avalanche: which is better?</summary><p>Avalanche (highest APR first) saves the most interest mathematically; Snowball (smallest balance first) builds faster momentum. The full 8-tab workbook compares both side by side.</p></details>
+      <details><summary>Snowball vs. Avalanche: which is better?</summary><p>Avalanche (highest APR first) mathematically minimises interest paid; Snowball (smallest balance first) clears individual accounts faster for momentum. The 8-tab workbook automates both for up to 8 debts.</p></details>
       <details><summary>Does the Excel workbook work in Google Sheets?</summary><p>Yes — built with universal spreadsheet formulas and zero VBA macros.</p></details>
     </section>
     <p class="muted" style="text-align:center;margin:0;">Educational budgeting estimator only — NOT financial or debt advice.</p>
@@ -214,29 +357,313 @@ footer.site-ftr a { color: var(--ac); }
   <footer class="site-ftr">
     ClearLedger • 100% browser-local &amp; privacy-first • <a href="privacy.html">Privacy</a> • <a href="terms.html">Terms</a> • <a href="../">All 36 Tools</a>
   </footer>
-  <script>const fmt = n => '£' + Math.round(n).toLocaleString('en-GB');
-function calc() {
-  const inc = +document.getElementById('inc').value || 0;
-  const np = +document.getElementById('needs-pct').value || 0;
-  const wp = +document.getElementById('wants-pct').value || 0;
-  const sp = +document.getElementById('save-pct').value || 0;
-  document.getElementById('k-needs').textContent = fmt(inc * np / 100);
-  document.getElementById('k-wants').textContent = fmt(inc * wp / 100);
-  document.getElementById('k-save').textContent = fmt(inc * sp / 100);
-  const sum = np + wp + sp;
-  document.getElementById('split-note').textContent = sum === 100 ? 'Split totals 100%.' : `Note: split currently totals ${sum}% (adjust to 100%).`;
-  let bal = +document.getElementById('debt').value || 0;
-  const r = (+document.getElementById('apr').value || 0) / 100 / 12;
-  const pmt = Math.max(1, +document.getElementById('pmt').value || 1);
-  if (bal <= 0) { document.getElementById('k-months').textContent = '0 mo'; document.getElementById('k-int').textContent = '£0'; document.getElementById('k-tot').textContent = '£0'; return; }
-  if (r > 0 && pmt <= bal * r) { document.getElementById('k-months').textContent = 'Won’t clear'; document.getElementById('k-int').textContent = '—'; document.getElementById('k-tot').textContent = 'Raise pmt'; return; }
-  let m = 0, ti = 0;
-  while (bal > 0.01 && m < 600) { const intr = bal * r; ti += intr; bal = bal + intr - pmt; m++; }
-  document.getElementById('k-months').textContent = `${m} mo`;
-  document.getElementById('k-int').textContent = fmt(ti);
-  document.getElementById('k-tot').textContent = fmt((+document.getElementById('debt').value || 0) + ti);
+  <script>
+const CURRENCIES = {
+  GBP: { sym: '£', locale: 'en-GB' },
+  USD: { sym: '$', locale: 'en-US' },
+  EUR: { sym: '€', locale: 'en-IE' }
+};
+const CURR_KEY = 'clearledger_currency_v1';
+let curr = 'GBP';
+try {
+  const saved = localStorage.getItem(CURR_KEY);
+  if (saved && CURRENCIES[saved]) curr = saved;
+} catch {}
+
+const $ = (id) => document.getElementById(id);
+
+function numNonNeg(id, maxVal = Infinity) {
+  const raw = parseFloat($(id).value);
+  if (!Number.isFinite(raw)) return { val: 0, clampedNeg: false };
+  if (raw < 0) return { val: 0, clampedNeg: true };
+  return { val: Math.min(maxVal, raw), clampedNeg: false };
 }
-['inc','needs-pct','wants-pct','save-pct','debt','apr','pmt'].forEach(id => document.getElementById(id).addEventListener('input', calc));
-calc();</script>
+
+function fmt(n) {
+  const cfg = CURRENCIES[curr] || CURRENCIES.GBP;
+  const rounded = Math.round(n) || 0;
+  const abs = Math.abs(rounded).toLocaleString(cfg.locale);
+  return rounded < 0 ? '-' + cfg.sym + abs : cfg.sym + abs;
+}
+
+function fmtMonths(m) {
+  if (m === 0) return '0 mo';
+  const y = Math.floor(m / 12);
+  const rem = m % 12;
+  if (y === 0) return `${m} mo`;
+  if (rem === 0) return `${y} yr`;
+  return `${y} yr ${rem} mo (${m} mo)`;
+}
+
+function applyCurrencyUi() {
+  const sym = CURRENCIES[curr].sym;
+  document.querySelectorAll('.sym').forEach((el) => { el.textContent = sym; });
+  document.querySelectorAll('.curr-toggle button').forEach((btn) => {
+    btn.setAttribute('aria-pressed', btn.dataset.curr === curr ? 'true' : 'false');
+  });
+}
+
+function simulateMultiDebt(debts, extra, strategy) {
+  const active = debts
+    .filter((d) => d.bal > 0.01)
+    .map((d, idx) => ({ idx, name: d.name, bal: d.bal, apr: d.apr, min: d.min }));
+
+  if (!active.length) {
+    return { status: 'empty', months: 0, totalInterest: 0, order: [] };
+  }
+
+  // Monthly budget is fixed sum of initial minimums + extra (rollover method)
+  const initialMinSum = active.reduce((acc, d) => acc + d.min, 0);
+  const totalBudget = initialMinSum + extra;
+  const firstMonthInterest = active.reduce((acc, d) => acc + d.bal * (d.apr / 100 / 12), 0);
+
+  if (totalBudget <= 0 || (firstMonthInterest > 0 && totalBudget <= firstMonthInterest)) {
+    return { status: 'too-low', months: 0, totalInterest: 0, order: [] };
+  }
+
+  let months = 0;
+  let totalInterest = 0;
+  const order = [];
+
+  while (active.some((d) => d.bal > 0.01) && months < 600) {
+    months++;
+    // Accrue monthly interest
+    for (const d of active) {
+      if (d.bal > 0.01) {
+        const intr = d.bal * (d.apr / 100 / 12);
+        totalInterest += intr;
+        d.bal += intr;
+      }
+    }
+
+    let pool = totalBudget;
+    // Pay minimum on every remaining debt first
+    for (const d of active) {
+      if (d.bal > 0.01) {
+        const pay = Math.min(d.bal, d.min, pool);
+        d.bal -= pay;
+        pool -= pay;
+        if (d.bal <= 0.01) {
+          d.bal = 0;
+          order.push(d.name);
+        }
+      }
+    }
+
+    // Apply remaining budget (extra + rolled-over minimums) to priority target(s)
+    const remaining = active.filter((d) => d.bal > 0.01);
+    remaining.sort((a, b) => {
+      if (strategy === 'avalanche') {
+        if (b.apr !== a.apr) return b.apr - a.apr;
+        return a.bal - b.bal;
+      }
+      if (a.bal !== b.bal) return a.bal - b.bal;
+      return b.apr - a.apr;
+    });
+
+    for (const d of remaining) {
+      if (pool <= 0.001) break;
+      const pay = Math.min(d.bal, pool);
+      d.bal -= pay;
+      pool -= pay;
+      if (d.bal <= 0.01) {
+        d.bal = 0;
+        order.push(d.name);
+      }
+    }
+  }
+
+  if (active.some((d) => d.bal > 0.01)) {
+    return { status: 'over-50', months: 600, totalInterest, order };
+  }
+  return { status: 'ok', months, totalInterest, order };
+}
+
+let lastSummary = '';
+
+function calc() {
+  const incObj = numNonNeg('inc');
+  const npObj = numNonNeg('needs-pct', 100);
+  const wpObj = numNonNeg('wants-pct', 100);
+  const spObj = numNonNeg('save-pct', 100);
+  const inc = incObj.val;
+  const np = npObj.val;
+  const wp = wpObj.val;
+  const sp = spObj.val;
+
+  $('k-needs').textContent = fmt(inc * np / 100);
+  $('k-wants').textContent = fmt(inc * wp / 100);
+  $('k-save').textContent = fmt(inc * sp / 100);
+
+  const sum = Math.round((np + wp + sp) * 100) / 100;
+  const base = sum > 0 ? sum : 1;
+  const wN = sum > 0 ? (np / base) * 100 : 0;
+  const wW = sum > 0 ? (wp / base) * 100 : 0;
+  const wS = sum > 0 ? (sp / base) * 100 : 0;
+  const sN = $('seg-needs'); const sW = $('seg-wants'); const sS = $('seg-save');
+  sN.style.width = wN + '%'; sN.textContent = wN >= 11 ? `${Math.round(np)}%` : '';
+  sW.style.width = wW + '%'; sW.textContent = wW >= 11 ? `${Math.round(wp)}%` : '';
+  sS.style.width = wS + '%'; sS.textContent = wS >= 11 ? `${Math.round(sp)}%` : '';
+  $('split-bar').setAttribute('aria-label', `${np}% needs, ${wp}% wants, ${sp}% savings and debt`);
+
+  const negSplit = incObj.clampedNeg || npObj.clampedNeg || wpObj.clampedNeg || spObj.clampedNeg;
+  let splitNote = sum === 100 ? 'Split totals 100%.' : `Note: split currently totals ${sum}% (adjust to 100%).`;
+  if (negSplit) splitNote += ' Negative inputs were clamped to 0.';
+  $('split-note').textContent = splitNote;
+
+  // Quick single-debt calculator
+  const balObj = numNonNeg('debt');
+  const aprObj = numNonNeg('apr', 100);
+  const pmtObj = numNonNeg('pmt');
+  const startBal = balObj.val;
+  const r = aprObj.val / 100 / 12;
+  const pmt = pmtObj.val;
+  const debtNote = $('debt-note');
+  const negDebt = balObj.clampedNeg || aprObj.clampedNeg || pmtObj.clampedNeg;
+
+  let singleSummary = '';
+  if (startBal <= 0) {
+    $('k-months').textContent = '0 mo';
+    $('k-int').textContent = fmt(0);
+    $('k-tot').textContent = fmt(0);
+    debtNote.hidden = !negDebt;
+    debtNote.textContent = negDebt ? 'Negative values were clamped to 0.' : '';
+    singleSummary = `Single Debt: ${fmt(0)} balance (0 mo).`;
+  } else if (pmt <= 0 || (r > 0 && pmt <= startBal * r)) {
+    $('k-months').textContent = '—';
+    $('k-int').textContent = '—';
+    $('k-tot').textContent = '—';
+    debtNote.hidden = false;
+    debtNote.className = 'note-banner warn';
+    const minNeeded = Math.ceil(startBal * r + 1);
+    debtNote.textContent = r > 0
+      ? `Payment too low to cover monthly interest (${fmt(startBal * r)}/mo). Increase payment above ${fmt(minNeeded)}.`
+      : 'Payment too low to cover monthly interest — enter a monthly payment above ' + fmt(0) + '.';
+    singleSummary = `Single Debt (${fmt(startBal)} @ ${aprObj.val}%): Payment too low to cover monthly interest.`;
+  } else {
+    let bal = startBal, m = 0, ti = 0;
+    while (bal > 0.01 && m < 600) {
+      const intr = bal * r;
+      ti += intr;
+      bal = bal + intr - pmt;
+      m++;
+    }
+    if (m >= 600 && bal > 0.01) {
+      $('k-months').textContent = '50+ yrs — increase payment';
+      $('k-int').textContent = '—';
+      $('k-tot').textContent = '—';
+      debtNote.hidden = false;
+      debtNote.className = 'note-banner warn';
+      debtNote.textContent = '50+ yrs — increase payment to clear this balance sooner.';
+      singleSummary = `Single Debt (${fmt(startBal)} @ ${aprObj.val}%): 50+ yrs — increase payment.`;
+    } else {
+      $('k-months').textContent = `${m} mo`;
+      $('k-int').textContent = fmt(ti);
+      $('k-tot').textContent = fmt(startBal + ti);
+      debtNote.hidden = !negDebt;
+      debtNote.className = 'note-banner warn';
+      debtNote.textContent = negDebt ? 'Negative values were clamped to 0.' : '';
+      singleSummary = `Single Debt (${fmt(startBal)} @ ${aprObj.val}%, ${fmt(pmt)}/mo): ${m} mo, interest ${fmt(ti)}, total ${fmt(startBal + ti)}.`;
+    }
+  }
+
+  // Mini 2-3 Debt Snowball vs Avalanche Comparator
+  const debts = [0, 1, 2].map((i) => ({
+    name: ($('d' + i + '-name').value || `Debt ${i + 1}`).trim(),
+    bal: numNonNeg('d' + i + '-bal').val,
+    apr: numNonNeg('d' + i + '-apr', 100).val,
+    min: numNonNeg('d' + i + '-min').val
+  }));
+  const extra = numNonNeg('d-extra').val;
+
+  const snow = simulateMultiDebt(debts, extra, 'snowball');
+  const aval = simulateMultiDebt(debts, extra, 'avalanche');
+
+  const boxSnow = $('box-snow');
+  const boxAval = $('box-aval');
+  boxSnow.classList.remove('win');
+  boxAval.classList.remove('win');
+
+  let cmpSummary = '';
+  const banner = $('cmp-banner');
+
+  if (snow.status === 'empty') {
+    $('snow-int').textContent = '—'; $('snow-meta').textContent = 'Enter at least 1 debt balance';
+    $('aval-int').textContent = '—'; $('aval-meta').textContent = 'Enter at least 1 debt balance';
+    banner.className = 'note-banner warn';
+    banner.textContent = 'Add balances for 2–3 debts above to compare Snowball vs. Avalanche.';
+  } else if (snow.status === 'too-low' || aval.status === 'too-low') {
+    $('snow-int').textContent = '—'; $('snow-meta').textContent = 'Payment too low to cover monthly interest';
+    $('aval-int').textContent = '—'; $('aval-meta').textContent = 'Payment too low to cover monthly interest';
+    banner.className = 'note-banner warn';
+    banner.textContent = 'Combined monthly payment is too low to cover monthly interest — increase minimums or extra payment.';
+    cmpSummary = 'Comparator: Payment too low to cover monthly interest.';
+  } else if (snow.status === 'over-50' || aval.status === 'over-50') {
+    $('snow-int').textContent = snow.status === 'over-50' ? '50+ yrs — increase payment' : fmt(snow.totalInterest);
+    $('snow-meta').textContent = snow.status === 'over-50' ? 'Increase extra payment' : fmtMonths(snow.months);
+    $('aval-int').textContent = aval.status === 'over-50' ? '50+ yrs — increase payment' : fmt(aval.totalInterest);
+    $('aval-meta').textContent = aval.status === 'over-50' ? 'Increase extra payment' : fmtMonths(aval.months);
+    banner.className = 'note-banner warn';
+    banner.textContent = '50+ yrs — increase payment to finish within 50 years.';
+    cmpSummary = 'Comparator: 50+ yrs — increase payment.';
+  } else {
+    $('snow-int').textContent = `${fmt(snow.totalInterest)} interest`;
+    $('snow-meta').textContent = `${fmtMonths(snow.months)} • Order: ${snow.order.join(' → ')}`;
+    $('aval-int').textContent = `${fmt(aval.totalInterest)} interest`;
+    $('aval-meta').textContent = `${fmtMonths(aval.months)} • Order: ${aval.order.join(' → ')}`;
+
+    const saved = Math.round(snow.totalInterest - aval.totalInterest);
+    const moDiff = snow.months - aval.months;
+    if (saved > 0) {
+      boxAval.classList.add('win');
+      banner.className = 'note-banner ok';
+      banner.textContent = `Avalanche saves ${fmt(saved)} in interest${moDiff > 0 ? ` and finishes ${moDiff} month${moDiff === 1 ? '' : 's'} earlier` : ''} compared to Snowball.`;
+    } else if (saved < 0) {
+      boxSnow.classList.add('win');
+      banner.className = 'note-banner ok';
+      banner.textContent = `Snowball saves ${fmt(Math.abs(saved))} here (similar APR order).`;
+    } else {
+      banner.className = 'note-banner ok';
+      banner.textContent = 'Both strategies cost the same interest with your current balances & APRs (try raising APR on a larger debt).';
+    }
+    cmpSummary = `Snowball: ${fmtMonths(snow.months)}, ${fmt(snow.totalInterest)} interest | Avalanche: ${fmtMonths(aval.months)}, ${fmt(aval.totalInterest)} interest | Saved by Avalanche: ${fmt(Math.max(0, saved))}.`;
+  }
+
+  lastSummary = [
+    `ClearLedger Summary (${curr})`,
+    `50/30/20 Budget (${fmt(inc)}/mo): Needs ${np}% (${fmt(inc * np / 100)}) | Wants ${wp}% (${fmt(inc * wp / 100)}) | Savings/Debt ${sp}% (${fmt(inc * sp / 100)})`,
+    singleSummary,
+    cmpSummary
+  ].filter(Boolean).join('\n');
+}
+
+document.querySelectorAll('.curr-toggle button').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    curr = btn.dataset.curr;
+    try { localStorage.setItem(CURR_KEY, curr); } catch {}
+    applyCurrencyUi();
+    calc();
+  });
+});
+
+document.querySelectorAll('input').forEach((el) => {
+  el.addEventListener('input', calc);
+  el.addEventListener('change', calc);
+});
+
+$('copy-summary').addEventListener('click', async () => {
+  const status = $('copy-status');
+  try {
+    await navigator.clipboard.writeText(lastSummary);
+    status.textContent = 'Copied!';
+  } catch {
+    status.textContent = 'Copy unavailable — select text to copy.';
+  }
+  setTimeout(() => { status.textContent = ''; }, 2200);
+});
+
+applyCurrencyUi();
+calc();
+</script>
 </body>
 </html>

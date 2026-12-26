@@ -3,10 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
   <title>SeedPlot — Frost-Date Seed-Starting Calendar &amp; Companion Planting Lookup</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="canonical" href="https://xClouDuk.github.io/seedplot/">
   <meta name="description" content="Enter your last spring frost date to calculate exact indoor seed-sowing, transplant, and direct-sow dates for 12 popular vegetables, plus companion planting advice free.">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://xClouDuk.github.io/seedplot/">
   <meta property="og:title" content="SeedPlot — Free Frost-Date Seed-Starting &amp; Companion Planner">
   <meta property="og:description" content="Personalized sowing calendar from your frost date — zero subscription, zero login.">
   <meta name="twitter:card" content="summary">
@@ -15,43 +18,111 @@
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "SeedPlot Seed-Starting Calendar",
+    "url": "https://xClouDuk.github.io/seedplot/",
     "applicationCategory": "LifestyleApplication",
     "operatingSystem": "Any (Web Browser)",
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "GBP" }
   }
   </script>
   <style>
-    :root { color-scheme: light dark; --bg:#f0fdf4; --card:#fff; --text:#14532d; --muted:#475569; --border:#bbf7d0; --accent:#15803d; --soft:#dcfce7; }
-    @media(prefers-color-scheme:dark){ :root { --bg:#052e16; --card:#0c3b20; --text:#f0fdf4; --muted:#bbf7d0; --border:#166534; --accent:#4ade80; --soft:rgba(74,222,128,.14); } }
+    :root {
+      color-scheme: light dark;
+      --bg:#f0fdf4; --card:#fff; --text:#14532d; --muted:#475569;
+      --border:#bbf7d0; --accent:#15803d; --accent-ink:#fff; --soft:#dcfce7;
+      --indoor:#0284c7; --indoor-soft:rgba(2,132,199,.18);
+      --outdoor:#15803d; --outdoor-soft:rgba(21,128,61,.22);
+      --frost:#dc2626; --warn-bg:#fef2f2; --warn-bd:#fca5a5; --warn-tx:#991b1b;
+    }
+    @media(prefers-color-scheme:dark){
+      :root {
+        --bg:#052e16; --card:#0c3b20; --text:#f0fdf4; --muted:#bbf7d0;
+        --border:#166534; --accent:#4ade80; --accent-ink:#052e16; --soft:rgba(74,222,128,.14);
+        --indoor:#38bdf8; --indoor-soft:rgba(56,189,248,.24);
+        --outdoor:#4ade80; --outdoor-soft:rgba(74,222,128,.26);
+        --frost:#f87171; --warn-bg:rgba(239,68,68,.16); --warn-bd:#b91c1c; --warn-tx:#fecaca;
+      }
+    }
     *{box-sizing:border-box}
-    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--text);line-height:1.5;padding:1.25rem 1rem 2rem}
-    .wrap{max-width:1000px;margin:0 auto}
+    body{margin:0;padding:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+    .wrap{max-width:1080px;margin:0 auto;padding:1.25rem 1rem 2.5rem}
     header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.75rem;margin-bottom:1rem}
     h1{margin:0;font-size:clamp(1.35rem,3vw,1.9rem);color:var(--accent)}
     .sub{margin:.15rem 0 0;color:var(--muted);font-size:.92rem}
-    .cta-pill{padding:.55rem .95rem;border-radius:999px;background:var(--accent);color:#fff;font-weight:700;font-size:.84rem;text-decoration:none}
-    @media(prefers-color-scheme:dark){.cta-pill{color:#052e16}}
+    .print-sub{margin:.35rem 0 0;font-size:.86rem;font-weight:700;color:var(--text)}
+    .cta-pill{display:inline-flex;align-items:center;padding:.55rem .95rem;border-radius:999px;background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:.84rem;text-decoration:none;white-space:nowrap}
     .card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.05rem;min-width:0;margin-bottom:1rem}
-    .controls{display:flex;flex-wrap:wrap;gap:1rem;align-items:end}
-    label{display:block;font-size:.82rem;font-weight:700;color:var(--muted);margin-bottom:.25rem}
-    input[type="date"],input[type="text"]{padding:.48rem .65rem;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);font-size:.92rem}
-    .table-wrap{overflow-x:auto}
-    table{width:100%;border-collapse:collapse;font-size:.85rem}
-    th,td{padding:.5rem .55rem;border-bottom:1px solid var(--border);text-align:left}
-    th{font-size:.76rem;color:var(--muted);text-transform:uppercase;background:var(--soft)}
+    .card h2{margin:0 0 .55rem;font-size:1.04rem;color:var(--accent)}
+    .controls{display:flex;flex-wrap:wrap;gap:.85rem 1rem;align-items:end}
+    .field{min-width:0;flex:1 1 200px}
+    label{display:block;font-size:.8rem;font-weight:700;color:var(--muted);margin-bottom:.25rem}
+    input[type="date"],input[type="text"]{width:100%;padding:.48rem .65rem;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);font-size:.92rem}
+    .preset-row,.filter-bar{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;margin-top:.7rem}
+    .row-label{font-size:.76rem;font-weight:700;color:var(--muted);margin-right:.25rem;text-transform:uppercase;letter-spacing:.03em}
+    .chip{min-block-size:32px;padding:.32rem .68rem;border-radius:999px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:.78rem;font-weight:600;cursor:pointer;font-family:inherit;transition:background .15s,border-color .15s}
+    .chip:hover{border-color:var(--accent)}
+    .chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+    .btn{min-inline-size:24px;min-block-size:36px;padding:.45rem .85rem;border-radius:8px;border:1px solid var(--border);background:var(--soft);color:var(--text);font-weight:700;font-size:.82rem;cursor:pointer;font-family:inherit}
+    .btn:hover{border-color:var(--accent)}
+    .copy-wrap{display:inline-flex;align-items:center;gap:.45rem;position:relative;flex-wrap:wrap}
+    .copy-status{font-size:.78rem;font-weight:700;color:var(--accent);min-height:1.1em;opacity:0;transition:opacity .15s}
+    .btn[data-copied] + .copy-status,.btn[data-failed] + .copy-status{opacity:1}
+    .btn[data-failed] + .copy-status{color:var(--frost)}
+    .toolbar-right{display:flex;align-items:center;gap:.65rem;flex-wrap:wrap;margin-left:auto}
+    .alert-box{margin-top:.75rem;padding:.6rem .8rem;border-radius:8px;background:var(--warn-bg);border:1px solid var(--warn-bd);color:var(--warn-tx);font-size:.86rem;font-weight:600}
+    .table-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem;margin-bottom:.65rem}
+    .legend{display:flex;flex-wrap:wrap;gap:.75rem;font-size:.76rem;color:var(--muted);align-items:center}
+    .legend-item{display:inline-flex;align-items:center;gap:.3rem}
+    .swatch{width:12px;height:8px;border-radius:3px;display:inline-block}
+    .swatch.in{background:var(--indoor)}
+    .swatch.out{background:var(--outdoor)}
+    .swatch.fr{width:2px;height:12px;background:var(--frost);border-radius:1px}
+    .table-wrap{overflow-x:auto;max-width:100%;border-radius:8px}
+    table{width:100%;border-collapse:separate;border-spacing:0;font-size:.84rem;min-width:740px}
+    caption{text-align:left;font-size:.8rem;color:var(--muted);padding-bottom:.4rem}
+    th,td{padding:.52rem .55rem;border-bottom:1px solid var(--border);text-align:left;vertical-align:middle}
+    thead th{font-size:.72rem;color:var(--muted);text-transform:uppercase;background:var(--soft);letter-spacing:.03em;white-space:nowrap}
+    tbody th{position:sticky;left:0;z-index:1;background:var(--card);font-weight:700;min-width:138px;border-right:1px solid var(--border)}
+    thead th:first-child{position:sticky;left:0;z-index:2;border-right:1px solid var(--border)}
+    .badge{display:inline-block;margin-left:.3rem;padding:.08rem .36rem;border-radius:999px;background:var(--soft);border:1px solid var(--border);color:var(--text);font-size:.7rem;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+    .badge.in{background:var(--indoor-soft);border-color:transparent;color:var(--text)}
+    .badge.out{background:var(--outdoor-soft);border-color:transparent;color:var(--text)}
+    .cal-col{min-width:190px;width:210px}
+    .cal-months{display:grid;grid-template-columns:repeat(6,1fr);font-size:.66rem;text-align:center;color:var(--muted);margin-top:.2rem;letter-spacing:0}
+    .bar-track{position:relative;height:16px;border-radius:5px;background:var(--soft);border:1px solid var(--border);overflow:hidden}
+    .bar-grid{position:absolute;inset:0;display:grid;grid-template-columns:repeat(6,1fr);pointer-events:none}
+    .bar-grid i{border-right:1px solid var(--border);opacity:.55}
+    .bar-grid i:last-child{border-right:none}
+    .bar-seg{position:absolute;top:2px;bottom:2px;border-radius:3px;min-width:6px}
+    .bar-seg.in{background:var(--indoor);opacity:.88}
+    .bar-seg.out{background:var(--outdoor)}
+    .bar-frost{position:absolute;top:0;bottom:0;width:2px;background:var(--frost);z-index:2}
+    .empty-state{text-align:center;padding:1.4rem .8rem;color:var(--muted)}
+    .pro-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:.75rem;margin:.6rem 0 .85rem}
+    .pro-item{background:var(--soft);border:1px solid var(--border);border-radius:10px;padding:.7rem .85rem;font-size:.86rem}
+    .pro-item strong{display:block;color:var(--accent);margin-bottom:.2rem}
     .faq details{border-top:1px solid var(--border);padding:.6rem 0}
     .faq details:first-of-type{border-top:none}
     summary{cursor:pointer;font-weight:700;font-size:.92rem}
     .faq p{margin:.35rem 0 0;font-size:.86rem;color:var(--muted)}
-    footer{margin-top:1.5rem;text-align:center;font-size:.8rem;color:var(--muted)}
+    footer{margin-top:1.25rem;text-align:center;font-size:.8rem;color:var(--muted)}
     footer a{color:var(--accent)}
+    .visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
   </style>
   <style id="a11y-print-polish">
     :focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }
+    @media (prefers-reduced-motion: reduce) {
+      .chip, .copy-status { transition: none !important; }
+    }
     @media print {
-      .cta, .aff-grid, .aff-card, button, .controls, .toast, #copy-toast { display: none !important; }
-      body { background: #fff !important; color: #000 !important; padding: 0.35cm !important; }
-      .card, section, article { break-inside: avoid; box-shadow: none !important; border-color: #999 !important; }
+      .cta, .cta-pill, .aff-grid, .aff-card, button, .controls, .preset-row, .filter-bar, .copy-wrap, .pro-card, .toast, #copy-toast { display: none !important; }
+      body { background: #fff !important; color: #000 !important; padding: 0 !important; }
+      .wrap { max-width: 100% !important; padding: 0.35cm !important; }
+      .card, section, article { break-inside: avoid; box-shadow: none !important; border-color: #999 !important; background: #fff !important; }
+      .print-sub { display: block !important; color: #000 !important; margin-bottom: .5rem !important; }
+      .bar-seg.in, .bar-seg.out, .bar-frost, .swatch { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      table { min-width: 0 !important; font-size: 9pt !important; }
+      tbody th, thead th:first-child { position: static !important; background: #fff !important; }
+      footer a { display: none !important; }
     }
   </style>
 </head>
@@ -104,38 +175,75 @@
   <div class="xhb-right"><span class="xhb-tag">Free Preview</span><a class="xhb-cta" href="https://payhip.com/b/pMRiZ" target="_blank" rel="noopener">Get Pro (£7) ↗</a></div>
 </nav>
 
-  <div class="wrap">
+  <main class="wrap">
     <header>
       <div>
         <h1>SeedPlot</h1>
         <p class="sub">Frost-Date Seed-Starting Calendar &amp; Companion Planting Guide — zero subscription, zero login.</p>
+        <p class="print-sub" id="print-frost-sub" aria-live="polite">Last spring frost date: 20 Apr 2027 · Showing 12 crops</p>
       </div>
       <a class="cta-pill" href="https://payhip.com/b/pMRiZ" target="_blank" rel="noopener">Printable Allotment Log PDF (£7)</a>
     </header>
 
-    <section class="card">
+    <section class="card" aria-label="Calendar controls">
       <div class="controls">
-        <div>
+        <div class="field">
           <label for="frost-date">Your Last Spring Frost Date</label>
           <input type="date" id="frost-date" value="2027-04-20">
         </div>
-        <div>
-          <label for="crop-filter">Filter Crops / Companions</label>
-          <input type="text" id="crop-filter" placeholder="e.g. tomato, basil">
+        <div class="field">
+          <label for="crop-filter">Search Crops or Companions</label>
+          <input type="text" id="crop-filter" placeholder="e.g. tomato, basil, brassica">
         </div>
+      </div>
+
+      <div class="preset-row" role="group" aria-label="Regional frost date presets">
+        <span class="row-label">Frost Presets:</span>
+        <button class="chip" type="button" data-frost="2027-04-15" aria-pressed="false">South UK · Apr 15</button>
+        <button class="chip" type="button" data-frost="2027-04-30" aria-pressed="false">Midlands · Apr 30</button>
+        <button class="chip" type="button" data-frost="2027-05-15" aria-pressed="false">Scotland/North · May 15</button>
+        <button class="chip" type="button" data-frost="2027-04-20" aria-pressed="true">US Zone 6 · Apr 20</button>
+        <button class="chip" type="button" data-frost="2027-05-10" aria-pressed="false">US Zone 5 · May 10</button>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="Sowing method filters">
+        <span class="row-label">Method:</span>
+        <button class="chip" type="button" data-mode="all" aria-pressed="true">All (12)</button>
+        <button class="chip" type="button" data-mode="indoor" aria-pressed="false">Start Indoors (9)</button>
+        <button class="chip" type="button" data-mode="direct" aria-pressed="false">Direct Sow (3)</button>
+        <div class="toolbar-right">
+          <span class="copy-wrap">
+            <button class="btn" type="button" id="btn-copy">Copy Schedule</button>
+            <span class="copy-status" role="status" id="copy-status"></span>
+          </span>
+        </div>
+      </div>
+
+      <div id="date-alert" class="alert-box" role="alert" hidden>
+        Enter a valid last spring frost date (for example, 2027-04-20) or pick a regional preset above to calculate sowing windows.
       </div>
     </section>
 
-    <section class="card">
-      <div class="table-wrap">
+    <section class="card" aria-label="Sowing calendar results">
+      <div class="table-head">
+        <h2 style="margin:0;">Sowing Windows &amp; Companion Lookup</h2>
+        <div class="legend" aria-hidden="true">
+          <span class="legend-item"><span class="swatch in"></span>Start indoors</span>
+          <span class="legend-item"><span class="swatch out"></span>Plant out / direct sow</span>
+          <span class="legend-item"><span class="swatch fr"></span>Last frost</span>
+        </div>
+      </div>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable seed-starting calendar">
         <table>
+          <caption class="visually-hidden">Calculated seed-starting, transplant, direct-sow, Feb–Jul timeline bars, and companion plants</caption>
           <thead>
             <tr>
-              <th>Crop</th>
-              <th>Start Indoors</th>
-              <th>Plant Out / Direct Sow</th>
-              <th>Good Companions</th>
-              <th>Avoid</th>
+              <th scope="col">Crop</th>
+              <th scope="col">Start Indoors</th>
+              <th scope="col">Plant Out / Direct Sow</th>
+              <th scope="col" class="cal-col">Feb–Jul Sowing Bar<div class="cal-months" aria-hidden="true"><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span></div></th>
+              <th scope="col">Good Companions</th>
+              <th scope="col">Avoid</th>
             </tr>
           </thead>
           <tbody id="crop-body"></tbody>
@@ -143,22 +251,43 @@
       </div>
     </section>
 
-    <section class="card faq">
-      <h2 style="margin-top:0;font-size:1.02rem;">FAQ</h2>
+    <section class="card pro-card" aria-label="Printable Allotment Log PDF preview">
+      <h2>What’s Inside the Printable Allotment Log PDF (£7)</h2>
+      <p class="sub" style="margin-bottom:.5rem;">A reusable, undated <strong>2-page A4 printable kit</strong> built for real beds, polytunnels, and yearly crop rotation — print fresh copies every spring.</p>
+      <div class="pro-grid">
+        <div class="pro-item">
+          <strong>Page 1 · 18-Row Sowing &amp; Harvest Log</strong>
+          Track crop &amp; variety, indoor/outdoor sow location, sow date, transplant date, first harvest date, and yield/variety notes across 18 undated rows.
+        </div>
+        <div class="pro-item">
+          <strong>Page 2 · 4-Year Crop Rotation Matrix</strong>
+          Rotate Potatoes/Roots, Legumes &amp; Alliums, Brassicas, and Fruiting/Squash across Beds 1–4 every spring, paired with a quick companion-planting chart.
+        </div>
+      </div>
+      <a class="cta-pill" href="https://payhip.com/b/pMRiZ" target="_blank" rel="noopener">Get Printable Allotment Log PDF (£7) ↗</a>
+    </section>
+
+    <section class="card faq" aria-label="FAQ">
+      <h2>FAQ</h2>
       <details>
         <summary>How do I find my last spring frost date?</summary>
-        <p>In much of lowland southern UK, the average last frost falls between mid-April and early May (Scotland/uplands often mid-to-late May). Enter your local date above and every sowing window updates automatically.</p>
+        <p>In much of lowland southern UK, the average last frost falls between mid-April and early May (Scotland/uplands often mid-to-late May). In the US, Zone 6 averages around April 20 and Zone 5 around May 10. Pick the closest preset or enter your local date above.</p>
+      </details>
+      <details>
+        <summary>What do the week-offset badges mean?</summary>
+        <p>Negative badges such as <code>−7 wks</code> count backwards before your last frost date (ideal for warm-season indoor starts like tomatoes and peppers). Positive badges like <code>+2 wks</code> mean wait until soil and night temperatures settle after frost.</p>
       </details>
       <details>
         <summary>Is any data saved or uploaded?</summary>
-        <p>No — calculations run 100% locally in your browser with zero accounts or tracking.</p>
+        <p>Everything runs 100% locally in your browser with zero accounts or tracking. Only your chosen frost date is remembered locally if browser storage is available.</p>
       </details>
     </section>
 
-    <footer>SeedPlot — General gardening windows; adjust for microclimate &amp; polytunnels • <a href="privacy.html">Privacy</a> • <a href="terms.html">Terms</a></footer>
-  </div>
+    <footer>SeedPlot — General gardening windows; adjust for microclimate &amp; polytunnels • <a href="privacy.html">Privacy</a> • <a href="terms.html">Terms</a> • <a href="../">All 36 Tools</a></footer>
+  </main>
 
   <script>
+    const STORE_KEY = 'seedplot_frost_v1';
     const CROPS = [
       { name: 'Tomatoes', inW: -7, outW: 2, good: 'Basil, marigolds, chives', avoid: 'Potatoes, fennel' },
       { name: 'Peppers / Chillies', inW: -9, outW: 2, good: 'Basil, onions, spinach', avoid: 'Fennel, beans' },
@@ -171,40 +300,315 @@
       { name: 'Lettuce', inW: -5, outW: -2, good: 'Carrots, radishes, chives', avoid: 'None major' },
       { name: 'Kale / Cabbage', inW: -6, outW: -2, good: 'Dill, marigolds, nasturtiums', avoid: 'Strawberries' },
       { name: 'Onions (Sets/Seed)', inW: -9, outW: -3, good: 'Carrots, beetroot, lettuce', avoid: 'Peas, beans' },
-      { name: 'Basil', inW: -6, outW: 2, good: 'Tomatoes, peppers', avoid: 'Rue, sage' },
+      { name: 'Basil', inW: -6, outW: 2, good: 'Tomatoes, peppers', avoid: 'Rue, sage' }
     ];
+
     const $ = (id) => document.getElementById(id);
-    function addDays(base, days) {
+    let activeMode = 'all';
+    let lastValidDate = '2027-04-20';
+    let lastVisible = [];
+    let lastCopyMsg = '';
+    let copyTimer = null;
+
+    function parseIsoDate(val) {
+      if (!val || !/^\d{4}-\d{2}-\d{2}$/.test(val)) return new Date(NaN);
+      const [y, m, d] = val.split('-').map(Number);
+      const dt = new Date(y, m - 1, d, 12, 0, 0, 0);
+      if (isNaN(dt.getTime()) || dt.getFullYear() !== y || dt.getMonth() !== m - 1 || dt.getDate() !== d) {
+        return new Date(NaN);
+      }
+      return dt;
+    }
+
+    function addDaysDate(base, days) {
       const d = new Date(base.getTime());
       d.setDate(d.getDate() + days);
+      return d;
+    }
+
+    function fmtShort(d) {
       return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
     }
+
+    function fmtFull(d) {
+      return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+    }
+
+    function fmtOffset(wks) {
+      return (wks >= 0 ? '+' : '−') + Math.abs(wks) + (Math.abs(wks) === 1 ? ' wk' : ' wks');
+    }
+
+    function pctInSeason(dt, yr) {
+      const start = new Date(yr, 1, 1, 12, 0, 0, 0).getTime(); // Feb 1
+      const end = new Date(yr, 6, 31, 12, 0, 0, 0).getTime();  // Jul 31
+      return Math.max(0, Math.min(100, ((dt.getTime() - start) / (end - start)) * 100));
+    }
+
+    function syncPresetButtons(val) {
+      document.querySelectorAll('[data-frost]').forEach((btn) => {
+        btn.setAttribute('aria-pressed', btn.dataset.frost === val ? 'true' : 'false');
+      });
+    }
+
+    function syncModeButtons() {
+      document.querySelectorAll('[data-mode]').forEach((btn) => {
+        btn.setAttribute('aria-pressed', btn.dataset.mode === activeMode ? 'true' : 'false');
+      });
+    }
+
+    function renderBar(crop, base) {
+      const yr = base.getFullYear();
+      const track = document.createElement('div');
+      track.className = 'bar-track';
+
+      const grid = document.createElement('div');
+      grid.className = 'bar-grid';
+      for (let i = 0; i < 6; i++) grid.appendChild(document.createElement('i'));
+      track.appendChild(grid);
+
+      const outStart = addDaysDate(base, crop.outW * 7);
+      const outEnd = addDaysDate(base, crop.outW * 7 + 14);
+      const frostPct = pctInSeason(base, yr);
+
+      let labelParts = [];
+      if (crop.inW !== null) {
+        const inStart = addDaysDate(base, crop.inW * 7);
+        const l = pctInSeason(inStart, yr);
+        const r = pctInSeason(outStart, yr);
+        if (r > l) {
+          const segIn = document.createElement('div');
+          segIn.className = 'bar-seg in';
+          segIn.style.left = l.toFixed(2) + '%';
+          segIn.style.width = Math.max(2.2, r - l).toFixed(2) + '%';
+          track.appendChild(segIn);
+        }
+        labelParts.push('Indoors ' + fmtShort(inStart) + ' to ' + fmtShort(outStart));
+      }
+
+      const ol = pctInSeason(outStart, yr);
+      const or = pctInSeason(outEnd, yr);
+      if (or > 0 && ol < 100) {
+        const segOut = document.createElement('div');
+        segOut.className = 'bar-seg out';
+        segOut.style.left = ol.toFixed(2) + '%';
+        segOut.style.width = Math.max(3.2, or - ol).toFixed(2) + '%';
+        track.appendChild(segOut);
+      }
+      labelParts.push((crop.inW === null ? 'Direct sow ' : 'Plant out ') + fmtShort(outStart));
+
+      if (frostPct >= 0 && frostPct <= 100) {
+        const fLine = document.createElement('div');
+        fLine.className = 'bar-frost';
+        fLine.style.left = frostPct.toFixed(2) + '%';
+        track.appendChild(fLine);
+      }
+
+      track.title = crop.name + ': ' + labelParts.join(', ');
+      track.setAttribute('role', 'img');
+      track.setAttribute('aria-label', crop.name + ' Feb to Jul window: ' + labelParts.join(', '));
+      return track;
+    }
+
     function render() {
-      const val = $('frost-date').value || '2027-04-20';
-      const base = new Date(val + 'T12:00:00');
+      const rawVal = $('frost-date').value.trim();
+      const base = parseIsoDate(rawVal);
+      const valid = !isNaN(base.getTime());
+      $('date-alert').hidden = valid;
+      syncPresetButtons(valid ? rawVal : '');
+      syncModeButtons();
+
+      if (valid) {
+        lastValidDate = rawVal;
+        try { localStorage.setItem(STORE_KEY, rawVal); } catch {}
+      }
+
       const q = $('crop-filter').value.trim().toLowerCase();
+      const filtered = CROPS.filter((c) => {
+        if (activeMode === 'indoor' && c.inW === null) return false;
+        if (activeMode === 'direct' && c.inW !== null) return false;
+        if (!q) return true;
+        return (c.name + ' ' + c.good + ' ' + c.avoid).toLowerCase().includes(q);
+      });
+      lastVisible = filtered;
+
+      const modeText = activeMode === 'all' ? 'all methods' : activeMode === 'indoor' ? 'start indoors' : 'direct sow only';
+      $('print-frost-sub').textContent = valid
+        ? 'Last spring frost date: ' + fmtFull(base) + ' · Showing ' + filtered.length + ' of ' + CROPS.length + ' crops (' + modeText + ')'
+        : 'Last spring frost date: not set · Enter a valid date above';
+
       const tb = $('crop-body');
-      tb.innerHTML = '';
-      CROPS.filter((c) => !q || (c.name + ' ' + c.good + ' ' + c.avoid).toLowerCase().includes(q)).forEach((c) => {
+      tb.textContent = '';
+
+      if (!filtered.length) {
         const tr = document.createElement('tr');
-        const cells = [
-          c.name,
-          c.inW === null ? 'Direct sow only' : addDays(base, c.inW * 7),
-          addDays(base, c.outW * 7),
-          c.good,
-          c.avoid,
-        ];
-        cells.forEach((txt, i) => {
-          const td = document.createElement('td');
-          if (i === 0) { const s = document.createElement('strong'); s.textContent = txt; td.appendChild(s); }
-          else td.textContent = txt;
-          tr.appendChild(td);
+        const td = document.createElement('td');
+        td.colSpan = 6;
+        td.className = 'empty-state';
+        const msg = document.createElement('p');
+        msg.style.margin = '0 0 .5rem';
+        msg.innerHTML = '<strong>No crops match</strong> your current search or filter.';
+        const clearBtn = document.createElement('button');
+        clearBtn.type = 'button';
+        clearBtn.className = 'btn';
+        clearBtn.textContent = 'Reset Filters';
+        clearBtn.addEventListener('click', () => {
+          $('crop-filter').value = '';
+          activeMode = 'all';
+          render();
         });
+        td.append(msg, clearBtn);
+        tr.appendChild(td);
+        tb.appendChild(tr);
+        return;
+      }
+
+      filtered.forEach((c) => {
+        const tr = document.createElement('tr');
+
+        const th = document.createElement('th');
+        th.scope = 'row';
+        th.textContent = c.name;
+        tr.appendChild(th);
+
+        const tdIn = document.createElement('td');
+        if (c.inW === null) {
+          const sp = document.createElement('span');
+          sp.style.color = 'var(--muted)';
+          sp.textContent = 'Direct sow only';
+          tdIn.appendChild(sp);
+        } else {
+          const dTxt = document.createElement('span');
+          dTxt.textContent = valid ? fmtShort(addDaysDate(base, c.inW * 7)) : '—';
+          const badge = document.createElement('span');
+          badge.className = 'badge in';
+          badge.textContent = fmtOffset(c.inW);
+          tdIn.append(dTxt, badge);
+        }
+        tr.appendChild(tdIn);
+
+        const tdOut = document.createElement('td');
+        const outTxt = document.createElement('span');
+        outTxt.textContent = valid ? fmtShort(addDaysDate(base, c.outW * 7)) : '—';
+        const outBadge = document.createElement('span');
+        outBadge.className = 'badge out';
+        outBadge.textContent = fmtOffset(c.outW);
+        tdOut.append(outTxt, outBadge);
+        tr.appendChild(tdOut);
+
+        const tdBar = document.createElement('td');
+        tdBar.className = 'cal-col';
+        if (valid) {
+          tdBar.appendChild(renderBar(c, base));
+        } else {
+          tdBar.textContent = '—';
+        }
+        tr.appendChild(tdBar);
+
+        const tdGood = document.createElement('td');
+        tdGood.textContent = c.good;
+        tr.appendChild(tdGood);
+
+        const tdAvoid = document.createElement('td');
+        tdAvoid.textContent = c.avoid;
+        tr.appendChild(tdAvoid);
+
         tb.appendChild(tr);
       });
     }
+
+    function legacyCopy(text) {
+      const prev = document.activeElement;
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        return document.execCommand('copy');
+      } finally {
+        ta.remove();
+        if (prev && typeof prev.focus === 'function') prev.focus({ preventScroll: true });
+      }
+    }
+
+    function reportCopy(btn, ok, customMsg) {
+      const status = $('copy-status');
+      clearTimeout(copyTimer);
+      btn.removeAttribute('data-copied');
+      btn.removeAttribute('data-failed');
+      let msg = customMsg || (ok ? 'Copied' : 'Copy failed');
+      if (msg === lastCopyMsg) msg += '\u00A0';
+      lastCopyMsg = msg;
+      status.textContent = '';
+      void btn.offsetWidth;
+      btn.setAttribute(ok ? 'data-copied' : 'data-failed', '');
+      requestAnimationFrame(() => { status.textContent = msg; });
+      copyTimer = setTimeout(() => {
+        btn.removeAttribute('data-copied');
+        btn.removeAttribute('data-failed');
+        status.textContent = '';
+      }, 2200);
+    }
+
+    async function copySchedule() {
+      const btn = $('btn-copy');
+      const base = parseIsoDate($('frost-date').value.trim());
+      if (isNaN(base.getTime())) {
+        reportCopy(btn, false, 'Set valid date');
+        return;
+      }
+      if (!lastVisible.length) {
+        reportCopy(btn, false, 'No rows to copy');
+        return;
+      }
+      const lines = [
+        'SeedPlot Sowing Schedule',
+        'Last spring frost date: ' + fmtFull(base),
+        '---'
+      ];
+      lastVisible.forEach((c) => {
+        const ind = c.inW === null ? 'Direct sow only' : fmtShort(addDaysDate(base, c.inW * 7)) + ' (' + fmtOffset(c.inW) + ')';
+        const out = fmtShort(addDaysDate(base, c.outW * 7)) + ' (' + fmtOffset(c.outW) + ')';
+        lines.push(c.name + ' | Indoors: ' + ind + ' | Out/Direct: ' + out + ' | Good: ' + c.good);
+      });
+      lines.push('---', 'Generated locally at https://xClouDuk.github.io/seedplot/');
+      const text = lines.join('\n');
+      try {
+        if (!navigator.clipboard || !navigator.clipboard.writeText) throw new Error('no clipboard');
+        await navigator.clipboard.writeText(text);
+        reportCopy(btn, true, 'Copied');
+      } catch {
+        reportCopy(btn, legacyCopy(text));
+      }
+    }
+
+    try {
+      const saved = localStorage.getItem(STORE_KEY);
+      if (saved && !isNaN(parseIsoDate(saved).getTime())) {
+        $('frost-date').value = saved;
+        lastValidDate = saved;
+      }
+    } catch {}
+
+    $('frost-date').addEventListener('input', render);
     $('frost-date').addEventListener('change', render);
     $('crop-filter').addEventListener('input', render);
+    $('btn-copy').addEventListener('click', copySchedule);
+
+    document.querySelectorAll('[data-frost]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        $('frost-date').value = btn.dataset.frost;
+        render();
+      });
+    });
+    document.querySelectorAll('[data-mode]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeMode = btn.dataset.mode;
+        render();
+      });
+    });
+
     render();
   </script>
 </body>

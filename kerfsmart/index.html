@@ -77,7 +77,17 @@
   <header class="site-header no-print">
     <div class="container hdr-inner">
       <a href="index.html" class="brand"><span class="logo">KS</span><span>KerfSmart</span></a>
-      <nav class="nav"><a href="#optimizer">Cut Optimizer</a><a href="#board-foot">Board-Foot</a><a href="#gear">Tools</a><a href="#faq">FAQ</a></nav>
+      <nav class="nav">
+        <a href="#optimizer">Cut Optimizer</a>
+        <a href="#board-foot">Board-Foot</a>
+        <a href="#gear">Tools</a>
+        <a href="#faq">FAQ</a>
+        <select id="currency-select" aria-label="Currency" style="width:auto;padding:0.25rem 0.5rem;font-size:0.84rem;font-weight:600;">
+          <option value="GBP">GBP (£)</option>
+          <option value="USD">USD ($)</option>
+          <option value="EUR">EUR (€)</option>
+        </select>
+      </nav>
     </div>
   </header>
 
@@ -103,8 +113,9 @@
           <div class="field"><label for="stock-w">Sheet Length / W</label><input type="number" id="stock-w" value="2440" min="1"></div>
           <div class="field"><label for="stock-h">Sheet Width / H</label><input type="number" id="stock-h" value="1220" min="1"></div>
           <div class="field"><label for="kerf">Saw Kerf Width</label><input type="number" id="kerf" value="3.2" min="0" step="0.1"></div>
-          <div class="field"><label for="sheet-price">Price / Sheet (£)</label><input type="number" id="sheet-price" value="58" min="0" step="1"></div>
+          <div class="field"><label for="sheet-price">Price / Sheet (<span class="cur-sym">£</span>)</label><input type="number" id="sheet-price" value="58" min="0" step="1"></div>
         </div>
+        <div id="preset-note" class="note-box" role="status" aria-live="polite"></div>
 
         <h2 style="margin-top:1.1rem;">2. Parts Cut List</h2>
         <div class="table-wrap">
@@ -118,6 +129,7 @@
           <button type="button" class="btn btn-pri" id="optimize-btn">Optimize Cut List</button>
           <button type="button" class="btn" id="export-csv-btn">Export CSV</button>
           <button type="button" class="btn" id="print-btn">Print Shop Sheet</button>
+          <button type="button" class="btn" id="reset-sample-btn">Reset Sample</button>
         </div>
       </section>
 
@@ -142,13 +154,13 @@
         <div class="field"><label for="bf-w">Width (in)</label><input type="number" id="bf-w" value="6" min="0.5" step="0.5"></div>
         <div class="field"><label for="bf-l">Length (ft)</label><input type="number" id="bf-l" value="8" min="0.5" step="0.5"></div>
         <div class="field"><label for="bf-q">Quantity</label><input type="number" id="bf-q" value="4" min="1" step="1"></div>
-        <div class="field"><label for="bf-p">Price / BF (£)</label><input type="number" id="bf-p" value="8.5" min="0" step="0.5"></div>
+        <div class="field"><label for="bf-p">Price / BF (<span class="cur-sym">£</span>)</label><input type="number" id="bf-p" value="8.5" min="0" step="0.5"></div>
         <div class="field bf-out"><span class="k">Total Board Feet / Cost</span><strong id="bf-result">16.00 BF • £136.00</strong></div>
       </div>
     </section>
 
     <section class="card no-print" id="gear">
-      <h2>Recommended Workshop Tools (Affiliate Placeholder)</h2>
+      <h2>Recommended Workshop Tools</h2>
       <p class="sub">Disclosure: As an Amazon Associate, I earn from qualifying purchases. Links below open Amazon UK search results at no extra cost to you.</p>
       <div class="gear-grid">
         <div class="gear-box"><strong>Track Saw Guide Rail</strong><p>Straight chip-free rips on full 2440×1220 sheets.</p><a class="btn" href="https://www.amazon.co.uk/s?k=track+saw+guide+rail&tag=xcloud-21" rel="nofollow sponsored noopener" target="_blank">Check Price</a></div>
