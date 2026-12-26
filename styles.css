@@ -259,6 +259,76 @@ button, input {
   height: 54%;
   pointer-events: none;
   z-index: 0;
+  overflow: hidden;
+}
+
+.hero-aura {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 46% 85% at 20% 72%, rgba(85, 190, 232, 0.3), transparent 72%),
+    radial-gradient(ellipse 46% 85% at 80% 68%, rgba(242, 126, 178, 0.3), transparent 72%);
+  pointer-events: none;
+}
+
+.wave-bob {
+  position: absolute;
+  inset: 0;
+  animation: waveBob 9s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.wave-layer {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 200%;
+  height: 100%;
+  max-width: none;
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+}
+
+.wave-back {
+  animation: waveDriftLeft 28s linear infinite;
+}
+
+.wave-mid {
+  animation: waveDriftRight 20s linear infinite;
+}
+
+.wave-front {
+  animation: waveDriftLeft 16s linear infinite;
+}
+
+.hero-frame.waves-paused .wave-layer,
+.hero-frame.waves-paused .wave-bob {
+  animation-play-state: paused !important;
+}
+
+@keyframes waveDriftLeft {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+
+@keyframes waveDriftRight {
+  from { transform: translate3d(-50%, 0, 0); }
+  to { transform: translate3d(0, 0, 0); }
+}
+
+@keyframes waveBob {
+  from { transform: translate3d(0, -4px, 0); }
+  to { transform: translate3d(0, 4px, 0); }
+}
+
+@media (max-width: 768px) {
+  .wave-back { animation-duration: 34s; }
+  .wave-mid { animation-duration: 24s; }
+  .wave-front, .wave-bob { animation: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wave-layer, .wave-bob { animation: none !important; will-change: auto; }
 }
 
 .hero-nav {
@@ -482,15 +552,32 @@ button, input {
   min-width: 0;
 }
 
-/* ---------- Section 2: Overview + Animated Counters + Ribbon ---------- */
+.section-head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+/* ---------- Section 2: Centered Overview + Animated Counters + Ribbon ---------- */
+.overview-centered {
+  max-width: 1040px;
+  margin: 0 auto;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
 .ed-statement {
-  margin: 0;
-  max-width: 28ch;
-  font-size: clamp(1.45rem, 2.75vw, 2.28rem);
+  margin: 16px auto 0;
+  max-width: 30ch;
+  font-size: clamp(1.45rem, 2.7vw, 2.25rem);
   font-weight: 450;
   line-height: 1.28;
   letter-spacing: -0.025em;
   color: var(--text-hi);
+  text-wrap: balance;
 }
 
 .ed-statement em {
@@ -499,8 +586,9 @@ button, input {
 }
 
 .metrics-row {
-  margin-top: clamp(36px, 5vw, 56px);
-  padding-top: 28px;
+  width: 100%;
+  margin-top: clamp(36px, 5vw, 52px);
+  padding-top: 30px;
   border-top: 1px solid var(--line);
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -509,6 +597,7 @@ button, input {
 
 .metric-item {
   min-width: 0;
+  text-align: center;
 }
 
 .metric-num {
@@ -525,22 +614,24 @@ button, input {
 }
 
 .metric-label {
-  margin: 12px 0 0;
+  margin: 12px auto 0;
+  max-width: 24ch;
   font-size: 0.92rem;
   color: var(--text-mid);
 }
 
 .gradient-ribbon {
-  margin-top: clamp(40px, 5.5vw, 64px);
+  width: 100%;
+  margin-top: clamp(36px, 5vw, 56px);
   border-radius: var(--r-card);
   background: var(--grad);
   color: var(--ink-on-grad);
-  padding: 20px clamp(20px, 3vw, 36px);
+  padding: 18px clamp(18px, 3vw, 28px);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px 24px;
+  justify-content: center;
+  gap: 12px 20px;
   font-size: 0.8rem;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -794,9 +885,14 @@ button, input {
   cursor: pointer;
   transition: background-color 0.18s ease, border-color 0.18s ease;
 }
-.carousel-arrow:hover {
+.carousel-arrow:hover:not(:disabled) {
   background: rgba(255, 255, 255, 0.11);
   border-color: var(--blue);
+}
+.carousel-arrow:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+  pointer-events: none;
 }
 
 .carousel-wrap {
@@ -935,11 +1031,17 @@ button, input {
 
 /* ---------- Section 5: Filterable 36-Tool Directory ---------- */
 .dir-head {
-  display: flex;
+  flex-direction: row;
   flex-wrap: wrap;
   align-items: flex-end;
   justify-content: space-between;
   gap: 14px 24px;
+}
+.dir-head > div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
 }
 
 .count-pill {
@@ -1326,7 +1428,8 @@ button, input {
   }
   .gradient-ribbon {
     flex-direction: column;
-    align-items: flex-start;
+    align-items: center;
+    text-align: center;
     gap: 8px;
   }
   .ribbon-sep {

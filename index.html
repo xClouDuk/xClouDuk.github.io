@@ -10,8 +10,8 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="xClouD Tools — 36 Focused Browser Utilities &amp; Pro Kits">
   <meta property="og:description" content="Zero subscriptions, zero accounts, 100% browser-local tools with instant one-time Payhip downloads.">
-  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=3">
-  <link rel="stylesheet" href="styles.css?v=3">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=4">
+  <link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body>
   <a href="#directory" class="skip-link">Skip to tool directory</a>
@@ -21,7 +21,7 @@
     <header class="hero-frame" id="top">
       <nav class="hero-nav" aria-label="Primary">
         <a href="./" class="brand" aria-label="xClouD Tools home">
-          <img src="favicon.svg?v=3" alt="" width="28" height="28">
+          <img src="favicon.svg?v=4" alt="" width="28" height="28">
           <span>xClouD Tools</span>
         </a>
         <ul class="nav-links">
@@ -76,76 +76,94 @@
         <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="18" x2="12" y2="21"/></svg>Offline PWA &amp; mobile ready</span>
       </div>
 
-      <!-- Flowing layered silk-horizon SVG atmosphere -->
-      <svg class="hero-waves" viewBox="0 0 1440 420" preserveAspectRatio="none" aria-hidden="true">
-        <defs>
-          <linearGradient id="silkA" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stop-color="#55BEE8" stop-opacity="0.34"/>
-            <stop offset="50%" stop-color="#A39ECD" stop-opacity="0.28"/>
-            <stop offset="100%" stop-color="#F27EB2" stop-opacity="0.34"/>
-          </linearGradient>
-          <linearGradient id="silkB" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stop-color="#55BEE8" stop-opacity="0.2"/>
-            <stop offset="52%" stop-color="#A39ECD" stop-opacity="0.22"/>
-            <stop offset="100%" stop-color="#F27EB2" stop-opacity="0.24"/>
-          </linearGradient>
-          <linearGradient id="silkC" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="#55BEE8" stop-opacity="0.16"/>
-            <stop offset="55%" stop-color="#191628" stop-opacity="0.45"/>
-            <stop offset="100%" stop-color="#0F131C" stop-opacity="0.96"/>
-          </linearGradient>
-          <radialGradient id="auraLeft" cx="22%" cy="62%" r="48%">
-            <stop offset="0%" stop-color="#55BEE8" stop-opacity="0.34"/>
-            <stop offset="100%" stop-color="#55BEE8" stop-opacity="0"/>
-          </radialGradient>
-          <radialGradient id="auraRight" cx="78%" cy="58%" r="46%">
-            <stop offset="0%" stop-color="#F27EB2" stop-opacity="0.34"/>
-            <stop offset="100%" stop-color="#F27EB2" stop-opacity="0"/>
-          </radialGradient>
-        </defs>
-        <rect width="1440" height="420" fill="url(#auraLeft)"/>
-        <rect width="1440" height="420" fill="url(#auraRight)"/>
-        <path d="M0,250 C240,140 460,310 740,210 C1020,110 1220,250 1440,175 L1440,420 L0,420 Z" fill="url(#silkB)"/>
-        <path d="M0,295 C280,190 520,335 810,235 C1090,140 1260,265 1440,215 L1440,420 L0,420 Z" fill="url(#silkA)"/>
-        <path d="M0,335 C340,255 610,365 920,275 C1180,200 1320,295 1440,265 L1440,420 L0,420 Z" fill="url(#silkC)"/>
-        <path d="M0,295 C280,190 520,335 810,235 C1090,140 1260,265 1440,215" fill="none" stroke="url(#silkA)" stroke-width="1.5"/>
-      </svg>
+      <!-- Calm GPU-composited ocean wave horizon (pauses off-screen) -->
+      <div class="hero-waves" aria-hidden="true">
+        <div class="hero-aura"></div>
+        <svg class="wave-layer wave-back" viewBox="0 0 2880 420" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="oceanBack" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#55BEE8" stop-opacity="0.22"/>
+              <stop offset="16.6%" stop-color="#A39ECD" stop-opacity="0.2"/>
+              <stop offset="33.3%" stop-color="#F27EB2" stop-opacity="0.22"/>
+              <stop offset="50%" stop-color="#55BEE8" stop-opacity="0.22"/>
+              <stop offset="66.6%" stop-color="#A39ECD" stop-opacity="0.2"/>
+              <stop offset="83.3%" stop-color="#F27EB2" stop-opacity="0.22"/>
+              <stop offset="100%" stop-color="#55BEE8" stop-opacity="0.22"/>
+            </linearGradient>
+          </defs>
+          <path d="M0,215 C240,145 480,145 720,215 C960,285 1200,285 1440,215 C1680,145 1920,145 2160,215 C2400,285 2640,285 2880,215 L2880,420 L0,420 Z" fill="url(#oceanBack)"/>
+        </svg>
+
+        <svg class="wave-layer wave-mid" viewBox="0 0 2880 420" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="oceanMid" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#55BEE8" stop-opacity="0.3"/>
+              <stop offset="16.6%" stop-color="#A39ECD" stop-opacity="0.26"/>
+              <stop offset="33.3%" stop-color="#F27EB2" stop-opacity="0.3"/>
+              <stop offset="50%" stop-color="#55BEE8" stop-opacity="0.3"/>
+              <stop offset="66.6%" stop-color="#A39ECD" stop-opacity="0.26"/>
+              <stop offset="83.3%" stop-color="#F27EB2" stop-opacity="0.3"/>
+              <stop offset="100%" stop-color="#55BEE8" stop-opacity="0.3"/>
+            </linearGradient>
+            <linearGradient id="oceanCrest" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#55BEE8" stop-opacity="0.58"/>
+              <stop offset="16.6%" stop-color="#A39ECD" stop-opacity="0.46"/>
+              <stop offset="33.3%" stop-color="#F27EB2" stop-opacity="0.58"/>
+              <stop offset="50%" stop-color="#55BEE8" stop-opacity="0.58"/>
+              <stop offset="66.6%" stop-color="#A39ECD" stop-opacity="0.46"/>
+              <stop offset="83.3%" stop-color="#F27EB2" stop-opacity="0.58"/>
+              <stop offset="100%" stop-color="#55BEE8" stop-opacity="0.58"/>
+            </linearGradient>
+          </defs>
+          <path d="M0,268 C120,224 240,224 360,268 C480,312 600,312 720,268 C840,224 960,224 1080,268 C1200,312 1320,312 1440,268 C1560,224 1680,224 1800,268 C1920,312 2040,312 2160,268 C2280,224 2400,224 2520,268 C2640,312 2760,312 2880,268 L2880,420 L0,420 Z" fill="url(#oceanMid)"/>
+          <path d="M0,268 C120,224 240,224 360,268 C480,312 600,312 720,268 C840,224 960,224 1080,268 C1200,312 1320,312 1440,268 C1560,224 1680,224 1800,268 C1920,312 2040,312 2160,268 C2280,224 2400,224 2520,268 C2640,312 2760,312 2880,268" fill="none" stroke="url(#oceanCrest)" stroke-width="1.6"/>
+        </svg>
+
+        <div class="wave-bob">
+          <svg class="wave-layer wave-front" viewBox="0 0 2880 420" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="oceanFront" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#55BEE8" stop-opacity="0.16"/>
+                <stop offset="50%" stop-color="#191628" stop-opacity="0.5"/>
+                <stop offset="100%" stop-color="#0F131C" stop-opacity="0.96"/>
+              </linearGradient>
+            </defs>
+            <path d="M0,322 C240,372 480,372 720,322 C960,272 1200,272 1440,322 C1680,372 1920,372 2160,322 C2400,272 2640,272 2880,322 L2880,420 L0,420 Z" fill="url(#oceanFront)"/>
+          </svg>
+        </div>
+      </div>
     </header>
 
     <main id="main-content" style="display:flex;flex-direction:column;gap:clamp(56px,7vw,96px);">
-      <!-- Section 2: Editorial Overview + Animated Tabular Counters + Gradient Ribbon -->
+      <!-- Section 2: Centered Overview + Animated Tabular Counters + Gradient Ribbon -->
       <section class="editorial-section" id="overview" aria-labelledby="overview-heading">
-        <div class="ed-grid">
-          <div class="ed-left">
-            <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Overview</p>
+        <div class="overview-centered">
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Overview</p>
+          <h2 id="overview-heading" class="ed-statement">Every tool runs locally in your browser with zero accounts or telemetry. <em>Upgrade once on Payhip whenever you want the Excel workbooks, PDFs, or commercial assets.</em></h2>
+
+          <div class="metrics-row">
+            <div class="metric-item">
+              <p class="metric-num" data-target="36" data-suffix="">36</p>
+              <p class="metric-label">Live browser tools &amp; downloadable kits</p>
+            </div>
+            <div class="metric-item">
+              <p class="metric-num" data-target="33" data-suffix="">33</p>
+              <p class="metric-label">One-time Payhip Pro packs (£4&ndash;£49)</p>
+            </div>
+            <div class="metric-item">
+              <p class="metric-num" data-target="100" data-suffix="%">100%</p>
+              <p class="metric-label">Browser-local &middot; zero logins or tracking</p>
+            </div>
           </div>
-          <div class="ed-right">
-            <h2 id="overview-heading" class="ed-statement">Every tool runs locally in your browser with zero accounts or telemetry. <em>Upgrade once on Payhip whenever you want the Excel workbooks, PDFs, or commercial assets.</em></h2>
 
-            <div class="metrics-row">
-              <div class="metric-item">
-                <p class="metric-num" data-target="36" data-suffix="">36</p>
-                <p class="metric-label">Live browser tools &amp; downloadable kits</p>
-              </div>
-              <div class="metric-item">
-                <p class="metric-num" data-target="33" data-suffix="">33</p>
-                <p class="metric-label">One-time Payhip Pro packs (£4&ndash;£49)</p>
-              </div>
-              <div class="metric-item">
-                <p class="metric-num" data-target="100" data-suffix="%">100%</p>
-                <p class="metric-label">Browser-local &middot; zero logins or tracking</p>
-              </div>
-            </div>
-
-            <div class="gradient-ribbon" role="note" aria-label="Portfolio principles">
-              <span>Zero Subscriptions</span>
-              <span class="ribbon-sep" aria-hidden="true">·</span>
-              <span>Instant Payhip Downloads</span>
-              <span class="ribbon-sep" aria-hidden="true">·</span>
-              <span>Offline PWA Ready</span>
-              <span class="ribbon-sep" aria-hidden="true">·</span>
-              <span>No Telemetry</span>
-            </div>
+          <div class="gradient-ribbon" role="note" aria-label="Portfolio principles">
+            <span>Zero Subscriptions</span>
+            <span class="ribbon-sep" aria-hidden="true">·</span>
+            <span>Instant Payhip Downloads</span>
+            <span class="ribbon-sep" aria-hidden="true">·</span>
+            <span>Offline PWA Ready</span>
+            <span class="ribbon-sep" aria-hidden="true">·</span>
+            <span>No Telemetry</span>
           </div>
         </div>
       </section>
@@ -277,14 +295,10 @@
 
       <!-- Section 4: Editorial Featured Flagships Carousel -->
       <section class="editorial-section" id="flagships" aria-labelledby="flagships-heading">
-        <div class="ed-grid">
-          <div class="ed-left">
-            <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Flagships</p>
-          </div>
-          <div class="ed-right">
-            <h2 id="flagships-heading" class="section-heading">Six flagship suites, ready to open right now</h2>
-            <p class="section-sub">Our deepest Excel models, static website bundles, and plain-Markdown systems &mdash; each paired with a live browser preview.</p>
-          </div>
+        <div class="section-head">
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Flagships</p>
+          <h2 id="flagships-heading" class="section-heading">Six flagship suites, ready to open right now</h2>
+          <p class="section-sub">Our deepest Excel models, static website bundles, and plain-Markdown systems &mdash; each paired with a live browser preview.</p>
         </div>
 
         <div class="flagship-layout">
@@ -398,19 +412,13 @@
 
       <!-- Section 5: Filterable & Searchable All 36 Tools Directory -->
       <section class="editorial-section" id="directory" aria-labelledby="directory-heading">
-        <div class="ed-grid">
-          <div class="ed-left">
+        <div class="section-head dir-head">
+          <div>
             <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Directory</p>
+            <h2 id="directory-heading" class="section-heading">All 36 Tools &amp; Packs</h2>
+            <p class="section-sub">Every tool opens free in your browser &mdash; with a sticky bar at the top to jump straight back here anytime.</p>
           </div>
-          <div class="ed-right">
-            <div class="dir-head">
-              <div>
-                <h2 id="directory-heading" class="section-heading">All 36 Tools &amp; Packs</h2>
-                <p class="section-sub">Every tool opens free in your browser &mdash; with a sticky bar at the top to jump straight back here anytime.</p>
-              </div>
-              <span class="count-pill" id="shown-count">Showing 36 / 36</span>
-            </div>
-          </div>
+          <span class="count-pill" id="shown-count">Showing 36 / 36</span>
         </div>
 
         <div class="toolbar">
@@ -790,44 +798,190 @@
         metricEls.forEach(el => io.observe(el));
       }
 
-      // Flagship horizontal carousel controls & dots
+      // Pause hero ocean waves when scrolled out of view (0% idle GPU usage)
+      const heroFrame = document.querySelector('.hero-frame');
+      if (heroFrame && 'IntersectionObserver' in window && !reducedMotion) {
+        const waveIO = new IntersectionObserver(entries => {
+          for (const entry of entries) {
+            heroFrame.classList.toggle('waves-paused', !entry.isIntersecting);
+          }
+        }, { threshold: 0.01 });
+        waveIO.observe(heroFrame);
+      }
+
+      // Flagship horizontal carousel controls & reachable scroll-stop dots
       const track = document.getElementById('carousel-track');
       const dotsWrap = document.getElementById('carousel-dots');
       const prevBtn = document.getElementById('car-prev');
       const nextBtn = document.getElementById('car-next');
       if (track && dotsWrap) {
         const slides = [...track.querySelectorAll('.flag-card')];
-        const dots = slides.map((_, idx) => {
-          const d = document.createElement('button');
-          d.type = 'button';
-          d.className = 'cdot' + (idx === 0 ? ' active' : '');
-          d.setAttribute('aria-label', `Show flagship ${idx + 1} of ${slides.length}`);
-          d.addEventListener('click', () => {
-            const targetLeft = slides[idx].offsetLeft - track.offsetLeft;
-            track.scrollTo({ left: targetLeft, behavior: reducedMotion ? 'auto' : 'smooth' });
+        let stops = [];
+        let dots = [];
+        let activeIdx = 0;
+
+        function computeStops() {
+          const maxScroll = Math.max(0, Math.round(track.scrollWidth - track.clientWidth));
+          const raw = slides.map(s => Math.min(maxScroll, Math.max(0, Math.round(s.offsetLeft - track.offsetLeft))));
+          const nextStops = [];
+          for (const pos of raw) {
+            if (!nextStops.length || pos - nextStops[nextStops.length - 1] > 16) {
+              nextStops.push(pos);
+            }
+          }
+          if (!nextStops.length) {
+            nextStops.push(0);
+          } else if (Math.abs(nextStops[nextStops.length - 1] - maxScroll) > 16) {
+            nextStops.push(maxScroll);
+          } else {
+            nextStops[nextStops.length - 1] = maxScroll;
+          }
+          return { stops: nextStops, maxScroll };
+        }
+
+        function goToStop(idx) {
+          if (!stops.length) return;
+          const clamped = Math.max(0, Math.min(stops.length - 1, idx));
+          activeIdx = clamped;
+          track.scrollTo({ left: stops[clamped], behavior: reducedMotion ? 'auto' : 'smooth' });
+          updateUI(clamped);
+        }
+
+        function updateUI(idx) {
+          activeIdx = idx;
+          dots.forEach((d, i) => {
+            const on = i === idx;
+            d.classList.toggle('active', on);
+            d.setAttribute('aria-current', on ? 'true' : 'false');
           });
-          dotsWrap.appendChild(d);
-          return d;
-        });
+          if (prevBtn) prevBtn.disabled = idx <= 0;
+          if (nextBtn) nextBtn.disabled = idx >= stops.length - 1;
+        }
 
         function syncDots() {
+          const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
           const scrollLeft = track.scrollLeft;
+          if (maxScroll > 0 && maxScroll - scrollLeft <= 6) {
+            updateUI(stops.length - 1);
+            return;
+          }
           let best = 0;
           let bestDist = Infinity;
-          slides.forEach((s, i) => {
-            const dist = Math.abs((s.offsetLeft - track.offsetLeft) - scrollLeft);
+          stops.forEach((pos, i) => {
+            const dist = Math.abs(pos - scrollLeft);
             if (dist < bestDist) { bestDist = dist; best = i; }
           });
-          dots.forEach((d, i) => d.classList.toggle('active', i === best));
+          updateUI(best);
         }
 
+        function buildDots() {
+          const result = computeStops();
+          const changed = result.stops.length !== stops.length || result.stops.some((v, i) => v !== stops[i]);
+          stops = result.stops;
+          if (changed) {
+            dotsWrap.innerHTML = '';
+            dots = stops.map((_, idx) => {
+              const d = document.createElement('button');
+              d.type = 'button';
+              d.className = 'cdot';
+              d.setAttribute('aria-label', `Show flagship position ${idx + 1} of ${stops.length}`);
+              d.addEventListener('click', () => goToStop(idx));
+              dotsWrap.appendChild(d);
+              return d;
+            });
+          }
+          syncDots();
+        }
+
+        buildDots();
         track.addEventListener('scroll', syncDots, { passive: true });
-        if (prevBtn) {
-          prevBtn.addEventListener('click', () => track.scrollBy({ left: -340, behavior: reducedMotion ? 'auto' : 'smooth' }));
+        if (prevBtn) prevBtn.addEventListener('click', () => goToStop(activeIdx - 1));
+        if (nextBtn) nextBtn.addEventListener('click', () => goToStop(activeIdx + 1));
+        if ('ResizeObserver' in window) {
+          new ResizeObserver(buildDots).observe(track);
+        } else {
+          window.addEventListener('resize', buildDots, { passive: true });
         }
-        if (nextBtn) {
-          nextBtn.addEventListener('click', () => track.scrollBy({ left: 340, behavior: reducedMotion ? 'auto' : 'smooth' }));
+      }
+
+      // Lightweight damped smooth wheel scrolling (leaves touch, zoom & inner scrollers native)
+      if (!reducedMotion) {
+        let targetY = window.scrollY;
+        let currentY = window.scrollY;
+        let rafId = null;
+        let lastTime = 0;
+
+        function maxPageScroll() {
+          return Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
         }
+
+        function hasScrollableAncestor(el, dy) {
+          let node = el;
+          while (node && node instanceof Element && node !== document.body && node !== document.documentElement) {
+            if (node.tagName === 'TEXTAREA' || node.tagName === 'SELECT') return true;
+            if (node.id === 'carousel-track' && node.scrollWidth > node.clientWidth) return true;
+            const style = window.getComputedStyle(node);
+            const oy = style.overflowY;
+            if ((oy === 'auto' || oy === 'scroll') && node.scrollHeight > node.clientHeight + 1) {
+              if ((dy < 0 && node.scrollTop > 0) || (dy > 0 && node.scrollTop + node.clientHeight < node.scrollHeight - 1)) {
+                return true;
+              }
+            }
+            node = node.parentElement;
+          }
+          return false;
+        }
+
+        function cancelEase() {
+          if (rafId !== null) {
+            cancelAnimationFrame(rafId);
+            rafId = null;
+          }
+          targetY = currentY = window.scrollY;
+        }
+
+        function tick(now) {
+          const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
+          lastTime = now;
+          const alpha = 1 - Math.exp(-10.5 * dt);
+          currentY += (targetY - currentY) * alpha;
+          if (Math.abs(targetY - currentY) < 0.4) {
+            window.scrollTo({ top: targetY, behavior: 'instant' });
+            currentY = targetY;
+            rafId = null;
+            return;
+          }
+          window.scrollTo({ top: currentY, behavior: 'instant' });
+          rafId = requestAnimationFrame(tick);
+        }
+
+        window.addEventListener('wheel', e => {
+          if (e.ctrlKey || e.metaKey || e.defaultPrevented) return;
+          if (Math.abs(e.deltaX) > Math.abs(e.deltaY) || e.deltaY === 0) return;
+          if (hasScrollableAncestor(e.target, e.deltaY)) return;
+
+          e.preventDefault();
+          let dy = e.deltaY;
+          if (e.deltaMode === 1) dy *= 32;
+          else if (e.deltaMode === 2) dy *= window.innerHeight * 0.85;
+
+          if (rafId === null) {
+            targetY = currentY = window.scrollY;
+          }
+          targetY = Math.max(0, Math.min(maxPageScroll(), targetY + dy));
+          if (rafId === null) {
+            lastTime = performance.now();
+            rafId = requestAnimationFrame(tick);
+          }
+        }, { passive: false });
+
+        window.addEventListener('mousedown', cancelEase, { passive: true });
+        window.addEventListener('keydown', e => {
+          if ([' ', 'PageUp', 'PageDown', 'Home', 'End', 'ArrowUp', 'ArrowDown'].includes(e.key)) {
+            cancelEase();
+          }
+        }, { passive: true });
+        document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', cancelEase));
       }
     })();
   </script>
