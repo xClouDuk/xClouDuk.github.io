@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>PitchDeckZero — 3-in-1 No-Build HTML Slide Deck &amp; PDF Kit</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <meta name="description" content="Three standalone, Git-diffable HTML/CSS/JS slide decks with speaker notes (N), overview grid (G), touch swipe, and 1-click 16:9 Print-to-PDF. Zero SaaS lock-in.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="PitchDeckZero — Single-File HTML Slide Decks">
+  <meta property="og:description" content="Startup Pitch, Developer Tech Talk, and Client Workshop decks. Open directly in any browser — zero build step, zero watermarks.">
+  <meta name="twitter:card" content="summary">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "name": "PitchDeckZero 3-in-1 HTML Slide Deck Kit",
+    "description": "Three zero-build HTML/CSS/JS slide decks with Grid view, Speaker Notes, and 16:9 PDF print styles.",
+    "offers": { "@type": "Offer", "price": "14.00", "priceCurrency": "GBP" }
+  }
+  </script>
+  <style>
+    :root { color-scheme: light dark; --bg:#f8fafc; --card:#fff; --text:#0f172a; --muted:#475569; --border:#cbd5e1; --accent:#4f46e5; }
+    @media(prefers-color-scheme:dark){ :root { --bg:#090d16; --card:#111827; --text:#f8fafc; --muted:#94a3b8; --border:#1f2937; --accent:#818cf8; } }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,Segoe UI,sans-serif; background:var(--bg); color:var(--text); line-height:1.55; padding:2rem 1rem 3rem; }
+    .wrap { max-width:960px; margin:0 auto; }
+    header { text-align:center; margin-bottom:2rem; }
+    h1 { margin:0 0 .5rem; font-size:clamp(1.7rem,4vw,2.6rem); }
+    .sub { color:var(--muted); max-width:60ch; margin:0 auto 1.2rem; }
+    .cta { display:inline-block; background:var(--accent); color:#fff; padding:.7rem 1.3rem; border-radius:999px; font-weight:700; text-decoration:none; }
+    @media(prefers-color-scheme:dark){ .cta { color:#090d16; } }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:1rem; margin-bottom:1.5rem; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:1.2rem; display:flex; flex-direction:column; gap:.55rem; }
+    .tag { font-size:.72rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); }
+    .card h2 { margin:0; font-size:1.15rem; }
+    .card p { margin:0; color:var(--muted); font-size:.9rem; flex:1; }
+    .link { font-weight:700; color:var(--accent); text-decoration:none; }
+    footer { text-align:center; font-size:.82rem; color:var(--muted); margin-top:2rem; }
+    footer a { color:var(--accent); }
+  </style>
+  <style id="a11y-print-polish">
+    :focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }
+    @media print {
+      .cta, .aff-grid, .aff-card, button, .controls, .toast, #copy-toast { display: none !important; }
+      body { background: #fff !important; color: #000 !important; padding: 0.35cm !important; }
+      .card, section, article { break-inside: avoid; box-shadow: none !important; border-color: #999 !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>PitchDeckZero</h1>
+      <p class="sub">3 standalone, zero-build HTML/CSS/JS presentation decks — Git-diffable, offline-ready, zero watermarks, zero monthly SaaS fees.</p>
+      <a class="cta" href="https://payhip.com/xClouD" target="_blank" rel="noopener">Get Full 3-Deck Kit (£14 One-Time)</a>
+    </header>
+
+    <section class="grid" aria-label="Included decks">
+      <article class="card">
+        <span class="tag">Dark Slate + Indigo</span>
+        <h2>Startup Pitch Deck</h2>
+        <p>8-slide pre-seed / indie SaaS structure: Hook, Problem, Solution, Traction KPIs, Market Wedge, Business Model, Edge &amp; Ask.</p>
+        <a class="link" href="https://payhip.com/xClouD" target="_blank" rel="noopener">Open Live Deck →</a>
+      </article>
+      <article class="card">
+        <span class="tag">Monospace + Emerald</span>
+        <h2>Developer Tech Talk</h2>
+        <p>8-slide conference/meetup deck featuring syntax-styled code blocks, architecture cards, 90-day results &amp; gotchas.</p>
+        <a class="link" href="https://payhip.com/xClouD" target="_blank" rel="noopener">Open Live Deck →</a>
+      </article>
+      <article class="card">
+        <span class="tag">Warm Editorial Serif</span>
+        <h2>Workshop &amp; Client Brief</h2>
+        <p>8-slide facilitation deck with timed agenda, ground rules, strategic options, decision matrix &amp; action-owner table.</p>
+        <a class="link" href="https://payhip.com/xClouD" target="_blank" rel="noopener">Open Live Deck →</a>
+      </article>
+    </section>
+
+    <section class="card" style="margin-top:.5rem;">
+      <h2 style="font-size:1.05rem;">Built-In Controls (Every Deck)</h2>
+      <p><strong>← / → / Space</strong> navigate slides • <strong>G</strong> Overview Grid • <strong>N</strong> Speaker Notes drawer • <strong>Print PDF</strong> exports crisp 16:9 landscape handouts via browser print.</p>
+    </section>
+
+    <section class="card" style="margin-top:1rem;">
+      <h2 style="margin:0 0 .45rem;font-size:1.05rem;">Quick FAQ — Presenting &amp; Exporting to PDF</h2>
+      <details style="padding:.35rem 0;"><summary style="cursor:pointer;font-weight:700;font-size:.9rem;">Which keyboard shortcuts control every slide deck?</summary><p style="margin:.25rem 0 0;font-size:.86rem;color:var(--muted);">Use <code>←</code> / <code>→</code> or <code>Space</code> to advance slides, <code>G</code> for overview grid jump, and <code>N</code> to toggle speaker notes — zero PowerPoint or Keynote required.</p></details>
+      <details style="padding:.35rem 0;"><summary style="cursor:pointer;font-weight:700;font-size:.9rem;">How do I export a clean 16:9 PDF handout?</summary><p style="margin:.25rem 0 0;font-size:.86rem;color:var(--muted);">Press <code>Ctrl/Cmd + P</code> in Chrome or Edge, choose <strong>Save as PDF</strong>, set orientation to <strong>Landscape</strong>, Margins to <strong>None</strong>, and enable <strong>Background graphics</strong>.</p></details>
+      <details style="padding:.35rem 0;"><summary style="cursor:pointer;font-weight:700;font-size:.9rem;">Do I need Node.js or a build tool to edit text and colors?</summary><p style="margin:.25rem 0 0;font-size:.86rem;color:var(--muted);">No. Open any deck's <code>.html</code> file in any text editor, tweak CSS variables at the top and slide text below, save, and refresh.</p></details>
+    </section>
+
+    <footer>PitchDeckZero v1.0 • Zero build tools, zero tracking • <a href="privacy.html">Privacy</a> • <a href="terms.html">Terms</a></footer>
+  </div>
+</body>
+</html>

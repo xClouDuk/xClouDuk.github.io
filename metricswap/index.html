@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>MetricSwap — Baking Cups to Grams, Tin Scaler &amp; Oven Temp Converter</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <meta name="description" content="Free ingredient-density cup-to-gram baking converter, round/square baking-tin area scaler, and oven °C / Fan / °F / Gas Mark converter. Zero login.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="MetricSwap — Baking &amp; Kitchen Conversion Toolkit">
+  <meta property="og:description" content="Convert cups to grams accurately by ingredient density, scale cake tins, and convert oven temperatures instantly.">
+  <meta name="twitter:card" content="summary">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "MetricSwap Baking Converter",
+    "applicationCategory": "LifestyleApplication",
+    "operatingSystem": "Any (Web Browser)",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "GBP" }
+  }
+  </script>
+  <style>
+    :root { color-scheme: light dark; --bg:#fffbeb; --card:#fff; --text:#1e293b; --muted:#475569; --border:#fcd34d; --accent:#b45309; --soft:#fef3c7; }
+    @media(prefers-color-scheme:dark){ :root { --bg:#1c1917; --card:#292524; --text:#fef3c7; --muted:#d6d3d1; --border:#78350f; --accent:#fbbf24; --soft:rgba(251,191,36,.15); } }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,Segoe UI,sans-serif; background:var(--bg); color:var(--text); line-height:1.5; padding:1.25rem 1rem 2.5rem; }
+    .wrap { max-width:900px; margin:0 auto; }
+    header { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:.75rem; margin-bottom:1rem; }
+    h1 { margin:0; font-size:clamp(1.35rem,3vw,1.9rem); color:var(--accent); }
+    .sub { margin:.15rem 0 0; color:var(--muted); font-size:.9rem; }
+    .cta { padding:.55rem .95rem; border-radius:999px; background:var(--accent); color:#fff; font-weight:700; font-size:.82rem; text-decoration:none; }
+    @media(prefers-color-scheme:dark){ .cta { color:#1c1917; } }
+    .tabs { display:flex; flex-wrap:wrap; gap:.45rem; margin-bottom:1rem; }
+    .tab { border:1px solid var(--border); background:var(--card); color:var(--text); padding:.5rem .9rem; border-radius:10px; cursor:pointer; font-weight:700; font-size:.88rem; }
+    .tab.active { background:var(--accent); border-color:var(--accent); color:#fff; }
+    @media(prefers-color-scheme:dark){ .tab.active { color:#1c1917; } }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:1.1rem; min-width:0; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:.8rem; }
+    label { display:block; font-size:.82rem; font-weight:700; color:var(--muted); margin:.45rem 0 .2rem; }
+    input,select { width:100%; padding:.5rem .65rem; border:1px solid var(--border); border-radius:8px; background:var(--bg); color:var(--text); font-size:.95rem; }
+    .result-box { background:var(--soft); border-radius:10px; padding:.9rem 1rem; margin-top:.9rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:.6rem; }
+    .result-box strong { font-size:1.35rem; color:var(--accent); font-variant-numeric:tabular-nums; }
+    .panel[hidden] { display:none; }
+    .faq { margin-top:1rem; }
+    details { border-top:1px solid var(--border); padding:.55rem 0; }
+    details:first-of-type { border-top:none; }
+    summary { cursor:pointer; font-weight:700; font-size:.9rem; }
+    details p { margin:.3rem 0 0; font-size:.86rem; color:var(--muted); }
+    footer { margin-top:1.5rem; text-align:center; font-size:.8rem; color:var(--muted); }
+    footer a { color:var(--accent); }
+  </style>
+  <style id="a11y-print-polish">
+    :focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }
+    @media print {
+      .cta, .aff-grid, .aff-card, button, .controls, .toast, #copy-toast { display: none !important; }
+      body { background: #fff !important; color: #000 !important; padding: 0.35cm !important; }
+      .card, section, article { break-inside: avoid; box-shadow: none !important; border-color: #999 !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>MetricSwap</h1>
+        <p class="sub">Baking cups-to-grams density converter, cake-tin area scaler &amp; oven °C / Fan / °F / Gas Mark tool.</p>
+      </div>
+      <a class="cta" href="https://payhip.com/xClouD" target="_blank" rel="noopener">Printable A4 + Letter Chart PDF (£5)</a>
+    </header>
+
+    <div class="tabs" role="tablist" aria-label="Converter tools">
+      <button class="tab active" type="button" role="tab" aria-selected="true" data-tab="cups">Cups ↔ Grams</button>
+      <button class="tab" type="button" role="tab" aria-selected="false" data-tab="tin">Tin Area Scaler</button>
+      <button class="tab" type="button" role="tab" aria-selected="false" data-tab="oven">Oven Temp (°C/Fan/°F/Gas)</button>
+    </div>
+
+    <section class="card panel" id="panel-cups" aria-label="Cups to Grams Converter">
+      <div class="grid">
+        <div>
+          <label for="c-ing">Ingredient (King Arthur density approx.)</label>
+          <select id="c-ing"></select>
+        </div>
+        <div>
+          <label for="c-amt">Amount</label>
+          <input id="c-amt" type="number" value="1" min="0" step="0.25">
+        </div>
+        <div>
+          <label for="c-unit">From Unit</label>
+          <select id="c-unit">
+            <option value="cup" selected>US Cup</option>
+            <option value="tbsp">Tablespoon (1/16 cup)</option>
+            <option value="tsp">Teaspoon (1/48 cup)</option>
+            <option value="g">Grams (g)</option>
+            <option value="oz">Ounces (oz weight)</option>
+          </select>
+        </div>
+      </div>
+      <div class="result-box" aria-live="polite">
+        <span>Converted Weight</span><strong id="o-g">120 g</strong>
+        <span>US Cups</span><strong id="o-cups">1.00 cup</strong>
+        <span>Weight (oz)</span><strong id="o-oz">4.23 oz</strong>
+      </div>
+    </section>
+
+    <section class="card panel" id="panel-tin" hidden aria-label="Baking Tin Area Scaler">
+      <div class="grid">
+        <div>
+          <label for="t1-shape">Original Tin Shape</label>
+          <select id="t1-shape"><option value="round" selected>Round (diameter)</option><option value="rect">Square / Rect (W × L)</option></select>
+          <label for="t1-a">Diameter / Width (cm)</label><input id="t1-a" type="number" value="20" min="5" step="0.5">
+          <div id="t1-b-wrap" hidden><label for="t1-b">Length (cm)</label><input id="t1-b" type="number" value="20" min="5" step="0.5"></div>
+        </div>
+        <div>
+          <label for="t2-shape">Your Tin Shape</label>
+          <select id="t2-shape"><option value="round">Round (diameter)</option><option value="rect" selected>Square / Rect (W × L)</option></select>
+          <label for="t2-a">Diameter / Width (cm)</label><input id="t2-a" type="number" value="20" min="5" step="0.5">
+          <div id="t2-b-wrap"><label for="t2-b">Length (cm)</label><input id="t2-b" type="number" value="20" min="5" step="0.5"></div>
+        </div>
+      </div>
+      <div class="result-box" aria-live="polite">
+        <span>Original Area</span><strong id="o-a1">314 cm²</strong>
+        <span>Your Tin Area</span><strong id="o-a2">400 cm²</strong>
+        <span>Recipe Multiplier</span><strong id="o-mult">1.27×</strong>
+      </div>
+    </section>
+
+    <section class="card panel" id="panel-oven" hidden aria-label="Oven Temperature Converter">
+      <div class="grid">
+        <div>
+          <label for="ov-val">Temperature</label>
+          <input id="ov-val" type="number" value="180" step="5">
+        </div>
+        <div>
+          <label for="ov-mode">Input Scale</label>
+          <select id="ov-mode">
+            <option value="c" selected>Conventional (°C)</option>
+            <option value="fan">Fan / Convection (°C)</option>
+            <option value="f">Fahrenheit (°F)</option>
+          </select>
+        </div>
+      </div>
+      <div class="result-box" aria-live="polite">
+        <span>Conventional</span><strong id="o-c">180 °C</strong>
+        <span>Fan (−20 °C)</span><strong id="o-fan">160 °C</strong>
+        <span>Fahrenheit</span><strong id="o-f">356 °F</strong>
+        <span>UK Gas Mark</span><strong id="o-gas">Gas 4</strong>
+      </div>
+    </section>
+
+    <section class="card faq" aria-label="FAQ">
+      <h2>FAQ</h2>
+      <details>
+        <summary>Why does 1 cup of flour weigh 120 g while 1 cup of honey weighs 339 g?</summary>
+        <p>A cup measures <em>volume</em>, not weight. MetricSwap applies ingredient-specific gram-per-cup densities based on the widely cited King Arthur Baking weight chart.</p>
+      </details>
+      <details>
+        <summary>How is UK Gas Mark estimated?</summary>
+        <p>MetricSwap matches the nearest standard UK Gas Mark band from Gas 1 (140 °C) through Gas 9 (245 °C), and subtracts 20 °C for fan/convection ovens as the standard baking rule of thumb.</p>
+      </details>
+    </section>
+
+    <footer>MetricSwap — Educational kitchen conversion reference • <a href="privacy.html">Privacy</a> • <a href="terms.html">Terms</a></footer>
+  </div>
+  <script>
+    const INGS = [
+      ['All-Purpose / Bread Flour', 120],
+      ['Whole Wheat Flour', 113],
+      ['Almond Flour', 96],
+      ['Cake Flour', 113],
+      ['Cornstarch / Cornflour', 128],
+      ['Cocoa Powder (unsweetened)', 84],
+      ['Granulated / Caster Sugar', 198],
+      ['Brown Sugar (packed)', 213],
+      ['Powdered / Icing Sugar', 113],
+      ['Butter', 226],
+      ['Honey / Golden Syrup', 339],
+      ['Vegetable / Olive Oil', 198],
+      ['Water / Whole Milk', 227],
+      ['Rolled Oats', 99],
+      ['Chocolate Chips', 170],
+      ['Peanut / Almond Butter', 270],
+      ['Table Salt', 288],
+    ];
+    const sel = document.getElementById('c-ing');
+    INGS.forEach(([name, g]) => {
+      const o = document.createElement('option');
+      o.value = g; o.textContent = `${name} (${g} g/cup)`;
+      sel.appendChild(o);
+    });
+
+    function calcCups() {
+      const gPerCup = parseFloat(sel.value) || 120;
+      const amt = Math.max(0, parseFloat(document.getElementById('c-amt').value) || 0);
+      const u = document.getElementById('c-unit').value;
+      let grams = amt;
+      if (u === 'cup') grams = amt * gPerCup;
+      else if (u === 'tbsp') grams = amt * (gPerCup / 16);
+      else if (u === 'tsp') grams = amt * (gPerCup / 48);
+      else if (u === 'oz') grams = amt * 28.3495;
+      document.getElementById('o-g').textContent = `${Math.round(grams * 10) / 10} g`;
+      document.getElementById('o-cups').textContent = `${(grams / gPerCup).toFixed(2)} cup`;
+      document.getElementById('o-oz').textContent = `${(grams / 28.3495).toFixed(2)} oz`;
+    }
+
+    function calcTin() {
+      const s1 = document.getElementById('t1-shape').value;
+      const s2 = document.getElementById('t2-shape').value;
+      document.getElementById('t1-b-wrap').hidden = s1 === 'round';
+      document.getElementById('t2-b-wrap').hidden = s2 === 'round';
+      const a1w = Math.max(1, parseFloat(document.getElementById('t1-a').value) || 20);
+      const a1l = Math.max(1, parseFloat(document.getElementById('t1-b').value) || 20);
+      const a2w = Math.max(1, parseFloat(document.getElementById('t2-a').value) || 20);
+      const a2l = Math.max(1, parseFloat(document.getElementById('t2-b').value) || 20);
+      const area1 = s1 === 'round' ? Math.PI * (a1w / 2) ** 2 : a1w * a1l;
+      const area2 = s2 === 'round' ? Math.PI * (a2w / 2) ** 2 : a2w * a2l;
+      document.getElementById('o-a1').textContent = `${Math.round(area1)} cm²`;
+      document.getElementById('o-a2').textContent = `${Math.round(area2)} cm²`;
+      document.getElementById('o-mult').textContent = `${(area2 / area1).toFixed(2)}×`;
+    }
+
+    const GAS = [[110,'¼'],[130,'½'],[140,'1'],[150,'2'],[165,'3'],[180,'4'],[190,'5'],[200,'6'],[220,'7'],[230,'8'],[245,'9']];
+    function calcOven() {
+      const v = parseFloat(document.getElementById('ov-val').value) || 180;
+      const m = document.getElementById('ov-mode').value;
+      const c = m === 'c' ? v : m === 'fan' ? v + 20 : (v - 32) * 5 / 9;
+      const fan = c - 20;
+      const f = c * 9 / 5 + 32;
+      let best = GAS[0];
+      for (const row of GAS) if (Math.abs(row[0] - c) < Math.abs(best[0] - c)) best = row;
+      document.getElementById('o-c').textContent = `${Math.round(c)} °C`;
+      document.getElementById('o-fan').textContent = `${Math.round(fan)} °C`;
+      document.getElementById('o-f').textContent = `${Math.round(f)} °F`;
+      document.getElementById('o-gas').textContent = `Gas ${best[1]}`;
+    }
+
+    document.querySelectorAll('.tab').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab').forEach((b) => { b.classList.remove('active'); b.setAttribute('aria-selected', 'false'); });
+        btn.classList.add('active'); btn.setAttribute('aria-selected', 'true');
+        document.querySelectorAll('.panel').forEach((p) => p.hidden = true);
+        document.getElementById(`panel-${btn.dataset.tab}`).hidden = false;
+      });
+    });
+
+    ['c-ing','c-amt','c-unit'].forEach((id) => { document.getElementById(id).addEventListener('input', calcCups); document.getElementById(id).addEventListener('change', calcCups); });
+    ['t1-shape','t1-a','t1-b','t2-shape','t2-a','t2-b'].forEach((id) => { document.getElementById(id).addEventListener('input', calcTin); document.getElementById(id).addEventListener('change', calcTin); });
+    ['ov-val','ov-mode'].forEach((id) => { document.getElementById(id).addEventListener('input', calcOven); document.getElementById(id).addEventListener('change', calcOven); });
+    calcCups(); calcTin(); calcOven();
+  </script>
+</body>
+</html>

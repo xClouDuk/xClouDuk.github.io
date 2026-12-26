@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>RoomYard — Tile, Flooring, Paint &amp; Wallpaper Material Estimator</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <meta name="description" content="Free DIY material calculator for tiles, flooring (with exact trade waste factors for straight, diagonal &amp; herringbone), paint litres/tins, and wallpaper rolls with pattern repeat.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="RoomYard — Free Tile, Flooring, Paint &amp; Wallpaper Calculator">
+  <meta property="og:description" content="Calculate exact boxes, waste %, paint tins, and wallpaper drops with pattern repeat. Print your DIY shopping list free.">
+  <meta name="twitter:card" content="summary">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "RoomYard DIY Material & Waste Estimator",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any (Web Browser)",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "GBP" }
+  }
+  </script>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --brand: #0f766e;
+      --soft: #f0fdfa;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1120;
+        --card: #131c31;
+        --text: #f8fafc;
+        --muted: #94a3b8;
+        --border: #334155;
+        --brand: #2dd4bf;
+        --soft: rgba(45, 212, 191, 0.12);
+      }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; padding: 1.25rem 1rem 2rem; }
+    .wrap { max-width: 980px; margin: 0 auto; }
+    header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1rem; }
+    h1 { margin: 0; font-size: clamp(1.35rem, 3vw, 1.9rem); color: var(--brand); }
+    .sub { margin: 0.15rem 0 0; color: var(--muted); font-size: 0.92rem; }
+    .cta-pill { padding: 0.55rem 0.95rem; border-radius: 999px; background: var(--brand); color: #fff; font-weight: 700; font-size: 0.84rem; text-decoration: none; }
+    @media (prefers-color-scheme: dark) { .cta-pill { color: #042f2e; } }
+    .tabs { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 1rem; }
+    .tab-btn { min-block-size: 38px; padding: 0.45rem 0.95rem; border-radius: 999px; border: 1px solid var(--border); background: var(--card); color: var(--text); font-weight: 700; font-size: 0.88rem; cursor: pointer; }
+    .tab-btn[aria-selected="true"] { background: var(--brand); color: #fff; border-color: var(--brand); }
+    @media (prefers-color-scheme: dark) { .tab-btn[aria-selected="true"] { color: #042f2e; } }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.05rem; min-width: 0; }
+    .card h2 { margin: 0 0 0.75rem; font-size: 1.02rem; }
+    label { display: block; font-size: 0.82rem; font-weight: 700; color: var(--muted); margin: 0.55rem 0 0.2rem; }
+    input, select { width: 100%; padding: 0.5rem 0.65rem; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--text); font-size: 0.94rem; }
+    .check { display: flex; align-items: center; gap: 0.45rem; margin-top: 0.6rem; font-size: 0.84rem; }
+    .check input { width: auto; accent-color: var(--brand); }
+    .kpi { background: var(--soft); border-radius: 8px; padding: 0.6rem 0.8rem; margin-bottom: 0.55rem; display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+    .kpi strong { font-size: 1.12rem; color: var(--brand); font-variant-numeric: tabular-nums; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.8rem; }
+    .btn { min-block-size: 36px; padding: 0.45rem 0.9rem; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-weight: 600; cursor: pointer; }
+    .btn-primary { background: var(--brand); color: #fff; border-color: var(--brand); }
+    @media (prefers-color-scheme: dark) { .btn-primary { color: #042f2e; } }
+    button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible, summary:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+    ul.shop-list { list-style: none; padding: 0; margin: 0.5rem 0 0; }
+    ul.shop-list li { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; border-top: 1px solid var(--border); padding: 0.45rem 0; font-size: 0.88rem; }
+    .faq { margin-top: 1rem; }
+    details { border-top: 1px solid var(--border); padding: 0.65rem 0; }
+    details:first-of-type { border-top: none; }
+    summary { cursor: pointer; font-weight: 700; font-size: 0.92rem; }
+    details p { margin: 0.4rem 0 0; font-size: 0.88rem; color: var(--muted); }
+    footer { margin-top: 1.5rem; text-align: center; font-size: 0.8rem; color: var(--muted); }
+    footer a { color: var(--brand); }
+    @media print {
+      header, .tabs, .panel, .faq, footer, .no-print { display: none !important; }
+      #shop-card { border: none; }
+      body { background: #fff; color: #000; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>RoomYard</h1>
+        <p class="sub">Accurate Tile, Flooring, Paint &amp; Wallpaper Material + Waste Estimator — zero login, printable shopping list.</p>
+      </div>
+      <a class="cta-pill" href="https://payhip.com/xClouD" target="_blank" rel="noopener">Multi-Room Renovation Excel (£14)</a>
+    </header>
+
+    <div class="tabs" role="tablist" aria-label="Material calculator">
+      <button type="button" class="tab-btn" role="tab" id="tab-tile" aria-selected="true" aria-controls="panel-tile">Tile &amp; Flooring</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-paint" aria-selected="false" aria-controls="panel-paint">Paint</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-paper" aria-selected="false" aria-controls="panel-paper">Wallpaper</button>
+    </div>
+
+    <!-- TILE & FLOORING -->
+    <section class="panel active" id="panel-tile" role="tabpanel" aria-labelledby="tab-tile">
+      <div class="grid">
+        <div class="card">
+          <h2>Room &amp; Layout Inputs</h2>
+          <label for="t-len">Room Length (m)</label><input type="number" id="t-len" value="4.5" min="0.1" step="0.1">
+          <label for="t-wid">Room Width (m)</label><input type="number" id="t-wid" value="3.6" min="0.1" step="0.1">
+          <label for="t-pat">Laying Pattern (Waste Factor)</label>
+          <select id="t-pat">
+            <option value="0.10">Straight / Grid (10% waste)</option>
+            <option value="0.12">Brick Bond / Offset (12% waste)</option>
+            <option value="0.15" selected>Diagonal 45° (15% waste)</option>
+            <option value="0.20">Herringbone / Chevron (20% waste)</option>
+          </select>
+          <label for="t-cov">Coverage per Box (m²)</label><input type="number" id="t-cov" value="1.44" min="0.1" step="0.05">
+          <label for="t-price">Price per Box (£)</label><input type="number" id="t-price" value="48" min="0" step="1">
+          <label class="check"><input type="checkbox" id="t-spare"> Add 1 extra spare box (future repairs)</label>
+        </div>
+        <div class="card" aria-live="polite">
+          <h2>Order Estimate (Trade Formula)</h2>
+          <div class="kpi"><span>Net Floor Area</span><strong id="to-net">16.20 m²</strong></div>
+          <div class="kpi"><span>Required w/ Waste (Net ÷ (1 − w))</span><strong id="to-gross">19.06 m²</strong></div>
+          <div class="kpi"><span>Boxes to Order</span><strong id="to-boxes">14 boxes</strong></div>
+          <div class="kpi"><span>Estimated Material Cost</span><strong id="to-cost">£672.00</strong></div>
+          <p style="font-size:0.78rem;color:var(--muted);margin:0.4rem 0 0;">Uses trade-grade division formula <code>Net ÷ (1 − waste)</code> rather than under-estimating with <code>Net × (1 + waste)</code>.</p>
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" id="t-add">Add to Shopping List</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAINT -->
+    <section class="panel" id="panel-paint" role="tabpanel" aria-labelledby="tab-paint">
+      <div class="grid">
+        <div class="card">
+          <h2>Wall &amp; Coat Inputs</h2>
+          <label for="p-perim">Total Wall Perimeter (m)</label><input type="number" id="p-perim" value="16.2" min="1" step="0.2">
+          <label for="p-height">Ceiling Height (m)</label><input type="number" id="p-height" value="2.4" min="1" step="0.1">
+          <label for="p-deduct">Doors &amp; Windows Deduction (m²)</label><input type="number" id="p-deduct" value="4.2" min="0" step="0.2">
+          <label for="p-coats">Number of Coats</label><input type="number" id="p-coats" value="2" min="1" max="5" step="1">
+          <label for="p-cov">Paint Coverage (m² per Litre)</label><input type="number" id="p-cov" value="12" min="4" max="20" step="0.5">
+          <label for="p-tin">Tin Size (Litres)</label>
+          <select id="p-tin">
+            <option value="2.5">2.5 L Tin</option>
+            <option value="5" selected>5 L Tin</option>
+            <option value="1">1 L Tin</option>
+          </select>
+        </div>
+        <div class="card" aria-live="polite">
+          <h2>Paint Estimate</h2>
+          <div class="kpi"><span>Net Paintable Wall Area</span><strong id="po-area">34.68 m²</strong></div>
+          <div class="kpi"><span>Total Area (× Coats)</span><strong id="po-total">69.36 m²</strong></div>
+          <div class="kpi"><span>Litres Needed</span><strong id="po-litres">5.8 L</strong></div>
+          <div class="kpi"><span>Tins to Buy</span><strong id="po-tins">2 × 5 L</strong></div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" id="p-add">Add to Shopping List</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WALLPAPER -->
+    <section class="panel" id="panel-paper" role="tabpanel" aria-labelledby="tab-paper">
+      <div class="grid">
+        <div class="card">
+          <h2>Wall &amp; Roll Inputs</h2>
+          <label for="w-wid">Wall Width to Paper (m)</label><input type="number" id="w-wid" value="4.2" min="0.5" step="0.1">
+          <label for="w-hgt">Wall Height (m)</label><input type="number" id="w-hgt" value="2.4" min="0.5" step="0.1">
+          <label for="w-rwid">Roll Width (m — UK std 0.53 m)</label><input type="number" id="w-rwid" value="0.53" min="0.2" step="0.01">
+          <label for="w-rlen">Roll Length (m — UK std 10.05 m)</label><input type="number" id="w-rlen" value="10.05" min="2" step="0.05">
+          <label for="w-rep">Pattern Repeat (cm, 0 = plain)</label><input type="number" id="w-rep" value="53" min="0" max="150" step="1">
+        </div>
+        <div class="card" aria-live="polite">
+          <h2>Wallpaper Roll Estimate</h2>
+          <div class="kpi"><span>Vertical Drops Needed</span><strong id="wo-drops">8 drops</strong></div>
+          <div class="kpi"><span>Cut Length per Drop (incl. 10 cm trim + repeat)</span><strong id="wo-cut">2.65 m</strong></div>
+          <div class="kpi"><span>Full Drops per Roll</span><strong id="wo-per">3 drops/roll</strong></div>
+          <div class="kpi"><span>Rolls to Buy</span><strong id="wo-rolls">3 rolls</strong></div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" id="w-add">Add to Shopping List</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRINTABLE SHOPPING LIST -->
+    <section class="card" id="shop-card" style="margin-top:1rem;">
+      <h2>DIY Shopping List (Saved Locally)</h2>
+      <ul class="shop-list" id="shop-list"></ul>
+      <div class="btn-row no-print">
+        <button type="button" class="btn btn-primary" id="btn-print">Print Shopping List</button>
+        <button type="button" class="btn" id="btn-clear">Clear List</button>
+      </div>
+    </section>
+
+    <section class="card faq" aria-label="Frequently Asked Questions">
+      <h2>FAQ &amp; Estimation Tips</h2>
+      <details>
+        <summary>Why use Net ÷ (1 − waste) instead of Net × (1 + waste)?</summary>
+        <p>If 15% of material ordered is lost to cuts, only 85% ends up on the floor — so you need <code>Net ÷ 0.85</code> (17.6% extra), not <code>Net × 1.15</code>. Using the division formula avoids running 1 box short on the final row.</p>
+      </details>
+      <details>
+        <summary>Should I keep all tiles or wallpaper from one batch/dye lot?</summary>
+        <p>Yes — order all boxes (including 1 spare box for future repairs) in a single order so colour tone and calibre match perfectly.</p>
+      </details>
+      <details>
+        <summary>Does RoomYard upload my room sizes?</summary>
+        <p>No. Everything calculates locally in your browser; your shopping list stays in localStorage.</p>
+      </details>
+    </section>
+
+    <footer>RoomYard — Estimates only; always verify box coverage before ordering • <a href="privacy.html">Privacy</a> • <a href="terms.html">Terms</a></footer>
+  </div>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+
+    // Tabs
+    ['tile', 'paint', 'paper'].forEach((name) => {
+      $(`tab-${name}`).addEventListener('click', () => {
+        ['tile', 'paint', 'paper'].forEach((other) => {
+          const active = other === name;
+          $(`tab-${other}`).setAttribute('aria-selected', String(active));
+          $(`panel-${other}`).classList.toggle('active', active);
+        });
+      });
+    });
+
+    // Tile math
+    function calcTile() {
+      const len = Math.max(0.01, parseFloat($('t-len').value) || 0);
+      const wid = Math.max(0.01, parseFloat($('t-wid').value) || 0);
+      const waste = Math.min(0.5, Math.max(0, parseFloat($('t-pat').value) || 0.1));
+      const cov = Math.max(0.01, parseFloat($('t-cov').value) || 1);
+      const price = Math.max(0, parseFloat($('t-price').value) || 0);
+      const spare = $('t-spare').checked ? 1 : 0;
+
+      const net = len * wid;
+      const gross = net / (1 - waste);
+      const boxes = Math.ceil(gross / cov) + spare;
+      const cost = boxes * price;
+
+      $('to-net').textContent = `${net.toFixed(2)} m²`;
+      $('to-gross').textContent = `${gross.toFixed(2)} m²`;
+      $('to-boxes').textContent = `${boxes} boxes`;
+      $('to-cost').textContent = `£${cost.toFixed(2)}`;
+      return { net, gross, boxes, cost };
+    }
+
+    // Paint math
+    function calcPaint() {
+      const perim = Math.max(0.1, parseFloat($('p-perim').value) || 0);
+      const hgt = Math.max(0.1, parseFloat($('p-height').value) || 0);
+      const deduct = Math.max(0, parseFloat($('p-deduct').value) || 0);
+      const coats = Math.max(1, parseInt($('p-coats').value, 10) || 1);
+      const cov = Math.max(1, parseFloat($('p-cov').value) || 12);
+      const tin = Math.max(0.5, parseFloat($('p-tin').value) || 5);
+
+      const area = Math.max(0, perim * hgt - deduct);
+      const total = area * coats;
+      const litres = total / cov;
+      const tins = Math.ceil(litres / tin);
+
+      $('po-area').textContent = `${area.toFixed(2)} m²`;
+      $('po-total').textContent = `${total.toFixed(2)} m²`;
+      $('po-litres').textContent = `${litres.toFixed(1)} L`;
+      $('po-tins').textContent = `${tins} × ${tin} L`;
+      return { area, litres, tins, tin };
+    }
+
+    // Wallpaper math
+    function calcPaper() {
+      const wid = Math.max(0.1, parseFloat($('w-wid').value) || 0);
+      const hgt = Math.max(0.1, parseFloat($('w-hgt').value) || 0);
+      const rwid = Math.max(0.1, parseFloat($('w-rwid').value) || 0.53);
+      const rlen = Math.max(1, parseFloat($('w-rlen').value) || 10.05);
+      const repM = Math.max(0, parseFloat($('w-rep').value) || 0) / 100;
+
+      const drops = Math.ceil(wid / rwid);
+      const rawDrop = hgt + 0.10; // 10cm top+bottom trim
+      const cutDrop = repM > 0 ? Math.ceil(rawDrop / repM) * repM : rawDrop;
+      const perRoll = Math.max(1, Math.floor(rlen / cutDrop));
+      const rolls = Math.ceil(drops / perRoll);
+
+      $('wo-drops').textContent = `${drops} drops`;
+      $('wo-cut').textContent = `${cutDrop.toFixed(2)} m`;
+      $('wo-per').textContent = `${perRoll} drops/roll`;
+      $('wo-rolls').textContent = `${rolls} rolls`;
+      return { drops, cutDrop, perRoll, rolls };
+    }
+
+    // Shopping list
+    const KEY = 'roomyard_shop';
+    function getShop() { try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch { return []; } }
+    function saveShop(arr) { localStorage.setItem(KEY, JSON.stringify(arr)); renderShop(); }
+    function renderShop() {
+      const arr = getShop();
+      const ul = $('shop-list');
+      ul.innerHTML = '';
+      if (!arr.length) {
+        const li = document.createElement('li');
+        li.textContent = 'No items yet — click "Add to Shopping List" in any tab above.';
+        li.style.color = 'var(--muted)';
+        ul.appendChild(li);
+        return;
+      }
+      arr.forEach((txt, i) => {
+        const li = document.createElement('li');
+        const sp = document.createElement('span');
+        sp.textContent = txt;
+        const rm = document.createElement('button');
+        rm.type = 'button';
+        rm.className = 'btn no-print';
+        rm.textContent = 'Remove';
+        rm.addEventListener('click', () => saveShop(getShop().filter((_, idx) => idx !== i)));
+        li.append(sp, rm);
+        ul.appendChild(li);
+      });
+    }
+
+    $('t-add').addEventListener('click', () => {
+      const r = calcTile();
+      saveShop([`Tile/Flooring: ${r.boxes} boxes (${r.gross.toFixed(2)} m² incl. waste, ~£${r.cost.toFixed(2)})`, ...getShop()]);
+    });
+    $('p-add').addEventListener('click', () => {
+      const r = calcPaint();
+      saveShop([`Paint: ${r.tins} × ${r.tin} L tins (${r.litres.toFixed(1)} L needed)`, ...getShop()]);
+    });
+    $('w-add').addEventListener('click', () => {
+      const r = calcPaper();
+      saveShop([`Wallpaper: ${r.rolls} rolls (${r.drops} drops @ ${r.cutDrop.toFixed(2)} m cut)`, ...getShop()]);
+    });
+    $('btn-print').addEventListener('click', () => window.print());
+    $('btn-clear').addEventListener('click', () => saveShop([]));
+
+    document.querySelectorAll('#panel-tile input, #panel-tile select').forEach((el) => el.addEventListener('input', calcTile));
+    document.querySelectorAll('#panel-paint input, #panel-paint select').forEach((el) => el.addEventListener('input', calcPaint));
+    document.querySelectorAll('#panel-paper input, #panel-paper select').forEach((el) => el.addEventListener('input', calcPaper));
+    $('t-pat').addEventListener('change', calcTile);
+    $('t-spare').addEventListener('change', calcTile);
+    $('p-tin').addEventListener('change', calcPaint);
+
+    calcTile();
+    calcPaint();
+    calcPaper();
+    renderShop();
+  </script>
+</body>
+</html>

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>ContrastKit — WCAG 2.1 AA/AAA Color Contrast Checker &amp; CSS Exporter</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <meta name="description" content="Free W3C WCAG 2.1 / 2.2 AA &amp; AAA color contrast checker with live UI preview, swap button, and 1-click CSS custom property export. Zero login, zero tracking.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ContrastKit — Free WCAG 2.1 Contrast Checker">
+  <meta property="og:description" content="Test foreground/background contrast ratios for EAA &amp; ADA compliance using the official W3C luminance formula.">
+  <meta name="twitter:card" content="summary">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "ContrastKit WCAG Contrast Checker",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Any (Web Browser)",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "GBP" }
+  }
+  </script>
+  <style>
+    :root { color-scheme: light dark; --bg:#f8fafc; --card:#fff; --text:#0f172a; --muted:#475569; --border:#cbd5e1; --accent:#1e3a8a; --soft:#eff6ff; }
+    @media(prefers-color-scheme:dark){ :root { --bg:#0b1120; --card:#111827; --text:#f8fafc; --muted:#cbd5e1; --border:#334155; --accent:#93c5fd; --soft:rgba(147,197,253,.14); } }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,Segoe UI,sans-serif; background:var(--bg); color:var(--text); line-height:1.45; padding:1.25rem 1rem 2.5rem; }
+    .wrap { max-width:940px; margin:0 auto; }
+    header { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:.75rem; margin-bottom:1rem; }
+    h1 { margin:0; font-size:clamp(1.35rem,3vw,1.9rem); color:var(--accent); }
+    .sub { margin:.15rem 0 0; color:var(--muted); font-size:.9rem; }
+    .cta { padding:.55rem .95rem; border-radius:999px; background:var(--accent); color:#fff; font-weight:700; font-size:.82rem; text-decoration:none; }
+    @media(prefers-color-scheme:dark){ .cta { color:#0b1120; } }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:1rem; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:1.05rem; min-width:0; }
+    .row { display:flex; gap:.5rem; align-items:center; flex-wrap:wrap; margin:.4rem 0 .7rem; }
+    label { font-size:.82rem; font-weight:700; color:var(--muted); display:block; }
+    input[type="color"] { width:48px; height:40px; padding:2px; border:1px solid var(--border); border-radius:8px; background:var(--card); }
+    input[type="text"] { flex:1 1 110px; padding:.5rem .65rem; border:1px solid var(--border); border-radius:8px; background:var(--bg); color:var(--text); font-family:ui-monospace,monospace; font-size:.95rem; }
+    .ratio { font-size:2.4rem; font-weight:800; color:var(--accent); font-variant-numeric:tabular-nums; margin:.25rem 0 .7rem; }
+    .badges { display:grid; grid-template-columns:1fr 1fr; gap:.5rem; }
+    .badge { border-radius:9px; padding:.5rem .65rem; font-weight:700; font-size:.82rem; text-align:center; }
+    .pass { background:#dcfce7; color:#14532d; border:1px solid #86efac; }
+    .fail { background:#fee2e2; color:#7f1d1d; border:1px solid #fca5a5; }
+    .preview { border-radius:12px; padding:1.25rem; border:1px solid var(--border); margin-top:1rem; }
+    .btn { padding:.5rem .9rem; border-radius:8px; border:1px solid var(--border); background:var(--card); color:var(--text); font-weight:700; font-size:.84rem; cursor:pointer; }
+    pre { background:var(--soft); padding:.75rem; border-radius:8px; font-size:.82rem; overflow-x:auto; margin:.65rem 0 0; }
+    footer { text-align:center; font-size:.8rem; color:var(--muted); margin-top:1.5rem; }
+    footer a { color:var(--accent); }
+  </style>
+  <style id="a11y-print-polish">
+    :focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }
+    @media print {
+      .cta, .aff-grid, .aff-card, button, .controls, .toast, #copy-toast { display: none !important; }
+      body { background: #fff !important; color: #000 !important; padding: 0.35cm !important; }
+      .card, section, article { break-inside: avoid; box-shadow: none !important; border-color: #999 !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>ContrastKit</h1>
+        <p class="sub">Official W3C WCAG 2.1 / 2.2 AA &amp; AAA contrast checker for EAA &amp; ADA compliance — zero tracking.</p>
+      </div>
+      <a class="cta" href="https://payhip.com/xClouD" target="_blank" rel="noopener">12 Verified Theme Token Pack (£9)</a>
+    </header>
+
+    <div class="grid">
+      <section class="card" aria-label="Color inputs">
+        <h2 style="margin:0 0 .65rem;font-size:1.05rem;">1. Pick Foreground &amp; Background</h2>
+        <label for="fg-hex">Foreground (Text / Icon)</label>
+        <div class="row"><input id="fg-pick" type="color" value="#1e3a8a" aria-label="Foreground color picker"><input id="fg-hex" type="text" value="#1E3A8A" maxlength="7"></div>
+        <label for="bg-hex">Background Surface</label>
+        <div class="row"><input id="bg-pick" type="color" value="#ffffff" aria-label="Background color picker"><input id="bg-hex" type="text" value="#FFFFFF" maxlength="7"></div>
+        <div class="row">
+          <button class="btn" type="button" id="btn-swap">⇅ Swap Colors</button>
+          <button class="btn" type="button" id="btn-copy">Copy CSS Tokens</button>
+        </div>
+        <pre id="css-out"></pre>
+      </section>
+
+      <section class="card" aria-live="polite" aria-label="WCAG results">
+        <h2 style="margin:0 0 .25rem;font-size:1.05rem;">2. Contrast Ratio (W3C Formula)</h2>
+        <div class="ratio" id="o-ratio">10.36:1</div>
+        <div class="badges">
+          <div class="badge pass" id="b-aa-n">AA Normal (≥4.5): PASS</div>
+          <div class="badge pass" id="b-aa-l">AA Large / UI (≥3.0): PASS</div>
+          <div class="badge pass" id="b-aaa-n">AAA Normal (≥7.0): PASS</div>
+          <div class="badge pass" id="b-aaa-l">AAA Large (≥4.5): PASS</div>
+        </div>
+        <div class="preview" id="preview">
+          <div style="font-size:1.35rem;font-weight:800;margin-bottom:.35rem;">Large Heading Sample (24 px bold)</div>
+          <p style="margin:0;font-size:.95rem;">Normal body text readability preview for European Accessibility Act (EAA) &amp; ADA WCAG AA compliance checks.</p>
+        </div>
+      </section>
+    </div>
+
+    <section class="card" style="margin-top:1rem;" aria-label="FAQ and troubleshooting">
+      <h2 style="margin:0 0 .5rem;font-size:1.05rem;">Quick FAQ &amp; Compliance Guide</h2>
+      <details style="margin:.35rem 0;">
+        <summary style="cursor:pointer;font-weight:700;font-size:.9rem;">Which contrast ratio do EAA and ADA audits require?</summary>
+        <p style="margin:.35rem 0 0;font-size:.86rem;color:var(--muted);">Most regulations reference WCAG 2.1 / 2.2 Level AA: at least <strong>4.5:1</strong> for normal body text and <strong>3.0:1</strong> for large text (18pt / 24px regular, or 14pt / 18.67px bold) and non-text UI boundaries/icons. Level AAA raises body text to <strong>7.0:1</strong>.</p>
+      </details>
+      <details style="margin:.35rem 0;">
+        <summary style="cursor:pointer;font-weight:700;font-size:.9rem;">Why does the ratio use 0.04045 instead of 0.03928?</summary>
+        <p style="margin:.35rem 0 0;font-size:.86rem;color:var(--muted);">WCAG 2.1/2.2 updated the sRGB linearization breakpoint to <strong>0.04045</strong> (matching IEC 61966-2-1). Contrast differences between the two thresholds are negligible, and ContrastKit follows the current W3C specification.</p>
+      </details>
+      <details style="margin:.35rem 0;">
+        <summary style="cursor:pointer;font-weight:700;font-size:.9rem;">Does pasting hex codes send data to a server?</summary>
+        <p style="margin:.35rem 0 0;font-size:.86rem;color:var(--muted);">No. All luminance math, live previews, and CSS token exports run locally in your browser with zero accounts, cookies, analytics, or network calls. If Clipboard copy fails on an older browser or <code>file://</code> context, select and copy the CSS block manually.</p>
+      </details>
+    </section>
+
+    <footer>ContrastKit — Educational accessibility helper (not legal advice) • <a href="privacy.html">Privacy</a> • <a href="terms.html">Terms</a></footer>
+  </div>
+
+  <script>
+    const normHex = (v) => /^#[0-9a-fA-F]{6}$/.test(v.trim()) ? v.trim().toUpperCase() : null;
+    function relLum(hex) {
+      const h = hex.slice(1);
+      const lin = [0, 2, 4].map((i) => {
+        const c = parseInt(h.slice(i, i + 2), 16) / 255;
+        return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+      });
+      return 0.2126 * lin[0] + 0.7152 * lin[1] + 0.0722 * lin[2];
+    }
+    function setBadge(id, label, ok) {
+      const el = document.getElementById(id);
+      el.className = `badge ${ok ? 'pass' : 'fail'}`;
+      el.textContent = `${label}: ${ok ? 'PASS' : 'FAIL'}`;
+    }
+    function update() {
+      const fg = normHex(document.getElementById('fg-hex').value) || '#1E3A8A';
+      const bg = normHex(document.getElementById('bg-hex').value) || '#FFFFFF';
+      const l1 = relLum(fg), l2 = relLum(bg);
+      const r = (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+      document.getElementById('o-ratio').textContent = `${r.toFixed(2)}:1`;
+      setBadge('b-aa-n', 'AA Normal (≥4.5)', r >= 4.5);
+      setBadge('b-aa-l', 'AA Large / UI (≥3.0)', r >= 3.0);
+      setBadge('b-aaa-n', 'AAA Normal (≥7.0)', r >= 7.0);
+      setBadge('b-aaa-l', 'AAA Large (≥4.5)', r >= 4.5);
+      const pv = document.getElementById('preview');
+      pv.style.color = fg; pv.style.backgroundColor = bg;
+      document.getElementById('css-out').textContent = `:root {\n  --fg: ${fg};\n  --bg: ${bg};\n  /* Contrast: ${r.toFixed(2)}:1 */\n}`;
+    }
+    function wire(pickId, hexId) {
+      const pk = document.getElementById(pickId), hx = document.getElementById(hexId);
+      pk.addEventListener('input', () => { hx.value = pk.value.toUpperCase(); update(); });
+      hx.addEventListener('input', () => { const n = normHex(hx.value); if (n) { pk.value = n; update(); } });
+    }
+    wire('fg-pick', 'fg-hex'); wire('bg-pick', 'bg-hex');
+    document.getElementById('btn-swap').addEventListener('click', () => {
+      const a = document.getElementById('fg-hex').value, b = document.getElementById('bg-hex').value;
+      document.getElementById('fg-hex').value = b; document.getElementById('fg-pick').value = b;
+      document.getElementById('bg-hex').value = a; document.getElementById('bg-pick').value = a;
+      update();
+    });
+    document.getElementById('btn-copy').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(document.getElementById('css-out').textContent);
+        document.getElementById('btn-copy').textContent = 'Copied!';
+        setTimeout(() => { document.getElementById('btn-copy').textContent = 'Copy CSS Tokens'; }, 1200);
+      } catch (_) {}
+    });
+    update();
+  </script>
+</body>
+</html>

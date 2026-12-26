@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>ZeroBuild Sites — 5-in-1 No-Build Static Website Template Kit</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <meta name="description" content="5 production-ready HTML/CSS/JS website templates configured via one site-config.js file. Zero npm, zero build step, deploy free on GitHub Pages or Cloudflare Pages.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ZeroBuild Sites — 5-in-1 Static Website Template Kit">
+  <meta property="og:description" content="Freelancer portfolio, local trades, photographer gallery, SaaS waitlist, and link-in-bio CV — edit one JSON-style config file and deploy free.">
+  <meta name="twitter:card" content="summary">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "ZeroBuild Sites 5-in-1 Template Showcase",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Any (Web Browser)",
+    "offers": { "@type": "Offer", "price": "19", "priceCurrency": "GBP" }
+  }
+  </script>
+  <style>
+    :root{color-scheme:light dark;--bg:#f8fafc;--card:#fff;--text:#0f172a;--muted:#475569;--border:#cbd5e1;--brand:#0f766e;--soft:#f0fdfa}
+    @media(prefers-color-scheme:dark){:root{--bg:#0b1117;--card:#141d26;--text:#eef2f6;--muted:#9aa7b8;--border:#2b3847;--brand:#2dd4bf;--soft:rgba(45,212,191,.1)}}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;padding:2rem 1rem 3rem}
+    main{max-width:980px;margin:0 auto}
+    header{margin-bottom:1.75rem}
+    h1{margin:0 0 .4rem;font-size:clamp(1.6rem,3.5vw,2.2rem)}
+    p.sub{color:var(--muted);margin:0 0 1rem;max-width:68ch}
+    .pills{display:flex;flex-wrap:wrap;gap:.5rem}
+    .pill{background:var(--soft);color:var(--brand);border:1px solid var(--border);padding:.28rem .7rem;border-radius:999px;font-size:.8rem;font-weight:700}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:1rem;margin-bottom:1.5rem}
+    .card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.25rem;display:flex;flex-direction:column;justify-content:space-between;gap:.75rem;min-width:0}
+    .card h2{margin:0;font-size:1.1rem}
+    .card p{margin:0;font-size:.88rem;color:var(--muted)}
+    a.btn{display:inline-block;text-align:center;padding:.55rem .9rem;background:#0f766e;color:#fff;text-decoration:none;border-radius:8px;font-weight:700;font-size:.88rem}
+    .faq{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.2rem;margin-bottom:1.25rem}
+    .faq h2{margin:0 0 .5rem;font-size:1.1rem;color:var(--brand)}
+    details{border-top:1px solid var(--border);padding:.55rem 0}
+    details:first-of-type{border-top:none}
+    summary{font-weight:700;cursor:pointer;font-size:.92rem}
+    details p{margin:.35rem 0 0;color:var(--muted);font-size:.88rem}
+    code{background:var(--soft);padding:.1rem .32rem;border-radius:4px;font-size:.86rem}
+    footer{text-align:center;font-size:.8rem;color:var(--muted);margin-top:1.5rem}
+    footer a{color:var(--brand)}
+  </style>
+  <style id="a11y-print-polish">
+    :focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }
+    @media print {
+      .cta, .aff-grid, .aff-card, button, .controls, .toast, #copy-toast { display: none !important; }
+      body { background: #fff !important; color: #000 !important; padding: 0.35cm !important; }
+      .card, section, article { break-inside: avoid; box-shadow: none !important; border-color: #999 !important; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>ZeroBuild Sites — 5-in-1 Static Template Kit</h1>
+      <p class="sub">Zero npm, zero build step, zero hosting cost. Edit one <code>site-config.js</code> file per template and deploy straight to Cloudflare Pages or GitHub Pages in 2 minutes.</p>
+      <div class="pills">
+        <span class="pill">No Node / Vite / React Needed</span>
+        <span class="pill">Single-File Config</span>
+        <span class="pill">Responsive + Dark Mode</span>
+        <span class="pill">Commercial Client License</span>
+      </div>
+      <div style="margin-top:1.1rem;display:flex;flex-wrap:wrap;gap:.65rem;align-items:center;">
+        <a class="btn cta" href="https://payhip.com/xClouD" target="_blank" rel="noopener" style="padding:.7rem 1.25rem;font-size:.95rem;background:#0f766e;color:#fff;">Get All 5 Templates + Commercial License (£19) →</a>
+        <a href="https://ko-fi.com/xclouduk" target="_blank" rel="noopener" style="color:var(--brand);font-size:.86rem;font-weight:600;text-decoration:none;">Or support on Ko-fi</a>
+      </div>
+    </header>
+
+    <div class="grid">
+      <article class="card"><div><h2>01. Freelancer Portfolio</h2><p>Editorial hero, selected case studies, skills strip, and direct booking CTA. Ideal for developers, designers, and consultants.</p></div><a class="btn" href="https://payhip.com/xClouD" target="_blank" rel="noopener">Included in Kit (£19) →</a></article>
+      <article class="card"><div><h2>02. Local Trades &amp; Services</h2><p>High-trust layout for plumbers, electricians, cleaners, and builders with service areas, trust badges, call CTA, and FAQ.</p></div><a class="btn" href="https://payhip.com/xClouD" target="_blank" rel="noopener">Included in Kit (£19) →</a></article>
+      <article class="card"><div><h2>03. Photographer Gallery</h2><p>Category filter tabs + accessible native <code>&lt;dialog&gt;</code> lightbox gallery with keyboard Escape support.</p></div><a class="btn" href="https://payhip.com/xClouD" target="_blank" rel="noopener">Included in Kit (£19) →</a></article>
+      <article class="card"><div><h2>04. SaaS Waitlist Landing Page</h2><p>Product pitch, features grid, pricing cards, serverless waitlist form hook (Formspree/Buttondown), and FAQ.</p></div><a class="btn" href="https://payhip.com/xClouD" target="_blank" rel="noopener">Included in Kit (£19) →</a></article>
+      <article class="card"><div><h2>05. Link-in-Bio &amp; Digital CV</h2><p>Mobile-first bio links, experience timeline, social strip, and built-in print-to-PDF resume button.</p></div><a class="btn" href="https://payhip.com/xClouD" target="_blank" rel="noopener">Included in Kit (£19) →</a></article>
+    </div>
+
+    <section class="faq cta-banner" aria-label="Buy the ZeroBuild Sites Kit" style="text-align:center;border:2px solid var(--brand);">
+      <h2>Ready to Ship Faster With Zero Build Tools?</h2>
+      <p style="color:var(--muted);margin:.3rem auto .9rem;max-width:56ch;">Instant zip download of all 5 responsive templates, single-file <code>site-config.js</code> customization, and an unlimited personal &amp; client-site license.</p>
+      <a class="btn cta" href="https://payhip.com/xClouD" target="_blank" rel="noopener" style="padding:.72rem 1.35rem;font-size:.95rem;">Buy ZeroBuild Sites Kit (£19 One-Time) →</a>
+    </section>
+
+    <section class="faq" aria-label="Frequently Asked Questions">
+      <h2>FAQ &amp; Deployment Troubleshooting</h2>
+      <details>
+        <summary>How do I customize text, colors, and contact links?</summary>
+        <p>Open the chosen template folder's <code>site-config.js</code> in any text editor (VS Code, Notepad, TextEdit). Change the values inside quotes, save, and refresh <code>index.html</code> — zero build command required.</p>
+      </details>
+      <details>
+        <summary>Where can I host these templates for £0/month?</summary>
+        <p>Drag and drop any single template folder onto <strong>Cloudflare Pages Direct Upload</strong> or push to a <strong>GitHub Pages</strong> repo. Both serve fast global HTTPS free of charge.</p>
+      </details>
+      <details>
+        <summary>Why doesn't the waitlist form store emails automatically?</summary>
+        <p>Static HTML cannot run a database server. Paste your free Formspree, Web3Forms, or Buttondown endpoint into <code>site-config.js</code> to receive submissions in 60 seconds.</p>
+      </details>
+      <details>
+        <summary>Can I use these templates for paid client websites?</summary>
+        <p>Yes — unlimited personal and client end-sites are covered. Do not resell the unmodified template kit as a competing template pack.</p>
+      </details>
+    </section>
+
+    <footer>ZeroBuild Sites v1.0 • <a href="privacy.html">Privacy</a> • <a href="terms.html">Terms</a></footer>
+  </main>
+</body>
+</html>

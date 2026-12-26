@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>SeedPlot — Frost-Date Seed-Starting Calendar &amp; Companion Planting Lookup</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <meta name="description" content="Enter your last spring frost date to calculate exact indoor seed-sowing, transplant, and direct-sow dates for 12 popular vegetables, plus companion planting advice free.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="SeedPlot — Free Frost-Date Seed-Starting &amp; Companion Planner">
+  <meta property="og:description" content="Personalized sowing calendar from your frost date — zero subscription, zero login.">
+  <meta name="twitter:card" content="summary">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "SeedPlot Seed-Starting Calendar",
+    "applicationCategory": "LifestyleApplication",
+    "operatingSystem": "Any (Web Browser)",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "GBP" }
+  }
+  </script>
+  <style>
+    :root { color-scheme: light dark; --bg:#f0fdf4; --card:#fff; --text:#14532d; --muted:#475569; --border:#bbf7d0; --accent:#15803d; --soft:#dcfce7; }
+    @media(prefers-color-scheme:dark){ :root { --bg:#052e16; --card:#0c3b20; --text:#f0fdf4; --muted:#bbf7d0; --border:#166534; --accent:#4ade80; --soft:rgba(74,222,128,.14); } }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--text);line-height:1.5;padding:1.25rem 1rem 2rem}
+    .wrap{max-width:1000px;margin:0 auto}
+    header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.75rem;margin-bottom:1rem}
+    h1{margin:0;font-size:clamp(1.35rem,3vw,1.9rem);color:var(--accent)}
+    .sub{margin:.15rem 0 0;color:var(--muted);font-size:.92rem}
+    .cta-pill{padding:.55rem .95rem;border-radius:999px;background:var(--accent);color:#fff;font-weight:700;font-size:.84rem;text-decoration:none}
+    @media(prefers-color-scheme:dark){.cta-pill{color:#052e16}}
+    .card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.05rem;min-width:0;margin-bottom:1rem}
+    .controls{display:flex;flex-wrap:wrap;gap:1rem;align-items:end}
+    label{display:block;font-size:.82rem;font-weight:700;color:var(--muted);margin-bottom:.25rem}
+    input[type="date"],input[type="text"]{padding:.48rem .65rem;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);font-size:.92rem}
+    .table-wrap{overflow-x:auto}
+    table{width:100%;border-collapse:collapse;font-size:.85rem}
+    th,td{padding:.5rem .55rem;border-bottom:1px solid var(--border);text-align:left}
+    th{font-size:.76rem;color:var(--muted);text-transform:uppercase;background:var(--soft)}
+    .faq details{border-top:1px solid var(--border);padding:.6rem 0}
+    .faq details:first-of-type{border-top:none}
+    summary{cursor:pointer;font-weight:700;font-size:.92rem}
+    .faq p{margin:.35rem 0 0;font-size:.86rem;color:var(--muted)}
+    footer{margin-top:1.5rem;text-align:center;font-size:.8rem;color:var(--muted)}
+    footer a{color:var(--accent)}
+  </style>
+  <style id="a11y-print-polish">
+    :focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }
+    @media print {
+      .cta, .aff-grid, .aff-card, button, .controls, .toast, #copy-toast { display: none !important; }
+      body { background: #fff !important; color: #000 !important; padding: 0.35cm !important; }
+      .card, section, article { break-inside: avoid; box-shadow: none !important; border-color: #999 !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>SeedPlot</h1>
+        <p class="sub">Frost-Date Seed-Starting Calendar &amp; Companion Planting Guide — zero subscription, zero login.</p>
+      </div>
+      <a class="cta-pill" href="https://payhip.com/xClouD" target="_blank" rel="noopener">Printable Allotment Log PDF (£7)</a>
+    </header>
+
+    <section class="card">
+      <div class="controls">
+        <div>
+          <label for="frost-date">Your Last Spring Frost Date</label>
+          <input type="date" id="frost-date" value="2027-04-20">
+        </div>
+        <div>
+          <label for="crop-filter">Filter Crops / Companions</label>
+          <input type="text" id="crop-filter" placeholder="e.g. tomato, basil">
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Crop</th>
+              <th>Start Indoors</th>
+              <th>Plant Out / Direct Sow</th>
+              <th>Good Companions</th>
+              <th>Avoid</th>
+            </tr>
+          </thead>
+          <tbody id="crop-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card faq">
+      <h2 style="margin-top:0;font-size:1.02rem;">FAQ</h2>
+      <details>
+        <summary>How do I find my last spring frost date?</summary>
+        <p>In much of lowland southern UK, the average last frost falls between mid-April and early May (Scotland/uplands often mid-to-late May). Enter your local date above and every sowing window updates automatically.</p>
+      </details>
+      <details>
+        <summary>Is any data saved or uploaded?</summary>
+        <p>No — calculations run 100% locally in your browser with zero accounts or tracking.</p>
+      </details>
+    </section>
+
+    <footer>SeedPlot — General gardening windows; adjust for microclimate &amp; polytunnels • <a href="privacy.html">Privacy</a> • <a href="terms.html">Terms</a></footer>
+  </div>
+
+  <script>
+    const CROPS = [
+      { name: 'Tomatoes', inW: -7, outW: 2, good: 'Basil, marigolds, chives', avoid: 'Potatoes, fennel' },
+      { name: 'Peppers / Chillies', inW: -9, outW: 2, good: 'Basil, onions, spinach', avoid: 'Fennel, beans' },
+      { name: 'Courgettes / Squash', inW: -3, outW: 2, good: 'Nasturtiums, beans, sweetcorn', avoid: 'Potatoes' },
+      { name: 'Cucumbers', inW: -4, outW: 2, good: 'Dill, peas, radishes', avoid: 'Sage, potatoes' },
+      { name: 'French / Runner Beans', inW: -3, outW: 1, good: 'Sweetcorn, carrots, marigolds', avoid: 'Onions, garlic' },
+      { name: 'Peas', inW: null, outW: -4, good: 'Carrots, radishes, lettuce', avoid: 'Alliums' },
+      { name: 'Carrots', inW: null, outW: -2, good: 'Onions, leeks, rosemary', avoid: 'Dill' },
+      { name: 'Beetroot', inW: null, outW: -2, good: 'Onions, lettuce, brassicas', avoid: 'Pole beans' },
+      { name: 'Lettuce', inW: -5, outW: -2, good: 'Carrots, radishes, chives', avoid: 'None major' },
+      { name: 'Kale / Cabbage', inW: -6, outW: -2, good: 'Dill, marigolds, nasturtiums', avoid: 'Strawberries' },
+      { name: 'Onions (Sets/Seed)', inW: -9, outW: -3, good: 'Carrots, beetroot, lettuce', avoid: 'Peas, beans' },
+      { name: 'Basil', inW: -6, outW: 2, good: 'Tomatoes, peppers', avoid: 'Rue, sage' },
+    ];
+    const $ = (id) => document.getElementById(id);
+    function addDays(base, days) {
+      const d = new Date(base.getTime());
+      d.setDate(d.getDate() + days);
+      return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+    }
+    function render() {
+      const val = $('frost-date').value || '2027-04-20';
+      const base = new Date(val + 'T12:00:00');
+      const q = $('crop-filter').value.trim().toLowerCase();
+      const tb = $('crop-body');
+      tb.innerHTML = '';
+      CROPS.filter((c) => !q || (c.name + ' ' + c.good + ' ' + c.avoid).toLowerCase().includes(q)).forEach((c) => {
+        const tr = document.createElement('tr');
+        const cells = [
+          c.name,
+          c.inW === null ? 'Direct sow only' : addDays(base, c.inW * 7),
+          addDays(base, c.outW * 7),
+          c.good,
+          c.avoid,
+        ];
+        cells.forEach((txt, i) => {
+          const td = document.createElement('td');
+          if (i === 0) { const s = document.createElement('strong'); s.textContent = txt; td.appendChild(s); }
+          else td.textContent = txt;
+          tr.appendChild(td);
+        });
+        tb.appendChild(tr);
+      });
+    }
+    $('frost-date').addEventListener('change', render);
+    $('crop-filter').addEventListener('input', render);
+    render();
+  </script>
+</body>
+</html>

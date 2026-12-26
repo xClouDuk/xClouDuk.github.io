@@ -1,0 +1,23 @@
+{
+  "name": "PackLight \u2014 Ultralight Base-Weight Planner",
+  "short_name": "PackLight",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f0fdf4",
+  "theme_color": "#15803d",
+  "description": "Offline-first ultralight backpacking gear list and base-weight calculator.",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

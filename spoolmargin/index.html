@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SpoolMargin — Free 3D Printing Cost, G-code &amp; STL Profit Calculator</title>
+  <meta name="description" content="Calculate exact 3D printing costs, selling prices, marketplace fees (Etsy, eBay, Shopify), and batch profit. Drop .gcode or .stl files locally in your browser—FDM &amp; Resin supported.">
+  <meta name="keywords" content="3d printing cost calculator, gcode analyzer, stl weight calculator, etsy 3d printing pricing, filament cost calculator, resin print cost calculator">
+  <link rel="canonical" href="https://xClouDuk.github.io/spoolmargin/">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <meta name="theme-color" content="#0f766e">
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="SpoolMargin — Free 3D Printing Cost, G-code &amp; STL Profit Calculator">
+  <meta property="og:description" content="100% browser-based G-code &amp; STL cost analyzer with FDM/Resin modes, marketplace fees, batch scaling, and printable client quote cards.">
+  <meta property="og:url" content="https://xClouDuk.github.io/spoolmargin/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SpoolMargin — 3D Printing Cost &amp; Profit Calculator">
+  <meta name="twitter:description" content="Drop .gcode or .stl files locally. Zero uploads, zero signup, instant seller pricing.">
+
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Structured Data: WebApplication + FAQPage -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "SpoolMargin",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "All",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "GBP" },
+        "description": "Free client-side 3D printing cost calculator with local G-code and STL analysis, FDM and Resin modes, marketplace fee modeling, and batch scaling."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Are my .gcode or .stl files uploaded to a server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. SpoolMargin reads G-code comments and STL mesh geometry 100% locally in your browser using the JavaScript FileReader API. Nothing leaves your device."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How is selling price calculated with marketplace fees?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "SpoolMargin solves Selling Price = (Total Unit Cost + Flat Fee + Listing Fee) / (1 - Percentage Fee - Target Margin). That ensures you actually keep your target net profit margin after Etsy, eBay, or Shopify fees."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which 3D printer slicers are supported for G-code analysis?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Plain-text .gcode files from Bambu Studio, OrcaSlicer, PrusaSlicer, SuperSlicer, Ultimaker Cura, and Simplify3D are supported. Binary .bgcode files are not currently parsed—export standard .gcode instead."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style id="a11y-print-polish">
+    :focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to calculator</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="SpoolMargin home">
+        <span class="brand-badge" aria-hidden="true">SM</span>
+        <span>SpoolMargin</span>
+      </a>
+      <nav class="header-nav" aria-label="Primary navigation">
+        <a href="#calculator">Calculator</a>
+        <a href="#batch-scaling">Batch Table</a>
+        <a href="#presets">Presets</a>
+        <a href="#gear">Gear</a>
+        <a href="#faq">FAQ</a>
+        <label for="currency-select" class="sr-only" style="position:absolute;left:-9999px;">Currency</label>
+        <select id="currency-select" class="currency-select" aria-label="Select currency">
+          <option value="GBP">GBP (£)</option>
+          <option value="USD">USD ($)</option>
+          <option value="EUR">EUR (€)</option>
+        </select>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <section class="hero">
+      <h1>3D Printing Cost, G-code &amp; STL Profit Calculator</h1>
+      <p>Price FDM and Resin prints accurately—including filament waste, electricity, machine wear, failure risk, labor, and marketplace fees like Etsy or eBay—with instant batch scaling and printable client quotes.</p>
+      <span class="privacy-pill">100% Local Processing — Files Never Leave Your Browser</span>
+    </section>
+
+    <div class="app-grid" id="calculator">
+      <!-- Left Column: Inputs -->
+      <div class="inputs-col">
+        <section class="card" aria-labelledby="analyzer-heading">
+          <h2 id="analyzer-heading">1. Mode &amp; Optional File Analyzer</h2>
+          <div class="mode-toggle" role="group" aria-label="Printing technology mode">
+            <button type="button" class="mode-btn" id="mode-fdm" aria-pressed="true">FDM (Filament)</button>
+            <button type="button" class="mode-btn" id="mode-resin" aria-pressed="false">Resin / SLA</button>
+          </div>
+
+          <div class="dropzone" id="dropzone" role="region" aria-label="G-code or STL file analyzer">
+            <strong>Drop a <code>.gcode</code> or <code>.stl</code> file here</strong>
+            <p>Reads print time &amp; weight from Cura, PrusaSlicer, OrcaSlicer &amp; Bambu Studio, or computes exact volume from Binary/ASCII STL meshes.</p>
+            <div class="dropzone-actions">
+              <button type="button" class="btn btn-primary" id="browse-file-btn">Choose File</button>
+              <button type="button" class="btn" id="load-sample-btn">Load Sample Print</button>
+            </div>
+            <input type="file" id="file-input" accept=".gcode,.gco,.g,.stl" hidden>
+          </div>
+
+          <div id="parse-status" class="parse-status" role="status" aria-live="polite"></div>
+
+          <div id="stl-infill-row" class="stl-infill-row">
+            <label for="stl-infill-slider"><strong>STL Infill Estimate:</strong></label>
+            <input type="range" id="stl-infill-slider" min="0" max="100" step="5" value="20">
+            <span id="stl-infill-val" class="range-val">20%</span>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="material-heading">
+          <h2 id="material-heading">2. Part, Material &amp; Machine Costs</h2>
+          <p class="card-subtitle">Select a preset to prefill density, wattage, and typical failure buffer, then adjust to match your spool and printer.</p>
+          <div class="field-grid">
+            <div class="field field-full">
+              <label for="part-name">Part / Quote Title (for Quote Card &amp; CSV)</label>
+              <input type="text" id="part-name" value="Custom Mounting Bracket" maxlength="80">
+            </div>
+            <div class="field">
+              <label for="material-preset">Material Preset</label>
+              <select id="material-preset"></select>
+            </div>
+            <div class="field">
+              <label for="weight-grams">Weight per Unit (g)</label>
+              <input type="number" id="weight-grams" min="0" step="0.1" value="65">
+            </div>
+            <div class="field">
+              <label for="material-price">Material Price (<span class="cur-sym">£</span> / kg or L)</label>
+              <input type="number" id="material-price" min="0" step="0.5" value="18">
+            </div>
+            <div class="field">
+              <label for="waste-pct">Purge / Support Waste (%)</label>
+              <input type="number" id="waste-pct" min="0" max="200" step="1" value="8">
+            </div>
+            <div class="field">
+              <label for="print-hours">Print Time (hours)</label>
+              <input type="number" id="print-hours" min="0" step="0.1" value="3.5">
+            </div>
+            <div class="field">
+              <label for="watts">Average Printer Power (W)</label>
+              <input type="number" id="watts" min="0" step="5" value="130">
+            </div>
+            <div class="field">
+              <label for="kwh-rate">Electricity Rate (<span class="cur-sym">£</span> / kWh)</label>
+              <input type="number" id="kwh-rate" min="0" step="0.01" value="0.24">
+            </div>
+            <div class="field">
+              <label for="printer-price">Printer Purchase Cost (<span class="cur-sym">£</span>)</label>
+              <input type="number" id="printer-price" min="0" step="10" value="450">
+            </div>
+            <div class="field">
+              <label for="printer-lifespan">Expected Lifespan (print hrs)</label>
+              <input type="number" id="printer-lifespan" min="1" step="100" value="3000">
+            </div>
+            <div class="field">
+              <label for="maintenance-hr">Maintenance / Nozzles (<span class="cur-sym">£</span> / hr)</label>
+              <input type="number" id="maintenance-hr" min="0" step="0.01" value="0.10">
+            </div>
+            <div class="field">
+              <label for="failure-pct">Failed Print Risk Buffer (%)</label>
+              <input type="number" id="failure-pct" min="0" max="100" step="1" value="5">
+            </div>
+            <div class="field" id="resin-consumables-field" style="display:none;">
+              <label for="resin-consumables">IPA / Gloves / FEP / Cure (<span class="cur-sym">£</span> / unit)</label>
+              <input type="number" id="resin-consumables" min="0" step="0.1" value="0.80">
+            </div>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="labor-heading">
+          <h2 id="labor-heading">3. Labor, Extras &amp; Marketplace Fees</h2>
+          <div class="field-grid">
+            <div class="field">
+              <label for="setup-minutes">Setup &amp; Prep Time (mins / batch)</label>
+              <input type="number" id="setup-minutes" min="0" step="1" value="10">
+            </div>
+            <div class="field">
+              <label for="post-minutes">Post-Processing (mins / unit)</label>
+              <input type="number" id="post-minutes" min="0" step="1" value="5">
+            </div>
+            <div class="field">
+              <label for="labor-rate">Labor Rate (<span class="cur-sym">£</span> / hr)</label>
+              <input type="number" id="labor-rate" min="0" step="0.5" value="18">
+            </div>
+            <div class="field">
+              <label for="hardware-cost">Hardware / Inserts / Magnets (<span class="cur-sym">£</span>)</label>
+              <input type="number" id="hardware-cost" min="0" step="0.1" value="0.50">
+            </div>
+            <div class="field">
+              <label for="packaging-cost">Packaging / Box (<span class="cur-sym">£</span>)</label>
+              <input type="number" id="packaging-cost" min="0" step="0.1" value="0.65">
+            </div>
+            <div class="field">
+              <label for="marketplace-preset">Marketplace Fee Preset</label>
+              <select id="marketplace-preset"></select>
+            </div>
+            <div class="field">
+              <label for="fee-pct">Transaction / Platform Fee (%)</label>
+              <input type="number" id="fee-pct" min="0" max="90" step="0.1" value="9.5">
+            </div>
+            <div class="field">
+              <label for="fee-flat">Payment Flat Fee (<span class="cur-sym">£</span>)</label>
+              <input type="number" id="fee-flat" min="0" step="0.01" value="0.25">
+            </div>
+            <div class="field">
+              <label for="fee-listing">Listing Fee per Unit (<span class="cur-sym">£</span>)</label>
+              <input type="number" id="fee-listing" min="0" step="0.01" value="0.20">
+            </div>
+            <div class="field">
+              <label for="tax-pct">VAT / Sales Tax to Add (%)</label>
+              <input type="number" id="tax-pct" min="0" max="50" step="0.5" value="0">
+            </div>
+            <div class="field field-full">
+              <label for="target-margin">Target Net Profit Margin (% of selling price)</label>
+              <div class="range-row">
+                <input type="range" id="target-margin" min="0" max="85" step="1" value="45">
+                <span id="target-margin-val" class="range-val">45%</span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Right Column: Sticky Live Summary / Quote Card -->
+      <aside class="summary-sticky" aria-live="polite">
+        <section class="card quote-card" aria-labelledby="quote-heading">
+          <div class="print-only-quote">
+            <strong style="font-size:1.3rem;">3D Print Cost Quote</strong>
+            <div id="print-quote-date" style="font-size:0.9rem;color:#444;"></div>
+            <div id="print-quote-part" style="font-size:1.05rem;font-weight:700;margin-top:0.25rem;"></div>
+          </div>
+          <h2 id="quote-heading">Recommended Selling Price</h2>
+          <div class="kpi-hero">
+            <div class="label">Suggested Unit Price</div>
+            <div class="value" id="out-price">£0.00</div>
+            <div class="sub" id="out-price-tax">Pre-tax price • Break-even: £0.00</div>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-box">
+              <span class="k">Total Unit Cost</span>
+              <span class="v" id="out-unit-cost">£0.00</span>
+            </div>
+            <div class="kpi-box">
+              <span class="k">Platform Fees</span>
+              <span class="v" id="out-fees">£0.00</span>
+            </div>
+            <div class="kpi-box">
+              <span class="k">Net Profit / Unit</span>
+              <span class="v profit" id="out-profit">£0.00</span>
+            </div>
+            <div class="kpi-box">
+              <span class="k">Profit / Print Hour</span>
+              <span class="v profit" id="out-profit-hr">£0.00</span>
+            </div>
+          </div>
+
+          <div class="stacked-bar" id="cost-bar" role="img" aria-label="Cost and profit share bar"></div>
+
+          <ul class="breakdown-list" id="breakdown-list">
+            <li><span><span class="swatch" style="background:#0f766e;"></span>Material (+ waste)</span><span id="bd-material">£0.00</span></li>
+            <li><span><span class="swatch" style="background:#2563eb;"></span>Electricity</span><span id="bd-electricity">£0.00</span></li>
+            <li><span><span class="swatch" style="background:#7c3aed;"></span>Depreciation &amp; Wear</span><span id="bd-machine">£0.00</span></li>
+            <li id="bd-resin-row" style="display:none;"><span><span class="swatch" style="background:#0891b2;"></span>Resin Consumables</span><span id="bd-resin">£0.00</span></li>
+            <li><span><span class="swatch" style="background:#d97706;"></span>Failure Risk Buffer</span><span id="bd-failure">£0.00</span></li>
+            <li><span><span class="swatch" style="background:#db2777;"></span>Labor (Setup + Post)</span><span id="bd-labor">£0.00</span></li>
+            <li><span><span class="swatch" style="background:#64748b;"></span>Hardware &amp; Packaging</span><span id="bd-extras">£0.00</span></li>
+            <li><span>Total Unit Manufacturing Cost</span><span id="bd-total">£0.00</span></li>
+          </ul>
+
+          <div id="margin-warning" class="warning-banner" role="alert">
+            Combined marketplace fee % + target margin exceeds 95%. Price has been capped at a 5% residual denominator—lower your target margin or fees to price accurately.
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" id="print-quote-btn">Print Quote Card</button>
+            <button type="button" class="btn" id="copy-quote-btn">Copy Summary</button>
+            <button type="button" class="btn" id="export-csv-btn">Export CSV</button>
+          </div>
+        </section>
+
+        <!-- Non-intrusive Ad Slot Placeholder -->
+        <div class="ad-slot no-print" aria-label="Advertisement slot placeholder">
+          Sponsor / Ad Slot (Replace with Google AdSense or EthicalAds tag during deployment)
+        </div>
+      </aside>
+    </div>
+
+    <!-- Batch Scaling Table -->
+    <section class="card" id="batch-scaling" aria-labelledby="batch-table-caption">
+      <h2 id="batch-heading">Batch &amp; Print-Farm Scaling Table</h2>
+      <p class="card-subtitle">Setup labor amortizes across the batch, with suggested volume discounts (0% to 20%) so you can quote wholesale runs profitably.</p>
+      <div tabindex="0" role="region" aria-labelledby="batch-table-caption" class="table-wrapper">
+        <table>
+          <caption id="batch-table-caption">Unit economics by order quantity (scroll horizontally on small screens)</caption>
+          <thead>
+            <tr>
+              <th>Qty</th>
+              <th>Discount</th>
+              <th>Unit Cost</th>
+              <th>Unit Price</th>
+              <th>Unit Profit</th>
+              <th>Total Revenue</th>
+              <th>Total Profit</th>
+              <th>Profit / Print Hr</th>
+            </tr>
+          </thead>
+          <tbody id="batch-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- LocalStorage Saved Presets -->
+    <section class="card no-print" id="presets" aria-labelledby="presets-heading">
+      <h2 id="presets-heading">Saved Printer &amp; Spool Presets (Local Browser Storage)</h2>
+      <p class="card-subtitle">Save your exact electricity tariff, printer depreciation, and marketplace rates for one-click reuse. Stored privately on this device.</p>
+      <div class="btn-row" style="margin-top:0;">
+        <input type="text" id="preset-name-input" placeholder="e.g. Bambu A1 PLA Etsy" maxlength="40" style="padding:0.48rem 0.65rem;border:1px solid var(--border);border-radius:7px;background:var(--surface);color:var(--text);min-width:210px;">
+        <button type="button" class="btn btn-primary" id="save-preset-btn">Save Current Settings</button>
+        <button type="button" class="btn" id="reset-defaults-btn">Reset Defaults</button>
+      </div>
+      <div id="preset-list" class="preset-list" aria-live="polite"></div>
+    </section>
+
+    <!-- Recommended Gear (Affiliate-ready placeholder section with disclosure) -->
+    <section class="card no-print" id="gear" aria-labelledby="gear-heading">
+      <h2 id="gear-heading">Recommended Filament &amp; Workshop Gear</h2>
+      <p class="card-subtitle">Disclosure: As an Amazon Associate, I earn from qualifying purchases. Links below open Amazon UK search results at no extra cost to you.</p>
+      <div class="gear-grid">
+        <article class="gear-card">
+          <div>
+            <h3>Digital Calipers (0.01 mm)</h3>
+            <p>Essential for checking tolerances, filament diameter consistency, and customer-part dimensions.</p>
+          </div>
+          <a href="https://www.amazon.co.uk/s?k=digital+calipers+stainless+steel&tag=xcloud-21" rel="nofollow sponsored noopener" target="_blank" class="btn">Check Price on Amazon</a>
+        </article>
+        <article class="gear-card">
+          <div>
+            <h3>Filament Dryer Box</h3>
+            <p>Keeps hygroscopic PETG, TPU, and Nylon dry to lower your failed-print risk buffer dramatically.</p>
+          </div>
+          <a href="https://www.amazon.co.uk/s?k=3d+printer+filament+dryer+box&tag=xcloud-21" rel="nofollow sponsored noopener" target="_blank" class="btn">Check Price on Amazon</a>
+        </article>
+        <article class="gear-card">
+          <div>
+            <h3>Precision Kitchen Scale (0.1 g)</h3>
+            <p>Verify leftover spool weight and real part mass before shipping orders or quoting repeat batches.</p>
+          </div>
+          <a href="https://www.amazon.co.uk/s?k=digital+kitchen+scale+0.1g&tag=xcloud-21" rel="nofollow sponsored noopener" target="_blank" class="btn">Check Price on Amazon</a>
+        </article>
+        <article class="gear-card">
+          <div>
+            <h3>Core Spools &amp; UV Resin</h3>
+            <p>Consistent diameter PLA+, PETG, and ABS-like resin help keep print times and waste predictable.</p>
+          </div>
+          <a href="https://www.amazon.co.uk/s?k=1.75mm+pla+petg+3d+printer+filament&tag=xcloud-21" rel="nofollow sponsored noopener" target="_blank" class="btn">Browse Spools on Amazon</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- FAQ & Troubleshooting -->
+    <section class="card no-print" id="faq" aria-labelledby="faq-heading">
+      <h2 id="faq-heading">How-To Guide, FAQ &amp; Troubleshooting</h2>
+      <details class="faq-item">
+        <summary>Why didn't my G-code file auto-fill weight or print time?</summary>
+        <p>SpoolMargin parses plain-text <code>.gcode</code> comment headers/footers emitted by Cura, PrusaSlicer, OrcaSlicer, Bambu Studio, and SuperSlicer. If you exported binary <code>.bgcode</code> (common on newer Prusa printers), re-export as standard ASCII <code>.gcode</code> in your slicer settings. Very custom firmwares that strip comment blocks can still be entered manually.</p>
+      </details>
+      <details class="faq-item">
+        <summary>How accurate is the STL weight estimate compared to a slicer?</summary>
+        <p>The STL analyzer computes exact signed-tetrahedron mesh volume (cm³) and surface area (cm²) locally, then estimates mass using a 1.2 mm effective shell thickness, your chosen infill percentage, and a 10% allowance for supports/brim. Always verify exact grams and print hours by slicing in your slicer before quoting large commercial orders.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Why is my selling price higher than cost × (1 + margin%)?</summary>
+        <p><strong>Margin</strong> is calculated on the final selling price, not on cost (markup). Additionally, marketplace fees like Etsy's 6.5% transaction + ~3% processing fee take a percentage of the final sale price. SpoolMargin solves <code>S = (Cost + FlatFees) / (1 - Fee% - Margin%)</code> so you genuinely keep your chosen net margin.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Are my presets or uploaded models stored anywhere online?</summary>
+        <p>No. There is zero backend server. Uploaded files are parsed transiently in memory and discarded when you close the tab. Saved presets live solely inside your browser's <code>localStorage</code>.</p>
+      </details>
+      <details class="faq-item">
+        <summary>What should I set for printer depreciation and electricity?</summary>
+        <p>A common hobby-to-prosumer rule is purchase price divided by 2,500–4,000 print hours (e.g., £450 / 3,000 hrs = £0.15/hr), plus £0.05–£0.15/hr for nozzles, belts, and build plates. Check your home energy bill for your exact pence/kWh rate (UK typical range is roughly £0.22–£0.28/kWh).</p>
+      </details>
+    </section>
+  </main>
+
+  <footer class="site-footer no-print">
+    <div class="container footer-inner">
+      <div>
+        <strong>SpoolMargin</strong> — Free, private, zero-upload 3D printing cost estimator. Estimates are for planning purposes only; confirm current marketplace &amp; tax rates before listing.
+      </div>
+      <nav class="footer-links" aria-label="Footer links">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms &amp; Disclaimer</a>
+        <a href="sitemap.xml">Sitemap</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="parsers.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

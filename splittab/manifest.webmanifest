@@ -1,0 +1,23 @@
+{
+  "name": "SplitTab \u2014 Offline Group Expense Splitter",
+  "short_name": "SplitTab",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f0fdfa",
+  "theme_color": "#0f766e",
+  "description": "Unlimited offline group trip expense splitter with minimum-transfer settlement.",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

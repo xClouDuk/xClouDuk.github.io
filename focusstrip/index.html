@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>FocusStrip — Distraction-Free Reader & Reading-Time Extension</title>
+  <meta name="description" content="Preview FocusStrip reader mode typography and calculate reading times live. Minimal-permission MV3 browser extension for Firefox & Edge with optional Pro CSS Theme Pack.">
+  <link rel="canonical" href="https://xClouDuk.github.io/focusstrip/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="FocusStrip — Distraction-Free Reader & Reading-Time Extension">
+  <meta property="og:description" content="Preview FocusStrip reader mode typography and calculate reading times live. Minimal-permission MV3 browser extension for Firefox & Edge with optional Pro CSS Theme Pack.">
+  <meta property="og:url" content="https://xClouDuk.github.io/focusstrip/">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "FocusStrip",
+  "url": "https://xClouDuk.github.io/focusstrip/",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any (Web Browser)",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "GBP"
+  },
+  "description": "Preview FocusStrip reader mode typography and calculate reading times live. Minimal-permission MV3 browser extension for Firefox & Edge with optional Pro CSS Theme Pack."
+}</script>
+  <style>
+:root {
+  color-scheme: light dark;
+  --bg-l: #f1f5f9; --bg-d: #0b1120;
+  --card-l: #ffffff; --card-d: #111827;
+  --text-l: #0f172a; --text-d: #f1f5f9;
+  --muted-l: #475569; --muted-d: #94a3b8;
+  --bd-l: #cbd5e1; --bd-d: #263244;
+  --ac-l: #4f46e5; --ac-d: #818cf8;
+  --soft-l: #f8fafc; --soft-d: #172033;
+
+  --bg: var(--bg-l); --card: var(--card-l); --text: var(--text-l);
+  --muted: var(--muted-l); --bd: var(--bd-l); --ac: var(--ac-l); --soft: var(--soft-l);
+  --accent-ui: var(--ac-l);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: var(--bg-d); --card: var(--card-d); --text: var(--text-d);
+    --muted: var(--muted-d); --bd: var(--bd-d); --ac: var(--ac-d); --soft: var(--soft-d);
+    --accent-ui: var(--ac-d);
+  }
+}
+@supports (color: light-dark(white, black)) {
+  :root {
+    --bg: light-dark(var(--bg-l), var(--bg-d));
+    --card: light-dark(var(--card-l), var(--card-d));
+    --text: light-dark(var(--text-l), var(--text-d));
+    --muted: light-dark(var(--muted-l), var(--muted-d));
+    --bd: light-dark(var(--bd-l), var(--bd-d));
+    --ac: light-dark(var(--ac-l), var(--ac-d));
+    --soft: light-dark(var(--soft-l), var(--soft-d));
+    --accent-ui: light-dark(var(--ac-l), var(--ac-d));
+  }
+}
+html { accent-color: var(--accent-ui); }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, sans-serif; background: var(--bg); color: var(--text); line-height: 1.55; }
+:focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }
+.topbar { background: #1e1b4b; color: #f8fafc; border-bottom: 4px solid #38bdf8; padding: 1.2rem 1rem; }
+.topbar-in { max-width: 1000px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+.brand h1 { margin: 0; font-size: clamp(1.35rem, 2.8vw, 1.85rem); letter-spacing: -.02em; }
+.brand p { margin: .2rem 0 0; font-size: .9rem; color: #cbd5e1; max-width: 58ch; }
+.actions { display: flex; flex-wrap: wrap; gap: .55rem; align-items: center; }
+.cta { display: inline-block; background: #38bdf8; color: #0f172a; font-weight: 800; font-size: .88rem; padding: .62rem 1.05rem; border-radius: 999px; text-decoration: none; white-space: nowrap; }
+.cta.light { color: #ffffff; }
+.ghost { display: inline-block; border: 1.5px solid #94a3b8; color: #f8fafc; font-weight: 700; font-size: .84rem; padding: .52rem .9rem; border-radius: 999px; text-decoration: none; white-space: nowrap; }
+.wrap { max-width: 1000px; margin: 0 auto; padding: 1.25rem 1rem 3rem; display: grid; gap: 1rem; }
+article.card, section.accordion { background: var(--card); border: 1px solid var(--bd); border-radius: 12px; padding: 1.15rem; min-width: 0; }
+article.card > h2, section.accordion > h2 { margin: 0 0 .5rem; font-size: 1.08rem; color: var(--ac); }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: .75rem; }
+.kpi-box { background: var(--soft); border: 1px solid var(--bd); border-radius: 10px; padding: .7rem .85rem; }
+.kpi-box .kl { font-size: .72rem; text-transform: uppercase; font-weight: 700; color: var(--muted); letter-spacing: .03em; }
+.kpi-box .kv { font-size: 1.35rem; font-weight: 800; font-variant-numeric: tabular-nums; margin-top: .15rem; }
+label { display: block; font-size: .78rem; font-weight: 700; color: var(--muted); margin-bottom: .2rem; }
+input, select, textarea { width: 100%; padding: .5rem .6rem; border: 1px solid var(--bd); border-radius: 8px; background: var(--soft); color: var(--text); font-size: .9rem; font-family: inherit; }
+button.btn { padding: .52rem .9rem; border-radius: 8px; border: 1px solid var(--bd); background: var(--soft); color: var(--text); font-weight: 700; font-size: .85rem; cursor: pointer; }
+button.btn.primary { background: var(--ac); color: #ffffff; border-color: transparent; }
+@media (prefers-color-scheme: dark) { button.btn.primary { color: #0b1120; } }
+.btn-row { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .65rem; }
+.sub-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: .6rem; }
+.accordion details { border-top: 1px solid var(--bd); padding: .55rem 0; }
+.accordion details:first-of-type { border-top: none; }
+.accordion summary { cursor: pointer; font-weight: 700; font-size: .92rem; }
+.accordion details p { margin: .32rem 0 0; color: var(--muted); font-size: .88rem; }
+.pill-row { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .5rem; }
+.pill { background: var(--soft); border: 1px solid var(--bd); color: var(--text); padding: .22rem .65rem; border-radius: 999px; font-size: .78rem; font-weight: 700; }
+.muted { color: var(--muted); font-size: .88rem; }
+.tbl-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: .85rem; font-variant-numeric: tabular-nums; }
+th, td { padding: .48rem .55rem; border-bottom: 1px solid var(--bd); text-align: left; }
+th { font-size: .75rem; text-transform: uppercase; color: var(--muted); background: var(--soft); }
+footer.site-ftr { text-align: center; font-size: .8rem; color: var(--muted); padding: 1.2rem 1rem 2rem; }
+footer.site-ftr a { color: var(--ac); }
+@media print {
+  .actions, .btn-row, .site-ftr a { display: none !important; }
+  body { background: #fff !important; color: #000 !important; }
+  .topbar { background: #1e1b4b !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  article.card, section.accordion { break-inside: avoid; border-color: #999 !important; }
+}
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-in">
+      <div class="brand">
+        <h1>FocusStrip</h1>
+        <p>Clean reader overlay, one-click element zapper & reading-time stats — zero telemetry.</p>
+      </div>
+      <div class="actions">
+        <a class="cta" href="https://payhip.com/xClouD" target="_blank" rel="noopener">Get Pro CSS Themes (£5)</a>
+        <a class="ghost" href="https://ko-fi.com/xclouduk" target="_blank" rel="noopener">Support on Ko-fi</a>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <article class="card">
+      <h2>Live Reader Mode &amp; Reading-Time Preview</h2>
+      <div class="sub-grid" style="margin-bottom:.65rem;">
+        <div><label for="fs-theme">Preview Theme</label><select id="fs-theme"><option value="light">Paper Light</option><option value="sepia">Warm Sepia</option><option value="nord">Nord Night (Pro)</option><option value="latex">Academic Serif (Pro)</option></select></div>
+        <div><label for="fs-wpm">Reading Speed (WPM)</label><input id="fs-wpm" type="number" value="220" min="100" max="600" step="10"></div>
+      </div>
+      <label for="fs-in">Paste any article text to preview</label>
+      <textarea id="fs-in" rows="4">Deep work requires uninterrupted focus. When web pages bury readable prose beneath popups, sticky banners, and autoplay widgets, comprehension drops sharply. FocusStrip extracts the core article locally in a Shadow DOM reader overlay using only activeTab, scripting, and storage permissions.</textarea>
+      <div class="grid" style="margin-top:.75rem;" aria-live="polite">
+        <div class="kpi-box"><div class="kl">Word Count</div><div class="kv" id="fs-wc">0</div></div>
+        <div class="kpi-box"><div class="kl">Est. Reading Time</div><div class="kv" id="fs-rt">0 min</div></div>
+      </div>
+      <div id="fs-preview" style="margin-top:.85rem;padding:1.1rem;border-radius:10px;border:1px solid var(--bd);max-width:68ch;"></div>
+    </article>
+    <article class="card">
+      <h2>Privacy-First MV3 Browser Extension (Firefox &amp; Edge)</h2>
+      <p class="muted">Zero accounts, zero background host tracking, zero <code>&lt;all_urls&gt;</code> permissions. FocusStrip runs strictly when you click the toolbar icon.</p>
+      <div class="pill-row"><span class="pill">activeTab + scripting + storage only</span><span class="pill">Shadow DOM Isolation</span><span class="pill">6 Pro CSS Themes (£5)</span></div>
+    </article>
+    <section class="accordion" aria-labelledby="faq-heading">
+      <h2 id="faq-heading">Frequently Asked Questions</h2>
+      <details><summary>Where do I install FocusStrip?</summary><p>FocusStrip targets Firefox Add-ons (AMO) and Microsoft Edge Add-ons with zero developer telemetry.</p></details>
+      <details><summary>What is inside the £5 Pro CSS Theme Pack?</summary><p>Six custom-tuned reading stylesheets: Academic LaTeX, Solarized Warm, Nord Night, Dyslexia-Friendly High Contrast, E-Ink Crisp, and Forest Calm.</p></details>
+      <details><summary>Does FocusStrip send my browsing history anywhere?</summary><p>Never. All article extraction and preferences stay 100% locally inside your browser.</p></details>
+    </section>
+    
+  </main>
+  <footer class="site-ftr">
+    FocusStrip • 100% browser-local &amp; privacy-first • <a href="privacy.html">Privacy</a> • <a href="terms.html">Terms</a> • <a href="../">All 36 Tools</a>
+  </footer>
+  <script>const THEMES = {
+  light: { bg:'#ffffff', fg:'#1e293b', ff:'system-ui, sans-serif' },
+  sepia: { bg:'#f4ecd8', fg:'#433422', ff:'Georgia, serif' },
+  nord:  { bg:'#2e3440', fg:'#e5e9f0', ff:'system-ui, sans-serif' },
+  latex: { bg:'#fdfdfc', fg:'#111827', ff:'Georgia, Cambria, serif' }
+};
+function upd() {
+  const txt = document.getElementById('fs-in').value.trim();
+  const words = txt ? txt.split(/\s+/).length : 0;
+  const wpm = Math.max(80, +document.getElementById('fs-wpm').value || 220);
+  const mins = Math.max(1, Math.ceil(words / wpm));
+  document.getElementById('fs-wc').textContent = words;
+  document.getElementById('fs-rt').textContent = words ? `${mins} min` : '0 min';
+  const t = THEMES[document.getElementById('fs-theme').value] || THEMES.light;
+  const box = document.getElementById('fs-preview');
+  box.style.background = t.bg; box.style.color = t.fg; box.style.fontFamily = t.ff;
+  box.textContent = txt || 'Paste text above to preview reader styling.';
+}
+['fs-theme','fs-wpm','fs-in'].forEach(id => document.getElementById(id).addEventListener('input', upd));
+upd();</script>
+</body>
+</html>

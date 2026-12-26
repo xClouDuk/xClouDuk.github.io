@@ -1,0 +1,13 @@
+{
+  "name": "SpoolMargin — 3D Print Cost & Profit Calculator",
+  "short_name": "SpoolMargin",
+  "description": "Free offline-capable 3D printing cost calculator with local G-code & STL analysis, FDM/Resin modes, marketplace fees, and batch scaling.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f6f7f9",
+  "theme_color": "#0f766e",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

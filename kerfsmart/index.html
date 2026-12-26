@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KerfSmart — Free 2D Plywood Cut-List Optimizer &amp; Board-Foot Calculator</title>
+  <meta name="description" content="Optimize plywood and MDF sheet cuts in your browser with saw kerf width, grain-direction lock, SVG cut diagrams, printable shop sheets, and hardwood board-foot calculator.">
+  <link rel="canonical" href="https://xClouDuk.github.io/kerfsmart/">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <meta property="og:title" content="KerfSmart — 2D Plywood Cut-List Optimizer">
+  <meta property="og:description" content="Reduce plywood waste with free instant SVG cut diagrams, kerf accounting, and grain lock.">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebApplication","name":"KerfSmart","applicationCategory":"UtilitiesApplication","operatingSystem":"All","offers":{"@type":"Offer","price":"0","priceCurrency":"GBP"},"description":"Free browser-based 2D plywood cut-list optimizer with kerf width, grain lock, SVG cut sheets, and board-foot calculator."}
+  </script>
+  <style id="a11y-print-polish">
+    :focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }
+    @media print {
+      .cta, .aff-grid, .aff-card, button, .controls, .toast, #copy-toast { display: none !important; }
+      body { background: #fff !important; color: #000 !important; padding: 0.35cm !important; }
+      .card, section, article { break-inside: avoid; box-shadow: none !important; border-color: #999 !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header no-print">
+    <div class="container hdr-inner">
+      <a href="index.html" class="brand"><span class="logo">KS</span><span>KerfSmart</span></a>
+      <nav class="nav"><a href="#optimizer">Cut Optimizer</a><a href="#board-foot">Board-Foot</a><a href="#gear">Tools</a><a href="#faq">FAQ</a></nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero no-print">
+      <h1>2D Plywood Cut-List Optimizer &amp; Board-Foot Calculator</h1>
+      <p>Pack cabinet panels and sheet goods efficiently with exact saw-kerf allowance and grain-direction locking—100% free in your browser, printable shop cut diagrams included.</p>
+    </section>
+
+    <div class="grid-main" id="optimizer">
+      <section class="card no-print">
+        <h2>1. Stock Sheet &amp; Saw Kerf</h2>
+        <div class="field-row">
+          <div class="field"><label for="stock-preset">Preset</label>
+            <select id="stock-preset">
+              <option value="2440x1220">UK 8×4 Sheet (2440 × 1220 mm)</option>
+              <option value="1220x610">Half Sheet (1220 × 610 mm)</option>
+              <option value="2500x1250">EU Birch Ply (2500 × 1250 mm)</option>
+              <option value="96x48">US 4×8 Sheet (96 × 48 in)</option>
+            </select>
+          </div>
+          <div class="field"><label for="unit-label">Units</label><select id="unit-label"><option value="mm">mm</option><option value="in">in</option></select></div>
+          <div class="field"><label for="stock-w">Sheet Length / W</label><input type="number" id="stock-w" value="2440" min="1"></div>
+          <div class="field"><label for="stock-h">Sheet Width / H</label><input type="number" id="stock-h" value="1220" min="1"></div>
+          <div class="field"><label for="kerf">Saw Kerf Width</label><input type="number" id="kerf" value="3.2" min="0" step="0.1"></div>
+          <div class="field"><label for="sheet-price">Price / Sheet (£)</label><input type="number" id="sheet-price" value="58" min="0" step="1"></div>
+        </div>
+
+        <h2 style="margin-top:1.1rem;">2. Parts Cut List</h2>
+        <div class="table-wrap">
+          <table class="parts-table">
+            <thead><tr><th>Label</th><th>Length</th><th>Width</th><th>Qty</th><th>Grain Lock</th><th></th></tr></thead>
+            <tbody id="parts-tbody"></tbody>
+          </table>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn" id="add-part-btn">+ Add Part</button>
+          <button type="button" class="btn btn-pri" id="optimize-btn">Optimize Cut List</button>
+          <button type="button" class="btn" id="export-csv-btn">Export CSV</button>
+          <button type="button" class="btn" id="print-btn">Print Shop Sheet</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Optimized Cut Diagrams</h2>
+        <div class="kpis">
+          <div class="kpi"><span class="k">Sheets Needed</span><strong id="k-sheets">0</strong></div>
+          <div class="kpi"><span class="k">Material Used</span><strong id="k-eff">0%</strong></div>
+          <div class="kpi"><span class="k">Waste</span><strong id="k-waste">0%</strong></div>
+          <div class="kpi"><span class="k">Est. Stock Cost</span><strong id="k-cost">£0.00</strong></div>
+        </div>
+        <div id="unplaced-warn" class="warn-box" role="alert"></div>
+        <div id="diagrams"></div>
+      </section>
+    </div>
+
+    <section class="card no-print" id="board-foot">
+      <h2>Hardwood Board-Foot &amp; Lumber Cost Calculator</h2>
+      <p class="sub">Formula: <code>(Thickness″ × Width″ × Length′ × Qty) ÷ 12</code></p>
+      <div class="field-row bf-row">
+        <div class="field"><label for="bf-t">Thickness (in)</label><input type="number" id="bf-t" value="1" min="0.25" step="0.25"></div>
+        <div class="field"><label for="bf-w">Width (in)</label><input type="number" id="bf-w" value="6" min="0.5" step="0.5"></div>
+        <div class="field"><label for="bf-l">Length (ft)</label><input type="number" id="bf-l" value="8" min="0.5" step="0.5"></div>
+        <div class="field"><label for="bf-q">Quantity</label><input type="number" id="bf-q" value="4" min="1" step="1"></div>
+        <div class="field"><label for="bf-p">Price / BF (£)</label><input type="number" id="bf-p" value="8.5" min="0" step="0.5"></div>
+        <div class="field bf-out"><span class="k">Total Board Feet / Cost</span><strong id="bf-result">16.00 BF • £136.00</strong></div>
+      </div>
+    </section>
+
+    <section class="card no-print" id="gear">
+      <h2>Recommended Workshop Tools (Affiliate Placeholder)</h2>
+      <p class="sub">Disclosure: As an Amazon Associate, I earn from qualifying purchases. Links below open Amazon UK search results at no extra cost to you.</p>
+      <div class="gear-grid">
+        <div class="gear-box"><strong>Track Saw Guide Rail</strong><p>Straight chip-free rips on full 2440×1220 sheets.</p><a class="btn" href="https://www.amazon.co.uk/s?k=track+saw+guide+rail&tag=xcloud-21" rel="nofollow sponsored noopener" target="_blank">Check Price</a></div>
+        <div class="gear-box"><strong>80-Tooth Fine Plywood Blade</strong><p>Clean crosscuts with predictable kerf (3.0–3.2 mm).</p><a class="btn" href="https://www.amazon.co.uk/s?k=80+tooth+plywood+circular+saw+blade&tag=xcloud-21" rel="nofollow sponsored noopener" target="_blank">Check Price</a></div>
+        <div class="gear-box"><strong>Digital Angle &amp; Tape Measure</strong><p>Double-check square stock before your first rip.</p><a class="btn" href="https://www.amazon.co.uk/s?k=digital+angle+finder+tape+measure&tag=xcloud-21" rel="nofollow sponsored noopener" target="_blank">Check Price</a></div>
+      </div>
+    </section>
+
+    <section class="card no-print" id="faq">
+      <h2>FAQ &amp; Troubleshooting</h2>
+      <details><summary>How does Saw Kerf affect my cut plan?</summary><p>Every guillotine split subtracts your blade's kerf width (typically 3.2 mm / 1/8 in) so parts never come up short on the table saw or track saw.</p></details>
+      <details><summary>What does Grain Lock do?</summary><p>Checking Grain Lock prevents a panel from rotating 90° on the sheet, keeping wood-grain orientation aligned for cabinet doors and visible veneers.</p></details>
+    </section>
+  </main>
+
+  <footer class="no-print"><div class="container ftr"><span><strong>KerfSmart</strong> — Verify critical dimensions before cutting expensive sheet stock.</span><span><a href="privacy.html">Privacy</a> • <a href="terms.html">Terms</a></span></div></footer>
+  <script src="packer.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

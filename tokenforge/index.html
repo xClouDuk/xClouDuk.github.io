@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>TokenForge — Free VTT Token Border Maker &amp; 36-Token RPG Gallery</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <meta name="description" content="Create custom 512×512 transparent circular VTT tokens for Roll20, Foundry VTT &amp; Owlbear Rodeo directly in your browser. Zero upload, zero login, zero AI.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="TokenForge — Custom VTT Token Maker &amp; 36-Token Pack">
+  <meta property="og:description" content="Free client-side Canvas VTT token maker plus 36 procedural zero-AI 512×512 PNG tabletop RPG tokens.">
+  <meta name="twitter:card" content="summary">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "TokenForge VTT Token Maker",
+    "applicationCategory": "DesignApplication",
+    "operatingSystem": "Any (Web Browser)",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "GBP" }
+  }
+  </script>
+  <style>
+    :root { color-scheme: light dark; --bg:#f8fafc; --card:#fff; --text:#0f172a; --muted:#475569; --border:#cbd5e1; --accent:#b45309; --soft:#fef3c7; }
+    @media(prefers-color-scheme:dark){ :root { --bg:#0f172a; --card:#1e293b; --text:#f1f5f9; --muted:#94a3b8; --border:#334155; --accent:#f59e0b; --soft:rgba(245,158,11,.15); } }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,Segoe UI,sans-serif; background:var(--bg); color:var(--text); line-height:1.45; padding:1.25rem 1rem 2.5rem; }
+    .wrap { max-width:1080px; margin:0 auto; }
+    header { display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:.8rem; margin-bottom:1.1rem; }
+    h1 { margin:0; font-size:clamp(1.4rem,3vw,2rem); color:var(--accent); }
+    .sub { margin:.15rem 0 0; color:var(--muted); font-size:.9rem; }
+    .cta { background:var(--accent); color:#fff; padding:.55rem .95rem; border-radius:999px; font-weight:700; font-size:.82rem; text-decoration:none; }
+    @media(prefers-color-scheme:dark){ .cta { color:#0f172a; } }
+    .maker { display:grid; grid-template-columns:minmax(0,300px) minmax(0,1fr); gap:1rem; background:var(--card); border:1px solid var(--border); border-radius:14px; padding:1.1rem; margin-bottom:1.3rem; }
+    @media(max-width:740px){ .maker { grid-template-columns:minmax(0,1fr); } }
+    .preview { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.65rem; }
+    canvas { width:240px; height:240px; border-radius:12px; background:repeating-conic-gradient(#cbd5e1 0% 25%,transparent 0% 50%) 50%/16px 16px; }
+    @media(prefers-color-scheme:dark){ canvas { background:repeating-conic-gradient(#334155 0% 25%,transparent 0% 50%) 50%/16px 16px; } }
+    .ctrl-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(175px,1fr)); gap:.7rem; }
+    label { display:block; font-size:.8rem; font-weight:700; color:var(--muted); margin-bottom:.2rem; }
+    input,select { width:100%; padding:.46rem .6rem; border:1px solid var(--border); border-radius:8px; background:var(--bg); color:var(--text); font-size:.9rem; }
+    input[type="color"] { height:38px; padding:2px; }
+    .btn { padding:.6rem 1.05rem; border-radius:9px; border:none; background:var(--accent); color:#fff; font-weight:700; cursor:pointer; font-size:.88rem; }
+    @media(prefers-color-scheme:dark){ .btn { color:#0f172a; } }
+    .bar { display:flex; flex-wrap:wrap; gap:.5rem; margin-bottom:.85rem; align-items:center; }
+    .pill { border:1px solid var(--border); background:var(--card); color:var(--text); padding:.38rem .75rem; border-radius:999px; cursor:pointer; font-weight:600; font-size:.82rem; }
+    .pill.active { background:var(--accent); border-color:var(--accent); color:#fff; }
+    @media(prefers-color-scheme:dark){ .pill.active { color:#0f172a; } }
+    .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(152px,1fr)); gap:.75rem; }
+    .tok { background:var(--card); border:1px solid var(--border); border-radius:11px; padding:.6rem; text-align:center; }
+    .tok img { width:112px; height:112px; display:block; margin:0 auto .4rem; }
+    .tok h3 { margin:0; font-size:.86rem; }
+    .tok span { font-size:.7rem; color:var(--muted); text-transform:uppercase; }
+    footer { margin-top:1.6rem; text-align:center; font-size:.8rem; color:var(--muted); }
+    footer a { color:var(--accent); }
+  </style>
+  <style id="a11y-print-polish">
+    :focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }
+    @media print {
+      .cta, .aff-grid, .aff-card, button, .controls, .toast, #copy-toast { display: none !important; }
+      body { background: #fff !important; color: #000 !important; padding: 0.35cm !important; }
+      .card, section, article { break-inside: avoid; box-shadow: none !important; border-color: #999 !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>TokenForge</h1>
+        <p class="sub">Custom 512×512 VTT Token Border Maker (runs locally in browser) + 36 procedural RPG tokens — Zero AI.</p>
+      </div>
+      <a class="cta" href="https://payhip.com/xClouD" target="_blank" rel="noopener">Get 36-Token VTT Pack (£5)</a>
+    </header>
+
+    <section class="maker" aria-label="Custom VTT Token Maker">
+      <div class="preview">
+        <canvas id="cv" width="512" height="512"></canvas>
+        <button class="btn" type="button" id="btn-dl">Download 512×512 PNG</button>
+      </div>
+      <div>
+        <h2 style="margin:0 0 .7rem;font-size:1.05rem;">Custom Token Maker (Zero Upload)</h2>
+        <div class="ctrl-grid">
+          <div><label for="tk-name">Ribbon Label</label><input id="tk-name" type="text" value="PALADIN" maxlength="16"></div>
+          <div><label for="tk-mono">Center Monogram (no image)</label><input id="tk-mono" type="text" value="PL" maxlength="3"></div>
+          <div><label for="tk-bg">Background Color</label><input id="tk-bg" type="color" value="#1e3a8a"></div>
+          <div><label for="tk-rim">Metallic Rim Color</label><input id="tk-rim" type="color" value="#d4af37"></div>
+          <div><label for="tk-img">Optional Local Portrait</label><input id="tk-img" type="file" accept="image/*"></div>
+          <div><label for="tk-zoom">Portrait Zoom</label><input id="tk-zoom" type="range" min="1" max="2.5" step="0.05" value="1"></div>
+        </div>
+        <p style="margin:.75rem 0 0;font-size:.82rem;color:var(--muted);">Images stay 100% on your device inside HTML5 Canvas. Exported <code>512×512</code> RGBA PNGs drop straight into Foundry VTT, Roll20, and Owlbear Rodeo.</p>
+      </div>
+    </section>
+
+    <h2 style="margin:0 0 .6rem;font-size:1.08rem;">Included 36-Token Gallery</h2>
+    <div class="bar" role="region" aria-label="Filter token gallery">
+      <button class="pill active" type="button" data-cat="all">All (36)</button>
+      <button class="pill" type="button" data-cat="heroes">Heroes (9)</button>
+      <button class="pill" type="button" data-cat="monsters">Monsters (9)</button>
+      <button class="pill" type="button" data-cat="npcs">NPCs (9)</button>
+      <button class="pill" type="button" data-cat="hazards">Hazards (9)</button>
+      <span id="shown" style="margin-left:auto;font-size:.82rem;color:var(--muted);">Showing 36 / 36</span>
+    </div>
+    <main class="grid" id="gallery"></main>
+
+    <section style="margin:1.25rem 0;padding:1rem;border:1px solid var(--border);border-radius:12px;background:var(--card);">
+      <h2 style="margin:0 0 .45rem;font-size:1.05rem;">Quick FAQ &amp; VTT Import Guide</h2>
+      <details style="padding:.35rem 0;"><summary style="cursor:pointer;font-weight:700;font-size:.9rem;">Do these 512×512 PNGs work in Foundry VTT, Roll20, and Owlbear Rodeo?</summary><p style="margin:.25rem 0 0;font-size:.86rem;color:var(--muted);">Yes — every token is a transparent circular 512×512 RGBA PNG. Upload directly to Roll20, Owlbear Rodeo, or Foundry VTT's token library with 1×1 grid scaling.</p></details>
+      <details style="padding:.35rem 0;"><summary style="cursor:pointer;font-weight:700;font-size:.9rem;">Are uploaded portraits sent to a server when using the Border Maker?</summary><p style="margin:.25rem 0 0;font-size:.86rem;color:var(--muted);">No. The Token Border Maker renders strictly on an HTML5 Canvas inside your browser — zero uploads, accounts, or watermarks.</p></details>
+      <details style="padding:.35rem 0;"><summary style="cursor:pointer;font-weight:700;font-size:.9rem;">Was generative AI used?</summary><p style="margin:.25rem 0 0;font-size:.86rem;color:var(--muted);">No. All 36 included tokens were drawn procedurally with deterministic Python/Pillow geometry, qualifying for itch.io's "No AI" filter.</p></details>
+    </section>
+
+    <footer>TokenForge v1.0 • Pure procedural art (No generative AI) • <a href="privacy.html">Privacy</a> • <a href="terms.html">Terms</a></footer>
+  </div>
+
+  <script>
+    const cv = document.getElementById('cv');
+    const ctx = cv.getContext('2d');
+    let userImg = null;
+
+    function draw() {
+      ctx.clearRect(0, 0, 512, 512);
+      const rim = document.getElementById('tk-rim').value;
+      const bg = document.getElementById('tk-bg').value;
+      const lbl = document.getElementById('tk-name').value.trim().toUpperCase();
+      const mono = document.getElementById('tk-mono').value.trim().toUpperCase();
+      const zoom = parseFloat(document.getElementById('tk-zoom').value) || 1;
+
+      // Outer rim
+      ctx.beginPath(); ctx.arc(256, 256, 246, 0, Math.PI * 2); ctx.fillStyle = '#0f172a'; ctx.fill();
+      ctx.beginPath(); ctx.arc(256, 256, 238, 0, Math.PI * 2); ctx.fillStyle = rim; ctx.fill();
+      ctx.beginPath(); ctx.arc(256, 256, 212, 0, Math.PI * 2); ctx.fillStyle = '#ffffff44'; ctx.fill();
+
+      // Clipped interior
+      ctx.save();
+      ctx.beginPath(); ctx.arc(256, 256, 206, 0, Math.PI * 2); ctx.clip();
+      ctx.fillStyle = bg; ctx.fillRect(0, 0, 512, 512);
+      if (userImg) {
+        const s = Math.max(412 / userImg.width, 412 / userImg.height) * zoom;
+        const w = userImg.width * s, h = userImg.height * s;
+        ctx.drawImage(userImg, 256 - w / 2, 256 - h / 2, w, h);
+      } else {
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 148px system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(mono || '?', 256, 238);
+      }
+      ctx.restore();
+
+      if (lbl) {
+        ctx.fillStyle = 'rgba(15,23,42,0.92)';
+        ctx.strokeStyle = rim;
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.roundRect(122, 386, 268, 48, 16);
+        ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#fff';
+        ctx.font = 'bold 24px system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(lbl, 256, 411);
+      }
+    }
+
+    ['tk-name','tk-mono','tk-bg','tk-rim','tk-zoom'].forEach((id) => {
+      document.getElementById(id).addEventListener('input', draw);
+    });
+    document.getElementById('tk-img').addEventListener('change', (e) => {
+      const f = e.target.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = () => {
+        const im = new Image();
+        im.onload = () => { userImg = im; draw(); };
+        im.src = r.result;
+      };
+      r.readAsDataURL(f);
+    });
+    document.getElementById('btn-dl').addEventListener('click', () => {
+      const a = document.createElement('a');
+      a.download = `token-${(document.getElementById('tk-name').value || 'custom').toLowerCase().replace(/[^a-z0-9]+/g,'-')}.png`;
+      a.href = cv.toDataURL('image/png');
+      a.click();
+    });
+    draw();
+
+    // Load 36-token CSV gallery
+    let activeCat = 'all';
+    let items = [];
+    function renderGallery() {
+      if (!items.length) return;
+      const g = document.getElementById('gallery');
+      const list = activeCat === 'all' ? items : items.filter((i) => i.cat === activeCat);
+      g.innerHTML = list.map((i) =>
+        `<article class="tok"><img src="${i.rel}" alt="${i.title} VTT token" loading="lazy"><h3>${i.title}</h3><span>${i.cat}</span></article>`
+      ).join('');
+      document.getElementById('shown').textContent = `Showing ${list.length} / ${items.length}`;
+    }
+    document.querySelectorAll('.pill').forEach((b) => b.addEventListener('click', () => {
+      document.querySelectorAll('.pill').forEach((x) => x.classList.remove('active'));
+      b.classList.add('active'); activeCat = b.dataset.cat; renderGallery();
+    }));
+    function parseCsvLine(line) {
+      const out = []; let cur = ''; let q = false;
+      for (let i = 0; i < line.length; i++) {
+        const ch = line[i];
+        if (ch === '"') q = !q;
+        else if (ch === ',' && !q) { out.push(cur); cur = ''; }
+        else cur += ch;
+      }
+      out.push(cur);
+      return out;
+    }
+    document.getElementById('gallery').innerHTML = `<article class="tok" style="grid-column:1 / -1;text-align:center;padding:1.25rem;"><h3>36 Hand-Crafted Procedural VTT Tokens (512×512 RGBA PNG)</h3><span style="display:block;margin:.35rem 0 .75rem;">Includes Heroes, Undead, Monsters, Bosses &amp; NPCs — zero generative AI, ready for Foundry VTT, Roll20 &amp; Owlbear Rodeo.</span><a class="cta" href="https://payhip.com/xClouD" target="_blank" rel="noopener">Unlock Full 36-Token Pack on Payhip (£5) →</a></article>`;
+    document.getElementById('shown').textContent = '36 Tokens in Pack';
+  </script>
+</body>
+</html>

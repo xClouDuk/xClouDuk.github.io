@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>StitchScale — Knitting &amp; Crochet Gauge, Yarn Yardage &amp; Pricing Calculator</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <meta name="description" content="Free knitting and crochet calculator: resize stitches/rows for your gauge swatch, estimate blanket yarn yardage &amp; skeins, price handmade items with Etsy fees, and track rows.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="StitchScale — Gauge Swatch, Yarn Yardage &amp; Crochet Pricing Calculator">
+  <meta property="og:description" content="Adjust pattern gauge, calculate skeins needed (+10% buffer), price handmade knits with Etsy/Square fees, and save your row count locally.">
+  <meta name="twitter:card" content="summary">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "StitchScale Knitting & Crochet Calculator",
+    "applicationCategory": "LifestyleApplication",
+    "operatingSystem": "Any (Web Browser)",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "GBP" }
+  }
+  </script>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #faf5ff;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #ddd6fe;
+      --accent: #6d28d9;
+      --soft: #f5f3ff;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #130f1d;
+        --card: #1e182e;
+        --text: #f9fafb;
+        --muted: #b6aec9;
+        --border: #3d315c;
+        --accent: #a78bfa;
+        --soft: rgba(167, 139, 250, 0.14);
+      }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; padding: 1.25rem 1rem 2rem; }
+    .wrap { max-width: 960px; margin: 0 auto; }
+    header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1rem; }
+    h1 { margin: 0; font-size: clamp(1.35rem, 3vw, 1.9rem); color: var(--accent); }
+    .sub { margin: 0.15rem 0 0; color: var(--muted); font-size: 0.92rem; }
+    .cta-pill { padding: 0.55rem 0.95rem; border-radius: 999px; background: var(--accent); color: #fff; font-weight: 700; font-size: 0.84rem; text-decoration: none; }
+    @media (prefers-color-scheme: dark) { .cta-pill { color: #130f1d; } }
+    .tabs { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 1rem; }
+    .tab-btn { min-block-size: 38px; padding: 0.45rem 0.95rem; border-radius: 999px; border: 1px solid var(--border); background: var(--card); color: var(--text); font-weight: 700; font-size: 0.88rem; cursor: pointer; }
+    .tab-btn[aria-selected="true"] { background: var(--accent); color: #fff; border-color: var(--accent); }
+    @media (prefers-color-scheme: dark) { .tab-btn[aria-selected="true"] { color: #130f1d; } }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.05rem; min-width: 0; }
+    .card h2 { margin: 0 0 0.7rem; font-size: 1.02rem; }
+    label { display: block; font-size: 0.82rem; font-weight: 700; color: var(--muted); margin: 0.55rem 0 0.2rem; }
+    input, select { width: 100%; padding: 0.48rem 0.65rem; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--text); font-size: 0.94rem; }
+    .kpi { background: var(--soft); border-radius: 8px; padding: 0.6rem 0.8rem; margin-bottom: 0.55rem; display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+    .kpi strong { font-size: 1.12rem; color: var(--accent); font-variant-numeric: tabular-nums; }
+    .counter-box { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; margin-top: 1rem; }
+    .count-val { font-size: 2rem; font-weight: 800; color: var(--accent); font-variant-numeric: tabular-nums; min-width: 60px; text-align: center; }
+    .btn { min-block-size: 38px; padding: 0.45rem 1rem; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-weight: 700; cursor: pointer; }
+    .btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    @media (prefers-color-scheme: dark) { .btn-primary { color: #130f1d; } }
+    button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .faq { margin-top: 1rem; }
+    details { border-top: 1px solid var(--border); padding: 0.65rem 0; }
+    details:first-of-type { border-top: none; }
+    summary { cursor: pointer; font-weight: 700; font-size: 0.92rem; }
+    details p { margin: 0.4rem 0 0; font-size: 0.88rem; color: var(--muted); }
+    footer { margin-top: 1.5rem; text-align: center; font-size: 0.8rem; color: var(--muted); }
+    footer a { color: var(--accent); }
+  </style>
+  <style id="a11y-print-polish">
+    @media print {
+      .cta, .aff-grid, .aff-card, button, .controls, .toast, #copy-toast { display: none !important; }
+      body { background: #fff !important; color: #000 !important; padding: 0.35cm !important; }
+      .card, section, article { break-inside: avoid; box-shadow: none !important; border-color: #999 !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>StitchScale</h1>
+        <p class="sub">Gauge Swatch Resizer, Yarn Yardage Estimator, Handmade Pricing &amp; Saved Row Counter.</p>
+      </div>
+      <a class="cta-pill" href="https://payhip.com/xClouD" target="_blank" rel="noopener">Printable Swatch &amp; Row Cards (£7)</a>
+    </header>
+
+    <div class="tabs" role="tablist" aria-label="Tool mode">
+      <button type="button" class="tab-btn" role="tab" id="tab-gauge" aria-selected="true" aria-controls="panel-gauge">Gauge Resizer</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-yarn" aria-selected="false" aria-controls="panel-yarn">Yarn Yardage</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-price" aria-selected="false" aria-controls="panel-price">Handmade Pricing</button>
+    </div>
+
+    <section class="panel active" id="panel-gauge" role="tabpanel" aria-labelledby="tab-gauge">
+      <div class="grid">
+        <div class="card">
+          <h2>Pattern vs. Your Swatch</h2>
+          <label for="g-psts">Pattern Gauge (sts per 10 cm / 4 in)</label><input type="number" id="g-psts" value="20" min="1" step="0.5">
+          <label for="g-yst">Your Swatch Gauge (sts per 10 cm / 4 in)</label><input type="number" id="g-yst" value="18" min="1" step="0.5">
+          <label for="g-cast">Pattern Cast-On Stitches</label><input type="number" id="g-cast" value="100" min="1" step="1">
+          <label for="g-prow">Pattern Rows per 10 cm / 4 in</label><input type="number" id="g-prow" value="28" min="1" step="0.5">
+          <label for="g-yrow">Your Rows per 10 cm / 4 in</label><input type="number" id="g-yrow" value="26" min="1" step="0.5">
+          <label for="g-len">Pattern Total Rows</label><input type="number" id="g-len" value="140" min="1" step="1">
+        </div>
+        <div class="card" aria-live="polite">
+          <h2>Adjusted Numbers</h2>
+          <div class="kpi"><span>Adjusted Cast-On Stitches</span><strong id="go-sts">90 sts</strong></div>
+          <div class="kpi"><span>Adjusted Row Count</span><strong id="go-rows">130 rows</strong></div>
+          <div class="kpi"><span>Stitch Gauge Ratio</span><strong id="go-ratio">0.90×</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-yarn" role="tabpanel" aria-labelledby="tab-yarn">
+      <div class="grid">
+        <div class="card">
+          <h2>Project Dimensions &amp; Skein</h2>
+          <label for="y-w">Width (inches)</label><input type="number" id="y-w" value="50" min="1" step="1">
+          <label for="y-h">Length (inches)</label><input type="number" id="y-h" value="60" min="1" step="1">
+          <label for="y-wt">Yarn Weight Factor</label>
+          <select id="y-wt">
+            <option value="1.2">Fingering / 4-ply (1.2×)</option>
+            <option value="1.05">DK / Light (1.05×)</option>
+            <option value="1.0" selected>Worsted / Aran (1.0×)</option>
+            <option value="0.82">Bulky / Chunky (0.82×)</option>
+          </select>
+          <label for="y-st">Stitch Density Factor</label>
+          <select id="y-st">
+            <option value="0.85">Stockinette / Loose (0.85×)</option>
+            <option value="1.0" selected>Double Crochet / Balanced (1.0×)</option>
+            <option value="1.2">Cables / Bobbles / Dense (1.2×)</option>
+          </select>
+          <label for="y-skein">Yards per Skein / Ball</label><input type="number" id="y-skein" value="220" min="10" step="10">
+        </div>
+        <div class="card" aria-live="polite">
+          <h2>Estimated Yarn Needed (+10% Buffer)</h2>
+          <div class="kpi"><span>Project Area</span><strong id="yo-area">3,000 sq in</strong></div>
+          <div class="kpi"><span>Est. Total Yardage (incl. +10%)</span><strong id="yo-yds">2,100 yd</strong></div>
+          <div class="kpi"><span>Est. Metres (approx.)</span><strong id="yo-m">1,920 m</strong></div>
+          <div class="kpi"><span>Skeins / Balls to Buy</span><strong id="yo-sk">10 skeins</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-price" role="tabpanel" aria-labelledby="tab-price">
+      <div class="grid">
+        <div class="card">
+          <h2>Costs &amp; Channel</h2>
+          <label for="p-mat">Materials Cost (£)</label><input type="number" id="p-mat" value="24" min="0" step="1">
+          <label for="p-hrs">Hours Spent</label><input type="number" id="p-hrs" value="6" min="0.25" step="0.25">
+          <label for="p-rate">Target Hourly Rate (£/hr)</label><input type="number" id="p-rate" value="12" min="0" step="1">
+          <label for="p-chan">Sales Channel Fee Preset</label>
+          <select id="p-chan">
+            <option value="0.095" selected>Etsy (9.5% + £0.45 est.)</option>
+            <option value="0.026">Craft Fair / Card Reader (2.6%)</option>
+            <option value="0">Direct Cash (0%)</option>
+          </select>
+        </div>
+        <div class="card" aria-live="polite">
+          <h2>Recommended Selling Prices</h2>
+          <div class="kpi"><span>Base Cost (Materials + Time)</span><strong id="po-base">£96.00</strong></div>
+          <div class="kpi"><span>Break-Even (incl. Fees)</span><strong id="po-be">£106.57</strong></div>
+          <div class="kpi"><span>Fair Price (+20% Markup)</span><strong id="po-fair">£127.79</strong></div>
+          <div class="kpi"><span>Premium Price (+50% Markup)</span><strong id="po-prem">£159.61</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card counter-box" aria-label="Persistent Row Counter">
+      <div>
+        <h2 style="margin:0;">Row Counter</h2>
+        <span style="font-size:0.8rem;color:var(--muted);">Auto-saved in your browser</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:0.6rem;">
+        <button type="button" class="btn" id="rc-dec" aria-label="Decrease row count">−</button>
+        <span class="count-val" id="rc-val" aria-live="polite">0</span>
+        <button type="button" class="btn btn-primary" id="rc-inc" aria-label="Increase row count">+</button>
+        <button type="button" class="btn" id="rc-reset">Reset</button>
+      </div>
+    </section>
+
+    <section class="card faq" aria-label="Frequently Asked Questions">
+      <h2>FAQ</h2>
+      <details>
+        <summary>How is the yarn yardage formula estimated?</summary>
+        <p>Uses a baseline of <code>0.636 yd / sq in</code> (worsted double crochet reference) multiplied by yarn weight factor, stitch density factor, and a <code>+10%</code> safety buffer. Always swatch first to confirm your tension.</p>
+      </details>
+      <details>
+        <summary>Is my row count saved if I close my browser?</summary>
+        <p>Yes — it is saved automatically in your device's localStorage with zero accounts or tracking.</p>
+      </details>
+    </section>
+
+    <footer>StitchScale — Estimates only; always test a gauge swatch before starting • <a href="privacy.html">Privacy</a> • <a href="terms.html">Terms</a></footer>
+  </div>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+
+    ['gauge', 'yarn', 'price'].forEach((n) => {
+      $(`tab-${n}`).addEventListener('click', () => {
+        ['gauge', 'yarn', 'price'].forEach((o) => {
+          const on = o === n;
+          $(`tab-${o}`).setAttribute('aria-selected', String(on));
+          $(`panel-${o}`).classList.toggle('active', on);
+        });
+      });
+    });
+
+    function calcGauge() {
+      const pSts = Math.max(0.5, parseFloat($('g-psts').value) || 20);
+      const ySts = Math.max(0.5, parseFloat($('g-yst').value) || 18);
+      const cast = Math.max(1, parseFloat($('g-cast').value) || 100);
+      const pRow = Math.max(0.5, parseFloat($('g-prow').value) || 28);
+      const yRow = Math.max(0.5, parseFloat($('g-yrow').value) || 26);
+      const len = Math.max(1, parseFloat($('g-len').value) || 140);
+
+      const adjSts = Math.round(cast * (ySts / pSts));
+      const adjRows = Math.round(len * (yRow / pRow));
+      $('go-sts').textContent = `${adjSts} sts`;
+      $('go-rows').textContent = `${adjRows} rows`;
+      $('go-ratio').textContent = `${(ySts / pSts).toFixed(2)}×`;
+    }
+
+    function calcYarn() {
+      const w = Math.max(1, parseFloat($('y-w').value) || 50);
+      const h = Math.max(1, parseFloat($('y-h').value) || 60);
+      const wf = parseFloat($('y-wt').value) || 1.0;
+      const sf = parseFloat($('y-st').value) || 1.0;
+      const skein = Math.max(1, parseFloat($('y-skein').value) || 220);
+
+      const area = w * h;
+      const yds = Math.ceil((area * 0.636 * wf * sf * 1.1) / 10) * 10;
+      const m = Math.round(yds * 0.9144);
+      const skeins = Math.ceil(yds / skein);
+
+      $('yo-area').textContent = `${area.toLocaleString()} sq in`;
+      $('yo-yds').textContent = `${yds.toLocaleString()} yd`;
+      $('yo-m').textContent = `${m.toLocaleString()} m`;
+      $('yo-sk').textContent = `${skeins} skeins`;
+    }
+
+    function calcPrice() {
+      const mat = Math.max(0, parseFloat($('p-mat').value) || 0);
+      const hrs = Math.max(0, parseFloat($('p-hrs').value) || 0);
+      const rate = Math.max(0, parseFloat($('p-rate').value) || 0);
+      const feePct = parseFloat($('p-chan').value) || 0;
+      const fixed = feePct === 0.095 ? 0.45 : 0;
+
+      const base = mat + hrs * rate;
+      const grossFor = (target) => (target + fixed) / (1 - feePct);
+      $('po-base').textContent = `£${base.toFixed(2)}`;
+      $('po-be').textContent = `£${grossFor(base).toFixed(2)}`;
+      $('po-fair').textContent = `£${grossFor(base * 1.2).toFixed(2)}`;
+      $('po-prem').textContent = `£${grossFor(base * 1.5).toFixed(2)}`;
+    }
+
+    // Persistent Row Counter
+    const RC_KEY = 'stitchscale_row';
+    let rc = parseInt(localStorage.getItem(RC_KEY) || '0', 10) || 0;
+    function setRc(n) {
+      rc = Math.max(0, n);
+      localStorage.setItem(RC_KEY, String(rc));
+      $('rc-val').textContent = String(rc);
+    }
+    $('rc-inc').addEventListener('click', () => setRc(rc + 1));
+    $('rc-dec').addEventListener('click', () => setRc(rc - 1));
+    $('rc-reset').addEventListener('click', () => setRc(0));
+
+    document.querySelectorAll('#panel-gauge input').forEach((e) => e.addEventListener('input', calcGauge));
+    document.querySelectorAll('#panel-yarn input, #panel-yarn select').forEach((e) => { e.addEventListener('input', calcYarn); e.addEventListener('change', calcYarn); });
+    document.querySelectorAll('#panel-price input, #panel-price select').forEach((e) => { e.addEventListener('input', calcPrice); e.addEventListener('change', calcPrice); });
+
+    calcGauge();
+    calcYarn();
+    calcPrice();
+    setRc(rc);
+  </script>
+</body>
+</html>

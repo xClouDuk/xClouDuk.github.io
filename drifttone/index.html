@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DriftTone — Free Brown Noise, Focus Soundscape &amp; Pomodoro Timer</title>
+  <meta name="description" content="Zero-bandwidth procedural brown noise, pink noise, rain, wind, and ambient focus drone synthesized live in your browser—paired with a calm Pomodoro timer.">
+  <link rel="canonical" href="https://xClouDuk.github.io/drifttone/">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <meta property="og:title" content="DriftTone — Focus Soundscape &amp; Pomodoro PWA">
+  <meta property="og:description" content="Instant deep-work noise mixer + Pomodoro timer. Works offline, zero audio downloads, zero ads interrupting focus.">
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebApplication","name":"DriftTone","applicationCategory":"ProductivityApplication","operatingSystem":"All","offers":{"@type":"Offer","price":"0","priceCurrency":"GBP"},"description":"Offline-first procedural Web Audio focus soundscape mixer and Pomodoro timer."}
+  </script>
+  <style id="a11y-print-polish">
+    :focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }
+    @media print {
+      .cta, .aff-grid, .aff-card, button, .controls, .toast, #copy-toast { display: none !important; }
+      body { background: #fff !important; color: #000 !important; padding: 0.35cm !important; }
+      .card, section, article { break-inside: avoid; box-shadow: none !important; border-color: #999 !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container hdr">
+      <a href="index.html" class="brand"><span class="orb" aria-hidden="true"></span><span>DriftTone</span></a>
+      <nav class="nav">
+        <a href="#timer-sec">Timer</a>
+        <a href="#mixer-sec">Mixer</a>
+        <a href="#faq">FAQ</a>
+        <a href="https://ko-fi.com/xclouduk" target="_blank" rel="noopener" class="kofi-link">Support (Ko-fi)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Calm Soundscapes &amp; Pomodoro Focus Timer</h1>
+      <p>Synthesized 100% live via your browser's Web Audio engine—zero heavy MP3 streams, instant playback, works offline.</p>
+    </section>
+
+    <div class="grid">
+      <section class="card timer-card" id="timer-sec" aria-labelledby="timer-heading">
+        <h2 id="timer-heading">Pomodoro Timer</h2>
+        <div class="phase-tabs" role="group" aria-label="Timer phase">
+          <button type="button" class="pill active" data-phase="focus">Focus (25m)</button>
+          <button type="button" class="pill" data-phase="short">Short Break (5m)</button>
+          <button type="button" class="pill" data-phase="long">Long Break (15m)</button>
+        </div>
+        <div class="clock" id="clock-display" aria-live="off">25:00</div>
+        <div class="sessions" id="session-count">Completed focus blocks: 0</div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-pri" id="timer-start-btn">Start Focus</button>
+          <button type="button" class="btn" id="timer-reset-btn">Reset</button>
+          <button type="button" class="btn" id="chime-test-btn">Test Chime</button>
+        </div>
+        <div class="dur-inputs">
+          <label>Focus (m)<input type="number" id="dur-focus" min="1" max="120" value="25"></label>
+          <label>Short (m)<input type="number" id="dur-short" min="1" max="60" value="5"></label>
+          <label>Long (m)<input type="number" id="dur-long" min="1" max="60" value="15"></label>
+        </div>
+      </section>
+
+      <section class="card" id="mixer-sec" aria-labelledby="mixer-heading">
+        <div class="mixer-head">
+          <h2 id="mixer-heading">Ambient Sound Mixer</h2>
+          <div style="display:flex;gap:0.45rem;">
+            <button type="button" class="btn btn-pri" id="audio-toggle-btn">Play Audio</button>
+            <button type="button" class="btn" id="mute-btn">Mute</button>
+          </div>
+        </div>
+        <div class="channels">
+          <label class="ch"><span>Brown Noise <small>(Deep rumble)</small></span><input type="range" min="0" max="1" step="0.01" value="0.45" data-ch="brown"></label>
+          <label class="ch"><span>Pink Noise <small>(Balanced hiss)</small></span><input type="range" min="0" max="1" step="0.01" value="0" data-ch="pink"></label>
+          <label class="ch"><span>White Noise <small>(Bright mask)</small></span><input type="range" min="0" max="1" step="0.01" value="0" data-ch="white"></label>
+          <label class="ch"><span>Filtered Rain <small>(Modulated)</small></span><input type="range" min="0" max="1" step="0.01" value="0.35" data-ch="rain"></label>
+          <label class="ch"><span>Soft Wind <small>(Sweeping air)</small></span><input type="range" min="0" max="1" step="0.01" value="0.15" data-ch="wind"></label>
+          <label class="ch"><span>Warm Drone <small>(Fifth harmonic)</small></span><input type="range" min="0" max="1" step="0.01" value="0.20" data-ch="drone"></label>
+          <label class="ch master"><span>Master Volume</span><input type="range" id="master-vol" min="0" max="1" step="0.01" value="0.7"></label>
+        </div>
+
+        <div class="presets-bar">
+          <strong>Quick Presets:</strong>
+          <button type="button" class="pill preset-quick" data-p="deep">Deep Study</button>
+          <button type="button" class="pill preset-quick" data-p="rain">Rainy Cafe</button>
+          <button type="button" class="pill preset-quick" data-p="wind">Sleep Wind</button>
+          <button type="button" class="pill" id="save-mix-btn">Save My Mix</button>
+        </div>
+        <div id="custom-presets" class="presets-bar"></div>
+        <div id="audio-status" class="status" role="status" aria-live="polite">Click Play Audio to start live procedural synthesis.</div>
+      </section>
+    </div>
+
+    <section class="card" id="faq">
+      <h2>FAQ &amp; Troubleshooting</h2>
+      <details><summary>Why doesn't audio start automatically when the page opens?</summary><p>Modern browsers require a user click before starting Web Audio playback. Click <strong>Play Audio</strong> (or Start Focus) once per session.</p></details>
+      <details><summary>Does DriftTone use mobile data or stream audio files?</summary><p>No. Every sound is generated mathematically in real time inside your browser—zero MP3 downloads and zero buffering.</p></details>
+      <details><summary>Where are my saved mixes stored?</summary><p>Privately in your browser's <code>localStorage</code>. Nothing is sent to any server.</p></details>
+    </section>
+  </main>
+
+  <footer class="container ftr">
+    <span><strong>DriftTone</strong> — Free, private, zero-tracking focus utility.</span>
+    <span><a href="privacy.html">Privacy</a> • <a href="terms.html">Terms</a></span>
+  </footer>
+
+  <script src="timer.js"></script>
+  <script src="audio-engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

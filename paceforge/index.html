@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>PaceForge — Race Pace, Negative-Split Wristband &amp; Carb-Fueling Calculator</title>
+  <meta name="description" content="Calculate even or exact negative-split race pacing for 5K, 10K, Half Marathon, and Marathon, print a sweat-ready pace wristband, and plan hourly carbs &amp; gels free.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="PaceForge — Free Race Pace, Negative-Split &amp; Carb-Fueling PWA">
+  <meta property="og:description" content="Exact negative-split splits, printable wristband view, and marathon gel/carb schedule — zero login, offline-ready.">
+  <meta name="twitter:card" content="summary">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "PaceForge Race Pace & Fueling Calculator",
+    "applicationCategory": "HealthApplication",
+    "operatingSystem": "Any (Web Browser / PWA)",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "GBP" }
+  }
+  </script>
+  <style>
+    :root { color-scheme: light dark; --bg:#f8fafc; --card:#fff; --text:#0f172a; --muted:#475569; --border:#cbd5e1; --accent:#e11d48; --soft:#fff1f2; }
+    @media(prefers-color-scheme:dark){ :root { --bg:#0b1120; --card:#131c31; --text:#f8fafc; --muted:#94a3b8; --border:#334155; --accent:#fb7185; --soft:rgba(251,113,133,.14); } }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--text);line-height:1.5;padding:1.25rem 1rem 2rem}
+    .wrap{max-width:960px;margin:0 auto}
+    header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.75rem;margin-bottom:1rem}
+    h1{margin:0;font-size:clamp(1.35rem,3vw,1.9rem);color:var(--accent)}
+    .sub{margin:.15rem 0 0;color:var(--muted);font-size:.92rem}
+    .cta-pill{padding:.55rem .95rem;border-radius:999px;background:var(--accent);color:#fff;font-weight:700;font-size:.84rem;text-decoration:none}
+    @media(prefers-color-scheme:dark){.cta-pill{color:#0b1120}}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem}
+    .card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.05rem;min-width:0}
+    .card h2{margin:0 0 .7rem;font-size:1.02rem}
+    label{display:block;font-size:.82rem;font-weight:700;color:var(--muted);margin:.55rem 0 .2rem}
+    input,select{width:100%;padding:.48rem .65rem;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);font-size:.94rem}
+    .time-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.45rem}
+    .kpi{background:var(--soft);border-radius:8px;padding:.6rem .8rem;margin-bottom:.55rem;display:flex;justify-content:space-between;align-items:center;gap:.5rem;flex-wrap:wrap}
+    .kpi strong{font-size:1.1rem;color:var(--accent);font-variant-numeric:tabular-nums}
+    .table-wrap{overflow-x:auto;margin-top:.5rem}
+    table{width:100%;border-collapse:collapse;font-size:.85rem;font-variant-numeric:tabular-nums}
+    th,td{padding:.42rem .5rem;border-bottom:1px solid var(--border);text-align:left}
+    th{font-size:.76rem;color:var(--muted);text-transform:uppercase}
+    .btn{min-block-size:36px;padding:.45rem .9rem;border-radius:8px;border:1px solid var(--border);background:var(--accent);color:#fff;font-weight:700;cursor:pointer;margin-top:.7rem}
+    @media(prefers-color-scheme:dark){.btn{color:#0b1120}}
+    button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+    .faq{margin-top:1rem}
+    details{border-top:1px solid var(--border);padding:.65rem 0}
+    details:first-of-type{border-top:none}
+    summary{cursor:pointer;font-weight:700;font-size:.92rem}
+    details p{margin:.4rem 0 0;font-size:.88rem;color:var(--muted)}
+    footer{margin-top:1.5rem;text-align:center;font-size:.8rem;color:var(--muted)}
+    footer a{color:var(--accent)}
+    @media print{ header,.faq,footer,.no-print{display:none!important} body{background:#fff;color:#000;padding:0} .card{border:1px dashed #000} }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>PaceForge</h1>
+        <p class="sub">Race Pace, Exact Negative-Split Wristband &amp; Marathon Carb/Gel Fueling Calculator.</p>
+      </div>
+      <a class="cta-pill" href="https://payhip.com/xClouD" target="_blank" rel="noopener">Printable Wristband Pack PDF (£6)</a>
+    </header>
+
+    <div class="grid">
+      <section class="card no-print" aria-label="Race Goal Inputs">
+        <h2>1. Race Goal &amp; Fueling</h2>
+        <label for="r-dist">Race Distance</label>
+        <select id="r-dist">
+          <option value="5">5K (5.0 km)</option>
+          <option value="10" selected>10K (10.0 km)</option>
+          <option value="21.0975">Half Marathon (21.1 km)</option>
+          <option value="42.195">Marathon (42.2 km)</option>
+        </select>
+        <label>Goal Finish Time (H : M : S)</label>
+        <div class="time-row">
+          <input type="number" id="t-h" value="0" min="0" max="12" aria-label="Hours">
+          <input type="number" id="t-m" value="50" min="0" max="59" aria-label="Minutes">
+          <input type="number" id="t-s" value="0" min="0" max="59" aria-label="Seconds">
+        </div>
+        <label for="r-neg">Negative Split Margin (2nd half faster %)</label>
+        <select id="r-neg">
+          <option value="0">0% — Even Pace</option>
+          <option value="0.01">1% — Slight Negative Split</option>
+          <option value="0.02" selected>2% — Strong Negative Split</option>
+        </select>
+        <label for="f-rate">Target Carbs / Hour (g)</label>
+        <input type="number" id="f-rate" value="60" min="0" max="120" step="5">
+        <label for="f-gel">Carbs per Gel (g)</label>
+        <input type="number" id="f-gel" value="25" min="10" max="50" step="1">
+        <button type="button" class="btn" id="btn-print">Print Pace Wristband</button>
+      </section>
+
+      <section class="card" aria-label="Summary & Fueling Targets" aria-live="polite">
+        <h2>2. Pacing &amp; Fueling Summary</h2>
+        <div class="kpi"><span>Average Pace (km)</span><strong id="o-pace-km">5:00/km</strong></div>
+        <div class="kpi"><span>Average Pace (mile)</span><strong id="o-pace-mi">8:03/mi</strong></div>
+        <div class="kpi"><span>1st Half Split → 2nd Half Split</span><strong id="o-halves">25:15 → 24:45</strong></div>
+        <div class="kpi"><span>Total Carbs Needed</span><strong id="o-carbs">50 g</strong></div>
+        <div class="kpi"><span>Gels to Carry (incl. +1 spare)</span><strong id="o-gels">3 gels</strong></div>
+      </section>
+    </div>
+
+    <section class="card" style="margin-top:1rem;" aria-label="Split Table">
+      <h2 style="margin-bottom:.25rem;">Printable Split Wristband Table (km markers)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Marker</th><th>Split Pace (/km)</th><th>Elapsed Time</th></tr></thead>
+          <tbody id="splits-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card faq" aria-label="FAQ">
+      <h2>FAQ</h2>
+      <details>
+        <summary>How is the negative split math calculated?</summary>
+        <p>First half duration = <code>Total ÷ (2 − margin)</code>; second half = <code>Total − First Half</code>. For example, a 50:00 10K with a 2% negative split hits 5 km at 25:15 (5:03/km) and closes the final 5 km in 24:45 (4:57/km).</p>
+      </details>
+      <details>
+        <summary>How many carbs per hour do most runners target?</summary>
+        <p>For efforts under 60 minutes, stored glycogen is usually enough. Races lasting 1–2.5 hours commonly target 30–60 g/hr, and marathons over 2.5 hours 60–90 g/hr (practiced on training runs first). This is general information, not medical advice.</p>
+      </details>
+    </section>
+
+    <footer>PaceForge — Estimates only, practice fueling on long runs • <a href="privacy.html">Privacy</a> • <a href="terms.html">Terms</a></footer>
+  </div>
+  <script>
+    const $ = (id) => document.getElementById(id);
+    function fmtPace(s) {
+      const m = Math.floor(s / 60);
+      const sec = Math.round(s % 60);
+      return sec === 60 ? `${m + 1}:00` : `${m}:${String(sec).padStart(2, '0')}`;
+    }
+    function fmtTime(s) {
+      const tot = Math.round(s);
+      const h = Math.floor(tot / 3600);
+      const m = Math.floor((tot % 3600) / 60);
+      const sec = tot % 60;
+      return h ? `${h}:${String(m).padStart(2, '0')}:${String(sec).padStart(2, '0')}` : `${String(m).padStart(2, '0')}:${String(sec).padStart(2, '0')}`;
+    }
+    function calc() {
+      const dist = parseFloat($('r-dist').value) || 10;
+      const totS = Math.max(60, (parseInt($('t-h').value, 10) || 0) * 3600 + (parseInt($('t-m').value, 10) || 0) * 60 + (parseInt($('t-s').value, 10) || 0));
+      const neg = parseFloat($('r-neg').value) || 0;
+      const avgKm = totS / dist;
+      const avgMi = avgKm * 1.609344;
+
+      const h1 = totS / (2 - neg);
+      const h2 = totS - h1;
+      const p1 = h1 / (dist / 2);
+      const p2 = h2 / (dist / 2);
+
+      const carbHr = Math.max(0, parseFloat($('f-rate').value) || 0);
+      const perGel = Math.max(1, parseFloat($('f-gel').value) || 25);
+      const totalCarbs = (totS / 3600) * carbHr;
+      const gels = carbHr > 0 ? Math.ceil(totalCarbs / perGel) + 1 : 0;
+
+      $('o-pace-km').textContent = `${fmtPace(avgKm)}/km`;
+      $('o-pace-mi').textContent = `${fmtPace(avgMi)}/mi`;
+      $('o-halves').textContent = `${fmtTime(h1)} → ${fmtTime(h2)}`;
+      $('o-carbs').textContent = `${Math.round(totalCarbs)} g`;
+      $('o-gels').textContent = gels ? `${gels} gels` : '0 gels';
+
+      const tb = $('splits-body');
+      tb.innerHTML = '';
+      const step = dist > 25 ? 5 : (dist > 15 ? 2 : 1);
+      const markers = [];
+      for (let k = step; k < dist - 0.1; k += step) markers.push(k);
+      markers.push(dist);
+      markers.forEach((mk) => {
+        let elapsed;
+        let p;
+        if (mk <= dist / 2) {
+          elapsed = mk * p1; p = p1;
+        } else {
+          elapsed = h1 + (mk - dist / 2) * p2; p = p2;
+        }
+        const tr = document.createElement('tr');
+        const td1 = document.createElement('td'); td1.textContent = mk === dist ? `Finish (${dist.toFixed(1)} km)` : `${mk} km`;
+        const td2 = document.createElement('td'); td2.textContent = `${fmtPace(p)}/km`;
+        const td3 = document.createElement('td'); td3.textContent = fmtTime(elapsed);
+        tr.append(td1, td2, td3); tb.appendChild(tr);
+      });
+    }
+    document.querySelectorAll('input,select').forEach((e) => { e.addEventListener('input', calc); e.addEventListener('change', calc); });
+    $('btn-print').addEventListener('click', () => window.print());
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) { navigator.serviceWorker.register('sw.js').catch(() => {}); }
+    calc();
+  </script>
+</body>
+</html>

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://xClouDuk.github.io/brewratio/sitemap.xml

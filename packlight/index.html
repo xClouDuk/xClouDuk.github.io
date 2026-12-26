@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>PackLight — Ultralight Backpacking Base-Weight Planner (Offline PWA)</title>
+  <meta name="description" content="Free offline-first ultralight backpacking gear list calculator. Track Base Weight, Consumables, Worn &amp; Total Pack Weight in g, kg, or lb/oz with CSV export.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="PackLight — Ultralight Base-Weight Calculator">
+  <meta property="og:description" content="Plan your hiking pack offline with zero signup, live category SVG breakdown, g/kg/lb toggle &amp; CSV/JSON export.">
+  <meta name="twitter:card" content="summary">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <meta name="theme-color" content="#15803d">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "PackLight Backpacking Base-Weight Planner",
+    "applicationCategory": "TravelApplication",
+    "operatingSystem": "Any (Web Browser / Offline PWA)",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "GBP" }
+  }
+  </script>
+  <style>
+    :root { color-scheme: light dark; --bg:#f0fdf4; --card:#fff; --text:#0f172a; --muted:#475569; --border:#bbf7d0; --accent:#15803d; --soft:#dcfce7; }
+    @media(prefers-color-scheme:dark){ :root { --bg:#052e16; --card:#0b3b1f; --text:#f0fdf4; --muted:#bbf7d0; --border:#166534; --accent:#4ade80; --soft:rgba(74,222,128,.14); } }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,Segoe UI,sans-serif; background:var(--bg); color:var(--text); line-height:1.45; padding:1.25rem 1rem 2.5rem; }
+    .wrap { max-width:980px; margin:0 auto; }
+    header { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:.75rem; margin-bottom:1rem; }
+    h1 { margin:0; font-size:clamp(1.35rem,3vw,1.9rem); color:var(--accent); }
+    .sub { margin:.15rem 0 0; color:var(--muted); font-size:.9rem; }
+    .cta { padding:.55rem .95rem; border-radius:999px; background:var(--accent); color:#fff; font-weight:700; font-size:.82rem; text-decoration:none; }
+    @media(prefers-color-scheme:dark){ .cta { color:#052e16; } }
+    .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:.7rem; margin-bottom:.9rem; }
+    .kpi { background:var(--card); border:1px solid var(--border); border-radius:11px; padding:.75rem .9rem; }
+    .kpi span { display:block; font-size:.76rem; font-weight:700; color:var(--muted); }
+    .kpi strong { font-size:1.3rem; color:var(--accent); font-variant-numeric:tabular-nums; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:1rem; margin-bottom:.9rem; min-width:0; }
+    .controls { display:flex; flex-wrap:wrap; gap:.5rem; align-items:center; margin-bottom:.75rem; }
+    input,select { padding:.45rem .6rem; border:1px solid var(--border); border-radius:8px; background:var(--bg); color:var(--text); font-size:.88rem; min-width:0; }
+    .btn { padding:.48rem .85rem; border-radius:8px; border:1px solid var(--border); background:var(--card); color:var(--text); font-weight:700; font-size:.84rem; cursor:pointer; }
+    .btn.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+    @media(prefers-color-scheme:dark){ .btn.primary { color:#052e16; } }
+    .table-wrap { overflow-x:auto; }
+    table { width:100%; border-collapse:collapse; font-size:.86rem; }
+    th, td { text-align:left; padding:.45rem .5rem; border-bottom:1px solid var(--border); }
+    th { font-size:.78rem; text-transform:uppercase; color:var(--muted); }
+    td.num { text-align:right; font-variant-numeric:tabular-nums; }
+    .del { border:none; background:transparent; color:#dc2626; font-weight:800; cursor:pointer; font-size:.95rem; }
+    @media(prefers-color-scheme:dark){ .del { color:#fca5a5; } }
+    .svg-box svg { width:100%; height:30px; border-radius:8px; overflow:hidden; display:block; }
+    .legend { display:flex; flex-wrap:wrap; gap:.8rem; font-size:.78rem; color:var(--muted); margin-top:.45rem; }
+    .dot { display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:4px; vertical-align:middle; }
+    footer { text-align:center; font-size:.8rem; color:var(--muted); margin-top:1.4rem; }
+    footer a { color:var(--accent); }
+  </style>
+  <style id="a11y-print-polish">
+    :focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }
+    @media print {
+      .cta, .aff-grid, .aff-card, button, .controls, .toast, #copy-toast { display: none !important; }
+      body { background: #fff !important; color: #000 !important; padding: 0.35cm !important; }
+      .card, section, article { break-inside: avoid; box-shadow: none !important; border-color: #999 !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>PackLight</h1>
+        <p class="sub">Offline-first ultralight backpacking gear list &amp; base-weight planner — zero login, saved locally.</p>
+      </div>
+      <a class="cta" href="https://payhip.com/xClouD" target="_blank" rel="noopener">Printable A4 + Letter Checklist PDF (£5)</a>
+    </header>
+
+    <section class="kpis" aria-live="polite" aria-label="Pack weight totals">
+      <div class="kpi"><span>Base Weight</span><strong id="k-base">0 g</strong></div>
+      <div class="kpi"><span>Consumables (Food/Water/Fuel)</span><strong id="k-cons">0 g</strong></div>
+      <div class="kpi"><span>Worn Weight</span><strong id="k-worn">0 g</strong></div>
+      <div class="kpi"><span>Total Pack Weight</span><strong id="k-pack">0 g</strong></div>
+    </section>
+
+    <section class="card svg-box" aria-label="Base weight category breakdown">
+      <svg id="bar-svg" viewBox="0 0 600 28" preserveAspectRatio="none" role="img" aria-label="Category weight bar"></svg>
+      <div class="legend" id="legend"></div>
+    </section>
+
+    <section class="card" aria-label="Gear items">
+      <div class="controls">
+        <label for="unit" style="font-size:.8rem;font-weight:700;color:var(--muted);">Units:</label>
+        <select id="unit">
+          <option value="g" selected>Grams (g)</option>
+          <option value="kg">Kilograms (kg)</option>
+          <option value="lb">Pounds &amp; oz</option>
+        </select>
+        <button class="btn" type="button" id="btn-csv">Export CSV</button>
+        <button class="btn" type="button" id="btn-json">Export JSON</button>
+        <button class="btn" type="button" id="btn-reset">Reset Sample</button>
+      </div>
+
+      <form id="add-form" class="controls" aria-label="Add gear item">
+        <input id="f-name" type="text" placeholder="Gear item name" required style="flex:2 1 160px;">
+        <select id="f-cat" aria-label="Category">
+          <option value="Big 3">Big 3</option>
+          <option value="Clothing">Clothing</option>
+          <option value="Cook">Cook</option>
+          <option value="Safety">Safety</option>
+          <option value="Consumable">Consumable</option>
+          <option value="Worn">Worn</option>
+        </select>
+        <input id="f-wt" type="number" min="1" step="1" placeholder="g" required style="width:90px;">
+        <button class="btn primary" type="submit">+ Add</button>
+      </form>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Item</th><th>Category</th><th>Type</th><th style="text-align:right;">Weight</th><th></th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card" style="margin-top:1rem;">
+      <h2 style="margin:0 0 .45rem;font-size:1.05rem;">Quick FAQ &amp; Trailhead Tips</h2>
+      <details style="padding:.35rem 0;"><summary style="cursor:pointer;font-weight:700;font-size:.9rem;">What counts as Base Weight vs. Consumables vs. Worn?</summary><p style="margin:.25rem 0 0;font-size:.86rem;color:var(--muted);"><strong>Base Weight</strong> is everything in your pack except food, water, fuel, and clothes you wear while hiking. Ultralight is generally under 4.5 kg (10 lb).</p></details>
+      <details style="padding:.35rem 0;"><summary style="cursor:pointer;font-weight:700;font-size:.9rem;">Will my gear list disappear if I close the tab?</summary><p style="margin:.25rem 0 0;font-size:.86rem;color:var(--muted);">No. PackLight saves automatically to browser <code>localStorage</code> and works offline as an installable PWA. Export JSON/CSV backups before clearing browser data.</p></details>
+    </section>
+
+    <footer>PackLight — Offline-ready trailhead PWA • <a href="privacy.html">Privacy</a> • <a href="terms.html">Terms</a></footer>
+  </div>
+
+  <script>
+    const KEY = 'packlight_items_v1';
+    const CAT_COL = { 'Big 3':'#15803d', 'Clothing':'#0284c7', 'Cook':'#d97706', 'Safety':'#dc2626', 'Consumable':'#7c3aed', 'Worn':'#64748b' };
+    const DEFAULT_ITEMS = [
+      { id:1, name:'Ultralight 45L Pack', cat:'Big 3', g:820 },
+      { id:2, name:'1P Trekking-Pole Tent', cat:'Big 3', g:780 },
+      { id:3, name:'Down Quilt 20°F + Pad', cat:'Big 3', g:1040 },
+      { id:4, name:'Rain Shell Jacket', cat:'Clothing', g:240 },
+      { id:5, name:'Insulated Puffy Jacket', cat:'Clothing', g:290 },
+      { id:6, name:'Stove + Titanium Pot + Spoon', cat:'Cook', g:215 },
+      { id:7, name:'Water Filter', cat:'Cook', g:65 },
+      { id:8, name:'Headlamp + First-Aid + Map', cat:'Safety', g:285 },
+      { id:9, name:'Food (2 days)', cat:'Consumable', g:1300 },
+      { id:10, name:'Water (1.5 L) + Fuel', cat:'Consumable', g:1700 },
+      { id:11, name:'Trail Runners & Poles', cat:'Worn', g:950 },
+    ];
+    let items = [];
+    try { items = JSON.parse(localStorage.getItem(KEY)) || DEFAULT_ITEMS.slice(); } catch (_) { items = DEFAULT_ITEMS.slice(); }
+    function save() { try { localStorage.setItem(KEY, JSON.stringify(items)); } catch (_) {} }
+
+    function fmt(g) {
+      const u = document.getElementById('unit').value;
+      if (u === 'kg') return `${(Math.round(g / 10) / 100).toFixed(2)} kg`;
+      if (u === 'lb') {
+        const totalOz = g / 28.3495;
+        const lb = Math.floor(totalOz / 16);
+        const oz = (totalOz - lb * 16).toFixed(1);
+        return `${lb} lb ${oz} oz`;
+      }
+      return `${Math.round(g).toLocaleString()} g`;
+    }
+
+    function itemType(cat) {
+      if (cat === 'Consumable') return 'Consumable';
+      if (cat === 'Worn') return 'Worn';
+      return 'Base';
+    }
+
+    function render() {
+      let base = 0, cons = 0, worn = 0;
+      const byCat = {};
+      for (const it of items) {
+        byCat[it.cat] = (byCat[it.cat] || 0) + it.g;
+        if (it.cat === 'Consumable') cons += it.g;
+        else if (it.cat === 'Worn') worn += it.g;
+        else base += it.g;
+      }
+      document.getElementById('k-base').textContent = fmt(base);
+      document.getElementById('k-cons').textContent = fmt(cons);
+      document.getElementById('k-worn').textContent = fmt(worn);
+      document.getElementById('k-pack').textContent = fmt(base + cons);
+
+      const svg = document.getElementById('bar-svg');
+      const leg = document.getElementById('legend');
+      const baseCats = ['Big 3', 'Clothing', 'Cook', 'Safety'];
+      let x = 0;
+      const rects = [];
+      const legs = [];
+      for (const c of baseCats) {
+        const v = byCat[c] || 0;
+        const w = base > 0 ? (v / base) * 600 : 0;
+        if (w > 0) rects.push(`<rect x="${x.toFixed(1)}" y="0" width="${w.toFixed(1)}" height="28" fill="${CAT_COL[c]}"/>`);
+        x += w;
+        legs.push(`<span><i class="dot" style="background:${CAT_COL[c]}"></i>${c}: ${fmt(v)}</span>`);
+      }
+      svg.innerHTML = rects.join('') || '<rect x="0" y="0" width="600" height="28" fill="#cbd5e1"/>';
+      leg.innerHTML = legs.join('');
+
+      document.getElementById('rows').innerHTML = items.map((it) =>
+        `<tr><td>${it.name.replace(/</g,'&lt;')}</td><td>${it.cat}</td><td>${itemType(it.cat)}</td><td class="num">${fmt(it.g)}</td><td><button class="del" type="button" data-id="${it.id}" aria-label="Delete ${it.name.replace(/"/g,'')}">×</button></td></tr>`
+      ).join('');
+      document.querySelectorAll('.del').forEach((b) => b.addEventListener('click', () => {
+        const id = Number(b.dataset.id);
+        items = items.filter((i) => i.id !== id);
+        save(); render();
+      }));
+    }
+
+    document.getElementById('add-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('f-name').value.trim();
+      const cat = document.getElementById('f-cat').value;
+      const g = Math.max(1, parseFloat(document.getElementById('f-wt').value) || 0);
+      if (!name || !g) return;
+      items.push({ id: Date.now(), name, cat, g });
+      save(); render();
+      e.target.reset();
+    });
+    document.getElementById('unit').addEventListener('change', render);
+    document.getElementById('btn-reset').addEventListener('click', () => { items = DEFAULT_ITEMS.slice(); save(); render(); });
+    document.getElementById('btn-csv').addEventListener('click', () => {
+      const csv = 'Item,Category,Type,Grams\n' + items.map((i) => `"${i.name.replace(/"/g,'""')}",${i.cat},${itemType(i.cat)},${i.g}`).join('\n');
+      dl('packlight-gear-list.csv', csv, 'text/csv');
+    });
+    document.getElementById('btn-json').addEventListener('click', () => {
+      dl('packlight-gear-list.json', JSON.stringify(items, null, 2), 'application/json');
+    });
+    function dl(name, content, type) {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([content], { type }));
+      a.download = name; a.click();
+    }
+    if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+    render();
+  </script>
+</body>
+</html>

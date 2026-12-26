@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>SplitTab — Unlimited Offline Group Expense Splitter (No Limits, No Login)</title>
+  <meta name="description" content="Free offline-first group trip expense splitter with zero daily limits and zero ads. Automatically computes minimum-transfer debt settlements with CSV export.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="SplitTab — Unlimited Group Expense Splitter">
+  <meta property="og:description" content="Split trip, dinner, or flatmate expenses offline with minimum bank transfers, copyable summary &amp; CSV export.">
+  <meta name="twitter:card" content="summary">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <meta name="theme-color" content="#0f766e">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "SplitTab Group Expense Splitter",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any (Web Browser / Offline PWA)",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "GBP" }
+  }
+  </script>
+  <style>
+    :root { color-scheme: light dark; --bg:#f0fdfa; --card:#fff; --text:#0f172a; --muted:#475569; --border:#99f6e4; --accent:#0f766e; --soft:#ccfbf1; }
+    @media(prefers-color-scheme:dark){ :root { --bg:#042f2e; --card:#0d3b38; --text:#f0fdfa; --muted:#99f6e4; --border:#0d9488; --accent:#2dd4bf; --soft:rgba(45,212,191,.14); } }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,Segoe UI,sans-serif; background:var(--bg); color:var(--text); line-height:1.45; padding:1.25rem 1rem 2.5rem; }
+    .wrap { max-width:980px; margin:0 auto; }
+    header { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:.75rem; margin-bottom:1rem; }
+    h1 { margin:0; font-size:clamp(1.35rem,3vw,1.9rem); color:var(--accent); }
+    .sub { margin:.15rem 0 0; color:var(--muted); font-size:.9rem; }
+    .cta { padding:.55rem .95rem; border-radius:999px; background:var(--accent); color:#fff; font-weight:700; font-size:.82rem; text-decoration:none; }
+    @media(prefers-color-scheme:dark){ .cta { color:#042f2e; } }
+    .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:.7rem; margin-bottom:.9rem; }
+    .kpi { background:var(--card); border:1px solid var(--border); border-radius:11px; padding:.75rem .9rem; }
+    .kpi span { display:block; font-size:.76rem; font-weight:700; color:var(--muted); }
+    .kpi strong { font-size:1.3rem; color:var(--accent); font-variant-numeric:tabular-nums; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:.9rem; margin-bottom:.9rem; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:1rem; min-width:0; }
+    .card h2 { margin:0 0 .65rem; font-size:1.02rem; }
+    .row { display:flex; flex-wrap:wrap; gap:.45rem; align-items:center; margin-bottom:.65rem; }
+    input,select { padding:.46rem .6rem; border:1px solid var(--border); border-radius:8px; background:var(--bg); color:var(--text); font-size:.88rem; min-width:0; }
+    .btn { padding:.46rem .8rem; border-radius:8px; border:1px solid var(--border); background:var(--card); color:var(--text); font-weight:700; font-size:.82rem; cursor:pointer; }
+    .btn.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+    @media(prefers-color-scheme:dark){ .btn.primary { color:#042f2e; } }
+    .chips { display:flex; flex-wrap:wrap; gap:.4rem; margin-bottom:.5rem; }
+    .chip { background:var(--soft); border-radius:999px; padding:.22rem .6rem; font-size:.8rem; font-weight:600; display:inline-flex; gap:.35rem; align-items:center; }
+    .chip button { border:none; background:transparent; color:#dc2626; font-weight:800; cursor:pointer; padding:0; }
+    @media(prefers-color-scheme:dark){ .chip button { color:#fca5a5; } }
+    .transfer { background:var(--soft); border-radius:9px; padding:.55rem .8rem; margin-bottom:.45rem; display:flex; justify-content:space-between; align-items:center; font-weight:700; font-variant-numeric:tabular-nums; }
+    .table-wrap { overflow-x:auto; }
+    table { width:100%; border-collapse:collapse; font-size:.86rem; }
+    th, td { text-align:left; padding:.45rem .5rem; border-bottom:1px solid var(--border); }
+    th { font-size:.76rem; text-transform:uppercase; color:var(--muted); }
+    td.num { text-align:right; font-variant-numeric:tabular-nums; }
+    .del { border:none; background:transparent; color:#dc2626; font-weight:800; cursor:pointer; }
+    footer { text-align:center; font-size:.8rem; color:var(--muted); margin-top:1.4rem; }
+    footer a { color:var(--accent); }
+  </style>
+  <style id="a11y-print-polish">
+    :focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }
+    @media print {
+      .cta, .aff-grid, .aff-card, button, .controls, .toast, #copy-toast { display: none !important; }
+      body { background: #fff !important; color: #000 !important; padding: 0.35cm !important; }
+      .card, section, article { break-inside: avoid; box-shadow: none !important; border-color: #999 !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>SplitTab</h1>
+        <p class="sub">Unlimited offline group expense splitter — zero daily caps, zero ads, zero login, minimum bank transfers.</p>
+      </div>
+      <a class="cta" href="https://payhip.com/xClouD" target="_blank" rel="noopener">Printable Trip Sheet PDF (£5)</a>
+    </header>
+
+    <section class="kpis" aria-live="polite" aria-label="Trip totals">
+      <div class="kpi"><span>Total Group Spend</span><strong id="k-total">£0.00</strong></div>
+      <div class="kpi"><span>Fair Share / Person</span><strong id="k-share">£0.00</strong></div>
+      <div class="kpi"><span>Group Size</span><strong id="k-people">0</strong></div>
+      <div class="kpi"><span>Transfers Needed</span><strong id="k-tx">0</strong></div>
+    </section>
+
+    <div class="grid">
+      <section class="card" aria-label="Group members and expenses">
+        <h2>1. Group &amp; Currency</h2>
+        <div class="row">
+          <select id="cur" aria-label="Currency">
+            <option value="£" selected>£ GBP</option>
+            <option value="$">$ USD</option>
+            <option value="€">€ EUR</option>
+          </select>
+          <input id="p-name" type="text" placeholder="Add person..." style="flex:1 1 130px;">
+          <button class="btn primary" type="button" id="btn-add-p">+ Person</button>
+        </div>
+        <div class="chips" id="people-chips"></div>
+
+        <h2 style="margin-top:.85rem;">2. Add Shared Expense</h2>
+        <form id="exp-form" class="row">
+          <input id="e-desc" type="text" placeholder="Dinner, Hotel, Taxi..." required style="flex:2 1 130px;">
+          <select id="e-who" aria-label="Paid by"></select>
+          <input id="e-amt" type="number" step="0.01" min="0.01" placeholder="Amount" required style="width:92px;">
+          <button class="btn primary" type="submit">+ Add</button>
+        </form>
+      </section>
+
+      <section class="card" aria-live="polite" aria-label="Minimum settlement transfers">
+        <h2>3. Minimum Settlement Transfers</h2>
+        <div id="transfers"></div>
+        <div class="row" style="margin-top:.75rem;">
+          <button class="btn" type="button" id="btn-copy">Copy Summary</button>
+          <button class="btn" type="button" id="btn-csv">Export CSV</button>
+          <button class="btn" type="button" id="btn-reset">Reset Sample</button>
+        </div>
+      </section>
+    </div>
+
+    <section class="card" aria-label="Expense log">
+      <h2>Expense Log</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Description</th><th>Paid By</th><th style="text-align:right;">Amount</th><th></th></tr></thead>
+          <tbody id="exp-rows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card" style="margin-top:1rem;">
+      <h2 style="margin:0 0 .45rem;font-size:1.05rem;">Quick FAQ &amp; How Settlement Works</h2>
+      <details style="padding:.35rem 0;"><summary style="cursor:pointer;font-weight:700;font-size:.9rem;">Is there a daily expense limit or signup wall?</summary><p style="margin:.25rem 0 0;font-size:.86rem;color:var(--muted);">No. Unlike subscription splitters that cap free logs per day, SplitTab lets you record unlimited trip expenses offline with zero accounts.</p></details>
+      <details style="padding:.35rem 0;"><summary style="cursor:pointer;font-weight:700;font-size:.9rem;">How does SplitTab minimize bank transfers?</summary><p style="margin:.25rem 0 0;font-size:.86rem;color:var(--muted);">It calculates each person's net balance (paid minus fair share) and greedily pairs the largest debtor with the largest creditor until everyone settles in the fewest transfers.</p></details>
+      <details style="padding:.35rem 0;"><summary style="cursor:pointer;font-weight:700;font-size:.9rem;">How do I share the result with friends?</summary><p style="margin:.25rem 0 0;font-size:.86rem;color:var(--muted);">Click <strong>Copy Summary</strong> to paste into WhatsApp/iMessage, or export a <strong>CSV</strong> backup for your records.</p></details>
+    </section>
+
+    <footer>SplitTab — Offline client-side splitter • <a href="privacy.html">Privacy</a> • <a href="terms.html">Terms</a></footer>
+  </div>
+
+  <script>
+    const KEY = 'splittab_state_v1';
+    const DEFAULT = {
+      cur: '£',
+      people: ['Alice', 'Bob', 'Cara'],
+      expenses: [
+        { id: 1, desc: 'Airbnb Stay', who: 'Alice', amt: 120 },
+        { id: 2, desc: 'Groceries', who: 'Bob', amt: 30 },
+      ],
+    };
+    let state;
+    try { state = JSON.parse(localStorage.getItem(KEY)) || structuredClone(DEFAULT); }
+    catch (_) { state = structuredClone(DEFAULT); }
+    const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (_) {} };
+    const money = (v) => `${state.cur}${v.toFixed(2)}`;
+
+    function computeSettlements() {
+      const n = state.people.length;
+      if (n === 0) return { total: 0, share: 0, txs: [] };
+      const paid = {};
+      state.people.forEach((p) => { paid[p] = 0; });
+      let totalCents = 0;
+      for (const e of state.expenses) {
+        const c = Math.round(Number(e.amt) * 100);
+        if (c > 0 && Object.prototype.hasOwnProperty.call(paid, e.who)) {
+          paid[e.who] += c;
+          totalCents += c;
+        }
+      }
+      const shareExact = totalCents / n;
+      const debtors = [];
+      const creditors = [];
+      for (const p of state.people) {
+        const net = Math.round(paid[p] - shareExact);
+        if (net < -0.5) debtors.push({ name: p, amt: -net });
+        else if (net > 0.5) creditors.push({ name: p, amt: net });
+      }
+      debtors.sort((a, b) => b.amt - a.amt);
+      creditors.sort((a, b) => b.amt - a.amt);
+      const txs = [];
+      let i = 0, j = 0;
+      while (i < debtors.length && j < creditors.length) {
+        const pay = Math.min(debtors[i].amt, creditors[j].amt);
+        if (pay >= 1) txs.push({ from: debtors[i].name, to: creditors[j].name, amt: pay / 100 });
+        debtors[i].amt -= pay;
+        creditors[j].amt -= pay;
+        if (debtors[i].amt < 1) i++;
+        if (creditors[j].amt < 1) j++;
+      }
+      return { total: totalCents / 100, share: shareExact / 100, txs };
+    }
+
+    function render() {
+      document.getElementById('cur').value = state.cur;
+      document.getElementById('people-chips').innerHTML = state.people.map((p) =>
+        `<span class="chip">${p.replace(/</g,'&lt;')}<button type="button" data-del-p="${p.replace(/"/g,'&quot;')}" aria-label="Remove ${p}">×</button></span>`
+      ).join('');
+      document.querySelectorAll('[data-del-p]').forEach((b) => b.addEventListener('click', () => {
+        const name = b.dataset.delP;
+        if (state.people.length <= 1) return;
+        state.people = state.people.filter((x) => x !== name);
+        state.expenses = state.expenses.filter((e) => e.who !== name);
+        save(); render();
+      }));
+
+      const sel = document.getElementById('e-who');
+      sel.innerHTML = state.people.map((p) => `<option value="${p.replace(/"/g,'&quot;')}">${p.replace(/</g,'&lt;')}</option>`).join('');
+
+      document.getElementById('exp-rows').innerHTML = state.expenses.map((e) =>
+        `<tr><td>${e.desc.replace(/</g,'&lt;')}</td><td>${e.who.replace(/</g,'&lt;')}</td><td class="num">${money(Number(e.amt))}</td><td><button class="del" type="button" data-del-e="${e.id}" aria-label="Delete expense">×</button></td></tr>`
+      ).join('');
+      document.querySelectorAll('[data-del-e]').forEach((b) => b.addEventListener('click', () => {
+        const id = Number(b.dataset.delE);
+        state.expenses = state.expenses.filter((e) => e.id !== id);
+        save(); render();
+      }));
+
+      const { total, share, txs } = computeSettlements();
+      document.getElementById('k-total').textContent = money(total);
+      document.getElementById('k-share').textContent = money(share);
+      document.getElementById('k-people').textContent = String(state.people.length);
+      document.getElementById('k-tx').textContent = String(txs.length);
+      document.getElementById('transfers').innerHTML = txs.length
+        ? txs.map((t) => `<div class="transfer"><span>${t.from.replace(/</g,'&lt;')} → ${t.to.replace(/</g,'&lt;')}</span><strong>${money(t.amt)}</strong></div>`).join('')
+        : '<p style="margin:0;color:var(--muted);font-size:.9rem;">Everyone is settled up!</p>';
+    }
+
+    document.getElementById('cur').addEventListener('change', (e) => { state.cur = e.target.value; save(); render(); });
+    document.getElementById('btn-add-p').addEventListener('click', () => {
+      const inp = document.getElementById('p-name');
+      const v = inp.value.trim();
+      if (!v || state.people.includes(v)) return;
+      state.people.push(v); inp.value = ''; save(); render();
+    });
+    document.getElementById('exp-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const desc = document.getElementById('e-desc').value.trim();
+      const who = document.getElementById('e-who').value;
+      const amt = parseFloat(document.getElementById('e-amt').value) || 0;
+      if (!desc || !who || amt <= 0) return;
+      state.expenses.push({ id: Date.now(), desc, who, amt });
+      e.target.reset(); save(); render();
+    });
+    document.getElementById('btn-reset').addEventListener('click', () => { state = structuredClone(DEFAULT); save(); render(); });
+    document.getElementById('btn-copy').addEventListener('click', async () => {
+      const { total, share, txs } = computeSettlements();
+      const lines = [`SplitTab Settlement (Total ${money(total)}, ${money(share)}/person):`, ...txs.map((t) => `- ${t.from} pays ${t.to}: ${money(t.amt)}`)];
+      try {
+        await navigator.clipboard.writeText(lines.join('\n'));
+        document.getElementById('btn-copy').textContent = 'Copied!';
+        setTimeout(() => { document.getElementById('btn-copy').textContent = 'Copy Summary'; }, 1200);
+      } catch (_) {}
+    });
+    document.getElementById('btn-csv').addEventListener('click', () => {
+      const csv = 'Description,PaidBy,Amount\n' + state.expenses.map((e) => `"${e.desc.replace(/"/g,'""')}","${e.who.replace(/"/g,'""')}",${Number(e.amt).toFixed(2)}`).join('\n');
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+      a.download = 'splittab-expenses.csv'; a.click();
+    });
+    if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+    render();
+  </script>
+</body>
+</html>

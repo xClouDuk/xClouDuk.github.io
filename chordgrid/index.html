@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>ChordGrid — Guitar Chord Transposer, Best Capo Finder &amp; Chord Diagrams</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <meta name="description" content="Transpose guitar and ukulele chord charts instantly (including slash chords like D/F#), find the easiest capo fret automatically, and view crisp SVG fretboard diagrams.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ChordGrid — Free Guitar Chord Transposer &amp; Capo Finder">
+  <meta property="og:description" content="Shift keys -6 to +6 semitones, auto-find the easiest open-chord capo fret, and inspect SVG guitar chord diagrams free.">
+  <meta name="twitter:card" content="summary">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "ChordGrid Guitar Chord Transposer & Capo Finder",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Any (Web Browser)",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "GBP" }
+  }
+  </script>
+  <style>
+    :root { color-scheme: light dark; --bg:#f8fafc; --card:#fff; --text:#0f172a; --muted:#475569; --border:#cbd5e1; --accent:#0d9488; --soft:#f0fdfa; }
+    @media(prefers-color-scheme:dark){ :root { --bg:#0b1120; --card:#131c31; --text:#f8fafc; --muted:#94a3b8; --border:#334155; --accent:#2dd4bf; --soft:rgba(45,212,191,.13); } }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--text);line-height:1.5;padding:1.25rem 1rem 2rem}
+    .wrap{max-width:980px;margin:0 auto}
+    header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.75rem;margin-bottom:1rem}
+    h1{margin:0;font-size:clamp(1.35rem,3vw,1.9rem);color:var(--accent)}
+    .sub{margin:.15rem 0 0;color:var(--muted);font-size:.92rem}
+    .cta-pill{padding:.55rem .95rem;border-radius:999px;background:var(--accent);color:#fff;font-weight:700;font-size:.84rem;text-decoration:none}
+    @media(prefers-color-scheme:dark){.cta-pill{color:#042f2e}}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem}
+    .card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.05rem;min-width:0}
+    .card h2{margin:0 0 .65rem;font-size:1.02rem}
+    textarea{width:100%;min-height:130px;padding:.65rem;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);font-family:ui-monospace,monospace;font-size:.9rem}
+    .ctrl-bar{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.75rem 0}
+    .btn{min-block-size:36px;padding:.4rem .85rem;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-weight:700;cursor:pointer}
+    .btn-primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+    @media(prefers-color-scheme:dark){.btn-primary{color:#042f2e}}
+    .shift-badge{font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums;padding:0 .35rem}
+    pre{margin:0;padding:.75rem;border-radius:8px;background:var(--soft);color:var(--text);font-family:ui-monospace,monospace;font-size:.9rem;white-space:pre-wrap;overflow-x:auto;border:1px solid var(--border)}
+    .capo-box{margin-top:.75rem;padding:.6rem .8rem;border-radius:8px;background:var(--soft);font-size:.88rem}
+    .diag-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(108px,1fr));gap:.65rem;margin-top:.6rem}
+    .diag-card{border:1px solid var(--border);border-radius:8px;padding:.45rem;text-align:center;background:var(--bg)}
+    .diag-card strong{display:block;font-size:.88rem;color:var(--accent);margin-bottom:.2rem}
+    button:focus-visible,textarea:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+    .faq{margin-top:1rem}
+    details{border-top:1px solid var(--border);padding:.65rem 0}
+    details:first-of-type{border-top:none}
+    summary{cursor:pointer;font-weight:700;font-size:.92rem}
+    details p{margin:.4rem 0 0;font-size:.88rem;color:var(--muted)}
+    footer{margin-top:1.5rem;text-align:center;font-size:.8rem;color:var(--muted)}
+    footer a{color:var(--accent)}
+  </style>
+  <style id="a11y-print-polish">
+    @media print {
+      .cta, .aff-grid, .aff-card, button, .controls, .toast, #copy-toast { display: none !important; }
+      body { background: #fff !important; color: #000 !important; padding: 0.35cm !important; }
+      .card, section, article { break-inside: avoid; box-shadow: none !important; border-color: #999 !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>ChordGrid</h1>
+        <p class="sub">Guitar Chord Transposer, Best Capo Finder &amp; Crisp SVG Fretboard Diagrams.</p>
+      </div>
+      <a class="cta-pill" href="https://payhip.com/xClouD" target="_blank" rel="noopener">Printable Capo Chart PDF (£6)</a>
+    </header>
+
+    <div class="grid">
+      <section class="card" aria-label="Chord Input">
+        <h2>1. Paste Chord Line or Chart</h2>
+        <textarea id="input-chords" aria-label="Input chords">G  D/F#  Em  C
+G  D  C  G</textarea>
+        <div class="ctrl-bar">
+          <button type="button" class="btn" id="btn-down" aria-label="Transpose down 1 semitone">−1</button>
+          <span class="shift-badge" id="shift-val">0 st</span>
+          <button type="button" class="btn" id="btn-up" aria-label="Transpose up 1 semitone">+1</button>
+          <button type="button" class="btn" id="btn-reset">Reset</button>
+          <label style="display:flex;align-items:center;gap:.35rem;font-size:.82rem;font-weight:600;margin-left:auto;">
+            <input type="checkbox" id="use-flats"> Use flats (♭)
+          </label>
+        </div>
+        <div class="capo-box" id="capo-rec" aria-live="polite">Best Capo: —</div>
+      </section>
+
+      <section class="card" aria-label="Transposed Output">
+        <h2>2. Transposed Chords</h2>
+        <pre><code id="output-chords"></code></pre>
+        <div class="ctrl-bar">
+          <button type="button" class="btn btn-primary" id="btn-copy">Copy Chords</button>
+          <span id="copy-status" role="status" style="font-size:.82rem;font-weight:700;color:var(--accent);"></span>
+        </div>
+      </section>
+    </div>
+
+    <section class="card" style="margin-top:1rem;" aria-label="SVG Chord Diagrams">
+      <h2>3. Guitar Fingering Diagrams (Open Shapes)</h2>
+      <div class="diag-grid" id="diag-grid"></div>
+    </section>
+
+    <section class="card faq" aria-label="FAQ">
+      <h2>FAQ</h2>
+      <details>
+        <summary>How does Best Capo Finder choose a fret?</summary>
+        <p>It checks capo frets 0 through 7 and picks the fret that turns the highest number of your chords into beginner-friendly open shapes (C, G, D, A, E, Am, Em, Dm).</p>
+      </details>
+      <details>
+        <summary>Are slash chords like D/F# supported?</summary>
+        <p>Yes — both the chord root and the bass note transpose accurately (e.g., <code>D/F#</code> shifted −3 semitones becomes <code>B/D#</code>).</p>
+      </details>
+    </section>
+
+    <footer>ChordGrid — 100% client-side musician tool • <a href="privacy.html">Privacy</a> • <a href="terms.html">Terms</a></footer>
+  </div>
+
+  <script>
+    const SHARPS = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
+    const FLATS  = ['C', 'Db', 'D', 'Eb', 'E', 'F', 'Gb', 'G', 'Ab', 'A', 'Bb', 'B'];
+    const NOTE_MAP = { C:0,'C#':1,Db:1,D:2,'D#':3,Eb:3,E:4,F:5,'F#':6,Gb:6,G:7,'G#':8,Ab:8,A:9,'A#':10,Bb:10,B:11 };
+    const OPEN_FRIENDLY = new Set(['C', 'G', 'D', 'A', 'E', 'Am', 'Em', 'Dm']);
+    const DIAGRAMS = {
+      C: [-1,3,2,0,1,0], G: [3,2,0,0,0,3], D: [-1,-1,0,2,3,2], A: [-1,0,2,2,2,0],
+      E: [0,2,2,1,0,0], F: [1,3,3,2,1,1], Am: [-1,0,2,2,1,0], Em: [0,2,2,0,0,0],
+      Dm: [-1,-1,0,2,3,1], Bm: [-1,2,4,4,3,2], B: [-1,2,4,4,4,2],
+    };
+    const CHORD_RE = /\b([A-G](?:#|b)?)(m|maj7|min7|sus2|sus4|dim|aug|add9|7|6|9)?(?:\/([A-G](?:#|b)?))?\b/g;
+
+    let shift = 0;
+    const $ = (id) => document.getElementById(id);
+
+    function transposeNote(n, semi, useFlats) {
+      if (!(n in NOTE_MAP)) return n;
+      const idx = (NOTE_MAP[n] + semi + 120) % 12;
+      return (useFlats ? FLATS : SHARPS)[idx];
+    }
+    function transposeText(text, semi, useFlats) {
+      return text.replace(CHORD_RE, (m, root, qual = '', bass) => {
+        const nr = transposeNote(root, semi, useFlats);
+        const nb = bass ? '/' + transposeNote(bass, semi, useFlats) : '';
+        return nr + qual + nb;
+      });
+    }
+    function findBestCapo(text) {
+      const found = [];
+      text.replace(CHORD_RE, (m, r, q = '') => { found.push([r, q === 'm' ? 'm' : '']); return m; });
+      if (!found.length) return 'Best Capo: paste chords above';
+      let best = { fret: 0, score: -1, shapes: [] };
+      for (let fret = 0; fret <= 7; fret++) {
+        let score = 0;
+        const shapes = [];
+        found.forEach(([r, q]) => {
+          const shape = transposeNote(r, -fret, false) + q;
+          if (OPEN_FRIENDLY.has(shape)) score++;
+          shapes.push(shape);
+        });
+        if (score > best.score) best = { fret, score, shapes };
+      }
+      const unique = [...new Set(best.shapes)].slice(0, 5).join(' ');
+      return best.fret === 0
+        ? `Best Capo: None needed (Open shapes: ${unique})`
+        : `Best Capo: Fret ${best.fret} (Play open shapes: ${unique} — ${best.score}/${found.length} easy)`;
+    }
+    function renderDiagramSvg(name, frets) {
+      const lines = [];
+      for (let i = 0; i < 6; i++) lines.push(`<line x1="${12 + i * 14}" y1="16" x2="${12 + i * 14}" y2="80" stroke="currentColor" stroke-width="1"/>`);
+      for (let j = 0; j < 5; j++) lines.push(`<line x1="12" y1="${16 + j * 16}" x2="82" y2="${16 + j * 16}" stroke="currentColor" stroke-width="${j === 0 ? 3 : 1}"/>`);
+      const marks = frets.map((f, i) => {
+        const x = 12 + i * 14;
+        if (f === -1) return `<text x="${x}" y="11" font-size="9" text-anchor="middle" fill="currentColor">×</text>`;
+        if (f === 0) return `<circle cx="${x}" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1"/>`;
+        return `<circle cx="${x}" cy="${16 + (f - 0.5) * 16}" r="4.5" fill="var(--accent)"/>`;
+      }).join('');
+      return `<svg viewBox="0 0 94 90" width="94" height="90" role="img" aria-label="${name} guitar chord diagram">${lines.join('')}${marks}</svg>`;
+    }
+    function render() {
+      const src = $('input-chords').value;
+      const useFlats = $('use-flats').checked;
+      const out = transposeText(src, shift, useFlats);
+      $('output-chords').textContent = out;
+      $('shift-val').textContent = `${shift > 0 ? '+' : ''}${shift} st`;
+      $('capo-rec').textContent = findBestCapo(out);
+
+      const seen = new Set();
+      const grid = $('diag-grid');
+      grid.innerHTML = '';
+      out.replace(CHORD_RE, (m, r, q = '') => {
+        const key = transposeNote(r, 0, false) + (q === 'm' ? 'm' : '');
+        if (!seen.has(key) && DIAGRAMS[key]) {
+          seen.add(key);
+          const card = document.createElement('div');
+          card.className = 'diag-card';
+          card.innerHTML = `<strong>${key}</strong>${renderDiagramSvg(key, DIAGRAMS[key])}`;
+          grid.appendChild(card);
+        }
+        return m;
+      });
+    }
+
+    $('btn-down').addEventListener('click', () => { shift = Math.max(-6, shift - 1); render(); });
+    $('btn-up').addEventListener('click', () => { shift = Math.min(6, shift + 1); render(); });
+    $('btn-reset').addEventListener('click', () => { shift = 0; render(); });
+    $('use-flats').addEventListener('change', render);
+    $('input-chords').addEventListener('input', render);
+    $('btn-copy').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText($('output-chords').textContent);
+        $('copy-status').textContent = 'Copied!';
+      } catch {
+        $('copy-status').textContent = 'Select text to copy';
+      }
+      setTimeout(() => { $('copy-status').textContent = ''; }, 1800);
+    });
+    render();
+  </script>
+</body>
+</html>

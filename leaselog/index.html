@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>LeaseLog — Move-In / Move-Out Deposit Protection Checklist & PDFs</title>
+  <meta name="description" content="Interactive room-by-room tenancy inspection checklist saved privately in your browser. Upgrade to the 3-page A4 & US Letter 334-field fillable AcroForm PDF pack.">
+  <link rel="canonical" href="https://xClouDuk.github.io/leaselog/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="LeaseLog — Move-In / Move-Out Deposit Protection Checklist & PDFs">
+  <meta property="og:description" content="Interactive room-by-room tenancy inspection checklist saved privately in your browser. Upgrade to the 3-page A4 & US Letter 334-field fillable AcroForm PDF pack.">
+  <meta property="og:url" content="https://xClouDuk.github.io/leaselog/">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "LeaseLog",
+  "url": "https://xClouDuk.github.io/leaselog/",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any (Web Browser)",
+  "offers": {
+    "@type": "Offer",
+    "price": "7",
+    "priceCurrency": "GBP"
+  },
+  "description": "Interactive room-by-room tenancy inspection checklist saved privately in your browser. Upgrade to the 3-page A4 & US Letter 334-field fillable AcroForm PDF pack."
+}</script>
+  <style>
+:root {
+  color-scheme: light dark;
+  --bg-l: #f1f5f9; --bg-d: #0b1120;
+  --card-l: #ffffff; --card-d: #111827;
+  --text-l: #0f172a; --text-d: #f1f5f9;
+  --muted-l: #475569; --muted-d: #94a3b8;
+  --bd-l: #cbd5e1; --bd-d: #263244;
+  --ac-l: #1d4ed8; --ac-d: #60a5fa;
+  --soft-l: #f8fafc; --soft-d: #172033;
+
+  --bg: var(--bg-l); --card: var(--card-l); --text: var(--text-l);
+  --muted: var(--muted-l); --bd: var(--bd-l); --ac: var(--ac-l); --soft: var(--soft-l);
+  --accent-ui: var(--ac-l);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: var(--bg-d); --card: var(--card-d); --text: var(--text-d);
+    --muted: var(--muted-d); --bd: var(--bd-d); --ac: var(--ac-d); --soft: var(--soft-d);
+    --accent-ui: var(--ac-d);
+  }
+}
+@supports (color: light-dark(white, black)) {
+  :root {
+    --bg: light-dark(var(--bg-l), var(--bg-d));
+    --card: light-dark(var(--card-l), var(--card-d));
+    --text: light-dark(var(--text-l), var(--text-d));
+    --muted: light-dark(var(--muted-l), var(--muted-d));
+    --bd: light-dark(var(--bd-l), var(--bd-d));
+    --ac: light-dark(var(--ac-l), var(--ac-d));
+    --soft: light-dark(var(--soft-l), var(--soft-d));
+    --accent-ui: light-dark(var(--ac-l), var(--ac-d));
+  }
+}
+html { accent-color: var(--accent-ui); }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, sans-serif; background: var(--bg); color: var(--text); line-height: 1.55; }
+:focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }
+.topbar { background: #0f172a; color: #f8fafc; border-bottom: 4px solid #3b82f6; padding: 1.2rem 1rem; }
+.topbar-in { max-width: 1000px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+.brand h1 { margin: 0; font-size: clamp(1.35rem, 2.8vw, 1.85rem); letter-spacing: -.02em; }
+.brand p { margin: .2rem 0 0; font-size: .9rem; color: #cbd5e1; max-width: 58ch; }
+.actions { display: flex; flex-wrap: wrap; gap: .55rem; align-items: center; }
+.cta { display: inline-block; background: #3b82f6; color: #0f172a; font-weight: 800; font-size: .88rem; padding: .62rem 1.05rem; border-radius: 999px; text-decoration: none; white-space: nowrap; }
+.cta.light { color: #ffffff; }
+.ghost { display: inline-block; border: 1.5px solid #94a3b8; color: #f8fafc; font-weight: 700; font-size: .84rem; padding: .52rem .9rem; border-radius: 999px; text-decoration: none; white-space: nowrap; }
+.wrap { max-width: 1000px; margin: 0 auto; padding: 1.25rem 1rem 3rem; display: grid; gap: 1rem; }
+article.card, section.accordion { background: var(--card); border: 1px solid var(--bd); border-radius: 12px; padding: 1.15rem; min-width: 0; }
+article.card > h2, section.accordion > h2 { margin: 0 0 .5rem; font-size: 1.08rem; color: var(--ac); }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: .75rem; }
+.kpi-box { background: var(--soft); border: 1px solid var(--bd); border-radius: 10px; padding: .7rem .85rem; }
+.kpi-box .kl { font-size: .72rem; text-transform: uppercase; font-weight: 700; color: var(--muted); letter-spacing: .03em; }
+.kpi-box .kv { font-size: 1.35rem; font-weight: 800; font-variant-numeric: tabular-nums; margin-top: .15rem; }
+label { display: block; font-size: .78rem; font-weight: 700; color: var(--muted); margin-bottom: .2rem; }
+input, select, textarea { width: 100%; padding: .5rem .6rem; border: 1px solid var(--bd); border-radius: 8px; background: var(--soft); color: var(--text); font-size: .9rem; font-family: inherit; }
+button.btn { padding: .52rem .9rem; border-radius: 8px; border: 1px solid var(--bd); background: var(--soft); color: var(--text); font-weight: 700; font-size: .85rem; cursor: pointer; }
+button.btn.primary { background: var(--ac); color: #ffffff; border-color: transparent; }
+@media (prefers-color-scheme: dark) { button.btn.primary { color: #0b1120; } }
+.btn-row { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .65rem; }
+.sub-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: .6rem; }
+.accordion details { border-top: 1px solid var(--bd); padding: .55rem 0; }
+.accordion details:first-of-type { border-top: none; }
+.accordion summary { cursor: pointer; font-weight: 700; font-size: .92rem; }
+.accordion details p { margin: .32rem 0 0; color: var(--muted); font-size: .88rem; }
+.pill-row { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .5rem; }
+.pill { background: var(--soft); border: 1px solid var(--bd); color: var(--text); padding: .22rem .65rem; border-radius: 999px; font-size: .78rem; font-weight: 700; }
+.muted { color: var(--muted); font-size: .88rem; }
+.tbl-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: .85rem; font-variant-numeric: tabular-nums; }
+th, td { padding: .48rem .55rem; border-bottom: 1px solid var(--bd); text-align: left; }
+th { font-size: .75rem; text-transform: uppercase; color: var(--muted); background: var(--soft); }
+footer.site-ftr { text-align: center; font-size: .8rem; color: var(--muted); padding: 1.2rem 1rem 2rem; }
+footer.site-ftr a { color: var(--ac); }
+@media print {
+  .actions, .btn-row, .site-ftr a { display: none !important; }
+  body { background: #fff !important; color: #000 !important; }
+  .topbar { background: #0f172a !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  article.card, section.accordion { break-inside: avoid; border-color: #999 !important; }
+}
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-in">
+      <div class="brand">
+        <h1>LeaseLog</h1>
+        <p>Document room condition on day one and protect your tenancy deposit.</p>
+      </div>
+      <div class="actions">
+        <a class="cta light" href="https://payhip.com/xClouD" target="_blank" rel="noopener">Get 334-Field PDFs (£7)</a>
+        
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <article class="card">
+      <h2>Quick Room Condition Snapshot (Saved Locally)</h2>
+      <div class="grid" style="margin-bottom:.7rem;" aria-live="polite">
+        <div class="kpi-box"><div class="kl">Rooms Reviewed</div><div class="kv" id="ll-done">0 / 6</div></div>
+        <div class="kpi-box"><div class="kl">Flagged Issues</div><div class="kv" id="ll-flag">0</div></div>
+      </div>
+      <div class="tbl-wrap"><table><thead><tr><th>Area</th><th>Condition</th><th>Photos Taken</th><th>Notes</th></tr></thead><tbody id="ll-body"></tbody></table></div>
+      <div class="btn-row"><button class="btn" type="button" id="ll-reset">Reset Checklist</button></div>
+    </article>
+    <article class="card">
+      <h2>Full 3-Page Fillable Tenancy Inventory PDFs (£7)</h2>
+      <p class="muted">Includes <strong>A4</strong> (UK/EU/AU) and <strong>US Letter</strong> editions with <strong>334 fillable fields</strong> covering utilities/meter readings, key handover, room-by-room Move-In vs. Move-Out ratings, appliance serials, and witness signature blocks.</p>
+    </article>
+    <section class="accordion" aria-labelledby="faq-heading">
+      <h2 id="faq-heading">Frequently Asked Questions</h2>
+      <details><summary>Is LeaseLog legally binding advice?</summary><p>No — it is an organizational inspection template. Check local tenancy deposit scheme rules (e.g., TDS/DPS/MyDeposits in the UK) for statutory requirements.</p></details>
+      <details><summary>Does it include both A4 and US Letter PDFs?</summary><p>Yes — 3-page A4 and 3-page US Letter AcroForm PDFs with 334 interactive fields each.</p></details>
+      <details><summary>Can I print and hand-sign it?</summary><p>Yes — clean high-contrast monochrome layout designed for home printing or tablet signing.</p></details>
+    </section>
+    <p class="muted" style="text-align:center;margin:0;">Organizational inspection template — NOT legal advice. Confirm local tenancy deposit rules.</p>
+  </main>
+  <footer class="site-ftr">
+    LeaseLog • 100% browser-local &amp; privacy-first • <a href="privacy.html">Privacy</a> • <a href="terms.html">Terms</a> • <a href="../">All 36 Tools</a>
+  </footer>
+  <script>const KEY='leaselog_mini_v1', ROOMS=['Hallway & Doors','Living Room','Kitchen & Appliances','Bathroom / WC','Bedroom(s)','Meters & Keys'];
+let st={}; try{st=JSON.parse(localStorage.getItem(KEY)||'{}');}catch{}
+function save(){ try{localStorage.setItem(KEY,JSON.stringify(st));}catch{} updKPI(); }
+function updKPI(){
+  let done=0, flag=0;
+  ROOMS.forEach((_,i)=>{ const r=st[i]||{}; if(r.cond && r.cond!=='') done++; if(r.cond==='Fair'||r.cond==='Damaged') flag++; });
+  document.getElementById('ll-done').textContent=`${done} / ${ROOMS.length}`;
+  document.getElementById('ll-flag').textContent=flag;
+}
+function render(){
+  const tb=document.getElementById('ll-body'); tb.textContent='';
+  ROOMS.forEach((room,i)=>{
+    const r=st[i]||{cond:'',photo:false,note:''};
+    const tr=document.createElement('tr');
+    const td1=document.createElement('td'); td1.textContent=room; td1.style.fontWeight='700'; td1.style.whiteSpace='nowrap';
+    const td2=document.createElement('td'); const sel=document.createElement('select');
+    ['','Good','Fair','Damaged'].forEach(v=>{const o=document.createElement('option'); o.value=v; o.textContent=v||'— Select —'; if(r.cond===v) o.selected=true; sel.appendChild(o);});
+    sel.addEventListener('change',()=>{ st[i]={...r,cond:sel.value}; r.cond=sel.value; save(); });
+    td2.appendChild(sel);
+    const td3=document.createElement('td'); td3.style.textAlign='center'; const cb=document.createElement('input'); cb.type='checkbox'; cb.checked=!!r.photo; cb.style.width='18px'; cb.style.height='18px';
+    cb.addEventListener('change',()=>{ st[i]={...r,photo:cb.checked}; r.photo=cb.checked; save(); }); td3.appendChild(cb);
+    const td4=document.createElement('td'); const inp=document.createElement('input'); inp.value=r.note||''; inp.placeholder='Scuffs, meter #...';
+    inp.addEventListener('input',()=>{ st[i]={...r,note:inp.value}; r.note=inp.value; save(); }); td4.appendChild(inp);
+    tr.append(td1,td2,td3,td4); tb.appendChild(tr);
+  });
+  updKPI();
+}
+document.getElementById('ll-reset').addEventListener('click',()=>{st={}; try{localStorage.removeItem(KEY);}catch{} render();});
+render();</script>
+</body>
+</html>

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://xClouDuk.github.io/yieldlens/sitemap.xml

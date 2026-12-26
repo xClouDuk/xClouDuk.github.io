@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SwiftBill Local — Free No-Signup Invoice, Quote &amp; Receipt Generator</title>
+  <meta name="description" content="Create clean PDF invoices, quotes, and receipts privately in your browser. Zero signup, zero watermarks, multi-currency, VAT/tax support, and local backup.">
+  <link rel="canonical" href="https://xClouDuk.github.io/swiftbill-local/">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <meta name="theme-color" content="#1e3a8a">
+  <meta property="og:title" content="SwiftBill Local — Free Privacy-First Invoice Generator">
+  <meta property="og:description" content="Instant PDF invoices, quotes, and receipts. Everything saves locally in your browser—no account needed.">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "SwiftBill Local",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "All",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "GBP" },
+    "description": "Free offline-first freelance invoice, quote, and receipt generator with PDF print output and local client storage."
+  }
+  </script>
+  <style id="a11y-print-polish">
+    :focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }
+  </style>
+</head>
+<body data-theme="classic">
+  <header class="topbar no-print">
+    <div class="container topbar-inner">
+      <a href="index.html" class="brand"><span class="brand-dot">SB</span><span>SwiftBill Local</span></a>
+      <div class="toolbar">
+        <select id="theme-select" aria-label="Invoice theme" style="width:auto;">
+          <option value="classic">Classic Navy</option>
+          <option value="minimal">Minimal Charcoal</option>
+          <option value="emerald">Emerald Studio</option>
+          <option value="terracotta">Terracotta Craft</option>
+        </select>
+        <select id="currency-select" aria-label="Currency" style="width:auto;">
+          <option value="GBP">GBP (£)</option>
+          <option value="USD">USD ($)</option>
+          <option value="EUR">EUR (€)</option>
+          <option value="CAD">CAD (CA$)</option>
+          <option value="AUD">AUD (A$)</option>
+        </select>
+        <button type="button" class="btn" id="new-doc-btn">New #</button>
+        <button type="button" class="btn btn-primary" id="print-btn">Print / Save PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="intro no-print">
+      <h1>Free Invoice, Quote &amp; Receipt Generator</h1>
+      <p>No account, no watermarks, zero server uploads. Your business details, clients, and saved invoices stay 100% private in your browser.</p>
+    </section>
+
+    <div class="workspace">
+      <section class="paper" aria-label="Invoice editor">
+        <div class="doc-head">
+          <div>
+            <select id="doc-type" class="doc-type-select" aria-label="Document type">
+              <option value="INVOICE">INVOICE</option>
+              <option value="QUOTE">QUOTE</option>
+              <option value="RECEIPT">RECEIPT</option>
+            </select>
+            <div class="field" style="margin-top:0.35rem;max-width:260px;">
+              <label for="sender-name" class="no-print">From (Your Business)</label>
+              <input type="text" id="sender-name" value="Alex Rivera Design Studio" placeholder="Your Business Name">
+            </div>
+          </div>
+          <div class="doc-meta-grid">
+            <div class="field"><label for="doc-number">Number</label><input type="text" id="doc-number" value="INV-001"></div>
+            <div class="field"><label for="issue-date">Issue Date</label><input type="date" id="issue-date"></div>
+            <div class="field"><label for="due-date">Due Date</label><input type="date" id="due-date"></div>
+            <div class="field"><label for="tax-label">Tax Label</label><input type="text" id="tax-label" value="VAT"></div>
+          </div>
+        </div>
+
+        <div class="parties">
+          <div class="field">
+            <label for="sender-details">Your Address / Email / Tax ID</label>
+            <textarea id="sender-details" placeholder="Street address, email, phone, company/VAT reg">14 High Street, Bristol BS1 2AA&#10;alex@example.com • Reg: 12345678</textarea>
+          </div>
+          <div class="field">
+            <label for="client-details">Bill To (Client)</label>
+            <textarea id="client-details" placeholder="Client name, company, address, email">Northstar Media Ltd&#10;22 King Road, London SW1A 1AA&#10;accounts@northstar.example</textarea>
+          </div>
+        </div>
+
+        <div class="items-wrap">
+          <table class="items-table">
+            <thead>
+              <tr>
+                <th style="width:44%;">Description</th>
+                <th style="width:12%;text-align:right;">Qty</th>
+                <th style="width:16%;text-align:right;">Rate</th>
+                <th style="width:8%;text-align:center;">Tax</th>
+                <th style="width:16%;text-align:right;">Amount</th>
+                <th class="col-del" style="width:4%;"></th>
+              </tr>
+            </thead>
+            <tbody id="items-tbody"></tbody>
+          </table>
+        </div>
+        <button type="button" class="btn no-print" id="add-row-btn">+ Add Line Item</button>
+
+        <div class="bottom-grid">
+          <div>
+            <div class="field" style="margin-bottom:0.75rem;">
+              <label for="payment-notes">Payment Instructions / Bank Details</label>
+              <textarea id="payment-notes" placeholder="Sort code, account number, IBAN, PayPal, or payment terms">Bank Transfer (Net 14)&#10;Account: Alex Rivera • Sort: 00-00-00 • Acct: 12345678&#10;Please include invoice number as reference.</textarea>
+            </div>
+            <div class="field">
+              <label for="footer-notes">Terms &amp; Notes</label>
+              <textarea id="footer-notes" placeholder="Thank you for your business!">Thank you for your business. Late payments may be subject to statutory terms.</textarea>
+            </div>
+          </div>
+
+          <div class="totals-box">
+            <div class="tot-row"><span>Subtotal</span><strong id="out-subtotal">£0.00</strong></div>
+            <div class="tot-row no-print" style="gap:0.4rem;">
+              <span style="white-space:nowrap;">Discount</span>
+              <select id="discount-type" style="width:65px;padding:0.2rem;" aria-label="Discount type">
+                <option value="pct">%</option>
+                <option value="flat">Flat</option>
+              </select>
+              <input type="number" id="discount-val" min="0" step="0.5" value="0" style="width:75px;padding:0.2rem;text-align:right;" aria-label="Discount value">
+            </div>
+            <div class="tot-row"><span>Discount Applied</span><span id="out-discount">-£0.00</span></div>
+            <div class="tot-row no-print" style="gap:0.4rem;">
+              <span>Tax Rate (%)</span>
+              <input type="number" id="tax-rate" min="0" max="50" step="0.5" value="20" style="width:75px;padding:0.2rem;text-align:right;" aria-label="Tax rate percent">
+            </div>
+            <div class="tot-row"><span id="out-tax-label">VAT (20%)</span><span id="out-tax">£0.00</span></div>
+            <div class="tot-row grand"><span>Total</span><span id="out-total">£0.00</span></div>
+            <div class="tot-row no-print" style="gap:0.4rem;margin-top:0.35rem;">
+              <span>Amount Paid</span>
+              <input type="number" id="amount-paid" min="0" step="1" value="0" style="width:90px;padding:0.2rem;text-align:right;" aria-label="Amount already paid">
+            </div>
+            <div class="tot-row due"><span>Balance Due</span><span id="out-balance">£0.00</span></div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="no-print">
+        <div class="side-card">
+          <h2>Save &amp; History (Local)</h2>
+          <div style="display:flex;flex-direction:column;gap:0.45rem;">
+            <button type="button" class="btn btn-primary" id="save-doc-btn">Save Invoice to Browser</button>
+            <button type="button" class="btn" id="export-json-btn">Export Backup (.json)</button>
+            <button type="button" class="btn" id="import-json-btn">Import Backup (.json)</button>
+            <input type="file" id="import-file" accept=".json" hidden>
+          </div>
+          <div id="status-msg" class="status-msg" role="status" aria-live="polite"></div>
+          <div id="saved-list" style="margin-top:0.65rem;"></div>
+        </div>
+
+        <div class="side-card">
+          <h2>Pro Template Pack (£9)</h2>
+          <p style="font-size:0.82rem;color:var(--muted);margin:0 0 0.6rem;">Upgrade with printable Letterhead, Time-Log Annex, Late-Payment Reminder Email Scripts &amp; 5 extra CSS themes.</p>
+          <a href="https://payhip.com/xClouD" target="_blank" rel="noopener" class="btn btn-primary" style="width:100%;justify-content:center;">Get Pro Pack (£9)</a>
+        </div>
+
+        <div class="side-card" style="background:#f8fafc;border-style:dashed;text-align:center;font-size:0.78rem;color:var(--muted);">
+          Affiliate / Ad Slot Placeholder (e.g. Wise Business / Accounting tools — replace before launch)
+        </div>
+      </aside>
+    </div>
+
+    <section class="faq-card no-print">
+      <h2 style="margin-top:0;font-size:1.05rem;">FAQ &amp; Troubleshooting</h2>
+      <details><summary>How do I save a clean PDF without browser URLs/headers?</summary><p>Click <strong>Print / Save PDF</strong>, select <strong>Save as PDF</strong> as the destination, and uncheck <em>Headers and footers</em> in More Settings.</p></details>
+      <details><summary>Where are my saved invoices and bank details stored?</summary><p>Strictly inside your browser's <code>localStorage</code>. Export a <code>.json</code> backup regularly if you switch computers or clear browser data.</p></details>
+      <details><summary>Can I mark a specific line item as tax-exempt (e.g., pass-through expense)?</summary><p>Yes—uncheck the <strong>Tax</strong> box on that line item. Discounts are proportionally applied to taxable and non-taxable items automatically.</p></details>
+    </section>
+  </main>
+
+  <footer class="no-print">
+    <div class="container footer-inner">
+      <span><strong>SwiftBill Local</strong> — Free zero-upload invoicing. Verify local tax/VAT invoicing rules for your country.</span>
+      <span style="display:flex;gap:1rem;"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="sitemap.xml">Sitemap</a></span>
+    </div>
+  </footer>
+
+  <script src="calc.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

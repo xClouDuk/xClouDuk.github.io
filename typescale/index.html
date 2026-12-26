@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>TypeScale — WCAG 1.4.4 Zoom-Safe Fluid CSS clamp() &amp; Typography Generator</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <meta name="description" content="Free fluid CSS clamp() typography calculator with live WCAG 1.4.4 200% browser zoom safety check, modular scale table, and 1-click CSS custom property export. Zero tracking.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="TypeScale — Zoom-Safe Fluid CSS clamp() Generator">
+  <meta property="og:description" content="Generate rem + vw fluid typography scales without failing WCAG 1.4.4 Resize Text.">
+  <meta name="twitter:card" content="summary">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "TypeScale Fluid CSS clamp() Generator",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Any (Web Browser)",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "GBP" }
+  }
+  </script>
+  <style>
+    :root { color-scheme: light dark; --bg:#f8fafc; --card:#fff; --text:#0f172a; --muted:#475569; --border:#cbd5e1; --accent:#0f766e; --soft:#f0fdfa; --pass-bg:#dcfce7; --pass-tx:#14532d; --warn-bg:#fef3c7; --warn-tx:#78350f; }
+    @media(prefers-color-scheme:dark){ :root { --bg:#090e1a; --card:#111827; --text:#f8fafc; --muted:#94a3b8; --border:#334155; --accent:#2dd4bf; --soft:rgba(45,212,191,.1); --pass-bg:rgba(34,197,94,.18); --pass-tx:#86efac; --warn-bg:rgba(245,158,11,.18); --warn-tx:#fde68a; } }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,Segoe UI,sans-serif; background:var(--bg); color:var(--text); line-height:1.45; padding:1.2rem 1rem 2.5rem; }
+    .wrap { max-width:960px; margin:0 auto; }
+    header { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:.75rem; margin-bottom:1rem; }
+    h1 { margin:0; font-size:clamp(1.35rem,3vw,1.9rem); color:var(--accent); }
+    .sub { margin:.15rem 0 0; color:var(--muted); font-size:.88rem; }
+    .cta { padding:.55rem .95rem; border-radius:999px; background:#0f766e; color:#fff; font-weight:700; font-size:.82rem; text-decoration:none; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:1rem; margin-bottom:1rem; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:1.05rem; min-width:0; }
+    .fields { display:grid; grid-template-columns:1fr 1fr; gap:.65rem; }
+    label { display:block; font-size:.78rem; font-weight:700; color:var(--muted); margin-bottom:.2rem; }
+    input, select { width:100%; padding:.48rem .58rem; border:1px solid var(--border); border-radius:8px; background:var(--bg); color:var(--text); font-size:.92rem; }
+    .badge { display:inline-block; padding:.38rem .7rem; border-radius:999px; font-weight:700; font-size:.8rem; margin:.35rem 0 .65rem; }
+    .badge.pass { background:var(--pass-bg); color:var(--pass-tx); }
+    .badge.warn { background:var(--warn-bg); color:var(--warn-tx); }
+    pre { background:var(--soft); padding:.75rem; border-radius:8px; font-size:.8rem; overflow-x:auto; margin:.4rem 0 .6rem; }
+    .btn { padding:.5rem .9rem; border-radius:8px; border:1px solid var(--border); background:var(--card); color:var(--text); font-weight:700; font-size:.84rem; cursor:pointer; }
+    .tbl-wrap { overflow-x:auto; }
+    table { width:100%; border-collapse:collapse; font-size:.82rem; font-variant-numeric:tabular-nums; }
+    th, td { padding:.45rem .5rem; border-bottom:1px solid var(--border); text-align:left; white-space:nowrap; }
+    th { font-size:.75rem; text-transform:uppercase; color:var(--muted); }
+    .specimen { margin-top:.65rem; border-top:1px solid var(--border); padding-top:.75rem; overflow-wrap:anywhere; }
+    details { border-top:1px solid var(--border); padding:.5rem 0; }
+    details:first-of-type { border-top:none; }
+    summary { font-weight:700; cursor:pointer; font-size:.9rem; }
+    details p { margin:.3rem 0 0; font-size:.85rem; color:var(--muted); }
+    footer { text-align:center; font-size:.78rem; color:var(--muted); margin-top:1.5rem; }
+    footer a { color:var(--accent); }
+  </style>
+  <style id="a11y-print-polish">
+    :focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }
+    @media print {
+      .cta, .aff-grid, .aff-card, button, .controls, .toast, #copy-toast { display: none !important; }
+      body { background: #fff !important; color: #000 !important; padding: 0.35cm !important; }
+      .card, section, article { break-inside: avoid; box-shadow: none !important; border-color: #999 !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>TypeScale</h1>
+        <p class="sub">WCAG 1.4.4 zoom-safe fluid CSS <code>clamp()</code> calculator &amp; modular typography scale exporter.</p>
+      </div>
+      <a class="cta" href="https://payhip.com/xClouD" target="_blank" rel="noopener">12 Zero-CLS Font-Stack Kits (£8)</a>
+    </header>
+
+    <div class="grid">
+      <section class="card" aria-label="Scale inputs">
+        <h2 style="margin:0 0 .65rem;font-size:1.05rem;">1. Fluid Bounds &amp; Viewport</h2>
+        <div class="fields">
+          <div><label for="min-px">Min Font Size (px)</label><input id="min-px" type="number" value="18" min="10" max="120" step="0.5"></div>
+          <div><label for="max-px">Max Font Size (px)</label><input id="max-px" type="number" value="36" min="10" max="160" step="0.5"></div>
+          <div><label for="min-vw">Min Viewport (px)</label><input id="min-vw" type="number" value="360" min="240" max="1200" step="10"></div>
+          <div><label for="max-vw">Max Viewport (px)</label><input id="max-vw" type="number" value="1280" min="480" max="2560" step="10"></div>
+          <div><label for="root-px">Root Font Size (px)</label><input id="root-px" type="number" value="16" min="10" max="24" step="1"></div>
+          <div>
+            <label for="scale-ratio">Modular Scale Ratio</label>
+            <select id="scale-ratio">
+              <option value="1.125">1.125 — Major Second</option>
+              <option value="1.200">1.200 — Minor Third</option>
+              <option value="1.250" selected>1.250 — Major Third</option>
+              <option value="1.333">1.333 — Perfect Fourth</option>
+              <option value="1.414">1.414 — Augmented Fourth</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" aria-live="polite" aria-label="Generated clamp output">
+        <h2 style="margin:0 0 .25rem;font-size:1.05rem;">2. CSS <code>clamp()</code> &amp; Zoom Audit</h2>
+        <div class="badge pass" id="zoom-badge">WCAG 1.4.4 PASS — max/min = 2.00× (≤ 2.5× safe)</div>
+        <pre id="clamp-out"></pre>
+        <button class="btn" type="button" id="btn-copy">Copy clamp() CSS</button>
+        <div class="specimen" id="specimen">Fluid typography specimen scales smoothly between viewports.</div>
+      </section>
+    </div>
+
+    <section class="card" style="margin-bottom:1rem;" aria-label="Modular scale steps">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem;margin-bottom:.4rem;">
+        <h2 style="margin:0;font-size:1.05rem;">3. Full Modular Scale Tokens (<code>--step-*</code>)</h2>
+        <button class="btn" type="button" id="btn-copy-all">Copy Full :root Block</button>
+      </div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Token</th><th>Min → Max (px)</th><th>max/min</th><th>Zoom Check</th><th>CSS clamp()</th></tr></thead>
+          <tbody id="scale-rows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card" aria-label="FAQ">
+      <h2 style="margin:0 0 .4rem;font-size:1.02rem;">FAQ — Fluid Type &amp; WCAG 1.4.4</h2>
+      <details>
+        <summary>Why check max/min ≤ 2.5× for fluid CSS clamp()?</summary>
+        <p>When a user zooms in with the browser, <code>rem</code> grows while the CSS viewport shrinks (making <code>vw</code> shrink). If <code>max</code> exceeds <code>2.5 × min</code>, text may fail to double (200%) at standard browser zoom—risking a <strong>WCAG 1.4.4 Resize Text</strong> failure.</p>
+      </details>
+      <details>
+        <summary>Why use rem instead of px inside clamp()?</summary>
+        <p><code>rem</code> units respect users who raise their default browser font size preference; <code>px</code> ignores that preference. All exported values default to a <code>16px</code> root in <code>rem</code>.</p>
+      </details>
+      <details>
+        <summary>Does TypeScale store or send my inputs anywhere?</summary>
+        <p>No. Everything calculates locally in your browser with zero accounts, cookies, or tracking.</p>
+      </details>
+    </section>
+
+    <footer>TypeScale — Free CSS Fluid Typography Utility • <a href="privacy.html">Privacy</a> • <a href="terms.html">Terms</a></footer>
+  </div>
+
+  <script>
+    const fmt = (n, d = 3) => Number(n.toFixed(d)).toString();
+    function buildClamp(minPx, maxPx, minVw, maxVw, rootPx) {
+      let lo = minPx, hi = maxPx;
+      if (hi < lo) [lo, hi] = [hi, lo];
+      const vSpan = Math.max(1, maxVw - minVw);
+      const slope = (hi - lo) / vSpan;
+      const interceptRem = (lo - slope * minVw) / rootPx;
+      const vw = slope * 100;
+      const sign = vw >= 0 ? '+' : '-';
+      return {
+        lo, hi,
+        ratio: lo > 0 ? hi / lo : 1,
+        expr: `clamp(${(lo / rootPx).toFixed(3)}rem, ${interceptRem.toFixed(4)}rem ${sign} ${Math.abs(vw).toFixed(4)}vw, ${(hi / rootPx).toFixed(3)}rem)`
+      };
+    }
+
+    let lastRootBlock = '';
+    function update() {
+      const minPx = Number(document.getElementById('min-px').value) || 18;
+      const maxPx = Number(document.getElementById('max-px').value) || 36;
+      const minVw = Number(document.getElementById('min-vw').value) || 360;
+      const maxVw = Number(document.getElementById('max-vw').value) || 1280;
+      const rootPx = Math.max(10, Number(document.getElementById('root-px').value) || 16);
+      const scale = Number(document.getElementById('scale-ratio').value) || 1.25;
+
+      const main = buildClamp(minPx, maxPx, minVw, maxVw, rootPx);
+      const ok = main.ratio <= 2.5;
+      const badge = document.getElementById('zoom-badge');
+      badge.className = `badge ${ok ? 'pass' : 'warn'}`;
+      badge.textContent = ok
+        ? `WCAG 1.4.4 PASS — max/min = ${main.ratio.toFixed(2)}× (≤ 2.5× safe)`
+        : `WCAG 1.4.4 WARN — max/min = ${main.ratio.toFixed(2)}× (> 2.5×, lower max or raise min)`;
+
+      const cssLine = `font-size: ${main.expr};`;
+      document.getElementById('clamp-out').textContent = cssLine;
+      const spec = document.getElementById('specimen');
+      spec.style.fontSize = main.expr;
+
+      const steps = [['sm', -1], ['base', 0], ['lg', 1], ['xl', 2], ['2xl', 3], ['3xl', 4]];
+      const tbody = document.getElementById('scale-rows');
+      tbody.innerHTML = '';
+      const rootLines = [':root {'];
+      steps.forEach(([name, p]) => {
+        const sMin = Number((minPx * Math.pow(Math.max(1.08, scale - 0.06), p)).toFixed(2));
+        const sMax = Number((maxPx * Math.pow(scale, p)).toFixed(2));
+        const c = buildClamp(sMin, sMax, minVw, maxVw, rootPx);
+        const sOk = c.ratio <= 2.5;
+        rootLines.push(`  --step-${name}: ${c.expr};`);
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td><code>--step-${name}</code></td><td>${fmt(c.lo, 1)} → ${fmt(c.hi, 1)}</td><td>${c.ratio.toFixed(2)}×</td><td style="font-weight:700;color:${sOk ? 'var(--pass-tx)' : 'var(--warn-tx)'};">${sOk ? 'PASS' : 'WARN'}</td><td><code>${c.expr}</code></td>`;
+        tbody.appendChild(tr);
+      });
+      rootLines.push('}');
+      lastRootBlock = rootLines.join('\n');
+    }
+
+    function copyText(txt, btnId, orig) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).catch(() => {});
+      }
+      const btn = document.getElementById(btnId);
+      btn.textContent = 'Copied!';
+      setTimeout(() => { btn.textContent = orig; }, 1200);
+    }
+
+    ['min-px', 'max-px', 'min-vw', 'max-vw', 'root-px', 'scale-ratio'].forEach((id) => {
+      document.getElementById(id).addEventListener('input', update);
+      document.getElementById(id).addEventListener('change', update);
+    });
+    document.getElementById('btn-copy').addEventListener('click', () => copyText(document.getElementById('clamp-out').textContent, 'btn-copy', 'Copy clamp() CSS'));
+    document.getElementById('btn-copy-all').addEventListener('click', () => copyText(lastRootBlock, 'btn-copy-all', 'Copy Full :root Block'));
+    update();
+  </script>
+</body>
+</html>

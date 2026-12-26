@@ -1,0 +1,290 @@
+[
+  {
+    "id": "01",
+    "category": "Reflect",
+    "prompt": "What one moment last sprint gave this team the most momentum?",
+    "cue": "2 min silent write, then cluster themes.",
+    "timebox": "5\u20138 min",
+    "color": "#2563EB"
+  },
+  {
+    "id": "02",
+    "category": "Reflect",
+    "prompt": "Which assumption turned out to be wrong \u2014 and how early could we have spotted it?",
+    "cue": "Focus on feedback loops, never blame.",
+    "timebox": "8 min",
+    "color": "#2563EB"
+  },
+  {
+    "id": "03",
+    "category": "Reflect",
+    "prompt": "If you had to explain last sprint's goal in one sentence, what would it be?",
+    "cue": "Compare answers side-by-side for clarity gaps.",
+    "timebox": "5 min",
+    "color": "#2563EB"
+  },
+  {
+    "id": "04",
+    "category": "Reflect",
+    "prompt": "What task consumed twice the effort it seemed worth?",
+    "cue": "Highlight hidden complexity or missing specs.",
+    "timebox": "6 min",
+    "color": "#2563EB"
+  },
+  {
+    "id": "05",
+    "category": "Reflect",
+    "prompt": "Where did we deliver real user value versus merely staying busy?",
+    "cue": "Map top 3 shipped items to user outcomes.",
+    "timebox": "8 min",
+    "color": "#2563EB"
+  },
+  {
+    "id": "06",
+    "category": "Reflect",
+    "prompt": "At what point in the sprint did our energy peak, and when did it dip?",
+    "cue": "Sketch a quick high/low timeline together.",
+    "timebox": "6 min",
+    "color": "#2563EB"
+  },
+  {
+    "id": "07",
+    "category": "Reflect",
+    "prompt": "Which conversation saved us the most rework this sprint?",
+    "cue": "Note how to trigger similar checks earlier.",
+    "timebox": "5 min",
+    "color": "#2563EB"
+  },
+  {
+    "id": "08",
+    "category": "Reflect",
+    "prompt": "If a newcomer joined our standup yesterday, what would confuse them most?",
+    "cue": "Good lens for spotting tribal knowledge.",
+    "timebox": "6 min",
+    "color": "#2563EB"
+  },
+  {
+    "id": "09",
+    "category": "Reflect",
+    "prompt": "Which completed item are we quietly proudest of \u2014 and why?",
+    "cue": "Capture the quality bar we want to repeat.",
+    "timebox": "5 min",
+    "color": "#2563EB"
+  },
+  {
+    "id": "10",
+    "category": "Unblock",
+    "prompt": "What waited longest for a review, approval, or hand-off?",
+    "cue": "Measure queue time, not working time.",
+    "timebox": "8 min",
+    "color": "#DC2626"
+  },
+  {
+    "id": "11",
+    "category": "Unblock",
+    "prompt": "Which meeting or status update could shrink by half without hurting delivery?",
+    "cue": "Vote on one ceremony to streamline next sprint.",
+    "timebox": "6 min",
+    "color": "#DC2626"
+  },
+  {
+    "id": "12",
+    "category": "Unblock",
+    "prompt": "Where did unclear acceptance criteria stall progress mid-sprint?",
+    "cue": "Draft one concrete checklist item to add.",
+    "timebox": "7 min",
+    "color": "#DC2626"
+  },
+  {
+    "id": "13",
+    "category": "Unblock",
+    "prompt": "What flaky tool, build, or environment tax interrupted focus repeatedly?",
+    "cue": "Estimate minutes lost per person this sprint.",
+    "timebox": "7 min",
+    "color": "#DC2626"
+  },
+  {
+    "id": "14",
+    "category": "Unblock",
+    "prompt": "Which unplanned interruption hijacked the sprint plan most sharply?",
+    "cue": "Agree on a triage rule or buffer.",
+    "timebox": "6 min",
+    "color": "#DC2626"
+  },
+  {
+    "id": "15",
+    "category": "Unblock",
+    "prompt": "What dependency outside our team surprised us late?",
+    "cue": "List who to notify earlier next cycle.",
+    "timebox": "6 min",
+    "color": "#DC2626"
+  },
+  {
+    "id": "16",
+    "category": "Unblock",
+    "prompt": "Where are we duplicating effort because information lives in too many places?",
+    "cue": "Pick one single source of truth.",
+    "timebox": "5 min",
+    "color": "#DC2626"
+  },
+  {
+    "id": "17",
+    "category": "Unblock",
+    "prompt": "Which work-in-progress stayed '90% done' for days?",
+    "cue": "Discuss slicing smaller or pairing to finish.",
+    "timebox": "7 min",
+    "color": "#DC2626"
+  },
+  {
+    "id": "18",
+    "category": "Unblock",
+    "prompt": "What friction is everyone silently tolerating because 'it's always been that way'?",
+    "cue": "Invite candid, zero-penalty observations.",
+    "timebox": "8 min",
+    "color": "#DC2626"
+  },
+  {
+    "id": "19",
+    "category": "Appreciate",
+    "prompt": "Who stepped up quietly to unblock someone else this sprint?",
+    "cue": "Name the specific action and its impact.",
+    "timebox": "5 min",
+    "color": "#059669"
+  },
+  {
+    "id": "20",
+    "category": "Appreciate",
+    "prompt": "Give one crisp shout-out for a thoughtful code review, doc, or bug report.",
+    "cue": "Keep praise specific to behaviour, not traits.",
+    "timebox": "5 min",
+    "color": "#059669"
+  },
+  {
+    "id": "21",
+    "category": "Appreciate",
+    "prompt": "When did this team communicate well under pressure?",
+    "cue": "Extract the habit worth preserving.",
+    "timebox": "5 min",
+    "color": "#059669"
+  },
+  {
+    "id": "22",
+    "category": "Appreciate",
+    "prompt": "Which decision showed healthy trust and autonomy?",
+    "cue": "Recognize ownership that reduced bottlenecks.",
+    "timebox": "5 min",
+    "color": "#059669"
+  },
+  {
+    "id": "23",
+    "category": "Appreciate",
+    "prompt": "Who asked a brave clarifying question that helped the whole group?",
+    "cue": "Reward psychological safety openly.",
+    "timebox": "5 min",
+    "color": "#059669"
+  },
+  {
+    "id": "24",
+    "category": "Appreciate",
+    "prompt": "What small improvement from a past retro is noticeably paying off now?",
+    "cue": "Close the loop so retros keep credibility.",
+    "timebox": "6 min",
+    "color": "#059669"
+  },
+  {
+    "id": "25",
+    "category": "Appreciate",
+    "prompt": "Which teammate outside our immediate squad made our sprint smoother?",
+    "cue": "Send them a quick thank-you note after.",
+    "timebox": "4 min",
+    "color": "#059669"
+  },
+  {
+    "id": "26",
+    "category": "Appreciate",
+    "prompt": "What moment made you glad to work with this group recently?",
+    "cue": "Great warm-up or closing round.",
+    "timebox": "5 min",
+    "color": "#059669"
+  },
+  {
+    "id": "27",
+    "category": "Appreciate",
+    "prompt": "Which compromise helped us ship on time without sacrificing core quality?",
+    "cue": "Celebrate pragmatic trade-offs.",
+    "timebox": "5 min",
+    "color": "#059669"
+  },
+  {
+    "id": "28",
+    "category": "Experiment",
+    "prompt": "What tiny 1-sprint experiment could cut our review turnaround in half?",
+    "cue": "Assign 1 owner and a measurable signal.",
+    "timebox": "8 min",
+    "color": "#7C3AED"
+  },
+  {
+    "id": "29",
+    "category": "Experiment",
+    "prompt": "If we had to drop 20% of our current process tomorrow, what goes first?",
+    "cue": "Trial removing one ritual for one sprint.",
+    "timebox": "7 min",
+    "color": "#7C3AED"
+  },
+  {
+    "id": "30",
+    "category": "Experiment",
+    "prompt": "What could we automate in under two hours to save time every sprint?",
+    "cue": "Timebox a small spike next sprint.",
+    "timebox": "6 min",
+    "color": "#7C3AED"
+  },
+  {
+    "id": "31",
+    "category": "Experiment",
+    "prompt": "How could we test our riskiest story on Day 2 instead of Day 8?",
+    "cue": "Define a concrete Day-2 demo or prototype.",
+    "timebox": "7 min",
+    "color": "#7C3AED"
+  },
+  {
+    "id": "32",
+    "category": "Experiment",
+    "prompt": "What working-agreement tweak would protect deeper focus blocks?",
+    "cue": "E.g., no-meeting mornings or async standup.",
+    "timebox": "6 min",
+    "color": "#7C3AED"
+  },
+  {
+    "id": "33",
+    "category": "Experiment",
+    "prompt": "Pick one metric or check-in cue we'll inspect at the next retro.",
+    "cue": "Avoid vague goals \u2014 pick observable proof.",
+    "timebox": "6 min",
+    "color": "#7C3AED"
+  },
+  {
+    "id": "34",
+    "category": "Experiment",
+    "prompt": "What pairing, mobbing, or shadowing session would spread a key skill?",
+    "cue": "Match one mentor and one topic next sprint.",
+    "timebox": "6 min",
+    "color": "#7C3AED"
+  },
+  {
+    "id": "35",
+    "category": "Experiment",
+    "prompt": "How can we make our next sprint demo clearer for non-technical stakeholders?",
+    "cue": "Write one outcome-first headline.",
+    "timebox": "5 min",
+    "color": "#7C3AED"
+  },
+  {
+    "id": "36",
+    "category": "Experiment",
+    "prompt": "Complete this sentence: 'Next sprint we'll stop ___, start ___, and keep ___.'",
+    "cue": "Limit to 1 concrete change per team.",
+    "timebox": "8 min",
+    "color": "#7C3AED"
+  }
+]

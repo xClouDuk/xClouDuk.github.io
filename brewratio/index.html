@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>BrewRatio — Specialty Coffee Ratio, Pour Timer &amp; Sourdough Baker's % Calculator</title>
+  <meta name="description" content="Free offline-first coffee brew ratio calculator (V60, Chemex, AeroPress, French Press, Cold Brew, Espresso) with pour timer, plus sourdough baker's percentage &amp; true hydration scaler.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="BrewRatio — Coffee Ratio &amp; Sourdough Baker's % PWA">
+  <meta property="og:description" content="Bidirectional coffee dose/water ratios with bloom timer and exact sourdough true-hydration baker's math. Zero login, works offline.">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#3e2723">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "BrewRatio Coffee & Sourdough Calculator",
+    "applicationCategory": "LifestyleApplication",
+    "operatingSystem": "Any (Web Browser / PWA)",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "GBP" }
+  }
+  </script>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #faf7f2;
+      --card: #ffffff;
+      --text: #1c1917;
+      --muted: #57534e;
+      --border: #d6c7b2;
+      --accent: #b45309;
+      --dark: #3e2723;
+      --soft: #fef3c7;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #171210;
+        --card: #241c18;
+        --text: #faf5ef;
+        --muted: #c2b5a8;
+        --border: #4a3a30;
+        --accent: #f59e0b;
+        --dark: #f59e0b;
+        --soft: rgba(245, 158, 11, 0.14);
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 1.25rem 1rem 2rem;
+    }
+    .wrap { max-width: 960px; margin: 0 auto; }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+    h1 { margin: 0; font-size: clamp(1.35rem, 3vw, 1.9rem); color: var(--dark); }
+    .sub { margin: 0.15rem 0 0; color: var(--muted); font-size: 0.92rem; }
+    .cta-pill {
+      padding: 0.55rem 0.95rem;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.84rem;
+      text-decoration: none;
+    }
+    @media (prefers-color-scheme: dark) { .cta-pill { color: #1c1917; } }
+    .tabs {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      min-block-size: 40px;
+      padding: 0.5rem 1.05rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .tab-btn[aria-selected="true"] {
+      background: var(--dark);
+      color: #fff;
+      border-color: var(--dark);
+    }
+    @media (prefers-color-scheme: dark) {
+      .tab-btn[aria-selected="true"] { color: #171210; }
+    }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.05rem;
+      min-width: 0;
+    }
+    .card h2 { margin: 0 0 0.75rem; font-size: 1.02rem; }
+    label { display: block; font-size: 0.82rem; font-weight: 700; color: var(--muted); margin: 0.55rem 0 0.2rem; }
+    input, select {
+      width: 100%;
+      padding: 0.5rem 0.65rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+    button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible, summary:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+    .kpi {
+      background: var(--soft);
+      border-radius: 8px;
+      padding: 0.6rem 0.8rem;
+      margin-bottom: 0.55rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .kpi strong { font-size: 1.12rem; color: var(--dark); font-variant-numeric: tabular-nums; }
+    .timer-display {
+      font-size: 2.1rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      text-align: center;
+      color: var(--accent);
+      margin: 0.5rem 0 0.2rem;
+    }
+    .timer-step { text-align: center; font-size: 0.85rem; color: var(--muted); margin-bottom: 0.7rem; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 0.45rem; justify-content: center; margin-top: 0.5rem; }
+    .btn {
+      min-block-size: 36px;
+      padding: 0.45rem 0.9rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    @media (prefers-color-scheme: dark) { .btn-primary { color: #1c1917; } }
+    .saved-list { margin: 0.6rem 0 0; padding: 0; list-style: none; }
+    .saved-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      border-top: 1px solid var(--border);
+      padding: 0.45rem 0;
+      font-size: 0.84rem;
+    }
+    .faq { margin-top: 1rem; }
+    details { border-top: 1px solid var(--border); padding: 0.65rem 0; }
+    details:first-of-type { border-top: none; }
+    summary { cursor: pointer; font-weight: 700; font-size: 0.92rem; }
+    details p { margin: 0.4rem 0 0; font-size: 0.88rem; color: var(--muted); }
+    footer { margin-top: 1.5rem; text-align: center; font-size: 0.8rem; color: var(--muted); }
+    footer a { color: var(--accent); }
+  </style>
+  <style id="a11y-print-polish">
+    @media print {
+      .cta, .aff-grid, .aff-card, button, .controls, .toast, #copy-toast { display: none !important; }
+      body { background: #fff !important; color: #000 !important; padding: 0.35cm !important; }
+      .card, section, article { break-inside: avoid; box-shadow: none !important; border-color: #999 !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>BrewRatio</h1>
+        <p class="sub">Offline-ready Coffee Brew Ratio &amp; Sourdough Baker's Percentage Calculator — zero ads, zero login.</p>
+      </div>
+      <a class="cta-pill" href="https://payhip.com/xClouD" target="_blank" rel="noopener">Printable Kitchen Cheat-Sheets (£7)</a>
+    </header>
+
+    <div class="tabs" role="tablist" aria-label="Calculator mode">
+      <button type="button" class="tab-btn" role="tab" id="tab-coffee" aria-selected="true" aria-controls="panel-coffee">Coffee Brew Ratio</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-bread" aria-selected="false" aria-controls="panel-bread">Sourdough Baker's %</button>
+    </div>
+
+    <!-- COFFEE PANEL -->
+    <section class="panel active" id="panel-coffee" role="tabpanel" aria-labelledby="tab-coffee">
+      <div class="grid">
+        <div class="card">
+          <h2>Brew Setup</h2>
+          <label for="c-method">Method</label>
+          <select id="c-method">
+            <option value="v60">V60 / Origami Pour-Over (1:16)</option>
+            <option value="chemex">Chemex (1:16)</option>
+            <option value="aeropress">AeroPress Standard (1:14)</option>
+            <option value="frenchpress">French Press (1:16)</option>
+            <option value="coldbrew">Cold Brew Concentrate (1:5)</option>
+            <option value="espresso">Espresso (1:2)</option>
+          </select>
+          <label for="c-ratio">Ratio (1 : X)</label>
+          <input type="number" id="c-ratio" value="16" min="1" max="30" step="0.5">
+          <label for="c-dose">Coffee Dose (g)</label>
+          <input type="number" id="c-dose" value="15" min="1" max="500" step="0.5">
+          <label for="c-water">Water / Yield (g or ml)</label>
+          <input type="number" id="c-water" value="240" min="10" max="5000" step="5">
+          <div class="btn-row" style="justify-content:flex-start;margin-top:0.8rem;">
+            <button type="button" class="btn btn-primary" id="c-save">Save Recipe</button>
+          </div>
+        </div>
+
+        <div class="card" aria-live="polite">
+          <h2>Target Recipe &amp; Pour Timer</h2>
+          <div class="kpi"><span>Bloom Water (3× Dose)</span><strong id="c-bloom">45 g</strong></div>
+          <div class="kpi"><span>First Pour Target</span><strong id="c-p1">144 g</strong></div>
+          <div class="kpi"><span>Final Target</span><strong id="c-final">240 g</strong></div>
+          <div class="kpi"><span>Grind &amp; Temp Guide</span><strong id="c-meta" style="font-size:0.9rem;">Med-Fine • 92–96 °C</strong></div>
+
+          <div class="timer-display" id="timer-display">00:00</div>
+          <div class="timer-step" id="timer-step">Ready — click Start when pouring bloom</div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" id="t-start">Start / Pause</button>
+            <button type="button" class="btn" id="t-reset">Reset</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:1rem;">
+        <h2>Saved Coffee Recipes (Local Browser Storage)</h2>
+        <ul class="saved-list" id="c-saved"></ul>
+      </div>
+    </section>
+
+    <!-- SOURDOUGH PANEL -->
+    <section class="panel" id="panel-bread" role="tabpanel" aria-labelledby="tab-bread">
+      <div class="grid">
+        <div class="card">
+          <h2>Sourdough Formula</h2>
+          <label for="b-flour">Added Flour per Loaf (g)</label>
+          <input type="number" id="b-flour" value="500" min="50" max="10000" step="10">
+          <label for="b-loaves">Number of Loaves</label>
+          <input type="number" id="b-loaves" value="1" min="1" max="50" step="1">
+          <label for="b-hydro">Added Water % (Recipe Hydration)</label>
+          <input type="number" id="b-hydro" value="70" min="40" max="110" step="1">
+          <label for="b-levain">Levain / Starter %</label>
+          <input type="number" id="b-levain" value="20" min="0" max="60" step="1">
+          <label for="b-lev-hydro">Starter Hydration %</label>
+          <input type="number" id="b-lev-hydro" value="100" min="50" max="150" step="5">
+          <label for="b-salt">Salt %</label>
+          <input type="number" id="b-salt" value="2" min="0" max="5" step="0.1">
+          <div class="btn-row" style="justify-content:flex-start;margin-top:0.8rem;">
+            <button type="button" class="btn btn-primary" id="b-save">Save Formula</button>
+          </div>
+        </div>
+
+        <div class="card" aria-live="polite">
+          <h2>Exact Scaling &amp; True Hydration</h2>
+          <div class="kpi"><span>Total Added Flour</span><strong id="bo-flour">500 g</strong></div>
+          <div class="kpi"><span>Added Water</span><strong id="bo-water">350 g</strong></div>
+          <div class="kpi"><span>Active Levain / Starter</span><strong id="bo-levain">100 g</strong></div>
+          <div class="kpi"><span>Salt</span><strong id="bo-salt">10.0 g</strong></div>
+          <div class="kpi"><span>Total Dough Weight</span><strong id="bo-total">960 g</strong></div>
+          <div class="kpi"><span>True Hydration (Incl. Starter)</span><strong id="bo-true">72.7%</strong></div>
+          <div class="kpi"><span>Prefermented Flour %</span><strong id="bo-pff">9.1%</strong></div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:1rem;">
+        <h2>Saved Sourdough Formulas (Local Browser Storage)</h2>
+        <ul class="saved-list" id="b-saved"></ul>
+      </div>
+    </section>
+
+    <section class="card faq" aria-label="Frequently Asked Questions">
+      <h2>FAQ &amp; Brewing / Baking Notes</h2>
+      <details>
+        <summary>Why is True Hydration higher than Recipe Hydration?</summary>
+        <p>Your sourdough starter contains both flour and water. At 100% starter hydration, 100 g of starter contributes 50 g flour and 50 g water. Including both gives the real dough hydration (e.g., 500 g flour + 350 g water + 100 g starter = 400 g water ÷ 550 g flour = 72.7%).</p>
+      </details>
+      <details>
+        <summary>How does bidirectional coffee ratio calculation work?</summary>
+        <p>Edit Coffee Dose to calculate Water automatically, or edit Water to calculate the exact Coffee Dose needed for your cup or carafe.</p>
+      </details>
+      <details>
+        <summary>Does BrewRatio work offline on my kitchen counter?</summary>
+        <p>Yes — add this page to your phone's home screen. Its service worker caches the app locally and all saved recipes live inside your browser's localStorage.</p>
+      </details>
+    </section>
+
+    <footer>BrewRatio — 100% local, zero tracking • <a href="privacy.html">Privacy</a> • <a href="terms.html">Terms</a></footer>
+  </div>
+
+  <script>
+    const METHODS = {
+      v60: { label: 'V60', ratio: 16, meta: 'Med-Fine • 92–96 °C', time: '2:30–3:15' },
+      chemex: { label: 'Chemex', ratio: 16, meta: 'Med-Coarse • 93–96 °C', time: '3:45–4:30' },
+      aeropress: { label: 'AeroPress', ratio: 14, meta: 'Med-Fine • 85–94 °C', time: '1:45–2:15' },
+      frenchpress: { label: 'French Press', ratio: 16, meta: 'Coarse • 93–96 °C', time: '4:00 steep' },
+      coldbrew: { label: 'Cold Brew', ratio: 5, meta: 'Extra Coarse • Cold', time: '14–18 hrs' },
+      espresso: { label: 'Espresso', ratio: 2, meta: 'Very Fine • 92–94 °C', time: '25–32 sec' },
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    // Tabs
+    function switchTab(name) {
+      const isCoffee = name === 'coffee';
+      $('tab-coffee').setAttribute('aria-selected', String(isCoffee));
+      $('tab-bread').setAttribute('aria-selected', String(!isCoffee));
+      $('panel-coffee').classList.toggle('active', isCoffee);
+      $('panel-bread').classList.toggle('active', !isCoffee);
+    }
+    $('tab-coffee').addEventListener('click', () => switchTab('coffee'));
+    $('tab-bread').addEventListener('click', () => switchTab('bread'));
+
+    // Coffee math
+    function updateCoffee(source) {
+      const ratio = Math.max(1, parseFloat($('c-ratio').value) || 16);
+      const method = METHODS[$('c-method').value] || METHODS.v60;
+      let dose = Math.max(1, parseFloat($('c-dose').value) || 15);
+      let water = Math.max(1, parseFloat($('c-water').value) || 240);
+
+      if (source === 'water') {
+        dose = water / ratio;
+        $('c-dose').value = dose.toFixed(1);
+      } else {
+        water = dose * ratio;
+        $('c-water').value = Math.round(water);
+      }
+
+      const bloom = Math.round(dose * 3);
+      const p1 = Math.round(water * 0.6);
+      $('c-bloom').textContent = $('c-method').value === 'espresso' ? '—' : `${bloom} g`;
+      $('c-p1').textContent = $('c-method').value === 'espresso' ? `${Math.round(water / 2)} g` : `${p1} g`;
+      $('c-final').textContent = `${Math.round(water)} g`;
+      $('c-meta').textContent = method.meta;
+    }
+
+    $('c-method').addEventListener('change', () => {
+      $('c-ratio').value = METHODS[$('c-method').value].ratio;
+      updateCoffee('dose');
+    });
+    $('c-ratio').addEventListener('input', () => updateCoffee('dose'));
+    $('c-dose').addEventListener('input', () => updateCoffee('dose'));
+    $('c-water').addEventListener('input', () => updateCoffee('water'));
+
+    // Pour timer
+    let elapsed = 0;
+    let timerId = null;
+    function renderTimer() {
+      const mm = String(Math.floor(elapsed / 60)).padStart(2, '0');
+      const ss = String(elapsed % 60).padStart(2, '0');
+      $('timer-display').textContent = `${mm}:${ss}`;
+      if (elapsed === 0) $('timer-step').textContent = 'Ready — click Start when pouring bloom';
+      else if (elapsed < 45) $('timer-step').textContent = 'Step 1: Bloom & gentle swirl';
+      else if (elapsed < 75) $('timer-step').textContent = 'Step 2: First concentric pour (to 60%)';
+      else if (elapsed < 105) $('timer-step').textContent = 'Step 3: Final pour to target weight';
+      else $('timer-step').textContent = 'Step 4: Drawdown & enjoy';
+    }
+    $('t-start').addEventListener('click', () => {
+      if (timerId) { clearInterval(timerId); timerId = null; return; }
+      timerId = setInterval(() => { elapsed += 1; renderTimer(); }, 1000);
+    });
+    $('t-reset').addEventListener('click', () => {
+      if (timerId) { clearInterval(timerId); timerId = null; }
+      elapsed = 0;
+      renderTimer();
+    });
+
+    // Sourdough math
+    function updateBread() {
+      const flourPer = Math.max(10, parseFloat($('b-flour').value) || 500);
+      const loaves = Math.max(1, parseInt($('b-loaves').value, 10) || 1);
+      const hydro = Math.max(0, parseFloat($('b-hydro').value) || 70) / 100;
+      const levPct = Math.max(0, parseFloat($('b-levain').value) || 20) / 100;
+      const levHydro = Math.max(0.1, parseFloat($('b-lev-hydro').value) || 100) / 100;
+      const saltPct = Math.max(0, parseFloat($('b-salt').value) || 2) / 100;
+
+      const addedFlour = flourPer * loaves;
+      const addedWater = addedFlour * hydro;
+      const levain = addedFlour * levPct;
+      const salt = addedFlour * saltPct;
+
+      const starterFlour = levain / (1 + levHydro);
+      const starterWater = levain - starterFlour;
+      const totalFlour = addedFlour + starterFlour;
+      const totalWater = addedWater + starterWater;
+      const trueHydro = totalFlour > 0 ? (totalWater / totalFlour) * 100 : 0;
+      const pff = totalFlour > 0 ? (starterFlour / totalFlour) * 100 : 0;
+      const totalDough = addedFlour + addedWater + levain + salt;
+
+      $('bo-flour').textContent = `${Math.round(addedFlour)} g`;
+      $('bo-water').textContent = `${Math.round(addedWater)} g`;
+      $('bo-levain').textContent = `${Math.round(levain)} g`;
+      $('bo-salt').textContent = `${salt.toFixed(1)} g`;
+      $('bo-total').textContent = `${Math.round(totalDough)} g`;
+      $('bo-true').textContent = `${trueHydro.toFixed(1)}%`;
+      $('bo-pff').textContent = `${pff.toFixed(1)}%`;
+    }
+    ['b-flour', 'b-loaves', 'b-hydro', 'b-levain', 'b-lev-hydro', 'b-salt'].forEach((id) => {
+      $(id).addEventListener('input', updateBread);
+    });
+
+    // LocalStorage recipes
+    function loadList(key) {
+      try { return JSON.parse(localStorage.getItem(key) || '[]'); } catch { return []; }
+    }
+    function renderSaved(key, elId) {
+      const items = loadList(key);
+      const ul = $(elId);
+      ul.innerHTML = '';
+      if (!items.length) {
+        const li = document.createElement('li');
+        li.textContent = 'No saved items yet.';
+        li.style.color = 'var(--muted)';
+        ul.appendChild(li);
+        return;
+      }
+      items.forEach((txt, i) => {
+        const li = document.createElement('li');
+        const span = document.createElement('span');
+        span.textContent = txt;
+        const del = document.createElement('button');
+        del.type = 'button';
+        del.className = 'btn';
+        del.textContent = 'Remove';
+        del.addEventListener('click', () => {
+          const next = loadList(key).filter((_, idx) => idx !== i);
+          localStorage.setItem(key, JSON.stringify(next));
+          renderSaved(key, elId);
+        });
+        li.append(span, del);
+        ul.appendChild(li);
+      });
+    }
+    $('c-save').addEventListener('click', () => {
+      const m = METHODS[$('c-method').value].label;
+      const entry = `${m} • ${$('c-dose').value}g → ${$('c-water').value}g (1:${$('c-ratio').value})`;
+      const items = [entry, ...loadList('brewratio_coffee')].slice(0, 10);
+      localStorage.setItem('brewratio_coffee', JSON.stringify(items));
+      renderSaved('brewratio_coffee', 'c-saved');
+    });
+    $('b-save').addEventListener('click', () => {
+      const entry = `${$('b-loaves').value}× loaf • ${$('bo-flour').textContent} flour • ${$('bo-true').textContent} true hydro • ${$('bo-total').textContent} dough`;
+      const items = [entry, ...loadList('brewratio_bread')].slice(0, 10);
+      localStorage.setItem('brewratio_bread', JSON.stringify(items));
+      renderSaved('brewratio_bread', 'b-saved');
+    });
+
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      navigator.serviceWorker.register('sw.js').catch(() => {});
+    }
+
+    updateCoffee('dose');
+    updateBread();
+    renderTimer();
+    renderSaved('brewratio_coffee', 'c-saved');
+    renderSaved('brewratio_bread', 'b-saved');
+  </script>
+</body>
+</html>
