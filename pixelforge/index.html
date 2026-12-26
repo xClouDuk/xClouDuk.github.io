@@ -10,7 +10,7 @@
   <meta name="description" content="Inspect 16×16 pixel-art dungeon tiles at true 1×/2×/3× integer zoom with a 16×16 grid overlay, live 9-slice RPG HUD tester, and Godot/Unity/RPG Maker import snippet generator.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="PixelForge — 16×16 Dungeon Tileset &amp; RPG UI Asset Pack">
-  <meta property="og:description" content="Interactive pixel-zoom viewer, 9-slice RPG HUD dialogue tester, and game engine import config generator. 100% deterministic pixel art, zero AI.">
+  <meta property="og:description" content="Interactive pixel-zoom viewer, 9-slice RPG HUD dialogue tester, and game engine import config generator. Deterministic 16×16 procedural pixel art.">
   <meta property="og:url" content="https://xClouDuk.github.io/pixelforge/">
   <meta name="twitter:card" content="summary">
   <script type="application/ld+json">{
@@ -355,7 +355,7 @@
     <div class="topbar-in">
       <div class="brand">
         <h1>PixelForge</h1>
-        <p>Handcrafted procedural 16×16 dungeon tiles, RPG icons, 9-slice UI panels &amp; Tiled <code>.tmj</code> map — 100% Zero AI.</p>
+        <p>Procedural 16×16 dungeon tiles, RPG icons, 9-slice UI panels &amp; Tiled <code>.tmj</code> map — crisp pixel alignment.</p>
       </div>
       <a class="cta" href="https://payhip.com/b/au6dD" target="_blank" rel="noopener">Get Commercial Pack (£5) →</a>
     </div>
@@ -484,7 +484,7 @@
         <div class="kpi-box"><div class="kl">Dungeon Tiles</div><div class="kv">48 (16×16)</div></div>
         <div class="kpi-box"><div class="kl">RPG Icons</div><div class="kv">32 (16×16)</div></div>
         <div class="kpi-box"><div class="kl">9-Slice UI</div><div class="kv">4× Panels/Bars</div></div>
-        <div class="kpi-box"><div class="kl">AI Policy</div><div class="kv">100% No-AI</div></div>
+        <div class="kpi-box"><div class="kl">Generation</div><div class="kv">Procedural</div></div>
       </div>
       <div class="tbl-wrap">
         <table>
@@ -538,7 +538,7 @@
     <section class="accordion" aria-labelledby="faq-heading">
       <h2 id="faq-heading">Frequently Asked Questions</h2>
       <details><summary>Can I use PixelForge in commercial indie games?</summary><p>Yes — commercial games and prototypes are permitted (credit appreciated, not required). Do not resell or redistribute the unmodified raw spritesheets.</p></details>
-      <details><summary>Was generative AI used?</summary><p>No. Every pixel was procedurally authored with deterministic Python/Pillow palettes for sharp, cohesive pixel alignment.</p></details>
+      <details><summary>How were these sprites created?</summary><p>Every sprite was generated deterministically with Python/Pillow scripts and fixed colour palettes for sharp, cohesive 16×16 pixel alignment.</p></details>
       <details><summary>Why did 1× zoom look blurry on other viewers?</summary><p>Scaling a 960px showcase image down or up with fractional percentages causes bilinear blur. This viewer locks 1× to exact 960px native, 2× to 1920px, and 3× to 2880px with <code>image-rendering: pixelated</code>.</p></details>
     </section>
   </main>
