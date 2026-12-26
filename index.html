@@ -12,441 +12,824 @@
   <meta property="og:description" content="Zero subscriptions, zero accounts, 100% browser-local tools with instant one-time Payhip downloads.">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="stylesheet" href="styles.css">
-  <script src="mesh-bg.js" defer></script>
 </head>
 <body>
-  <div class="ambient-layer" aria-hidden="true">
-    <canvas id="mesh-canvas" class="mesh-canvas"></canvas>
-    <div class="orb orb-emerald"></div>
-    <div class="orb orb-sky"></div>
-    <div class="orb orb-deep"></div>
-  </div>
+  <a href="#directory" class="skip-link">Skip to tool directory</a>
 
-  <header class="site-header">
-    <div class="container header-inner">
-      <div class="brand-group">
+  <div class="page-shell">
+    <!-- Section 1: Framed Rounded Hero Canvas -->
+    <header class="hero-frame" id="top">
+      <nav class="hero-nav" aria-label="Primary">
         <a href="./" class="brand" aria-label="xClouD Tools home">
-          <img src="favicon.svg" alt="" width="30" height="30">
+          <img src="favicon.svg" alt="" width="28" height="28">
           <span>xClouD Tools</span>
-          <span class="brand-accent" aria-hidden="true"></span>
         </a>
-        <span class="ver-pill">36 Tools</span>
-      </div>
-      <nav class="primary-nav" aria-label="Primary">
+        <ul class="nav-links">
+          <li><a href="#overview">Overview</a></li>
+          <li><a href="#categories">Categories</a></li>
+          <li><a href="#flagships">Flagships</a></li>
+          <li><a href="#directory">All 36</a></li>
+        </ul>
+        <div class="nav-right">
+          <a href="https://payhip.com/xClouD" target="_blank" rel="noopener" class="nav-store-btn">Payhip Store ↗</a>
+          <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+          </button>
+        </div>
+      </nav>
+
+      <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile" hidden>
         <ul>
+          <li><a href="#overview">Overview</a></li>
+          <li><a href="#categories">Categories</a></li>
           <li><a href="#flagships">Flagships</a></li>
           <li><a href="#directory">All 36 Tools</a></li>
-          <li><a href="#free-forever">Free Forever</a></li>
-          <li><a href="https://payhip.com/xClouD" target="_blank" rel="noopener">Payhip Store</a></li>
+          <li><a href="https://payhip.com/xClouD" target="_blank" rel="noopener">Payhip Store ↗</a></li>
+          <li><a href="https://ko-fi.com/xclouduk" target="_blank" rel="noopener">Support on Ko-fi ↗</a></li>
         </ul>
       </nav>
-      <div class="header-actions">
-        <span class="status-pill header-status"><span class="status-dot" aria-hidden="true"></span><span>100% Browser-Local</span></span>
-        <a href="https://payhip.com/xClouD" target="_blank" rel="noopener" class="btn-primary btn-sm">Payhip Store ↗</a>
-        <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
-        </button>
-      </div>
-    </div>
-    <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile" hidden>
-      <ul>
-        <li><a href="#flagships">Flagships</a></li>
-        <li><a href="#directory">All 36 Tools</a></li>
-        <li><a href="#free-forever">Free Forever</a></li>
-        <li><a href="https://payhip.com/xClouD" target="_blank" rel="noopener">Payhip Store ↗</a></li>
-        <li><a href="https://ko-fi.com/xclouduk" target="_blank" rel="noopener">Support on Ko-fi ↗</a></li>
-      </ul>
-    </nav>
-    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
-  </header>
 
-  <main>
-    <section class="hero container">
-      <div>
-        <p class="status-pill"><span class="status-dot" aria-hidden="true"></span><span>PRIVACY-FIRST · ZERO ACCOUNTS · ONE-TIME PURCHASES</span></p>
-        <h1>36 focused tools built to save hours. <span class="grad-text">Zero bloat.</span></h1>
-        <p class="hero-lead">Calculators, offline PWAs, SaaS financial models, browser extensions, game assets, and printable PDFs — every tool runs right in your browser with optional one-time Payhip Pro packs.</p>
+      <div class="hero-body">
+        <p class="hero-eyebrow">36 Privacy-First Tools · Zero Accounts · One-Time Packs</p>
+        <h1 class="hero-title">36 focused tools built for <span class="grad-text">real work.</span></h1>
+        <p class="hero-sub">Browser-local calculators, SaaS models, extensions &amp; printable kits &mdash; try every tool free, unlock Pro packs once on Payhip.</p>
         <div class="hero-cta-row">
-          <a href="#directory" class="btn-primary">Browse All 36 Tools →</a>
-          <a href="https://payhip.com/b/XNYvx" target="_blank" rel="noopener" class="btn-glass">RunwayModel Pro (£49) ↗</a>
-        </div>
-        <ul class="trust-strip">
-          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 4 7v5c0 5 3.5 8.5 8 9 4.5-.5 8-4 8-9V7l-8-4Z"/><path d="m9 12 2 2 4-4"/></svg><span>100% browser-local &amp; private</span></li>
-          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="m5 5 14 14"/></svg><span>No logins or subscriptions</span></li>
-          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span>Instant Payhip downloads</span></li>
-          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="18" x2="12" y2="21"/></svg><span>Offline PWA &amp; mobile ready</span></li>
-        </ul>
-      </div>
-
-      <div class="window-card">
-        <div class="window-bar">
-          <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
-          <span>RunwayModel Pro — 36-Mo SaaS Simulator</span>
-          <span class="chip chip-ok">Flagship</span>
-        </div>
-        <a class="window-img-wrap" href="runwaymodel-pro/" aria-label="Open RunwayModel Pro live simulator">
-          <img src="assets/runwaymodel-hero.png" alt="RunwayModel Pro 36-month SaaS runway and MRR simulator preview" width="1280" height="800">
-        </a>
-        <div class="window-foot">
-          <div class="tag-row"><span class="chip chip-ok">8 Linked Tabs</span><span class="chip chip-sky">4 Native Charts</span><span class="chip chip-warn">£49 One-Time</span></div>
-          <a href="runwaymodel-pro/" class="btn-glass btn-sm">Launch Simulator →</a>
-        </div>
-      </div>
-    </section>
-
-    <section class="section container" id="flagships">
-      <div class="sec-head">
-        <div>
-          <h2>Flagship &amp; Top Picks</h2>
-          <p>High-value Excel workbooks, website kits, and investor-grade tools with free interactive web previews.</p>
-        </div>
-      </div>
-      <div class="flagship-grid">
-      <article class="feat-card">
-        <div class="tc-top"><span class="tc-num">#36 · FLAGSHIP</span><span class="price-tag">£49</span></div>
-        <h3>RunwayModel Pro</h3>
-        <p>Flagship 8-tab 3-year SaaS financial model, 4 native charts, cap table & KPI PDFs.</p>
-        <div class="card-actions">
-          <a class="btn-glass btn-sm" href="runwaymodel-pro/">Try Free Tool →</a>
-          <a class="btn-primary btn-sm" href="https://payhip.com/b/XNYvx" target="_blank" rel="noopener">Buy on Payhip ↗</a>
-        </div>
-      </article>
-      <article class="feat-card">
-        <div class="tc-top"><span class="tc-num">#07 · FLAGSHIP</span><span class="price-tag">£19</span></div>
-        <h3>ZeroBuild Sites</h3>
-        <p>5 responsive static HTML/CSS/JS websites configured from one site-config.js file.</p>
-        <div class="card-actions">
-          <a class="btn-glass btn-sm" href="zerobuild-sites/">Try Free Tool →</a>
-          <a class="btn-primary btn-sm" href="https://payhip.com/b/2WVeA" target="_blank" rel="noopener">Buy on Payhip ↗</a>
-        </div>
-      </article>
-      <article class="feat-card">
-        <div class="tc-top"><span class="tc-num">#10 · FLAGSHIP</span><span class="price-tag">£19</span></div>
-        <h3>YieldLens</h3>
-        <p>Buy-to-let rental cashflow, net yield, cap-rate & interest-rate stress-test workbook.</p>
-        <div class="card-actions">
-          <a class="btn-glass btn-sm" href="yieldlens/">Try Free Tool →</a>
-          <a class="btn-primary btn-sm" href="https://payhip.com/b/RWSGA" target="_blank" rel="noopener">Buy on Payhip ↗</a>
-        </div>
-      </article>
-      <article class="feat-card">
-        <div class="tc-top"><span class="tc-num">#26 · FLAGSHIP</span><span class="price-tag">£17</span></div>
-        <h3>StockPulse</h3>
-        <p>6-tab small-batch maker inventory, BOM, unit COGS & automatic reorder-point Excel kit.</p>
-        <div class="card-actions">
-          <a class="btn-glass btn-sm" href="stockpulse/">Try Free Tool →</a>
-          <a class="btn-primary btn-sm" href="https://payhip.com/b/1uk0O" target="_blank" rel="noopener">Buy on Payhip ↗</a>
-        </div>
-      </article>
-      </div>
-    </section>
-
-    <section class="section container" id="directory">
-      <div class="sec-head">
-        <div>
-          <h2>All 36 Tools &amp; Packs</h2>
-          <p>Every tool opens free in your browser — with a sticky bar at the top to jump straight back here anytime.</p>
-        </div>
-        <span class="ver-pill" id="shown-count">Showing 36 / 36</span>
-      </div>
-
-      <div class="toolbar-glass">
-        <div class="filters" role="group" aria-label="Filter tools by category">
-          <button class="fbtn active" type="button" data-cat="all">All (36)</button> <button class="fbtn" type="button" data-cat="free">Free Forever (3)</button> <button class="fbtn" type="button" data-cat="DIY, Home &amp; Lifestyle">DIY, Home &amp; Lifestyle (15)</button> <button class="fbtn" type="button" data-cat="Dev &amp; Web Tools">Dev &amp; Web Tools (7)</button> <button class="fbtn" type="button" data-cat="Finance &amp; Business">Finance &amp; Business (5)</button> <button class="fbtn" type="button" data-cat="Game Dev &amp; Tabletop">Game Dev &amp; Tabletop (3)</button> <button class="fbtn" type="button" data-cat="Productivity &amp; Printables">Productivity &amp; Printables (6)</button>
-        </div>
-        <div class="search-wrap">
-          <input id="q" type="search" placeholder="Search 36 tools…" aria-label="Search 36 tools">
+          <a href="#directory" class="pill-btn pill-btn-primary">
+            <span class="pill-icon" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+            </span>
+            <span>Explore All 36 Tools</span>
+          </a>
+          <a href="https://payhip.com/b/XNYvx" target="_blank" rel="noopener" class="pill-btn pill-btn-ghost">
+            <span class="pill-icon" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+            </span>
+            <span>RunwayModel Pro (£49)</span>
+          </a>
         </div>
       </div>
 
-      <div class="tool-grid" id="tool-grid">
-      <article class="tool-card" data-cat="DIY, Home &amp; Lifestyle" data-free="1" data-q="spoolmargin 3d printing cost, g-code/stl analyzer &amp; seller profit calculator hobbyist &amp; small-shop 3d printing sellers diy, home &amp; lifestyle free">
-        <div class="tc-top"><span class="tc-num">#01</span><span class="tc-cat">DIY, Home &amp; Lifestyle</span></div>
-        <h3><a href="spoolmargin/">SpoolMargin</a></h3>
-        <p>3D Printing Cost, G-code/STL Analyzer &amp; Seller Profit Calculator</p>
-        <div class="tc-foot"><a class="tc-open" href="spoolmargin/">Open Tool →</a><span class="tc-free">100% Free</span></div>
-      </article>
-      <article class="tool-card" data-cat="Finance &amp; Business" data-free="0" data-q="clearledger personal finance, budget, net worth &amp; debt payoff master workbook household budgeting &amp; debt payoff finance &amp; business pro payhip">
-        <div class="tc-top"><span class="tc-num">#02</span><span class="tc-cat">Finance &amp; Business</span></div>
-        <h3><a href="clearledger/">ClearLedger</a></h3>
-        <p>Personal Finance, Budget, Net Worth &amp; Debt Payoff Master Workbook</p>
-        <div class="tc-foot"><a class="tc-open" href="clearledger/">Open Tool →</a><a class="tc-buy" href="https://payhip.com/b/VdUA1" target="_blank" rel="noopener">Buy £14 ↗</a></div>
-      </article>
-      <article class="tool-card" data-cat="Dev &amp; Web Tools" data-free="0" data-q="focusstrip distraction-free reader, element zapper &amp; reading-time badge students, researchers &amp; heavy readers dev &amp; web tools pro payhip">
-        <div class="tc-top"><span class="tc-num">#03</span><span class="tc-cat">Dev &amp; Web Tools</span></div>
-        <h3><a href="focusstrip/">FocusStrip</a></h3>
-        <p>Distraction-Free Reader, Element Zapper &amp; Reading-Time Badge</p>
-        <div class="tc-foot"><a class="tc-open" href="focusstrip/">Open Tool →</a><a class="tc-buy" href="https://payhip.com/b/pGC9W" target="_blank" rel="noopener">Buy £5 ↗</a></div>
-      </article>
-      <article class="tool-card" data-cat="Finance &amp; Business" data-free="0" data-q="swiftbill local privacy-first freelance invoice, quote &amp; receipt generator freelancers, contractors &amp; sole traders finance &amp; business pro payhip">
-        <div class="tc-top"><span class="tc-num">#04</span><span class="tc-cat">Finance &amp; Business</span></div>
-        <h3><a href="swiftbill-local/">SwiftBill Local</a></h3>
-        <p>Privacy-First Freelance Invoice, Quote &amp; Receipt Generator</p>
-        <div class="tc-foot"><a class="tc-open" href="swiftbill-local/">Open Tool →</a><a class="tc-buy" href="https://payhip.com/b/B27ni" target="_blank" rel="noopener">Buy £9 ↗</a></div>
-      </article>
-      <article class="tool-card" data-cat="Game Dev &amp; Tabletop" data-free="0" data-q="pixelforge 16×16 dungeon &amp; rpg ui asset pack indie game developers (godot/unity/rpg maker) game dev &amp; tabletop pro payhip">
-        <div class="tc-top"><span class="tc-num">#05</span><span class="tc-cat">Game Dev &amp; Tabletop</span></div>
-        <h3><a href="pixelforge/">PixelForge</a></h3>
-        <p>16×16 Dungeon &amp; RPG UI Asset Pack</p>
-        <div class="tc-foot"><a class="tc-open" href="pixelforge/">Open Tool →</a><a class="tc-buy" href="https://payhip.com/b/au6dD" target="_blank" rel="noopener">Buy £5 ↗</a></div>
-      </article>
-      <article class="tool-card" data-cat="Productivity &amp; Printables" data-free="0" data-q="anchorday neurodivergent / adhd print-ready &amp; fillable pdf focus planner adults/students with adhd &amp; executive dysfunction productivity &amp; printables pro payhip">
-        <div class="tc-top"><span class="tc-num">#06</span><span class="tc-cat">Productivity &amp; Printables</span></div>
-        <h3><a href="anchorday/">AnchorDay</a></h3>
-        <p>Neurodivergent / ADHD Print-Ready &amp; Fillable PDF Focus Planner</p>
-        <div class="tc-foot"><a class="tc-open" href="anchorday/">Open Tool →</a><a class="tc-buy" href="https://payhip.com/b/qU43E" target="_blank" rel="noopener">Buy £9 ↗</a></div>
-      </article>
-      <article class="tool-card" data-cat="Dev &amp; Web Tools" data-free="0" data-q="zerobuild sites 5-in-1 no-build static website &amp; link-in-bio template kit freelancers, tradespeople, photographers, founders dev &amp; web tools pro payhip">
-        <div class="tc-top"><span class="tc-num">#07</span><span class="tc-cat">Dev &amp; Web Tools</span></div>
-        <h3><a href="zerobuild-sites/">ZeroBuild Sites</a></h3>
-        <p>5-in-1 No-Build Static Website &amp; Link-in-Bio Template Kit</p>
-        <div class="tc-foot"><a class="tc-open" href="zerobuild-sites/">Open Tool →</a><a class="tc-buy" href="https://payhip.com/b/2WVeA" target="_blank" rel="noopener">Buy £19 ↗</a></div>
-      </article>
-      <article class="tool-card" data-cat="DIY, Home &amp; Lifestyle" data-free="1" data-q="kerfsmart 2d plywood cut-list optimizer &amp; board-foot calculator woodworkers, diyers &amp; cabinetmakers diy, home &amp; lifestyle free">
-        <div class="tc-top"><span class="tc-num">#08</span><span class="tc-cat">DIY, Home &amp; Lifestyle</span></div>
-        <h3><a href="kerfsmart/">KerfSmart</a></h3>
-        <p>2D Plywood Cut-List Optimizer &amp; Board-Foot Calculator</p>
-        <div class="tc-foot"><a class="tc-open" href="kerfsmart/">Open Tool →</a><span class="tc-free">100% Free</span></div>
-      </article>
-      <article class="tool-card" data-cat="Productivity &amp; Printables" data-free="1" data-q="drifttone procedural web audio focus soundscape &amp; pomodoro pwa remote workers, coders, students productivity &amp; printables free">
-        <div class="tc-top"><span class="tc-num">#09</span><span class="tc-cat">Productivity &amp; Printables</span></div>
-        <h3><a href="drifttone/">DriftTone</a></h3>
-        <p>Procedural Web Audio Focus Soundscape &amp; Pomodoro PWA</p>
-        <div class="tc-foot"><a class="tc-open" href="drifttone/">Open Tool →</a><span class="tc-free">100% Free</span></div>
-      </article>
-      <article class="tool-card" data-cat="Finance &amp; Business" data-free="0" data-q="yieldlens rental property cashflow, yield, cap-rate &amp; stress-test toolkit landlords &amp; small buy-to-let investors finance &amp; business pro payhip">
-        <div class="tc-top"><span class="tc-num">#10</span><span class="tc-cat">Finance &amp; Business</span></div>
-        <h3><a href="yieldlens/">YieldLens</a></h3>
-        <p>Rental Property Cashflow, Yield, Cap-Rate &amp; Stress-Test Toolkit</p>
-        <div class="tc-foot"><a class="tc-open" href="yieldlens/">Open Tool →</a><a class="tc-buy" href="https://payhip.com/b/RWSGA" target="_blank" rel="noopener">Buy £19 ↗</a></div>
-      </article>
-      <article class="tool-card" data-cat="Dev &amp; Web Tools" data-free="0" data-q="unitcraft seamless svg &amp; css pattern generator + 24-pattern commercial svg pack web devs, ui designers, cricut/craft sellers dev &amp; web tools pro payhip">
-        <div class="tc-top"><span class="tc-num">#11</span><span class="tc-cat">Dev &amp; Web Tools</span></div>
-        <h3><a href="unitcraft/">UnitCraft</a></h3>
-        <p>Seamless SVG &amp; CSS Pattern Generator + 24-Pattern Commercial SVG Pack</p>
-        <div class="tc-foot"><a class="tc-open" href="unitcraft/">Open Tool →</a><a class="tc-buy" href="https://payhip.com/b/XDWYf" target="_blank" rel="noopener">Buy £12 ↗</a></div>
-      </article>
-      <article class="tool-card" data-cat="DIY, Home &amp; Lifestyle" data-free="0" data-q="brewratio specialty coffee ratio &amp; sourdough baker&#x27;s % pwa + kitchen cheat-sheet pdfs home baristas &amp; sourdough bakers diy, home &amp; lifestyle pro payhip">
-        <div class="tc-top"><span class="tc-num">#12</span><span class="tc-cat">DIY, Home &amp; Lifestyle</span></div>
-        <h3><a href="brewratio/">BrewRatio</a></h3>
-        <p>Specialty Coffee Ratio &amp; Sourdough Baker&#x27;s % PWA + Kitchen Cheat-Sheet PDFs</p>
-        <div class="tc-foot"><a class="tc-open" href="brewratio/">Open Tool →</a><a class="tc-buy" href="https://payhip.com/b/HotCD" target="_blank" rel="noopener">Buy £7 ↗</a></div>
-      </article>
-      <article class="tool-card" data-cat="DIY, Home &amp; Lifestyle" data-free="0" data-q="roomyard tile, flooring, paint &amp; wallpaper material + waste estimator diyers, homeowners, decorators &amp; tradespeople diy, home &amp; lifestyle pro payhip">
-        <div class="tc-top"><span class="tc-num">#13</span><span class="tc-cat">DIY, Home &amp; Lifestyle</span></div>
-        <h3><a href="roomyard/">RoomYard</a></h3>
-        <p>Tile, Flooring, Paint &amp; Wallpaper Material + Waste Estimator</p>
-        <div class="tc-foot"><a class="tc-open" href="roomyard/">Open Tool →</a><a class="tc-buy" href="https://payhip.com/b/RTfZ2" target="_blank" rel="noopener">Buy £14 ↗</a></div>
-      </article>
-      <article class="tool-card" data-cat="DIY, Home &amp; Lifestyle" data-free="0" data-q="solarpack off-grid camper van / rv / shed solar, lifepo4 &amp; mppt sizing calculator vanlifers, rv owners, boaters, off-grid shed diyers diy, home &amp; lifestyle pro payhip">
-        <div class="tc-top"><span class="tc-num">#14</span><span class="tc-cat">DIY, Home &amp; Lifestyle</span></div>
-        <h3><a href="solarpack/">SolarPack</a></h3>
-        <p>Off-Grid Camper Van / RV / Shed Solar, LiFePO4 &amp; MPPT Sizing Calculator</p>
-        <div class="tc-foot"><a class="tc-open" href="solarpack/">Open Tool →</a><a class="tc-buy" href="https://payhip.com/b/3TsL8" target="_blank" rel="noopener">Buy £9 ↗</a></div>
-      </article>
-      <article class="tool-card" data-cat="DIY, Home &amp; Lifestyle" data-free="0" data-q="stitchscale knitting/crochet gauge, yarn yardage &amp; pricing calculator + swatch pdfs knitters, crocheters &amp; handmade sellers diy, home &amp; lifestyle pro payhip">
-        <div class="tc-top"><span class="tc-num">#15</span><span class="tc-cat">DIY, Home &amp; Lifestyle</span></div>
-        <h3><a href="stitchscale/">StitchScale</a></h3>
-        <p>Knitting/Crochet Gauge, Yarn Yardage &amp; Pricing Calculator + Swatch PDFs</p>
-        <div class="tc-foot"><a class="tc-open" href="stitchscale/">Open Tool →</a><a class="tc-buy" href="https://payhip.com/b/VFBpt" target="_blank" rel="noopener">Buy £7 ↗</a></div>
-      </article>
-      <article class="tool-card" data-cat="Productivity &amp; Printables" data-free="0" data-q="vaultcraft zero-plugin plain-markdown para + zettelkasten pkm vault writers, researchers, developers, obsidian/notion users productivity &amp; printables pro payhip">
-        <div class="tc-top"><span class="tc-num">#16</span><span class="tc-cat">Productivity &amp; Printables</span></div>
-        <h3><a href="vaultcraft/">VaultCraft</a></h3>
-        <p>Zero-Plugin Plain-Markdown PARA + Zettelkasten PKM Vault</p>
-        <div class="tc-foot"><a class="tc-open" href="vaultcraft/">Open Tool →</a><a class="tc-buy" href="https://payhip.com/b/w8xBH" target="_blank" rel="noopener">Buy £14 ↗</a></div>
-      </article>
-      <article class="tool-card" data-cat="DIY, Home &amp; Lifestyle" data-free="0" data-q="paceforge race pace, negative-split, wristband &amp; carb-fueling pwa runners, half/full marathoners, triathletes diy, home &amp; lifestyle pro payhip">
-        <div class="tc-top"><span class="tc-num">#17</span><span class="tc-cat">DIY, Home &amp; Lifestyle</span></div>
-        <h3><a href="paceforge/">PaceForge</a></h3>
-        <p>Race Pace, Negative-Split, Wristband &amp; Carb-Fueling PWA</p>
-        <div class="tc-foot"><a class="tc-open" href="paceforge/">Open Tool →</a><a class="tc-buy" href="https://payhip.com/b/NwHhg" target="_blank" rel="noopener">Buy £6 ↗</a></div>
-      </article>
-      <article class="tool-card" data-cat="DIY, Home &amp; Lifestyle" data-free="0" data-q="tankflow aquarium volume, substrate, heater &amp; filter sizing calculator + log pdf freshwater, planted &amp; reef aquarists diy, home &amp; lifestyle pro payhip">
-        <div class="tc-top"><span class="tc-num">#18</span><span class="tc-cat">DIY, Home &amp; Lifestyle</span></div>
-        <h3><a href="tankflow/">TankFlow</a></h3>
-        <p>Aquarium Volume, Substrate, Heater &amp; Filter Sizing Calculator + Log PDF</p>
-        <div class="tc-foot"><a class="tc-open" href="tankflow/">Open Tool →</a><a class="tc-buy" href="https://payhip.com/b/lgj3K" target="_blank" rel="noopener">Buy £6 ↗</a></div>
-      </article>
-      <article class="tool-card" data-cat="DIY, Home &amp; Lifestyle" data-free="0" data-q="chordgrid guitar chord transposer, capo finder &amp; svg chord-diagram generator guitarists, singers, teachers &amp; songwriters diy, home &amp; lifestyle pro payhip">
-        <div class="tc-top"><span class="tc-num">#19</span><span class="tc-cat">DIY, Home &amp; Lifestyle</span></div>
-        <h3><a href="chordgrid/">ChordGrid</a></h3>
-        <p>Guitar Chord Transposer, Capo Finder &amp; SVG Chord-Diagram Generator</p>
-        <div class="tc-foot"><a class="tc-open" href="chordgrid/">Open Tool →</a><a class="tc-buy" href="https://payhip.com/b/bZfAl" target="_blank" rel="noopener">Buy £6 ↗</a></div>
-      </article>
-      <article class="tool-card" data-cat="Dev &amp; Web Tools" data-free="0" data-q="clipclean permission-minimal url tracking cleaner extension (mv3) privacy-conscious readers, researchers, sharers dev &amp; web tools pro payhip">
-        <div class="tc-top"><span class="tc-num">#20</span><span class="tc-cat">Dev &amp; Web Tools</span></div>
-        <h3><a href="clipclean/">ClipClean</a></h3>
-        <p>Permission-Minimal URL Tracking Cleaner Extension (MV3)</p>
-        <div class="tc-foot"><a class="tc-open" href="clipclean/">Open Tool →</a><a class="tc-buy" href="https://payhip.com/b/lDVSv" target="_blank" rel="noopener">Buy £5 ↗</a></div>
-      </article>
-      <article class="tool-card" data-cat="DIY, Home &amp; Lifestyle" data-free="0" data-q="seedplot frost-date seed-starting calendar &amp; companion planting tool + allotment pdf uk/global allotment &amp; veg-garden growers diy, home &amp; lifestyle pro payhip">
-        <div class="tc-top"><span class="tc-num">#21</span><span class="tc-cat">DIY, Home &amp; Lifestyle</span></div>
-        <h3><a href="seedplot/">SeedPlot</a></h3>
-        <p>Frost-Date Seed-Starting Calendar &amp; Companion Planting Tool + Allotment PDF</p>
-        <div class="tc-foot"><a class="tc-open" href="seedplot/">Open Tool →</a><a class="tc-buy" href="https://payhip.com/b/pMRiZ" target="_blank" rel="noopener">Buy £7 ↗</a></div>
-      </article>
-      <article class="tool-card" data-cat="DIY, Home &amp; Lifestyle" data-free="0" data-q="macrogrid tdee, calorie deficit &amp; macro calculator + high-protein fridge cheat-sheet pdf fitness beginners, gym-goers &amp; meal preppers diy, home &amp; lifestyle pro payhip">
-        <div class="tc-top"><span class="tc-num">#22</span><span class="tc-cat">DIY, Home &amp; Lifestyle</span></div>
-        <h3><a href="macrogrid/">MacroGrid</a></h3>
-        <p>TDEE, Calorie Deficit &amp; Macro Calculator + High-Protein Fridge Cheat-Sheet PDF</p>
-        <div class="tc-foot"><a class="tc-open" href="macrogrid/">Open Tool →</a><a class="tc-buy" href="https://payhip.com/b/CKGjN" target="_blank" rel="noopener">Buy £6 ↗</a></div>
-      </article>
-      <article class="tool-card" data-cat="Game Dev &amp; Tabletop" data-free="0" data-q="soundboardfx 64 procedural 8-bit game sfx pack + browser soundboard &amp; generator indie game devs (godot/unity/gamemaker/rpg maker) game dev &amp; tabletop pro payhip">
-        <div class="tc-top"><span class="tc-num">#23</span><span class="tc-cat">Game Dev &amp; Tabletop</span></div>
-        <h3><a href="soundboardfx/">SoundBoardFX</a></h3>
-        <p>64 Procedural 8-Bit Game SFX Pack + Browser Soundboard &amp; Generator</p>
-        <div class="tc-foot"><a class="tc-open" href="soundboardfx/">Open Tool →</a><a class="tc-buy" href="https://payhip.com/b/v3HWG" target="_blank" rel="noopener">Buy £4 ↗</a></div>
-      </article>
-      <article class="tool-card" data-cat="Productivity &amp; Printables" data-free="0" data-q="retrodeck printable 36-card agile sprint retrospective deck + live card drawer scrum masters, engineering leads, team facilitators productivity &amp; printables pro payhip">
-        <div class="tc-top"><span class="tc-num">#24</span><span class="tc-cat">Productivity &amp; Printables</span></div>
-        <h3><a href="retrodeck/">RetroDeck</a></h3>
-        <p>Printable 36-Card Agile Sprint Retrospective Deck + Live Card Drawer</p>
-        <div class="tc-foot"><a class="tc-open" href="retrodeck/">Open Tool →</a><a class="tc-buy" href="https://payhip.com/b/1xFzh" target="_blank" rel="noopener">Buy £11 ↗</a></div>
-      </article>
-      <article class="tool-card" data-cat="DIY, Home &amp; Lifestyle" data-free="0" data-q="metricswap baking cup-to-gram, tin area scaler &amp; oven temp converter + chart pdfs home bakers, uk/us recipe converters, cooking beginners diy, home &amp; lifestyle pro payhip">
-        <div class="tc-top"><span class="tc-num">#25</span><span class="tc-cat">DIY, Home &amp; Lifestyle</span></div>
-        <h3><a href="metricswap/">MetricSwap</a></h3>
-        <p>Baking Cup-to-Gram, Tin Area Scaler &amp; Oven Temp Converter + Chart PDFs</p>
-        <div class="tc-foot"><a class="tc-open" href="metricswap/">Open Tool →</a><a class="tc-buy" href="https://payhip.com/b/HKhVm" target="_blank" rel="noopener">Buy £5 ↗</a></div>
-      </article>
-      <article class="tool-card" data-cat="Finance &amp; Business" data-free="0" data-q="stockpulse small-batch maker inventory, bom, cogs &amp; reorder point workbook candle, soap, jewelry, laser &amp; handmade sellers finance &amp; business pro payhip">
-        <div class="tc-top"><span class="tc-num">#26</span><span class="tc-cat">Finance &amp; Business</span></div>
-        <h3><a href="stockpulse/">StockPulse</a></h3>
-        <p>Small-Batch Maker Inventory, BOM, COGS &amp; Reorder Point Workbook</p>
-        <div class="tc-foot"><a class="tc-open" href="stockpulse/">Open Tool →</a><a class="tc-buy" href="https://payhip.com/b/1uk0O" target="_blank" rel="noopener">Buy £17 ↗</a></div>
-      </article>
-      <article class="tool-card" data-cat="Game Dev &amp; Tabletop" data-free="0" data-q="tokenforge 36 procedural vtt tabletop rpg tokens + browser token border maker gms &amp; players (foundry vtt, roll20, owlbear rodeo) game dev &amp; tabletop pro payhip">
-        <div class="tc-top"><span class="tc-num">#27</span><span class="tc-cat">Game Dev &amp; Tabletop</span></div>
-        <h3><a href="tokenforge/">TokenForge</a></h3>
-        <p>36 Procedural VTT Tabletop RPG Tokens + Browser Token Border Maker</p>
-        <div class="tc-foot"><a class="tc-open" href="tokenforge/">Open Tool →</a><a class="tc-buy" href="https://payhip.com/b/oxSOD" target="_blank" rel="noopener">Buy £5 ↗</a></div>
-      </article>
-      <article class="tool-card" data-cat="DIY, Home &amp; Lifestyle" data-free="0" data-q="packlight ultralight backpacking base-weight pwa + printable checklist pdfs thru-hikers, wild campers, backpackers &amp; scouts diy, home &amp; lifestyle pro payhip">
-        <div class="tc-top"><span class="tc-num">#28</span><span class="tc-cat">DIY, Home &amp; Lifestyle</span></div>
-        <h3><a href="packlight/">PackLight</a></h3>
-        <p>Ultralight Backpacking Base-Weight PWA + Printable Checklist PDFs</p>
-        <div class="tc-foot"><a class="tc-open" href="packlight/">Open Tool →</a><a class="tc-buy" href="https://payhip.com/b/p0scT" target="_blank" rel="noopener">Buy £5 ↗</a></div>
-      </article>
-      <article class="tool-card" data-cat="Dev &amp; Web Tools" data-free="0" data-q="pitchdeckzero 3-in-1 no-build html/css slide deck &amp; print-to-pdf kit indie founders, developers, consultants &amp; speakers dev &amp; web tools pro payhip">
-        <div class="tc-top"><span class="tc-num">#29</span><span class="tc-cat">Dev &amp; Web Tools</span></div>
-        <h3><a href="pitchdeckzero/">PitchDeckZero</a></h3>
-        <p>3-in-1 No-Build HTML/CSS Slide Deck &amp; Print-to-PDF Kit</p>
-        <div class="tc-foot"><a class="tc-open" href="pitchdeckzero/">Open Tool →</a><a class="tc-buy" href="https://payhip.com/b/Fm2bA" target="_blank" rel="noopener">Buy £14 ↗</a></div>
-      </article>
-      <article class="tool-card" data-cat="Productivity &amp; Printables" data-free="0" data-q="habitgrid undated fillable acroform 12-week &amp; monthly habit tracker pdfs professionals, students &amp; new year goal setters productivity &amp; printables pro payhip">
-        <div class="tc-top"><span class="tc-num">#30</span><span class="tc-cat">Productivity &amp; Printables</span></div>
-        <h3><a href="habitgrid/">HabitGrid</a></h3>
-        <p>Undated Fillable AcroForm 12-Week &amp; Monthly Habit Tracker PDFs</p>
-        <div class="tc-foot"><a class="tc-open" href="habitgrid/">Open Tool →</a><a class="tc-buy" href="https://payhip.com/b/ctmRx" target="_blank" rel="noopener">Buy £8 ↗</a></div>
-      </article>
-      <article class="tool-card" data-cat="DIY, Home &amp; Lifestyle" data-free="0" data-q="splittab offline group trip expense splitter &amp; minimum-transfer pwa + pdfs travel groups, housemates, weekend trips &amp; events diy, home &amp; lifestyle pro payhip">
-        <div class="tc-top"><span class="tc-num">#31</span><span class="tc-cat">DIY, Home &amp; Lifestyle</span></div>
-        <h3><a href="splittab/">SplitTab</a></h3>
-        <p>Offline Group Trip Expense Splitter &amp; Minimum-Transfer PWA + PDFs</p>
-        <div class="tc-foot"><a class="tc-open" href="splittab/">Open Tool →</a><a class="tc-buy" href="https://payhip.com/b/UtKH3" target="_blank" rel="noopener">Buy £5 ↗</a></div>
-      </article>
-      <article class="tool-card" data-cat="Dev &amp; Web Tools" data-free="0" data-q="contrastkit wcag 2.1 aa/aaa contrast checker &amp; 12-theme css token pack web devs, ui designers, agencies &amp; saas teams dev &amp; web tools pro payhip">
-        <div class="tc-top"><span class="tc-num">#32</span><span class="tc-cat">Dev &amp; Web Tools</span></div>
-        <h3><a href="contrastkit/">ContrastKit</a></h3>
-        <p>WCAG 2.1 AA/AAA Contrast Checker &amp; 12-Theme CSS Token Pack</p>
-        <div class="tc-foot"><a class="tc-open" href="contrastkit/">Open Tool →</a><a class="tc-buy" href="https://payhip.com/b/GfoRE" target="_blank" rel="noopener">Buy £9 ↗</a></div>
-      </article>
-      <article class="tool-card" data-cat="Productivity &amp; Printables" data-free="0" data-q="leaselog undated fillable acroform move-in / move-out deposit protection pdfs renters, small landlords &amp; letting agents (uk/us/global) productivity &amp; printables pro payhip">
-        <div class="tc-top"><span class="tc-num">#33</span><span class="tc-cat">Productivity &amp; Printables</span></div>
-        <h3><a href="leaselog/">LeaseLog</a></h3>
-        <p>Undated Fillable AcroForm Move-In / Move-Out Deposit Protection PDFs</p>
-        <div class="tc-foot"><a class="tc-open" href="leaselog/">Open Tool →</a><a class="tc-buy" href="https://payhip.com/b/ZAxr8" target="_blank" rel="noopener">Buy £7 ↗</a></div>
-      </article>
-      <article class="tool-card" data-cat="DIY, Home &amp; Lifestyle" data-free="0" data-q="bpmtap offline web audio metronome, tap tempo &amp; delay/reverb ms pwa + studio pdfs music producers, mixing engineers, guitarists &amp; drummers diy, home &amp; lifestyle pro payhip">
-        <div class="tc-top"><span class="tc-num">#34</span><span class="tc-cat">DIY, Home &amp; Lifestyle</span></div>
-        <h3><a href="bpmtap/">BPMTap</a></h3>
-        <p>Offline Web Audio Metronome, Tap Tempo &amp; Delay/Reverb MS PWA + Studio PDFs</p>
-        <div class="tc-foot"><a class="tc-open" href="bpmtap/">Open Tool →</a><a class="tc-buy" href="https://payhip.com/b/kGylV" target="_blank" rel="noopener">Buy £5 ↗</a></div>
-      </article>
-      <article class="tool-card" data-cat="Dev &amp; Web Tools" data-free="0" data-q="typescale wcag 1.4.4 zoom-safe fluid `clamp()` generator &amp; 12 font-stack kits front-end devs, ui designers, agencies &amp; accessibility teams dev &amp; web tools pro payhip">
-        <div class="tc-top"><span class="tc-num">#35</span><span class="tc-cat">Dev &amp; Web Tools</span></div>
-        <h3><a href="typescale/">TypeScale</a></h3>
-        <p>WCAG 1.4.4 Zoom-Safe Fluid `clamp()` Generator &amp; 12 Font-Stack Kits</p>
-        <div class="tc-foot"><a class="tc-open" href="typescale/">Open Tool →</a><a class="tc-buy" href="https://payhip.com/b/3rWgl" target="_blank" rel="noopener">Buy £8 ↗</a></div>
-      </article>
-      <article class="tool-card" data-cat="Finance &amp; Business" data-free="0" data-q="runwaymodel pro 3-year saas financial model, runway &amp; cap table flagship suite saas founders, startups, indie hackers, cfos &amp; advisors finance &amp; business pro payhip">
-        <div class="tc-top"><span class="tc-num">#36</span><span class="tc-cat">Finance &amp; Business</span></div>
-        <h3><a href="runwaymodel-pro/">RunwayModel Pro</a></h3>
-        <p>3-Year SaaS Financial Model, Runway &amp; Cap Table Flagship Suite</p>
-        <div class="tc-foot"><a class="tc-open" href="runwaymodel-pro/">Open Tool →</a><a class="tc-buy" href="https://payhip.com/b/XNYvx" target="_blank" rel="noopener">Buy £49 ↗</a></div>
-      </article>
+      <div class="hero-foot-strip">
+        <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 4 7v5c0 5 3.5 8.5 8 9 4.5-.5 8-4 8-9V7l-8-4Z"/><path d="m9 12 2 2 4-4"/></svg>100% browser-local</span>
+        <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="m5 5 14 14"/></svg>No logins or subscriptions</span>
+        <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Instant Payhip downloads</span>
+        <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="18" x2="12" y2="21"/></svg>Offline PWA &amp; mobile ready</span>
       </div>
-      <p id="empty" class="hidden" style="text-align:center;color:var(--text-mid);padding:2.5rem 0;">No tools match that filter.</p>
-    </section>
 
-    <section class="section container" id="free-forever">
-      <div class="free-banner">
-        <div>
-          <h2 style="font-size:1.35rem;">3 Tools Are 100% Free Forever</h2>
-          <p><strong>SpoolMargin (#01)</strong>, <strong>KerfSmart (#08)</strong>, and <strong>DriftTone (#09)</strong> have no paid Payhip pack — they stay completely free via optional gear links and community support.</p>
-        </div>
-        <div class="card-actions">
-          <a href="spoolmargin/" class="btn-glass btn-sm">SpoolMargin</a>
-          <a href="kerfsmart/" class="btn-glass btn-sm">KerfSmart</a>
-          <a href="drifttone/" class="btn-glass btn-sm">DriftTone</a>
-          <a href="https://ko-fi.com/xclouduk" target="_blank" rel="noopener" class="btn-primary btn-sm">Support on Ko-fi ↗</a>
-        </div>
-      </div>
-    </section>
-  </main>
+      <!-- Flowing layered silk-horizon SVG atmosphere -->
+      <svg class="hero-waves" viewBox="0 0 1440 420" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="silkA" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#55BEE8" stop-opacity="0.34"/>
+            <stop offset="50%" stop-color="#A39ECD" stop-opacity="0.28"/>
+            <stop offset="100%" stop-color="#F27EB2" stop-opacity="0.34"/>
+          </linearGradient>
+          <linearGradient id="silkB" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#55BEE8" stop-opacity="0.2"/>
+            <stop offset="52%" stop-color="#A39ECD" stop-opacity="0.22"/>
+            <stop offset="100%" stop-color="#F27EB2" stop-opacity="0.24"/>
+          </linearGradient>
+          <linearGradient id="silkC" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#55BEE8" stop-opacity="0.16"/>
+            <stop offset="55%" stop-color="#191628" stop-opacity="0.45"/>
+            <stop offset="100%" stop-color="#0F131C" stop-opacity="0.96"/>
+          </linearGradient>
+          <radialGradient id="auraLeft" cx="22%" cy="62%" r="48%">
+            <stop offset="0%" stop-color="#55BEE8" stop-opacity="0.34"/>
+            <stop offset="100%" stop-color="#55BEE8" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="auraRight" cx="78%" cy="58%" r="46%">
+            <stop offset="0%" stop-color="#F27EB2" stop-opacity="0.34"/>
+            <stop offset="100%" stop-color="#F27EB2" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <rect width="1440" height="420" fill="url(#auraLeft)"/>
+        <rect width="1440" height="420" fill="url(#auraRight)"/>
+        <path d="M0,250 C240,140 460,310 740,210 C1020,110 1220,250 1440,175 L1440,420 L0,420 Z" fill="url(#silkB)"/>
+        <path d="M0,295 C280,190 520,335 810,235 C1090,140 1260,265 1440,215 L1440,420 L0,420 Z" fill="url(#silkA)"/>
+        <path d="M0,335 C340,255 610,365 920,275 C1180,200 1320,295 1440,265 L1440,420 L0,420 Z" fill="url(#silkC)"/>
+        <path d="M0,295 C280,190 520,335 810,235 C1090,140 1260,265 1440,215" fill="none" stroke="url(#silkA)" stroke-width="1.5"/>
+      </svg>
+    </header>
 
-  <footer class="site-footer">
-    <div class="container footer-in">
-      <span>xClouD Tools · 36 browser-local utilities &amp; digital packs</span>
+    <main id="main-content" style="display:flex;flex-direction:column;gap:clamp(56px,7vw,96px);">
+      <!-- Section 2: Editorial Overview + Animated Tabular Counters + Gradient Ribbon -->
+      <section class="editorial-section" id="overview" aria-labelledby="overview-heading">
+        <div class="ed-grid">
+          <div class="ed-left">
+            <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Overview</p>
+          </div>
+          <div class="ed-right">
+            <h2 id="overview-heading" class="ed-statement">Every tool runs locally in your browser with zero accounts or telemetry. <em>Upgrade once on Payhip whenever you want the Excel workbooks, PDFs, or commercial assets.</em></h2>
+
+            <div class="metrics-row">
+              <div class="metric-item">
+                <p class="metric-num" data-target="36" data-suffix="">36</p>
+                <p class="metric-label">Live browser tools &amp; downloadable kits</p>
+              </div>
+              <div class="metric-item">
+                <p class="metric-num" data-target="33" data-suffix="">33</p>
+                <p class="metric-label">One-time Payhip Pro packs (£4&ndash;£49)</p>
+              </div>
+              <div class="metric-item">
+                <p class="metric-num" data-target="100" data-suffix="%">100%</p>
+                <p class="metric-label">Browser-local &middot; zero logins or tracking</p>
+              </div>
+            </div>
+
+            <div class="gradient-ribbon" role="note" aria-label="Portfolio principles">
+              <span>Zero Subscriptions</span>
+              <span class="ribbon-sep" aria-hidden="true">·</span>
+              <span>Instant Payhip Downloads</span>
+              <span class="ribbon-sep" aria-hidden="true">·</span>
+              <span>Offline PWA Ready</span>
+              <span class="ribbon-sep" aria-hidden="true">·</span>
+              <span>No Telemetry</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: Full-Bleed Rounded Blue->Lavender->Pink Category & Accordion Showcase -->
+      <section class="atmos-section" id="categories" aria-labelledby="categories-heading">
+        <div class="ed-grid">
+          <div class="ed-left">
+            <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Categories</p>
+            <a href="#directory" class="pill-btn pill-btn-ghost">
+              <span class="pill-icon" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+              </span>
+              <span>Browse Full Directory</span>
+            </a>
+          </div>
+          <div class="ed-right">
+            <h2 id="categories-heading" class="atmos-heading">Find the right tool for whatever you&rsquo;re building</h2>
+            <p class="atmos-sub">Tap a topic to jump straight to those tools in the directory, or expand any collection below.</p>
+
+            <div class="topic-pills" role="group" aria-label="Quick category filter">
+              <button type="button" class="topic-pill is-selected" data-jump-cat="all">All (36)</button>
+              <button type="button" class="topic-pill" data-jump-cat="Finance &amp; Business">Finance &amp; Business (5)</button>
+              <button type="button" class="topic-pill" data-jump-cat="Dev &amp; Web Tools">Dev &amp; Web Tools (7)</button>
+              <button type="button" class="topic-pill" data-jump-cat="Productivity &amp; Printables">Productivity &amp; Printables (6)</button>
+              <button type="button" class="topic-pill" data-jump-cat="DIY, Home &amp; Lifestyle">DIY, Home &amp; Lifestyle (15)</button>
+              <button type="button" class="topic-pill" data-jump-cat="Game Dev &amp; Tabletop">Game Dev &amp; Tabletop (3)</button>
+              <button type="button" class="topic-pill" data-jump-cat="free">Free Forever (3)</button>
+            </div>
+
+            <div class="accordion-list">
+              <details class="acc-item" open>
+                <summary>
+                  <span class="acc-summary-left">
+                    <span class="acc-title">Finance &amp; Business Models</span>
+                    <span class="acc-meta">5 tools &middot; £9&ndash;£49 one-time</span>
+                  </span>
+                  <span class="acc-toggle" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                  </span>
+                </summary>
+                <div class="acc-body">
+                  <p>Investor-grade Excel workbooks paired with free browser simulators for SaaS runway, buy-to-let yield, maker inventory COGS, household budgets, and local invoicing.</p>
+                  <div class="acc-links">
+                    <a class="acc-chip" href="runwaymodel-pro/">RunwayModel Pro &middot; £49</a>
+                    <a class="acc-chip" href="yieldlens/">YieldLens &middot; £19</a>
+                    <a class="acc-chip" href="stockpulse/">StockPulse &middot; £17</a>
+                    <a class="acc-chip" href="clearledger/">ClearLedger &middot; £14</a>
+                    <a class="acc-chip" href="swiftbill-local/">SwiftBill Local &middot; £9</a>
+                  </div>
+                </div>
+              </details>
+
+              <details class="acc-item">
+                <summary>
+                  <span class="acc-summary-left">
+                    <span class="acc-title">Dev &amp; Web Toolkits</span>
+                    <span class="acc-meta">7 tools &middot; £5&ndash;£19 one-time</span>
+                  </span>
+                  <span class="acc-toggle" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                  </span>
+                </summary>
+                <div class="acc-body">
+                  <p>No-build HTML/CSS templates, accessible fluid typography and WCAG contrast utilities, seamless SVG pattern generators, and permission-minimal browser extensions.</p>
+                  <div class="acc-links">
+                    <a class="acc-chip" href="zerobuild-sites/">ZeroBuild Sites &middot; £19</a>
+                    <a class="acc-chip" href="pitchdeckzero/">PitchDeckZero &middot; £14</a>
+                    <a class="acc-chip" href="unitcraft/">UnitCraft &middot; £12</a>
+                    <a class="acc-chip" href="contrastkit/">ContrastKit &middot; £9</a>
+                    <a class="acc-chip" href="typescale/">TypeScale &middot; £8</a>
+                    <a class="acc-chip" href="focusstrip/">FocusStrip &middot; £5</a>
+                    <a class="acc-chip" href="clipclean/">ClipClean &middot; £5</a>
+                  </div>
+                </div>
+              </details>
+
+              <details class="acc-item">
+                <summary>
+                  <span class="acc-summary-left">
+                    <span class="acc-title">Productivity &amp; Printable PDFs</span>
+                    <span class="acc-meta">6 tools &middot; Free&ndash;£14 one-time</span>
+                  </span>
+                  <span class="acc-toggle" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                  </span>
+                </summary>
+                <div class="acc-body">
+                  <p>Fillable AcroForm PDFs, plain-Markdown PKM vaults, agile retrospective decks, and an offline Web Audio focus timer with zero lock-in.</p>
+                  <div class="acc-links">
+                    <a class="acc-chip" href="vaultcraft/">VaultCraft &middot; £14</a>
+                    <a class="acc-chip" href="retrodeck/">RetroDeck &middot; £11</a>
+                    <a class="acc-chip" href="anchorday/">AnchorDay &middot; £9</a>
+                    <a class="acc-chip" href="habitgrid/">HabitGrid &middot; £8</a>
+                    <a class="acc-chip" href="leaselog/">LeaseLog &middot; £7</a>
+                    <a class="acc-chip" href="drifttone/">DriftTone &middot; Free</a>
+                  </div>
+                </div>
+              </details>
+
+              <details class="acc-item">
+                <summary>
+                  <span class="acc-summary-left">
+                    <span class="acc-title">DIY, Home, Lifestyle &amp; Game Assets</span>
+                    <span class="acc-meta">18 tools &middot; Free&ndash;£14 one-time</span>
+                  </span>
+                  <span class="acc-toggle" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                  </span>
+                </summary>
+                <div class="acc-body">
+                  <p>Practical hobby calculators and offline PWAs spanning 3D printing, woodworking, solar sizing, coffee/baking, studio audio, plus 16&times;16 sprites, 8-bit SFX, and VTT tokens.</p>
+                  <div class="acc-links">
+                    <a class="acc-chip" href="roomyard/">RoomYard &middot; £14</a>
+                    <a class="acc-chip" href="solarpack/">SolarPack &middot; £9</a>
+                    <a class="acc-chip" href="brewratio/">BrewRatio &middot; £7</a>
+                    <a class="acc-chip" href="pixelforge/">PixelForge &middot; £5</a>
+                    <a class="acc-chip" href="tokenforge/">TokenForge &middot; £5</a>
+                    <a class="acc-chip" href="soundboardfx/">SoundBoardFX &middot; £4</a>
+                    <a class="acc-chip" href="spoolmargin/">SpoolMargin &middot; Free</a>
+                    <a class="acc-chip" href="kerfsmart/">KerfSmart &middot; Free</a>
+                  </div>
+                </div>
+              </details>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 4: Editorial Featured Flagships Carousel -->
+      <section class="editorial-section" id="flagships" aria-labelledby="flagships-heading">
+        <div class="ed-grid">
+          <div class="ed-left">
+            <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Flagships</p>
+          </div>
+          <div class="ed-right">
+            <h2 id="flagships-heading" class="section-heading">Six flagship suites, ready to open right now</h2>
+            <p class="section-sub">Our deepest Excel models, static website bundles, and plain-Markdown systems &mdash; each paired with a live browser preview.</p>
+          </div>
+        </div>
+
+        <div class="flagship-layout">
+          <aside class="flagship-summary-card" aria-label="Flagship summary">
+            <div>
+              <p class="fsc-count">36<span> / 36</span></p>
+              <p class="fsc-copy">Every single tool in the portfolio is live in your browser today. Pay once on Payhip only for the downloadable Pro packs you actually need.</p>
+            </div>
+            <div>
+              <a href="https://payhip.com/xClouD" target="_blank" rel="noopener" class="pill-btn pill-btn-grad">
+                <span class="pill-icon" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+                </span>
+                <span>Visit Payhip Store</span>
+              </a>
+              <div class="fsc-controls">
+                <button type="button" class="carousel-arrow" id="car-prev" aria-label="Scroll flagships left">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>
+                </button>
+                <button type="button" class="carousel-arrow" id="car-next" aria-label="Scroll flagships right">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+                </button>
+              </div>
+            </div>
+          </aside>
+
+          <div class="carousel-wrap">
+            <div class="carousel-track" id="carousel-track" tabindex="0" aria-label="Featured flagship tools carousel">
+              <article class="flag-card">
+                <div>
+                  <div class="fc-top"><span class="fc-meta">#36 · Flagship</span><span class="fc-price">£49</span></div>
+                  <h3>RunwayModel Pro</h3>
+                  <p>8-tab 3-year SaaS financial model with 4 native charts, cap table scenarios, and investor KPI PDF exports.</p>
+                  <div class="fc-tags"><span class="fc-tag">Excel</span><span class="fc-tag">SaaS</span><span class="fc-tag">Simulator</span></div>
+                </div>
+                <div class="fc-actions">
+                  <a class="tc-open" href="runwaymodel-pro/">Open Tool →</a>
+                  <a class="tc-buy" href="https://payhip.com/b/XNYvx" target="_blank" rel="noopener">Buy £49 ↗</a>
+                </div>
+              </article>
+
+              <article class="flag-card">
+                <div>
+                  <div class="fc-top"><span class="fc-meta">#07 · Flagship</span><span class="fc-price">£19</span></div>
+                  <h3>ZeroBuild Sites</h3>
+                  <p>5 responsive static HTML/CSS/JS websites and link-in-bio layouts configured from one <code>site-config.js</code> file.</p>
+                  <div class="fc-tags"><span class="fc-tag">HTML/CSS</span><span class="fc-tag">No Build</span><span class="fc-tag">5 Themes</span></div>
+                </div>
+                <div class="fc-actions">
+                  <a class="tc-open" href="zerobuild-sites/">Open Tool →</a>
+                  <a class="tc-buy" href="https://payhip.com/b/2WVeA" target="_blank" rel="noopener">Buy £19 ↗</a>
+                </div>
+              </article>
+
+              <article class="flag-card">
+                <div>
+                  <div class="fc-top"><span class="fc-meta">#10 · Flagship</span><span class="fc-price">£19</span></div>
+                  <h3>YieldLens</h3>
+                  <p>Buy-to-let rental cashflow, net yield, cap-rate &amp; interest-rate stress-test workbook built for small landlords.</p>
+                  <div class="fc-tags"><span class="fc-tag">Property</span><span class="fc-tag">Excel</span><span class="fc-tag">Calculator</span></div>
+                </div>
+                <div class="fc-actions">
+                  <a class="tc-open" href="yieldlens/">Open Tool →</a>
+                  <a class="tc-buy" href="https://payhip.com/b/RWSGA" target="_blank" rel="noopener">Buy £19 ↗</a>
+                </div>
+              </article>
+
+              <article class="flag-card">
+                <div>
+                  <div class="fc-top"><span class="fc-meta">#26 · Flagship</span><span class="fc-price">£17</span></div>
+                  <h3>StockPulse</h3>
+                  <p>6-tab small-batch maker inventory, BOM, unit COGS &amp; automatic reorder-point Excel kit for handmade shops.</p>
+                  <div class="fc-tags"><span class="fc-tag">Inventory</span><span class="fc-tag">Makers</span><span class="fc-tag">Excel</span></div>
+                </div>
+                <div class="fc-actions">
+                  <a class="tc-open" href="stockpulse/">Open Tool →</a>
+                  <a class="tc-buy" href="https://payhip.com/b/1uk0O" target="_blank" rel="noopener">Buy £17 ↗</a>
+                </div>
+              </article>
+
+              <article class="flag-card">
+                <div>
+                  <div class="fc-top"><span class="fc-meta">#02 · Finance</span><span class="fc-price">£14</span></div>
+                  <h3>ClearLedger</h3>
+                  <p>Personal finance, monthly budget, net worth tracker &amp; avalanche/snowball debt payoff master workbook.</p>
+                  <div class="fc-tags"><span class="fc-tag">Budget</span><span class="fc-tag">Net Worth</span><span class="fc-tag">Excel</span></div>
+                </div>
+                <div class="fc-actions">
+                  <a class="tc-open" href="clearledger/">Open Tool →</a>
+                  <a class="tc-buy" href="https://payhip.com/b/VdUA1" target="_blank" rel="noopener">Buy £14 ↗</a>
+                </div>
+              </article>
+
+              <article class="flag-card">
+                <div>
+                  <div class="fc-top"><span class="fc-meta">#16 · PKM</span><span class="fc-price">£14</span></div>
+                  <h3>VaultCraft</h3>
+                  <p>Zero-plugin plain-Markdown PARA + Zettelkasten knowledge vault compatible with Obsidian, VS Code &amp; plain text.</p>
+                  <div class="fc-tags"><span class="fc-tag">Markdown</span><span class="fc-tag">Zero Plugins</span><span class="fc-tag">PKM</span></div>
+                </div>
+                <div class="fc-actions">
+                  <a class="tc-open" href="vaultcraft/">Open Tool →</a>
+                  <a class="tc-buy" href="https://payhip.com/b/w8xBH" target="_blank" rel="noopener">Buy £14 ↗</a>
+                </div>
+              </article>
+            </div>
+            <div class="carousel-dots" id="carousel-dots" aria-label="Carousel slide indicators"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 5: Filterable & Searchable All 36 Tools Directory -->
+      <section class="editorial-section" id="directory" aria-labelledby="directory-heading">
+        <div class="ed-grid">
+          <div class="ed-left">
+            <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Directory</p>
+          </div>
+          <div class="ed-right">
+            <div class="dir-head">
+              <div>
+                <h2 id="directory-heading" class="section-heading">All 36 Tools &amp; Packs</h2>
+                <p class="section-sub">Every tool opens free in your browser &mdash; with a sticky bar at the top to jump straight back here anytime.</p>
+              </div>
+              <span class="count-pill" id="shown-count">Showing 36 / 36</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <div class="filters" role="group" aria-label="Filter tools by category">
+            <button class="fbtn active" type="button" data-cat="all">All (36)</button>
+            <button class="fbtn" type="button" data-cat="free">Free Forever (3)</button>
+            <button class="fbtn" type="button" data-cat="DIY, Home &amp; Lifestyle">DIY, Home &amp; Lifestyle (15)</button>
+            <button class="fbtn" type="button" data-cat="Dev &amp; Web Tools">Dev &amp; Web Tools (7)</button>
+            <button class="fbtn" type="button" data-cat="Finance &amp; Business">Finance &amp; Business (5)</button>
+            <button class="fbtn" type="button" data-cat="Game Dev &amp; Tabletop">Game Dev &amp; Tabletop (3)</button>
+            <button class="fbtn" type="button" data-cat="Productivity &amp; Printables">Productivity &amp; Printables (6)</button>
+          </div>
+          <div class="search-wrap">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input id="q" type="search" placeholder="Search 36 tools…" aria-label="Search 36 tools">
+          </div>
+        </div>
+
+        <div class="tool-grid" id="tool-grid">
+          <article class="tool-card" data-cat="DIY, Home &amp; Lifestyle" data-free="1" data-q="spoolmargin 3d printing cost, g-code/stl analyzer &amp; seller profit calculator hobbyist &amp; small-shop 3d printing sellers diy, home &amp; lifestyle free">
+            <div class="tc-top"><span class="tc-num">#01</span><span class="tc-cat">DIY, Home &amp; Lifestyle</span></div>
+            <h3><a href="spoolmargin/">SpoolMargin</a></h3>
+            <p>3D Printing Cost, G-code/STL Analyzer &amp; Seller Profit Calculator</p>
+            <div class="tc-foot"><a class="tc-open" href="spoolmargin/">Open Tool →</a><span class="tc-free">100% Free</span></div>
+          </article>
+          <article class="tool-card" data-cat="Finance &amp; Business" data-free="0" data-q="clearledger personal finance, budget, net worth &amp; debt payoff master workbook household budgeting &amp; debt payoff finance &amp; business pro payhip">
+            <div class="tc-top"><span class="tc-num">#02</span><span class="tc-cat">Finance &amp; Business</span></div>
+            <h3><a href="clearledger/">ClearLedger</a></h3>
+            <p>Personal Finance, Budget, Net Worth &amp; Debt Payoff Master Workbook</p>
+            <div class="tc-foot"><a class="tc-open" href="clearledger/">Open Tool →</a><a class="tc-buy" href="https://payhip.com/b/VdUA1" target="_blank" rel="noopener">Buy £14 ↗</a></div>
+          </article>
+          <article class="tool-card" data-cat="Dev &amp; Web Tools" data-free="0" data-q="focusstrip distraction-free reader, element zapper &amp; reading-time badge students, researchers &amp; heavy readers dev &amp; web tools pro payhip">
+            <div class="tc-top"><span class="tc-num">#03</span><span class="tc-cat">Dev &amp; Web Tools</span></div>
+            <h3><a href="focusstrip/">FocusStrip</a></h3>
+            <p>Distraction-Free Reader, Element Zapper &amp; Reading-Time Badge</p>
+            <div class="tc-foot"><a class="tc-open" href="focusstrip/">Open Tool →</a><a class="tc-buy" href="https://payhip.com/b/pGC9W" target="_blank" rel="noopener">Buy £5 ↗</a></div>
+          </article>
+          <article class="tool-card" data-cat="Finance &amp; Business" data-free="0" data-q="swiftbill local privacy-first freelance invoice, quote &amp; receipt generator freelancers, contractors &amp; sole traders finance &amp; business pro payhip">
+            <div class="tc-top"><span class="tc-num">#04</span><span class="tc-cat">Finance &amp; Business</span></div>
+            <h3><a href="swiftbill-local/">SwiftBill Local</a></h3>
+            <p>Privacy-First Freelance Invoice, Quote &amp; Receipt Generator</p>
+            <div class="tc-foot"><a class="tc-open" href="swiftbill-local/">Open Tool →</a><a class="tc-buy" href="https://payhip.com/b/B27ni" target="_blank" rel="noopener">Buy £9 ↗</a></div>
+          </article>
+          <article class="tool-card" data-cat="Game Dev &amp; Tabletop" data-free="0" data-q="pixelforge 16×16 dungeon &amp; rpg ui asset pack indie game developers (godot/unity/rpg maker) game dev &amp; tabletop pro payhip">
+            <div class="tc-top"><span class="tc-num">#05</span><span class="tc-cat">Game Dev &amp; Tabletop</span></div>
+            <h3><a href="pixelforge/">PixelForge</a></h3>
+            <p>16×16 Dungeon &amp; RPG UI Asset Pack</p>
+            <div class="tc-foot"><a class="tc-open" href="pixelforge/">Open Tool →</a><a class="tc-buy" href="https://payhip.com/b/au6dD" target="_blank" rel="noopener">Buy £5 ↗</a></div>
+          </article>
+          <article class="tool-card" data-cat="Productivity &amp; Printables" data-free="0" data-q="anchorday neurodivergent / adhd print-ready &amp; fillable pdf focus planner adults/students with adhd &amp; executive dysfunction productivity &amp; printables pro payhip">
+            <div class="tc-top"><span class="tc-num">#06</span><span class="tc-cat">Productivity &amp; Printables</span></div>
+            <h3><a href="anchorday/">AnchorDay</a></h3>
+            <p>Neurodivergent / ADHD Print-Ready &amp; Fillable PDF Focus Planner</p>
+            <div class="tc-foot"><a class="tc-open" href="anchorday/">Open Tool →</a><a class="tc-buy" href="https://payhip.com/b/qU43E" target="_blank" rel="noopener">Buy £9 ↗</a></div>
+          </article>
+          <article class="tool-card" data-cat="Dev &amp; Web Tools" data-free="0" data-q="zerobuild sites 5-in-1 no-build static website &amp; link-in-bio template kit freelancers, tradespeople, photographers, founders dev &amp; web tools pro payhip">
+            <div class="tc-top"><span class="tc-num">#07</span><span class="tc-cat">Dev &amp; Web Tools</span></div>
+            <h3><a href="zerobuild-sites/">ZeroBuild Sites</a></h3>
+            <p>5-in-1 No-Build Static Website &amp; Link-in-Bio Template Kit</p>
+            <div class="tc-foot"><a class="tc-open" href="zerobuild-sites/">Open Tool →</a><a class="tc-buy" href="https://payhip.com/b/2WVeA" target="_blank" rel="noopener">Buy £19 ↗</a></div>
+          </article>
+          <article class="tool-card" data-cat="DIY, Home &amp; Lifestyle" data-free="1" data-q="kerfsmart 2d plywood cut-list optimizer &amp; board-foot calculator woodworkers, diyers &amp; cabinetmakers diy, home &amp; lifestyle free">
+            <div class="tc-top"><span class="tc-num">#08</span><span class="tc-cat">DIY, Home &amp; Lifestyle</span></div>
+            <h3><a href="kerfsmart/">KerfSmart</a></h3>
+            <p>2D Plywood Cut-List Optimizer &amp; Board-Foot Calculator</p>
+            <div class="tc-foot"><a class="tc-open" href="kerfsmart/">Open Tool →</a><span class="tc-free">100% Free</span></div>
+          </article>
+          <article class="tool-card" data-cat="Productivity &amp; Printables" data-free="1" data-q="drifttone procedural web audio focus soundscape &amp; pomodoro pwa remote workers, coders, students productivity &amp; printables free">
+            <div class="tc-top"><span class="tc-num">#09</span><span class="tc-cat">Productivity &amp; Printables</span></div>
+            <h3><a href="drifttone/">DriftTone</a></h3>
+            <p>Procedural Web Audio Focus Soundscape &amp; Pomodoro PWA</p>
+            <div class="tc-foot"><a class="tc-open" href="drifttone/">Open Tool →</a><span class="tc-free">100% Free</span></div>
+          </article>
+          <article class="tool-card" data-cat="Finance &amp; Business" data-free="0" data-q="yieldlens rental property cashflow, yield, cap-rate &amp; stress-test toolkit landlords &amp; small buy-to-let investors finance &amp; business pro payhip">
+            <div class="tc-top"><span class="tc-num">#10</span><span class="tc-cat">Finance &amp; Business</span></div>
+            <h3><a href="yieldlens/">YieldLens</a></h3>
+            <p>Rental Property Cashflow, Yield, Cap-Rate &amp; Stress-Test Toolkit</p>
+            <div class="tc-foot"><a class="tc-open" href="yieldlens/">Open Tool →</a><a class="tc-buy" href="https://payhip.com/b/RWSGA" target="_blank" rel="noopener">Buy £19 ↗</a></div>
+          </article>
+          <article class="tool-card" data-cat="Dev &amp; Web Tools" data-free="0" data-q="unitcraft seamless svg &amp; css pattern generator + 24-pattern commercial svg pack web devs, ui designers, cricut/craft sellers dev &amp; web tools pro payhip">
+            <div class="tc-top"><span class="tc-num">#11</span><span class="tc-cat">Dev &amp; Web Tools</span></div>
+            <h3><a href="unitcraft/">UnitCraft</a></h3>
+            <p>Seamless SVG &amp; CSS Pattern Generator + 24-Pattern Commercial SVG Pack</p>
+            <div class="tc-foot"><a class="tc-open" href="unitcraft/">Open Tool →</a><a class="tc-buy" href="https://payhip.com/b/XDWYf" target="_blank" rel="noopener">Buy £12 ↗</a></div>
+          </article>
+          <article class="tool-card" data-cat="DIY, Home &amp; Lifestyle" data-free="0" data-q="brewratio specialty coffee ratio &amp; sourdough baker&#x27;s % pwa + kitchen cheat-sheet pdfs home baristas &amp; sourdough bakers diy, home &amp; lifestyle pro payhip">
+            <div class="tc-top"><span class="tc-num">#12</span><span class="tc-cat">DIY, Home &amp; Lifestyle</span></div>
+            <h3><a href="brewratio/">BrewRatio</a></h3>
+            <p>Specialty Coffee Ratio &amp; Sourdough Baker&#x27;s % PWA + Kitchen Cheat-Sheet PDFs</p>
+            <div class="tc-foot"><a class="tc-open" href="brewratio/">Open Tool →</a><a class="tc-buy" href="https://payhip.com/b/HotCD" target="_blank" rel="noopener">Buy £7 ↗</a></div>
+          </article>
+          <article class="tool-card" data-cat="DIY, Home &amp; Lifestyle" data-free="0" data-q="roomyard tile, flooring, paint &amp; wallpaper material + waste estimator diyers, homeowners, decorators &amp; tradespeople diy, home &amp; lifestyle pro payhip">
+            <div class="tc-top"><span class="tc-num">#13</span><span class="tc-cat">DIY, Home &amp; Lifestyle</span></div>
+            <h3><a href="roomyard/">RoomYard</a></h3>
+            <p>Tile, Flooring, Paint &amp; Wallpaper Material + Waste Estimator</p>
+            <div class="tc-foot"><a class="tc-open" href="roomyard/">Open Tool →</a><a class="tc-buy" href="https://payhip.com/b/RTfZ2" target="_blank" rel="noopener">Buy £14 ↗</a></div>
+          </article>
+          <article class="tool-card" data-cat="DIY, Home &amp; Lifestyle" data-free="0" data-q="solarpack off-grid camper van / rv / shed solar, lifepo4 &amp; mppt sizing calculator vanlifers, rv owners, boaters, off-grid shed diyers diy, home &amp; lifestyle pro payhip">
+            <div class="tc-top"><span class="tc-num">#14</span><span class="tc-cat">DIY, Home &amp; Lifestyle</span></div>
+            <h3><a href="solarpack/">SolarPack</a></h3>
+            <p>Off-Grid Camper Van / RV / Shed Solar, LiFePO4 &amp; MPPT Sizing Calculator</p>
+            <div class="tc-foot"><a class="tc-open" href="solarpack/">Open Tool →</a><a class="tc-buy" href="https://payhip.com/b/3TsL8" target="_blank" rel="noopener">Buy £9 ↗</a></div>
+          </article>
+          <article class="tool-card" data-cat="DIY, Home &amp; Lifestyle" data-free="0" data-q="stitchscale knitting/crochet gauge, yarn yardage &amp; pricing calculator + swatch pdfs knitters, crocheters &amp; handmade sellers diy, home &amp; lifestyle pro payhip">
+            <div class="tc-top"><span class="tc-num">#15</span><span class="tc-cat">DIY, Home &amp; Lifestyle</span></div>
+            <h3><a href="stitchscale/">StitchScale</a></h3>
+            <p>Knitting/Crochet Gauge, Yarn Yardage &amp; Pricing Calculator + Swatch PDFs</p>
+            <div class="tc-foot"><a class="tc-open" href="stitchscale/">Open Tool →</a><a class="tc-buy" href="https://payhip.com/b/VFBpt" target="_blank" rel="noopener">Buy £7 ↗</a></div>
+          </article>
+          <article class="tool-card" data-cat="Productivity &amp; Printables" data-free="0" data-q="vaultcraft zero-plugin plain-markdown para + zettelkasten pkm vault writers, researchers, developers, obsidian/notion users productivity &amp; printables pro payhip">
+            <div class="tc-top"><span class="tc-num">#16</span><span class="tc-cat">Productivity &amp; Printables</span></div>
+            <h3><a href="vaultcraft/">VaultCraft</a></h3>
+            <p>Zero-Plugin Plain-Markdown PARA + Zettelkasten PKM Vault</p>
+            <div class="tc-foot"><a class="tc-open" href="vaultcraft/">Open Tool →</a><a class="tc-buy" href="https://payhip.com/b/w8xBH" target="_blank" rel="noopener">Buy £14 ↗</a></div>
+          </article>
+          <article class="tool-card" data-cat="DIY, Home &amp; Lifestyle" data-free="0" data-q="paceforge race pace, negative-split, wristband &amp; carb-fueling pwa runners, half/full marathoners, triathletes diy, home &amp; lifestyle pro payhip">
+            <div class="tc-top"><span class="tc-num">#17</span><span class="tc-cat">DIY, Home &amp; Lifestyle</span></div>
+            <h3><a href="paceforge/">PaceForge</a></h3>
+            <p>Race Pace, Negative-Split, Wristband &amp; Carb-Fueling PWA</p>
+            <div class="tc-foot"><a class="tc-open" href="paceforge/">Open Tool →</a><a class="tc-buy" href="https://payhip.com/b/NwHhg" target="_blank" rel="noopener">Buy £6 ↗</a></div>
+          </article>
+          <article class="tool-card" data-cat="DIY, Home &amp; Lifestyle" data-free="0" data-q="tankflow aquarium volume, substrate, heater &amp; filter sizing calculator + log pdf freshwater, planted &amp; reef aquarists diy, home &amp; lifestyle pro payhip">
+            <div class="tc-top"><span class="tc-num">#18</span><span class="tc-cat">DIY, Home &amp; Lifestyle</span></div>
+            <h3><a href="tankflow/">TankFlow</a></h3>
+            <p>Aquarium Volume, Substrate, Heater &amp; Filter Sizing Calculator + Log PDF</p>
+            <div class="tc-foot"><a class="tc-open" href="tankflow/">Open Tool →</a><a class="tc-buy" href="https://payhip.com/b/lgj3K" target="_blank" rel="noopener">Buy £6 ↗</a></div>
+          </article>
+          <article class="tool-card" data-cat="DIY, Home &amp; Lifestyle" data-free="0" data-q="chordgrid guitar chord transposer, capo finder &amp; svg chord-diagram generator guitarists, singers, teachers &amp; songwriters diy, home &amp; lifestyle pro payhip">
+            <div class="tc-top"><span class="tc-num">#19</span><span class="tc-cat">DIY, Home &amp; Lifestyle</span></div>
+            <h3><a href="chordgrid/">ChordGrid</a></h3>
+            <p>Guitar Chord Transposer, Capo Finder &amp; SVG Chord-Diagram Generator</p>
+            <div class="tc-foot"><a class="tc-open" href="chordgrid/">Open Tool →</a><a class="tc-buy" href="https://payhip.com/b/bZfAl" target="_blank" rel="noopener">Buy £6 ↗</a></div>
+          </article>
+          <article class="tool-card" data-cat="Dev &amp; Web Tools" data-free="0" data-q="clipclean permission-minimal url tracking cleaner extension (mv3) privacy-conscious readers, researchers, sharers dev &amp; web tools pro payhip">
+            <div class="tc-top"><span class="tc-num">#20</span><span class="tc-cat">Dev &amp; Web Tools</span></div>
+            <h3><a href="clipclean/">ClipClean</a></h3>
+            <p>Permission-Minimal URL Tracking Cleaner Extension (MV3)</p>
+            <div class="tc-foot"><a class="tc-open" href="clipclean/">Open Tool →</a><a class="tc-buy" href="https://payhip.com/b/lDVSv" target="_blank" rel="noopener">Buy £5 ↗</a></div>
+          </article>
+          <article class="tool-card" data-cat="DIY, Home &amp; Lifestyle" data-free="0" data-q="seedplot frost-date seed-starting calendar &amp; companion planting tool + allotment pdf uk/global allotment &amp; veg-garden growers diy, home &amp; lifestyle pro payhip">
+            <div class="tc-top"><span class="tc-num">#21</span><span class="tc-cat">DIY, Home &amp; Lifestyle</span></div>
+            <h3><a href="seedplot/">SeedPlot</a></h3>
+            <p>Frost-Date Seed-Starting Calendar &amp; Companion Planting Tool + Allotment PDF</p>
+            <div class="tc-foot"><a class="tc-open" href="seedplot/">Open Tool →</a><a class="tc-buy" href="https://payhip.com/b/pMRiZ" target="_blank" rel="noopener">Buy £7 ↗</a></div>
+          </article>
+          <article class="tool-card" data-cat="DIY, Home &amp; Lifestyle" data-free="0" data-q="macrogrid tdee, calorie deficit &amp; macro calculator + high-protein fridge cheat-sheet pdf fitness beginners, gym-goers &amp; meal preppers diy, home &amp; lifestyle pro payhip">
+            <div class="tc-top"><span class="tc-num">#22</span><span class="tc-cat">DIY, Home &amp; Lifestyle</span></div>
+            <h3><a href="macrogrid/">MacroGrid</a></h3>
+            <p>TDEE, Calorie Deficit &amp; Macro Calculator + High-Protein Fridge Cheat-Sheet PDF</p>
+            <div class="tc-foot"><a class="tc-open" href="macrogrid/">Open Tool →</a><a class="tc-buy" href="https://payhip.com/b/CKGjN" target="_blank" rel="noopener">Buy £6 ↗</a></div>
+          </article>
+          <article class="tool-card" data-cat="Game Dev &amp; Tabletop" data-free="0" data-q="soundboardfx 64 procedural 8-bit game sfx pack + browser soundboard &amp; generator indie game devs (godot/unity/gamemaker/rpg maker) game dev &amp; tabletop pro payhip">
+            <div class="tc-top"><span class="tc-num">#23</span><span class="tc-cat">Game Dev &amp; Tabletop</span></div>
+            <h3><a href="soundboardfx/">SoundBoardFX</a></h3>
+            <p>64 Procedural 8-Bit Game SFX Pack + Browser Soundboard &amp; Generator</p>
+            <div class="tc-foot"><a class="tc-open" href="soundboardfx/">Open Tool →</a><a class="tc-buy" href="https://payhip.com/b/v3HWG" target="_blank" rel="noopener">Buy £4 ↗</a></div>
+          </article>
+          <article class="tool-card" data-cat="Productivity &amp; Printables" data-free="0" data-q="retrodeck printable 36-card agile sprint retrospective deck + live card drawer scrum masters, engineering leads, team facilitators productivity &amp; printables pro payhip">
+            <div class="tc-top"><span class="tc-num">#24</span><span class="tc-cat">Productivity &amp; Printables</span></div>
+            <h3><a href="retrodeck/">RetroDeck</a></h3>
+            <p>Printable 36-Card Agile Sprint Retrospective Deck + Live Card Drawer</p>
+            <div class="tc-foot"><a class="tc-open" href="retrodeck/">Open Tool →</a><a class="tc-buy" href="https://payhip.com/b/1xFzh" target="_blank" rel="noopener">Buy £11 ↗</a></div>
+          </article>
+          <article class="tool-card" data-cat="DIY, Home &amp; Lifestyle" data-free="0" data-q="metricswap baking cup-to-gram, tin area scaler &amp; oven temp converter + chart pdfs home bakers, uk/us recipe converters, cooking beginners diy, home &amp; lifestyle pro payhip">
+            <div class="tc-top"><span class="tc-num">#25</span><span class="tc-cat">DIY, Home &amp; Lifestyle</span></div>
+            <h3><a href="metricswap/">MetricSwap</a></h3>
+            <p>Baking Cup-to-Gram, Tin Area Scaler &amp; Oven Temp Converter + Chart PDFs</p>
+            <div class="tc-foot"><a class="tc-open" href="metricswap/">Open Tool →</a><a class="tc-buy" href="https://payhip.com/b/HKhVm" target="_blank" rel="noopener">Buy £5 ↗</a></div>
+          </article>
+          <article class="tool-card" data-cat="Finance &amp; Business" data-free="0" data-q="stockpulse small-batch maker inventory, bom, cogs &amp; reorder point workbook candle, soap, jewelry, laser &amp; handmade sellers finance &amp; business pro payhip">
+            <div class="tc-top"><span class="tc-num">#26</span><span class="tc-cat">Finance &amp; Business</span></div>
+            <h3><a href="stockpulse/">StockPulse</a></h3>
+            <p>Small-Batch Maker Inventory, BOM, COGS &amp; Reorder Point Workbook</p>
+            <div class="tc-foot"><a class="tc-open" href="stockpulse/">Open Tool →</a><a class="tc-buy" href="https://payhip.com/b/1uk0O" target="_blank" rel="noopener">Buy £17 ↗</a></div>
+          </article>
+          <article class="tool-card" data-cat="Game Dev &amp; Tabletop" data-free="0" data-q="tokenforge 36 procedural vtt tabletop rpg tokens + browser token border maker gms &amp; players (foundry vtt, roll20, owlbear rodeo) game dev &amp; tabletop pro payhip">
+            <div class="tc-top"><span class="tc-num">#27</span><span class="tc-cat">Game Dev &amp; Tabletop</span></div>
+            <h3><a href="tokenforge/">TokenForge</a></h3>
+            <p>36 Procedural VTT Tabletop RPG Tokens + Browser Token Border Maker</p>
+            <div class="tc-foot"><a class="tc-open" href="tokenforge/">Open Tool →</a><a class="tc-buy" href="https://payhip.com/b/oxSOD" target="_blank" rel="noopener">Buy £5 ↗</a></div>
+          </article>
+          <article class="tool-card" data-cat="DIY, Home &amp; Lifestyle" data-free="0" data-q="packlight ultralight backpacking base-weight pwa + printable checklist pdfs thru-hikers, wild campers, backpackers &amp; scouts diy, home &amp; lifestyle pro payhip">
+            <div class="tc-top"><span class="tc-num">#28</span><span class="tc-cat">DIY, Home &amp; Lifestyle</span></div>
+            <h3><a href="packlight/">PackLight</a></h3>
+            <p>Ultralight Backpacking Base-Weight PWA + Printable Checklist PDFs</p>
+            <div class="tc-foot"><a class="tc-open" href="packlight/">Open Tool →</a><a class="tc-buy" href="https://payhip.com/b/p0scT" target="_blank" rel="noopener">Buy £5 ↗</a></div>
+          </article>
+          <article class="tool-card" data-cat="Dev &amp; Web Tools" data-free="0" data-q="pitchdeckzero 3-in-1 no-build html/css slide deck &amp; print-to-pdf kit indie founders, developers, consultants &amp; speakers dev &amp; web tools pro payhip">
+            <div class="tc-top"><span class="tc-num">#29</span><span class="tc-cat">Dev &amp; Web Tools</span></div>
+            <h3><a href="pitchdeckzero/">PitchDeckZero</a></h3>
+            <p>3-in-1 No-Build HTML/CSS Slide Deck &amp; Print-to-PDF Kit</p>
+            <div class="tc-foot"><a class="tc-open" href="pitchdeckzero/">Open Tool →</a><a class="tc-buy" href="https://payhip.com/b/Fm2bA" target="_blank" rel="noopener">Buy £14 ↗</a></div>
+          </article>
+          <article class="tool-card" data-cat="Productivity &amp; Printables" data-free="0" data-q="habitgrid undated fillable acroform 12-week &amp; monthly habit tracker pdfs professionals, students &amp; new year goal setters productivity &amp; printables pro payhip">
+            <div class="tc-top"><span class="tc-num">#30</span><span class="tc-cat">Productivity &amp; Printables</span></div>
+            <h3><a href="habitgrid/">HabitGrid</a></h3>
+            <p>Undated Fillable AcroForm 12-Week &amp; Monthly Habit Tracker PDFs</p>
+            <div class="tc-foot"><a class="tc-open" href="habitgrid/">Open Tool →</a><a class="tc-buy" href="https://payhip.com/b/ctmRx" target="_blank" rel="noopener">Buy £8 ↗</a></div>
+          </article>
+          <article class="tool-card" data-cat="DIY, Home &amp; Lifestyle" data-free="0" data-q="splittab offline group trip expense splitter &amp; minimum-transfer pwa + pdfs travel groups, housemates, weekend trips &amp; events diy, home &amp; lifestyle pro payhip">
+            <div class="tc-top"><span class="tc-num">#31</span><span class="tc-cat">DIY, Home &amp; Lifestyle</span></div>
+            <h3><a href="splittab/">SplitTab</a></h3>
+            <p>Offline Group Trip Expense Splitter &amp; Minimum-Transfer PWA + PDFs</p>
+            <div class="tc-foot"><a class="tc-open" href="splittab/">Open Tool →</a><a class="tc-buy" href="https://payhip.com/b/UtKH3" target="_blank" rel="noopener">Buy £5 ↗</a></div>
+          </article>
+          <article class="tool-card" data-cat="Dev &amp; Web Tools" data-free="0" data-q="contrastkit wcag 2.1 aa/aaa contrast checker &amp; 12-theme css token pack web devs, ui designers, agencies &amp; saas teams dev &amp; web tools pro payhip">
+            <div class="tc-top"><span class="tc-num">#32</span><span class="tc-cat">Dev &amp; Web Tools</span></div>
+            <h3><a href="contrastkit/">ContrastKit</a></h3>
+            <p>WCAG 2.1 AA/AAA Contrast Checker &amp; 12-Theme CSS Token Pack</p>
+            <div class="tc-foot"><a class="tc-open" href="contrastkit/">Open Tool →</a><a class="tc-buy" href="https://payhip.com/b/GfoRE" target="_blank" rel="noopener">Buy £9 ↗</a></div>
+          </article>
+          <article class="tool-card" data-cat="Productivity &amp; Printables" data-free="0" data-q="leaselog undated fillable acroform move-in / move-out deposit protection pdfs renters, small landlords &amp; letting agents (uk/us/global) productivity &amp; printables pro payhip">
+            <div class="tc-top"><span class="tc-num">#33</span><span class="tc-cat">Productivity &amp; Printables</span></div>
+            <h3><a href="leaselog/">LeaseLog</a></h3>
+            <p>Undated Fillable AcroForm Move-In / Move-Out Deposit Protection PDFs</p>
+            <div class="tc-foot"><a class="tc-open" href="leaselog/">Open Tool →</a><a class="tc-buy" href="https://payhip.com/b/ZAxr8" target="_blank" rel="noopener">Buy £7 ↗</a></div>
+          </article>
+          <article class="tool-card" data-cat="DIY, Home &amp; Lifestyle" data-free="0" data-q="bpmtap offline web audio metronome, tap tempo &amp; delay/reverb ms pwa + studio pdfs music producers, mixing engineers, guitarists &amp; drummers diy, home &amp; lifestyle pro payhip">
+            <div class="tc-top"><span class="tc-num">#34</span><span class="tc-cat">DIY, Home &amp; Lifestyle</span></div>
+            <h3><a href="bpmtap/">BPMTap</a></h3>
+            <p>Offline Web Audio Metronome, Tap Tempo &amp; Delay/Reverb MS PWA + Studio PDFs</p>
+            <div class="tc-foot"><a class="tc-open" href="bpmtap/">Open Tool →</a><a class="tc-buy" href="https://payhip.com/b/kGylV" target="_blank" rel="noopener">Buy £5 ↗</a></div>
+          </article>
+          <article class="tool-card" data-cat="Dev &amp; Web Tools" data-free="0" data-q="typescale wcag 1.4.4 zoom-safe fluid clamp() generator &amp; 12 font-stack kits front-end devs, ui designers, agencies &amp; accessibility teams dev &amp; web tools pro payhip">
+            <div class="tc-top"><span class="tc-num">#35</span><span class="tc-cat">Dev &amp; Web Tools</span></div>
+            <h3><a href="typescale/">TypeScale</a></h3>
+            <p>WCAG 1.4.4 Zoom-Safe Fluid <code>clamp()</code> Generator &amp; 12 Font-Stack Kits</p>
+            <div class="tc-foot"><a class="tc-open" href="typescale/">Open Tool →</a><a class="tc-buy" href="https://payhip.com/b/3rWgl" target="_blank" rel="noopener">Buy £8 ↗</a></div>
+          </article>
+          <article class="tool-card" data-cat="Finance &amp; Business" data-free="0" data-q="runwaymodel pro 3-year saas financial model, runway &amp; cap table flagship suite saas founders, startups, indie hackers, cfos &amp; advisors finance &amp; business pro payhip">
+            <div class="tc-top"><span class="tc-num">#36</span><span class="tc-cat">Finance &amp; Business</span></div>
+            <h3><a href="runwaymodel-pro/">RunwayModel Pro</a></h3>
+            <p>3-Year SaaS Financial Model, Runway &amp; Cap Table Flagship Suite</p>
+            <div class="tc-foot"><a class="tc-open" href="runwaymodel-pro/">Open Tool →</a><a class="tc-buy" href="https://payhip.com/b/XNYvx" target="_blank" rel="noopener">Buy £49 ↗</a></div>
+          </article>
+        </div>
+        <p id="empty" class="empty-state hidden">No tools match that filter. Try clearing the search box or picking All (36).</p>
+      </section>
+
+      <!-- Section 6: Closing Atmospheric Banner -->
+      <section class="closing-banner" id="free-forever" aria-labelledby="closing-heading">
+        <div class="closing-inner">
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Free Forever</p>
+          <h2 id="closing-heading">3 tools are <span class="grad-text">100% free</span> forever.</h2>
+          <p><strong>SpoolMargin (#01)</strong>, <strong>KerfSmart (#08)</strong>, and <strong>DriftTone (#09)</strong> have no paid Payhip pack &mdash; they stay free via optional gear links and community support.</p>
+          <div class="free-tool-pills">
+            <a href="spoolmargin/" class="pill-btn-simple">SpoolMargin →</a>
+            <a href="kerfsmart/" class="pill-btn-simple">KerfSmart →</a>
+            <a href="drifttone/" class="pill-btn-simple">DriftTone →</a>
+          </div>
+          <div class="hero-cta-row">
+            <a href="https://payhip.com/xClouD" target="_blank" rel="noopener" class="pill-btn pill-btn-primary">
+              <span class="pill-icon" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+              </span>
+              <span>Explore Payhip Store</span>
+            </a>
+            <a href="https://ko-fi.com/xclouduk" target="_blank" rel="noopener" class="pill-btn pill-btn-ghost">
+              <span class="pill-icon" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+              </span>
+              <span>Support on Ko-fi</span>
+            </a>
+          </div>
+        </div>
+
+        <svg class="closing-waves" viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="closeSilk" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#55BEE8" stop-opacity="0.28"/>
+              <stop offset="50%" stop-color="#A39ECD" stop-opacity="0.22"/>
+              <stop offset="100%" stop-color="#F27EB2" stop-opacity="0.28"/>
+            </linearGradient>
+            <radialGradient id="closeGlow" cx="50%" cy="100%" r="58%">
+              <stop offset="0%" stop-color="#A39ECD" stop-opacity="0.28"/>
+              <stop offset="55%" stop-color="#55BEE8" stop-opacity="0.1"/>
+              <stop offset="100%" stop-color="#0F131C" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <rect width="1440" height="320" fill="url(#closeGlow)"/>
+          <path d="M0,185 C300,95 620,245 960,150 C1190,85 1330,175 1440,145 L1440,320 L0,320 Z" fill="url(#closeSilk)"/>
+          <path d="M0,235 C340,165 690,285 1040,205 C1240,160 1350,215 1440,195 L1440,320 L0,320 Z" fill="rgba(15,19,28,0.62)"/>
+        </svg>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>xClouD Tools &middot; 36 browser-local utilities &amp; digital packs</span>
       <div class="footer-links">
         <a href="https://payhip.com/xClouD" target="_blank" rel="noopener">Payhip Store</a>
         <a href="https://ko-fi.com/xclouduk" target="_blank" rel="noopener">Ko-fi</a>
         <a href="privacy.html">Privacy</a>
         <a href="terms.html">Terms</a>
       </div>
-    </div>
-  </footer>
+    </footer>
+  </div>
 
   <script>
-    const toggle = document.getElementById('menu-toggle');
-    const mnav = document.getElementById('mobile-nav');
-    if (toggle && mnav) {
-      toggle.addEventListener('click', () => {
-        const open = toggle.getAttribute('aria-expanded') === 'true';
-        toggle.setAttribute('aria-expanded', String(!open));
-        mnav.hidden = open;
-      });
-      mnav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { mnav.hidden = true; toggle.setAttribute('aria-expanded', 'false'); }));
-    }
-    const prog = document.getElementById('scroll-progress');
-    window.addEventListener('scroll', () => {
-      const h = document.documentElement.scrollHeight - window.innerHeight;
-      if (prog && h > 0) prog.style.width = Math.min(100, (window.scrollY / h) * 100) + '%';
-    }, { passive: true });
+    (() => {
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    let activeCat = 'all';
-    const q = document.getElementById('q');
-    const cards = [...document.querySelectorAll('#tool-grid article.tool-card')];
-    const empty = document.getElementById('empty');
-    const cnt = document.getElementById('shown-count');
-    function apply() {
-      const term = q.value.trim().toLowerCase();
-      let shown = 0;
-      for (const c of cards) {
-        const okCat = activeCat === 'all' || (activeCat === 'free' ? c.dataset.free === '1' : c.dataset.cat === activeCat);
-        const okQ = !term || c.dataset.q.includes(term);
-        c.classList.toggle('hidden', !(okCat && okQ));
-        if (okCat && okQ) shown++;
+      // Mobile drawer toggle
+      const toggle = document.getElementById('menu-toggle');
+      const mnav = document.getElementById('mobile-nav');
+      if (toggle && mnav) {
+        toggle.addEventListener('click', () => {
+          const open = toggle.getAttribute('aria-expanded') === 'true';
+          toggle.setAttribute('aria-expanded', String(!open));
+          mnav.hidden = open;
+        });
+        mnav.querySelectorAll('a').forEach(a => {
+          a.addEventListener('click', () => {
+            mnav.hidden = true;
+            toggle.setAttribute('aria-expanded', 'false');
+          });
+        });
       }
-      empty.classList.toggle('hidden', shown > 0);
-      cnt.textContent = `Showing ${shown} / 36`;
-    }
-    document.querySelectorAll('.fbtn').forEach(b => b.addEventListener('click', () => {
-      document.querySelectorAll('.fbtn').forEach(x => x.classList.remove('active'));
-      b.classList.add('active'); activeCat = b.dataset.cat; apply();
-    }));
-    q.addEventListener('input', apply);
+
+      // Directory filtering & search
+      let activeCat = 'all';
+      const q = document.getElementById('q');
+      const cards = [...document.querySelectorAll('#tool-grid article.tool-card')];
+      const empty = document.getElementById('empty');
+      const cnt = document.getElementById('shown-count');
+      const dirBtns = [...document.querySelectorAll('.fbtn')];
+      const topicPills = [...document.querySelectorAll('.topic-pill')];
+
+      function setActiveCat(cat) {
+        activeCat = cat;
+        dirBtns.forEach(x => x.classList.toggle('active', x.dataset.cat === cat));
+        topicPills.forEach(x => x.classList.toggle('is-selected', x.dataset.jumpCat === cat));
+        applyFilter();
+      }
+
+      function applyFilter() {
+        const term = q.value.trim().toLowerCase();
+        let shown = 0;
+        for (const c of cards) {
+          const okCat = activeCat === 'all' || (activeCat === 'free' ? c.dataset.free === '1' : c.dataset.cat === activeCat);
+          const okQ = !term || c.dataset.q.includes(term);
+          c.classList.toggle('hidden', !(okCat && okQ));
+          if (okCat && okQ) shown++;
+        }
+        empty.classList.toggle('hidden', shown > 0);
+        cnt.textContent = `Showing ${shown} / 36`;
+      }
+
+      dirBtns.forEach(b => b.addEventListener('click', () => setActiveCat(b.dataset.cat)));
+      topicPills.forEach(p => p.addEventListener('click', () => {
+        setActiveCat(p.dataset.jumpCat);
+        const dir = document.getElementById('directory');
+        if (dir) dir.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
+      }));
+      q.addEventListener('input', applyFilter);
+
+      // Animated tabular-numeral counters
+      const metricEls = [...document.querySelectorAll('.metric-num[data-target]')];
+      if (!reducedMotion && 'IntersectionObserver' in window && metricEls.length) {
+        const io = new IntersectionObserver(entries => {
+          for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            const el = entry.target;
+            io.unobserve(el);
+            const target = Number(el.dataset.target);
+            const suffix = el.dataset.suffix || '';
+            const start = performance.now();
+            const dur = 850;
+            function step(now) {
+              const t = Math.min(1, (now - start) / dur);
+              const eased = 1 - Math.pow(1 - t, 3);
+              el.textContent = Math.round(target * eased) + suffix;
+              if (t < 1) requestAnimationFrame(step);
+            }
+            requestAnimationFrame(step);
+          }
+        }, { threshold: 0.4 });
+        metricEls.forEach(el => io.observe(el));
+      }
+
+      // Flagship horizontal carousel controls & dots
+      const track = document.getElementById('carousel-track');
+      const dotsWrap = document.getElementById('carousel-dots');
+      const prevBtn = document.getElementById('car-prev');
+      const nextBtn = document.getElementById('car-next');
+      if (track && dotsWrap) {
+        const slides = [...track.querySelectorAll('.flag-card')];
+        const dots = slides.map((_, idx) => {
+          const d = document.createElement('button');
+          d.type = 'button';
+          d.className = 'cdot' + (idx === 0 ? ' active' : '');
+          d.setAttribute('aria-label', `Show flagship ${idx + 1} of ${slides.length}`);
+          d.addEventListener('click', () => {
+            const targetLeft = slides[idx].offsetLeft - track.offsetLeft;
+            track.scrollTo({ left: targetLeft, behavior: reducedMotion ? 'auto' : 'smooth' });
+          });
+          dotsWrap.appendChild(d);
+          return d;
+        });
+
+        function syncDots() {
+          const scrollLeft = track.scrollLeft;
+          let best = 0;
+          let bestDist = Infinity;
+          slides.forEach((s, i) => {
+            const dist = Math.abs((s.offsetLeft - track.offsetLeft) - scrollLeft);
+            if (dist < bestDist) { bestDist = dist; best = i; }
+          });
+          dots.forEach((d, i) => d.classList.toggle('active', i === best));
+        }
+
+        track.addEventListener('scroll', syncDots, { passive: true });
+        if (prevBtn) {
+          prevBtn.addEventListener('click', () => track.scrollBy({ left: -340, behavior: reducedMotion ? 'auto' : 'smooth' }));
+        }
+        if (nextBtn) {
+          nextBtn.addEventListener('click', () => track.scrollBy({ left: 340, behavior: reducedMotion ? 'auto' : 'smooth' }));
+        }
+      }
+    })();
   </script>
 </body>
 </html>
