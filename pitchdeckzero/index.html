@@ -49,11 +49,59 @@
   </style>
 </head>
 <body>
+
+<style id="xcloud-hub-bar-css">
+  #xcloud-hub-bar {
+    position: sticky; top: 0; left: 0; right: 0; z-index: 2147483000;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    min-height: 44px; padding: 6px 14px; box-sizing: border-box;
+    background: rgba(14, 17, 22, 0.88);
+    backdrop-filter: blur(14px) saturate(140%); -webkit-backdrop-filter: blur(14px) saturate(140%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    font-family: "Segoe UI Variable", system-ui, -apple-system, sans-serif;
+    font-size: 13px; line-height: 1.2; color: #E8ECF1;
+  }
+  #xcloud-hub-bar * { box-sizing: border-box; }
+  #xcloud-hub-bar a.xhb-back {
+    display: inline-flex; align-items: center; gap: 6px;
+    color: #E8ECF1; text-decoration: none; font-weight: 600;
+    padding: 5px 10px; border-radius: 999px; white-space: nowrap;
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12);
+    transition: background .15s, border-color .15s;
+  }
+  #xcloud-hub-bar a.xhb-back:hover { background: rgba(255,255,255,0.13); border-color: rgba(85,190,232,0.5); }
+  #xcloud-hub-bar a:focus-visible { outline: 2px solid #55BEE8; outline-offset: 2px; }
+  #xcloud-hub-bar .xhb-mid { color: #9AA4B0; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #xcloud-hub-bar .xhb-mid strong { color: #E8ECF1; font-weight: 650; }
+  #xcloud-hub-bar .xhb-right { display: inline-flex; align-items: center; gap: 8px; flex-shrink: 0; }
+  #xcloud-hub-bar .xhb-tag { font-size: 11px; color: #3DDC97; font-weight: 650; letter-spacing: .02em; }
+  #xcloud-hub-bar a.xhb-cta {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 6px 12px; border-radius: 999px; text-decoration: none; white-space: nowrap;
+    font-weight: 700; font-size: 12px; color: #0B1418;
+    background: linear-gradient(110deg, #3DDC97, #55BEE8);
+    transition: filter .15s, transform .15s;
+  }
+  #xcloud-hub-bar a.xhb-cta:hover { filter: brightness(1.08); transform: translateY(-1px); }
+  #xcloud-hub-bar a.xhb-kofi { background: rgba(255,255,255,0.1); color: #E8ECF1; border: 1px solid rgba(255,255,255,0.2); }
+  @media (max-width: 640px) {
+    #xcloud-hub-bar .xhb-mid, #xcloud-hub-bar .xhb-tag { display: none; }
+    #xcloud-hub-bar { padding: 6px 10px; }
+    #xcloud-hub-bar a.xhb-back, #xcloud-hub-bar a.xhb-cta { font-size: 12px; padding: 5px 10px; }
+  }
+  @media print { #xcloud-hub-bar { display: none !important; } }
+</style>
+<nav id="xcloud-hub-bar" aria-label="xClouD portfolio navigation">
+  <a class="xhb-back" href="../">← Back to xClouD Tools</a>
+  <span class="xhb-mid"><strong>PitchDeckZero</strong> · #29 of 36</span>
+  <div class="xhb-right"><span class="xhb-tag">Free Preview</span><a class="xhb-cta" href="https://payhip.com/b/Fm2bA" target="_blank" rel="noopener">Get Pro (£14) ↗</a></div>
+</nav>
+
   <div class="wrap">
     <header>
       <h1>PitchDeckZero</h1>
       <p class="sub">3 standalone, zero-build HTML/CSS/JS presentation decks — Git-diffable, offline-ready, zero watermarks, zero monthly SaaS fees.</p>
-      <a class="cta" href="https://payhip.com/xClouD" target="_blank" rel="noopener">Get Full 3-Deck Kit (£14 One-Time)</a>
+      <a class="cta" href="https://payhip.com/b/Fm2bA" target="_blank" rel="noopener">Get Full 3-Deck Kit (£14 One-Time)</a>
     </header>
 
     <section class="grid" aria-label="Included decks">
@@ -61,19 +109,19 @@
         <span class="tag">Dark Slate + Indigo</span>
         <h2>Startup Pitch Deck</h2>
         <p>8-slide pre-seed / indie SaaS structure: Hook, Problem, Solution, Traction KPIs, Market Wedge, Business Model, Edge &amp; Ask.</p>
-        <a class="link" href="https://payhip.com/xClouD" target="_blank" rel="noopener">Open Live Deck →</a>
+        <a class="link" href="https://payhip.com/b/Fm2bA" target="_blank" rel="noopener">Open Live Deck →</a>
       </article>
       <article class="card">
         <span class="tag">Monospace + Emerald</span>
         <h2>Developer Tech Talk</h2>
         <p>8-slide conference/meetup deck featuring syntax-styled code blocks, architecture cards, 90-day results &amp; gotchas.</p>
-        <a class="link" href="https://payhip.com/xClouD" target="_blank" rel="noopener">Open Live Deck →</a>
+        <a class="link" href="https://payhip.com/b/Fm2bA" target="_blank" rel="noopener">Open Live Deck →</a>
       </article>
       <article class="card">
         <span class="tag">Warm Editorial Serif</span>
         <h2>Workshop &amp; Client Brief</h2>
         <p>8-slide facilitation deck with timed agenda, ground rules, strategic options, decision matrix &amp; action-owner table.</p>
-        <a class="link" href="https://payhip.com/xClouD" target="_blank" rel="noopener">Open Live Deck →</a>
+        <a class="link" href="https://payhip.com/b/Fm2bA" target="_blank" rel="noopener">Open Live Deck →</a>
       </article>
     </section>
 
