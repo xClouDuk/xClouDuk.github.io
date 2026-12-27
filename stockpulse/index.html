@@ -223,7 +223,7 @@ footer.site-ftr a { color: var(--ac); }
         <div><label for="sp-pack">Packaging / Unit (<span class="cur">£</span>)</label><input id="sp-pack" type="number" value="0.90" min="0" step="0.1"></div>
         <div><label for="sp-lab">Labour / Batch (<span class="cur">£</span>)</label><input id="sp-lab" type="number" value="30" min="0" step="1"></div>
         <div><label for="sp-qty">Units Made / Batch</label><input id="sp-qty" type="number" value="12" min="1" step="1"></div>
-        <div><label for="sp-margin">Target Retail Margin (%)</label><input id="sp-margin" type="number" value="65" min="5" max="95" step="1"></div>
+        <div><label for="sp-margin">Target Margin After Fees (%)</label><input id="sp-margin" type="number" value="65" min="5" max="95" step="1"></div>
         <div><label for="sp-fee">Marketplace Fee (%)</label><input id="sp-fee" type="number" value="10.98" min="0" max="60" step="0.01"></div>
         <div><label for="sp-fix">Fixed Fees / Order (<span class="cur">£</span>)</label><input id="sp-fix" type="number" value="0.35" min="0" step="0.01"></div>
         <div><label for="sp-daily">Daily Sales (Units)</label><input id="sp-daily" type="number" value="2" min="0" step="0.5"></div>
@@ -271,22 +271,22 @@ footer.site-ftr a { color: var(--ac); }
 
     <article class="card">
       <h2>Inside the StockPulse 6-Tab Maker Workbook (£17 One-Time)</h2>
-      <p class="muted">Track raw materials, multi-ingredient Bills of Materials (BOM), automatic batch deductions, low-stock flags, Etsy/market fees, and P&amp;L summaries in Excel, Google Sheets, or LibreOffice Calc.</p>
+      <p class="muted">Track raw materials, multi-ingredient Bills of Materials (BOM), automatic stock deduction as you log sales, low-stock flags, Etsy/market fees, and P&amp;L summaries in Excel, Google Sheets, or LibreOffice Calc.</p>
       <div class="tab-strip">
         <div class="tab-card"><code>01_Dashboard</code><p>Revenue, COGS, net profit &amp; low-stock KPI rollup</p></div>
         <div class="tab-card"><code>02_Settings</code><p>Target margin, overhead, fee % &amp; wholesale rules</p></div>
-        <div class="tab-card"><code>03_Materials</code><p>Raw material SKUs, pack sizes &amp; unit costs</p></div>
+        <div class="tab-card"><code>03_Materials</code><p>Raw material SKUs, live stock levels &amp; unit costs</p></div>
         <div class="tab-card"><code>04_Recipes_BOM</code><p>Multi-ingredient Bills of Materials per product</p></div>
         <div class="tab-card"><code>05_Products_Pricing</code><p>Retail, wholesale &amp; margin pricing matrix</p></div>
-        <div class="tab-card"><code>06_Sales_Log</code><p>Order ledger with automatic stock deduction</p></div>
+        <div class="tab-card"><code>06_Sales_Log</code><p>Order ledger that deducts recipe materials from stock</p></div>
       </div>
       <a class="cta-pill" href="https://payhip.com/b/1uk0O" target="_blank" rel="noopener">Get 6-Tab Excel / Sheets Workbook (£17) ↗</a>
     </article>
 
     <section class="accordion" aria-labelledby="faq-heading">
       <h2 id="faq-heading">Frequently Asked Questions</h2>
-      <details><summary>What formula is used for target retail price?</summary><p>Price = Unit COGS / (1 − Margin%). Margin is share of retail price, not markup. Margins are clamped cleanly between 5% and 95%.</p></details>
-      <details><summary>Why does Wholesale (50%) warn below 50% margin?</summary><p>Because wholesale buyers typically pay 50% of retail. If your retail margin is below 50%, half of retail falls below your unit COGS — meaning every wholesale order loses money.</p></details>
+      <details><summary>What formula is used for target retail price?</summary><p>Price = (Unit COGS + Fixed Fees) / (1 − Margin% − Marketplace Fee%). Margin is the share of the retail price you keep after fees, not markup, and it matches the StockPulse workbook. Margin and marketplace fee together are capped at 95% of the price.</p></details>
+      <details><summary>When does Wholesale (50%) show a warning?</summary><p>Wholesale buyers typically pay 50% of retail. If your retail price is less than twice your unit COGS, half of retail falls below what the item costs you to make — meaning every wholesale order loses money. Marketplace fees are not deducted from the wholesale figure.</p></details>
       <details><summary>Does it include marketplace fees like Etsy?</summary><p>Yes — the defaults follow your currency. For UK Etsy sellers: 10.98% (6.5% transaction + 4% payment processing + 0.48% regulatory) plus £0.35 fixed (£0.20 payment + about £0.15 listing). VAT that Etsy charges on its own fees, if you haven't given it a VAT ID, is not included; EU regulatory fees vary by country. Net profit assumes one unit per order. Both boxes are editable to match Shopify, craft fairs, or your own channel.</p></details>
     </section>
   </main>
@@ -394,13 +394,16 @@ function calc() {
   const qty = Math.max(1, rawQty);
   if (rawQty < 1) notes.push('Units/batch clamped ≥ 1.');
 
-  const rawMargin = readNum('sp-margin', 65);
-  const marginPct = clamp(rawMargin, 5, 95);
-  if (rawMargin !== marginPct) notes.push('Margin clamped to ' + marginPct + '% (range 5–95%).');
-
   const rawFee = readNum('sp-fee', 0);
   const feePct = clamp(rawFee, 0, 60);
   if (rawFee !== feePct) notes.push('Fee clamped to ' + feePct + '% (range 0–60%).');
+
+  // Margin and fees both come out of the price, so together they must stay below 100%
+  const maxMargin = Number((95 - feePct).toFixed(2));
+  const rawMargin = readNum('sp-margin', 65);
+  const marginPct = clamp(rawMargin, 5, maxMargin);
+  const marginLabel = Number(marginPct.toFixed(2)) + '%';
+  if (rawMargin !== marginPct) notes.push('Margin clamped to ' + marginLabel + ' (range 5–' + maxMargin + '%: margin plus marketplace fee can be at most 95% of the price).');
 
   const rawFix = readNum('sp-fix', 0);
   const fixedFee = Math.max(0, rawFix);
@@ -420,7 +423,7 @@ function calc() {
   clampEl.textContent = notes.join(' ');
 
   const cogs = (mat + lab) / qty + pack;
-  const retail = cogs / (1 - marginPct / 100);
+  const retail = (cogs + fixedFee) / (1 - marginPct / 100 - feePct / 100);
   const gross = retail - cogs;
   const feeAmt = retail * (feePct / 100) + fixedFee;
   const netProfit = retail - feeAmt - cogs;
@@ -431,7 +434,7 @@ function calc() {
 
   document.getElementById('sp-cogs').textContent = money(sym, cogs);
   document.getElementById('sp-retail').textContent = money(sym, retail);
-  document.getElementById('sp-gross-sub').textContent = 'Before fees: ' + money(sym, gross) + ' (' + marginPct.toFixed(0) + '%)';
+  document.getElementById('sp-gross-sub').textContent = 'Before fees: ' + money(sym, gross) + ' (' + (retail > 0 ? (gross / retail) * 100 : 0).toFixed(1) + '%)';
   document.getElementById('sp-net').textContent = money(sym, netProfit);
   document.getElementById('sp-fee-sub').textContent = 'Fees (' + feeLabel + '): ' + money(sym, feeAmt) + ' · Net ' + netMargin.toFixed(1) + '%';
 
@@ -447,7 +450,7 @@ function calc() {
     wsBox.classList.remove('ok');
     document.getElementById('sp-ws-sub').textContent = 'Loss of ' + money(sym, Math.abs(wsDiff)) + ' / unit';
     wsWarn.hidden = false;
-    wsWarn.innerHTML = '<strong>Wholesale Warning:</strong> 50% wholesale price (' + money(sym, wholesale) + ') is below your unit COGS (' + money(sym, cogs) + ') — you lose <strong>' + money(sym, Math.abs(wsDiff)) + '</strong> per unit on wholesale orders. Raise target retail margin above 50% or lower unit costs.';
+    wsWarn.innerHTML = '<strong>Wholesale Warning:</strong> 50% wholesale price (' + money(sym, wholesale) + ') is below your unit COGS (' + money(sym, cogs) + ') — you lose <strong>' + money(sym, Math.abs(wsDiff)) + '</strong> per unit on wholesale orders. Raise your target margin or lower unit costs.';
   } else {
     wsBox.classList.remove('danger');
     wsBox.classList.add('ok');
@@ -461,7 +464,7 @@ function calc() {
   lastSummary = [
     'StockPulse Pricing Summary (' + (PRESETS[activePreset] ? PRESETS[activePreset].label : 'Custom') + ')',
     'True Unit COGS: ' + money(sym, cogs),
-    'Suggested Retail (' + marginPct.toFixed(0) + '% margin): ' + money(sym, retail),
+    'Suggested Retail (' + marginLabel + ' margin after fees): ' + money(sym, retail),
     'Marketplace Fees (' + feeLabel + '): ' + money(sym, feeAmt),
     'Net Profit After Fees: ' + money(sym, netProfit) + ' (' + netMargin.toFixed(1) + '% net margin)',
     'Wholesale Price (50% retail): ' + money(sym, wholesale) + (wholesale < cogs ? ' [BELOW COGS!]' : ' [Profit: ' + money(sym, wsDiff) + ']'),
