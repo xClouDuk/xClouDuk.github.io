@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Buying a Business Calculator: Can It Pay Its Own Loan? | DealBench</title>
+  <meta name="description" content="Free business acquisition calculator. Enter the price, profit and loan terms to see debt service cover (DSCR), the most you should pay and how far profit can fall. UK and US.">
+  <link rel="canonical" href="https://xClouDuk.github.io/dealbench/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Can this business pay for itself? | DealBench">
+  <meta property="og:description" content="See loan cover, your highest price and how far profit can fall before the loan is at risk.">
+  <meta property="og:url" content="https://xClouDuk.github.io/dealbench/">
+  <meta property="og:image" content="https://xClouDuk.github.io/dealbench/summary.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#14532d">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"DealBench acquisition calculator","url":"https://xClouDuk.github.io/dealbench/","applicationCategory":"BusinessApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"GBP"},"description":"Free calculator for loan cover and highest price when buying a small business."}</script>
+  <style>
+    :root { color-scheme:light; --ink:#17261f; --green:#14532d; --pale:#e8f0ea; --line:#c5d2c9; --muted:#4c5b52; --red:#8c2415; --amber:#8a5a00; }
+    * { box-sizing:border-box; } body { margin:0; font:16px/1.55 Calibri,Carlito,"Segoe UI",system-ui,sans-serif; font-size:17px; color:var(--ink); background:#fff; }
+    a { color:var(--green); } h1,h2,h3 { line-height:1.15; margin:0; } h2 { font-size:1.65rem; } p { margin:.6rem 0; }
+    :focus-visible { outline:3px solid #d99a00; outline-offset:2px; }
+    .wrap { max-width:1160px; margin:0 auto; padding-inline:1.1rem; } .prose { max-width:46rem; }
+    .top { padding-block:2rem 1.5rem; } .top h1 { font-size:clamp(1.9rem,4.6vw,3rem); letter-spacing:-.02em; color:var(--green); } .top p { max-width:42rem; font-size:1.15rem; color:var(--muted); }
+    .bench { display:grid; grid-template-columns:minmax(300px,420px) minmax(0,1fr); border:1px solid var(--line); border-radius:8px; overflow:hidden; }
+    form { padding:1.3rem; display:grid; gap:1rem; align-content:start; }
+    fieldset { border:0; margin:0; padding:0; display:grid; gap:.45rem; min-width:0; } legend { font-weight:700; padding:0; margin-bottom:.45rem; color:var(--green); }
+    .row { display:grid; grid-template-columns:1fr 8.2rem; gap:.7rem; align-items:center; } .row label { line-height:1.25; }
+    input,select { width:100%; font:inherit; color:#1f3fa8; background:#fff8dc; border:1px solid #a9b5ac; border-radius:4px; padding:.42rem .55rem; text-align:right; } select { text-align:left; color:var(--ink); background:#fff; }
+    input[aria-invalid=true] { border:2px solid var(--red); background:#fff; }
+    .out { background:var(--green); color:#fff; padding:1.6rem; display:grid; gap:1.4rem; align-content:start; }
+    .out .big { font-size:clamp(3rem,8vw,4.8rem); font-weight:700; line-height:1; letter-spacing:-.03em; font-variant-numeric:tabular-nums; } .out h2 { font-size:1.1rem; font-weight:600; } #say { font-size:1.15rem; margin:.5rem 0 0; min-height:3.6em; }
+    .facts { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:1rem 1.4rem; margin:0; border-top:1px solid #ffffff40; padding-top:1.2rem; } .facts dt { color:#cfe3d5; font-size:.95rem; line-height:1.3; } .facts dd { margin:.15rem 0 0; font-size:1.5rem; font-weight:700; font-variant-numeric:tabular-nums; }
+    .fall { border-top:1px solid #ffffff40; padding-top:1.2rem; } .fall table { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; } .fall caption { text-align:left; margin-bottom:.4rem; font-weight:600; } .fall th,.fall td { text-align:right; font-weight:400; padding:.32rem 0; border-bottom:1px solid #ffffff24; } .fall th:first-child { text-align:left; } .fall .bad { color:#ffd3a8; font-weight:700; } 
+    section { padding-block:2.8rem; } .pro { background:var(--pale); } .pro .wrap { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.2fr); gap:2.2rem; align-items:start; } .pro img { width:100%; height:auto; border:1px solid var(--line); background:#fff; } figure { margin:0; } figcaption { font-size:.9rem; color:var(--muted); margin-top:.4rem; }
+    ul { padding-left:1.15rem; } li { margin:.35rem 0; } .buy { display:inline-block; background:var(--green); color:#fff; font-weight:700; text-decoration:none; padding:.85rem 1.2rem; border-radius:5px; } .buy:hover { background:#0c3a1e; }
+    details { border-bottom:1px solid var(--line); padding:.75rem 0; max-width:50rem; } summary { cursor:pointer; font-weight:700; }
+    footer { border-top:1px solid var(--line); padding-block:1.5rem 2.4rem; color:var(--muted); font-size:.95rem; }
+    @media (max-width:820px) { .bench,.pro .wrap { grid-template-columns:minmax(0,1fr); } }
+  </style>
+</head>
+<body>
+<style id="xcloud-hub-bar-css">
+  #xcloud-hub-bar {
+    position: sticky; top: 0; left: 0; right: 0; z-index: 2147483000;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    min-height: 44px; padding: 6px 14px; box-sizing: border-box;
+    background: rgba(14, 17, 22, 0.88);
+    backdrop-filter: blur(14px) saturate(140%); -webkit-backdrop-filter: blur(14px) saturate(140%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    font-family: "Segoe UI Variable", system-ui, -apple-system, sans-serif;
+    font-size: 13px; line-height: 1.2; color: #E8ECF1;
+  }
+  #xcloud-hub-bar * { box-sizing: border-box; }
+  #xcloud-hub-bar a.xhb-back {
+    display: inline-flex; align-items: center; gap: 6px;
+    color: #E8ECF1; text-decoration: none; font-weight: 600;
+    padding: 5px 10px; border-radius: 999px; white-space: nowrap;
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12);
+    transition: background .15s, border-color .15s;
+  }
+  #xcloud-hub-bar a.xhb-back:hover { background: rgba(255,255,255,0.13); border-color: rgba(85,190,232,0.5); }
+  #xcloud-hub-bar a:focus-visible { outline: 2px solid #55BEE8; outline-offset: 2px; }
+  #xcloud-hub-bar .xhb-mid { color: #9AA4B0; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #xcloud-hub-bar .xhb-mid strong { color: #E8ECF1; font-weight: 650; }
+  #xcloud-hub-bar .xhb-right { display: inline-flex; align-items: center; gap: 8px; flex-shrink: 0; }
+  #xcloud-hub-bar .xhb-tag { font-size: 11px; color: #55BEE8; font-weight: 650; letter-spacing: .02em; }
+  #xcloud-hub-bar a.xhb-cta {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 6px 12px; border-radius: 999px; text-decoration: none; white-space: nowrap;
+    font-weight: 700; font-size: 12px; color: #15101A;
+    background: linear-gradient(110deg, #55BEE8, #A39ECD, #F27EB2);
+    transition: filter .15s, transform .15s;
+  }
+  #xcloud-hub-bar a.xhb-cta:hover { filter: brightness(1.08); transform: translateY(-1px); }
+  #xcloud-hub-bar a.xhb-kofi { background: rgba(255,255,255,0.1); color: #E8ECF1; border: 1px solid rgba(255,255,255,0.2); }
+  @media (max-width: 640px) {
+    #xcloud-hub-bar .xhb-mid, #xcloud-hub-bar .xhb-tag { display: none; }
+    #xcloud-hub-bar { padding: 6px 10px; }
+    #xcloud-hub-bar a.xhb-back, #xcloud-hub-bar a.xhb-cta { font-size: 12px; padding: 5px 10px; }
+  }
+  @media print { #xcloud-hub-bar { display: none !important; } }
+</style>
+<nav id="xcloud-hub-bar" aria-label="xClouD portfolio navigation">
+  <a class="xhb-back" href="../">← Back to xClouD Tools</a>
+  <span class="xhb-mid"><strong>DealBench</strong> · #39 of 40</span>
+  <div class="xhb-right"><span class="xhb-tag">Free tool</span><a class="xhb-cta" data-shop="dealbench" data-label="Get the pack (£99) ↗" href="https://payhip.com/xClouD" target="_blank" rel="noopener">Pack launching soon</a></div>
+</nav>
+
+<main>
+  <div class="wrap top"><h1>Can this business pay for itself?</h1><p>Enter what the seller is asking and what the business earns. See whether the profit covers the loans, and the most you could pay.</p></div>
+  <div class="wrap"><div class="bench">
+    <form id="f" novalidate>
+      <fieldset><legend>The business</legend>
+        <div class="row"><label for="cur">Currency</label><select id="cur"><option value="GBP">£ GBP</option><option value="USD">$ USD</option><option value="EUR">€ EUR</option></select></div>
+        <div class="row"><label for="price">Asking price</label><input id="price" inputmode="decimal" value="690,000"></div>
+        <div class="row"><label for="sde">Yearly profit before the owner's pay</label><input id="sde" inputmode="decimal" value="275,000"></div>
+        <div class="row"><label for="mgr">Yearly cost of someone to do the owner's job</label><input id="mgr" inputmode="decimal" value="52,000"></div>
+        <div class="row"><label for="capex">New equipment each year</label><input id="capex" inputmode="decimal" value="18,000"></div>
+      </fieldset>
+      <fieldset><legend>Bank loan</legend>
+        <div class="row"><label for="lp">% of the price</label><input id="lp" inputmode="decimal" value="60"></div>
+        <div class="row"><label for="lr">Yearly interest rate, %</label><input id="lr" inputmode="decimal" value="9.2"></div>
+        <div class="row"><label for="lt">Years to repay</label><input id="lt" inputmode="decimal" value="6"></div>
+      </fieldset>
+      <fieldset><legend>Loan from the seller</legend>
+        <div class="row"><label for="np">% of the price</label><input id="np" inputmode="decimal" value="15"></div>
+        <div class="row"><label for="nr">Yearly interest rate, %</label><input id="nr" inputmode="decimal" value="5"></div>
+        <div class="row"><label for="nt">Years to repay</label><input id="nt" inputmode="decimal" value="4"></div>
+      </fieldset>
+      <fieldset><legend>Your limit</legend><div class="row"><label for="min">Lowest loan cover you will accept</label><input id="min" inputmode="decimal" value="1.25"></div></fieldset>
+    </form>
+    <div class="out">
+      <div><h2>Loan cover</h2><div class="big" id="cover"></div><p id="say" role="status"></p></div>
+      <dl class="facts"><div><dt>Highest price at your limit</dt><dd id="max"></dd></div><div><dt>Loan payments each year</dt><dd id="pay"></dd></div><div><dt>Left after loans and equipment, before tax</dt><dd id="left"></dd></div><div><dt>Profit can fall by</dt><dd id="drop"></dd></div></dl>
+      <div class="fall"><table><caption>If profit after a manager falls</caption><thead><tr><th scope="col">Fall</th><th scope="col">Loan cover</th><th scope="col">Left each year</th></tr></thead><tbody id="rows"></tbody></table></div>
+    </div>
+  </div></div>
+
+  <section class="pro" style="margin-top:3rem"><div class="wrap">
+    <div><h2>Before you make an offer, test the whole deal</h2>
+      <p>This calculator checks one year. The DealBench workbook follows the deal month by month for five years, and shows what happens if the seller is too optimistic.</p>
+      <ul><li><strong>Check the profit.</strong> Mark each add-back as proven, partly shown or not shown, and count only what has evidence.</li><li><strong>Compare three cases at once.</strong> The seller's story, the evidence and a bad few years.</li><li><strong>Know your walk-away price.</strong> Set by loan cover, price multiple and your own cash.</li><li><strong>Model real terms.</strong> Seller loans, deferred payments, earn-outs, working capital and seasonal cash.</li><li><strong>Show your lender.</strong> A one-page memo fills itself in from your figures.</li><li><strong>Ask the right questions.</strong> 52 due diligence checks and a plan for the first 100 days.</li></ul>
+      <p>UK and US editions, each with a blank file and a worked example. For Excel 2016 or later, or LibreOffice. No macros.</p>
+      <p><a class="buy" data-shop="dealbench" data-label="Get the DealBench workbook, £99" href="https://payhip.com/xClouD" target="_blank" rel="noopener">Workbook launching soon, £99</a></p></div>
+    <figure><img src="summary.png" width="1370" height="1051" loading="lazy" alt="DealBench summary page: nine tests of the deal with pass or look again, three cases side by side, a walk-away price, and charts of cash and loan cover"><figcaption>The summary page, with an invented example.</figcaption></figure>
+  </div></section>
+
+  <section><div class="wrap"><div class="prose"><h2>What loan cover means</h2>
+    <p>Loan cover is yearly profit divided by yearly loan payments. Lenders call it the debt service coverage ratio, or DSCR. At 1.00x, every pound or dollar of profit goes to the lender. Below that, you top it up yourself.</p>
+    <p>Many lenders look for 1.25x or more, but each sets its own limit. Ask yours, and enter it above.</p>
+    <p>Take off a fair wage for running the business first, even if you will do the job. Otherwise the business only looks affordable because you are working for nothing.</p></div>
+    <h2 style="margin-top:2rem">Questions</h2>
+    <details><summary>What is “profit before the owner's pay”?</summary><p>It is profit before interest, tax and depreciation, with the owner's own pay and personal costs added back. US brokers call it seller's discretionary earnings, or SDE. Ask for proof of each cost that has been added back.</p></details>
+    <details><summary>How is the highest price worked out?</summary><p>It is the price at which profit divided by loan payments equals your limit, with the same loan percentages, rates and years. It does not mean the business is worth that much.</p></details>
+    <details><summary>What does this leave out?</summary><p>Tax, buying fees, seasonal cash, unpaid invoices, stock, deferred payments and changes over time. The workbook covers these.</p></details>
+    <details><summary>Does it save or send my figures?</summary><p>No. Everything is calculated in your browser and disappears when you close the page.</p></details>
+    <details><summary>Is this financial advice?</summary><p>No. It does arithmetic on the figures you enter. Ask an accountant, a solicitor or attorney, and your lender before you commit.</p></details>
+  </div></section>
+</main>
+<footer><div class="wrap">DealBench by xClouD · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></div></footer>
+<script>
+const $ = id => document.getElementById(id);
+const F = { price:[1,1e10], sde:[-1e10,1e10], mgr:[0,1e9], capex:[0,1e9], lp:[0,100], lr:[0,60], lt:[.5,40], np:[0,100], nr:[0,60], nt:[.5,40], min:[.1,10] };
+const read = id => { const t = $(id).value.replace(/[\s,£$€%]/g, ''), v = t === '' ? NaN : Number(t), ok = Number.isFinite(v) && v >= F[id][0] && v <= F[id][1]; $(id).setAttribute('aria-invalid', !ok); return ok ? v : NaN; };
+const yearly = (rate, years) => { const n = Math.round(years * 12), r = rate / 1200; return 12 * (r ? r / (1 - (1 + r) ** -n) : 1 / n); };   // payments per 1 borrowed
+function calc(v) {
+  const per = v.lp / 100 * yearly(v.lr, v.lt) + v.np / 100 * yearly(v.nr, v.nt), profit = v.sde - v.mgr, pay = v.price * per;
+  return { profit, pay, cover: pay > 0 ? profit / pay : null, max: per > 0 ? Math.max(0, profit / (v.min * per)) : null, left: profit - pay - v.capex, drop: pay > 0 && profit > pay ? 1 - pay / profit : null };
+}
+function show() {
+  const v = {}; for (const id in F) v[id] = read(id);
+  const money = x => new Intl.NumberFormat('en-GB', { style: 'currency', currency: $('cur').value, currencyDisplay: 'narrowSymbol', maximumFractionDigits: 0 }).format(x);
+  const over = v.lp + v.np > 100;
+  if (Object.values(v).some(Number.isNaN) || over) {
+    $('cover').textContent = '–'; $('say').textContent = over ? 'The two loans add up to more than the price. Lower one of them.' : 'Check the boxes outlined in red.';
+    for (const k of ['max', 'pay', 'left', 'drop']) $(k).textContent = '–'; $('rows').replaceChildren(); return;
+  }
+  const r = calc(v), x = n => n.toFixed(2) + 'x';
+  $('cover').textContent = r.cover === null ? 'No loan' : x(r.cover);
+  $('say').textContent = r.profit <= 0 ? 'There is no profit left after paying someone to run it.' : r.cover === null ? 'With no loans, cover does not apply. Check what is left each year instead.'
+    : r.cover < 1 ? `The business cannot make its loan payments. You would be short by ${money(r.pay - r.profit)} a year before tax.`
+    : r.cover < v.min ? 'It covers the loans, but by less than your limit.' : `It covers the loans and clears your limit of ${x(v.min)}. Now check that the profit is real.`;
+  $('max').textContent = r.max === null ? 'No loan limit' : money(r.max); $('pay').textContent = money(r.pay); $('left').textContent = money(r.left);
+  $('drop').textContent = r.drop === null ? (r.pay > 0 ? 'No room' : '–') : Math.floor(r.drop * 100) + '%';
+  $('rows').replaceChildren(...[.1, .2, .3, .4].map(d => { const p = r.profit - Math.abs(r.profit) * d, tr = document.createElement('tr'), c = r.pay > 0 ? p / r.pay : null;
+    [[Math.round(d * 100) + '%'], [c === null ? '–' : x(c), c !== null && c < v.min], [money(p - r.pay - v.capex), p - r.pay - v.capex < 0]].forEach(([t, bad], i) => { const n = document.createElement(i ? 'td' : 'th'); if (!i) n.scope = 'row'; n.textContent = t; if (bad) n.className = 'bad'; tr.appendChild(n); }); return tr; }));
+}
+$('f').addEventListener('input', show); $('f').addEventListener('submit', e => e.preventDefault());
+$('f').addEventListener('focusout', e => { if (['price', 'sde', 'mgr', 'capex'].includes(e.target.id)) { const v = read(e.target.id); if (!Number.isNaN(v)) e.target.value = v.toLocaleString('en-GB'); } });
+show();
+</script>
+<script src="../shop-links.js"></script>
+</body>
+</html>
