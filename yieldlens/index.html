@@ -161,6 +161,8 @@
         <label for="stress">Stress-Test Rate (% · 0–25)</label><input type="number" id="stress" value="5.5" min="0" max="25" step="0.1">
         <label for="rent">Monthly Rent (£)</label><input type="number" id="rent" value="1350" min="0" step="25">
         <label for="costs">Annual Operating Costs (£)</label><input type="number" id="costs" value="3500" min="0" step="100">
+        <label for="duty">Stamp Duty (£ · auto: England/NI additional property)</label><input type="number" id="duty" min="0" step="100">
+        <label for="fees">Legal, Survey &amp; Other Buying Costs (£)</label><input type="number" id="fees" value="1500" min="0" step="100">
         <div class="mode-toggle" role="group" aria-label="Mortgage repayment type">
           <button type="button" data-mode="io" aria-pressed="true">Interest-Only</button>
           <button type="button" data-mode="repay" aria-pressed="false">25-yr Repayment</button>
@@ -171,9 +173,10 @@
       <section class="card" aria-label="Instant Results" aria-live="polite">
         <h2>Instant Results</h2>
         <div class="kpi"><span>Loan Amount / Deposit</span><strong id="o-loan">£0</strong></div>
+        <div class="kpi"><span>Total Cash In (deposit + buying costs)</span><strong id="o-cash">£0</strong></div>
         <div class="kpi"><span>Gross Yield</span><strong id="o-gross">0%</strong></div>
         <div class="kpi"><span>Net Yield (Cap Rate)</span><strong id="o-net">0%</strong></div>
-        <div class="kpi"><span>Cash-on-Cash Return (on deposit)</span><strong id="o-coc">0%</strong></div>
+        <div class="kpi"><span>Cash-on-Cash Return (on total cash in)</span><strong id="o-coc">0%</strong></div>
         <div class="kpi"><span id="o-cf-lbl">Est. Monthly IO Cashflow</span><strong id="o-cf">£0/mo</strong></div>
         <div class="kpi"><span>Monthly Mortgage Payment</span><strong id="o-pmt">£0/mo</strong></div>
         <div class="kpi">
@@ -224,7 +227,7 @@
       </details>
       <details>
         <summary>How is Net Yield (Cap Rate) vs. Cash-on-Cash Return calculated?</summary>
-        <p>Net Yield = (Annual Gross Rent − Annual Operating Costs) ÷ Purchase Price. Cash-on-Cash = Annual Net Cashflow (after mortgage) ÷ Deposit Required. For all-in return including stamp duty, closing costs, and refurbishments, use the £19 6-tab YieldLens workbook.</p>
+        <p>Net Yield = (Annual Gross Rent − Annual Operating Costs) ÷ Purchase Price. Cash-on-Cash = Annual Net Cashflow (after mortgage) ÷ Total Cash In (deposit + stamp duty + other buying costs). Stamp duty is estimated at the England &amp; Northern Ireland additional-property rates in force since April 2025: 5% to £125k, 7% to £250k, 10% to £925k, 15% to £1.5m, then 17%. Type your own figure for Scotland, Wales, or non-UK residents; clear the box to go back to the estimate. To include refurbishments, use the £19 6-tab YieldLens workbook.</p>
       </details>
       <details>
         <summary>Is any of my financial data uploaded or saved?</summary>
@@ -257,6 +260,20 @@
       return r < 0 ? '-£' + abs : '£' + abs;
     }
 
+    // SDLT for additional residential property, England & NI, from 1 April 2025: [band top, rate]
+    const SDLT_BANDS = [[125000, 0.05], [250000, 0.07], [925000, 0.10], [1500000, 0.15], [Infinity, 0.17]];
+    function calcSdlt(price) {
+      if (price < 40000) return 0;
+      let tax = 0;
+      let floor = 0;
+      for (const [top, rate] of SDLT_BANDS) {
+        if (price > floor) tax += (Math.min(price, top) - floor) * rate;
+        floor = top;
+      }
+      return Math.floor(tax);
+    }
+    let dutyEdited = false;
+
     function calcMonthlyPmt(loan, annualRateDec, repayMode) {
       if (loan <= 0) return 0;
       const r = annualRateDec / 12;
@@ -282,12 +299,14 @@
       const stress = stressPct / 100;
       const rent = Math.max(0, parseNum('rent'));
       const costs = Math.max(0, parseNum('costs'));
+      if (!dutyEdited) $('duty').value = calcSdlt(price);
+      const buyingCosts = Math.max(0, parseNum('duty')) + Math.max(0, parseNum('fees'));
 
       const warn = $('input-warn');
       if (price <= 0) {
         warn.hidden = false;
         warn.textContent = 'Enter a purchase price above £0 to calculate yields and loan metrics.';
-        ['o-loan', 'o-gross', 'o-net', 'o-coc', 'o-cf', 'o-pmt', 'o-max125', 'o-max145'].forEach((id) => {
+        ['o-loan', 'o-cash', 'o-gross', 'o-net', 'o-coc', 'o-cf', 'o-pmt', 'o-max125', 'o-max145'].forEach((id) => {
           $(id).textContent = '—';
           $(id).className = '';
         });
@@ -313,9 +332,11 @@
       const moPmt = calcMonthlyPmt(loan, rate, mode);
       const moCf = (noi / 12) - moPmt;
       const annCf = moCf * 12;
-      const coc = deposit > 0 ? (annCf / deposit) * 100 : null;
+      const cashIn = deposit + buyingCosts;
+      const coc = cashIn > 0 ? (annCf / cashIn) * 100 : null;
 
       $('o-loan').textContent = `${fmtGBP(loan)} / ${fmtGBP(deposit)}`;
+      $('o-cash').textContent = fmtGBP(cashIn);
       $('o-gross').textContent = grossY.toFixed(2) + '%';
       $('o-net').textContent = netY.toFixed(2) + '%';
       $('o-coc').textContent = coc === null ? '—' : `${coc.toFixed(2)}%`;
@@ -383,6 +404,9 @@
       });
     });
 
+    // A typed stamp duty figure sticks; clearing the box restores the estimate on blur
+    $('duty').addEventListener('input', () => { dutyEdited = true; });
+    $('duty').addEventListener('change', () => { dutyEdited = $('duty').value !== ''; });
     document.querySelectorAll('input').forEach((i) => {
       i.addEventListener('input', calc);
       i.addEventListener('change', calc);

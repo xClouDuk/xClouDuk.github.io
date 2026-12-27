@@ -224,7 +224,8 @@ footer.site-ftr a { color: var(--ac); }
         <div><label for="sp-lab">Labour / Batch (<span class="cur">£</span>)</label><input id="sp-lab" type="number" value="30" min="0" step="1"></div>
         <div><label for="sp-qty">Units Made / Batch</label><input id="sp-qty" type="number" value="12" min="1" step="1"></div>
         <div><label for="sp-margin">Target Retail Margin (%)</label><input id="sp-margin" type="number" value="65" min="5" max="95" step="1"></div>
-        <div><label for="sp-fee">Marketplace Fee (%)</label><input id="sp-fee" type="number" value="10.5" min="0" max="60" step="0.5"></div>
+        <div><label for="sp-fee">Marketplace Fee (%)</label><input id="sp-fee" type="number" value="10.98" min="0" max="60" step="0.01"></div>
+        <div><label for="sp-fix">Fixed Fees / Order (<span class="cur">£</span>)</label><input id="sp-fix" type="number" value="0.35" min="0" step="0.01"></div>
         <div><label for="sp-daily">Daily Sales (Units)</label><input id="sp-daily" type="number" value="2" min="0" step="0.5"></div>
         <div><label for="sp-lead">Supplier Lead Time (Days)</label><input id="sp-lead" type="number" value="10" min="0" step="1"></div>
         <div><label for="sp-buf">Safety Buffer (Units)</label><input id="sp-buf" type="number" value="10" min="0" step="1"></div>
@@ -246,7 +247,7 @@ footer.site-ftr a { color: var(--ac); }
         <div class="kpi-box" id="net-box">
           <div class="kl">Net Profit After Fees</div>
           <div class="kv" id="sp-net">£0.00</div>
-          <div class="ks" id="sp-fee-sub">Fee (10.5%): £0.00</div>
+          <div class="ks" id="sp-fee-sub">Fees (10.98% + £0.35): £0.00</div>
         </div>
         <div class="kpi-box" id="ws-box">
           <div class="kl">Wholesale Price (50%)</div>
@@ -286,7 +287,7 @@ footer.site-ftr a { color: var(--ac); }
       <h2 id="faq-heading">Frequently Asked Questions</h2>
       <details><summary>What formula is used for target retail price?</summary><p>Price = Unit COGS / (1 − Margin%). Margin is share of retail price, not markup. Margins are clamped cleanly between 5% and 95%.</p></details>
       <details><summary>Why does Wholesale (50%) warn below 50% margin?</summary><p>Because wholesale buyers typically pay 50% of retail. If your retail margin is below 50%, half of retail falls below your unit COGS — meaning every wholesale order loses money.</p></details>
-      <details><summary>Does it include marketplace fees like Etsy (10.5%)?</summary><p>Yes — the default 10.5% models typical listing + transaction + payment processing fees, editable to match Shopify, craft fairs, or your own channel.</p></details>
+      <details><summary>Does it include marketplace fees like Etsy?</summary><p>Yes — the defaults follow your currency. For UK Etsy sellers: 10.98% (6.5% transaction + 4% payment processing + 0.48% regulatory) plus £0.35 fixed (£0.20 payment + about £0.15 listing). VAT that Etsy charges on its own fees, if you haven't given it a VAT ID, is not included; EU regulatory fees vary by country. Net profit assumes one unit per order. Both boxes are editable to match Shopify, craft fairs, or your own channel.</p></details>
     </section>
   </main>
 
@@ -296,10 +297,17 @@ footer.site-ftr a { color: var(--ac); }
 
   <script>
 const CURR_KEY = 'stockpulse_curr_v1';
+// Default Etsy fees by seller currency: percentage of price + fixed fees per order (payment + listing)
+const ETSY_FEES = {
+  '£': { pct: 10.98, fixed: 0.35 },
+  '$': { pct: 9.5, fixed: 0.45 },
+  '€': { pct: 10.5, fixed: 0.48 }
+};
+let feeSym = '£';
 const PRESETS = {
-  candle: { label: 'Soy Candle', mat: 48, pack: 0.90, lab: 30, qty: 12, margin: 65, fee: 10.5, daily: 2, lead: 10, buf: 10 },
-  soap:   { label: 'Cold-Process Soap', mat: 32, pack: 0.55, lab: 24, qty: 20, margin: 68, fee: 10.5, daily: 3, lead: 14, buf: 15 },
-  ring:   { label: 'Silver Ring', mat: 54, pack: 2.20, lab: 45, qty: 3, margin: 60, fee: 10.5, daily: 0.5, lead: 12, buf: 3 }
+  candle: { label: 'Soy Candle', mat: 48, pack: 0.90, lab: 30, qty: 12, margin: 65, daily: 2, lead: 10, buf: 10 },
+  soap:   { label: 'Cold-Process Soap', mat: 32, pack: 0.55, lab: 24, qty: 20, margin: 68, daily: 3, lead: 14, buf: 15 },
+  ring:   { label: 'Silver Ring', mat: 54, pack: 2.20, lab: 45, qty: 3, margin: 60, daily: 0.5, lead: 12, buf: 3 }
 };
 
 let activePreset = 'candle';
@@ -333,6 +341,21 @@ function syncPresetChips() {
   });
 }
 
+function applyDefaultFees() {
+  feeSym = getSym();
+  document.getElementById('sp-fee').value = ETSY_FEES[feeSym].pct;
+  document.getElementById('sp-fix').value = ETSY_FEES[feeSym].fixed;
+}
+
+// Swap in the new currency's default fees only if the user hasn't edited them
+function syncFeesToCurrency() {
+  const old = ETSY_FEES[feeSym];
+  const untouched = Number(document.getElementById('sp-fee').value) === old.pct
+    && Number(document.getElementById('sp-fix').value) === old.fixed;
+  if (untouched) applyDefaultFees();
+  else feeSym = getSym();
+}
+
 function applyPreset(key) {
   const p = PRESETS[key];
   if (!p) return;
@@ -342,7 +365,7 @@ function applyPreset(key) {
   document.getElementById('sp-lab').value = p.lab;
   document.getElementById('sp-qty').value = p.qty;
   document.getElementById('sp-margin').value = p.margin;
-  document.getElementById('sp-fee').value = p.fee;
+  applyDefaultFees();
   document.getElementById('sp-daily').value = p.daily;
   document.getElementById('sp-lead').value = p.lead;
   document.getElementById('sp-buf').value = p.buf;
@@ -375,9 +398,14 @@ function calc() {
   const marginPct = clamp(rawMargin, 5, 95);
   if (rawMargin !== marginPct) notes.push('Margin clamped to ' + marginPct + '% (range 5–95%).');
 
-  const rawFee = readNum('sp-fee', 10.5);
+  const rawFee = readNum('sp-fee', 0);
   const feePct = clamp(rawFee, 0, 60);
   if (rawFee !== feePct) notes.push('Fee clamped to ' + feePct + '% (range 0–60%).');
+
+  const rawFix = readNum('sp-fix', 0);
+  const fixedFee = Math.max(0, rawFix);
+  if (rawFix < 0) notes.push('Fixed fees clamped ≥ 0.');
+  const feeLabel = Number(feePct.toFixed(2)) + '%' + (fixedFee > 0 ? ' + ' + money(sym, fixedFee) : '');
 
   const rawDaily = readNum('sp-daily', 0);
   const daily = Math.max(0, rawDaily);
@@ -394,7 +422,7 @@ function calc() {
   const cogs = (mat + lab) / qty + pack;
   const retail = cogs / (1 - marginPct / 100);
   const gross = retail - cogs;
-  const feeAmt = retail * (feePct / 100);
+  const feeAmt = retail * (feePct / 100) + fixedFee;
   const netProfit = retail - feeAmt - cogs;
   const netMargin = retail > 0 ? (netProfit / retail) * 100 : 0;
   const wholesale = retail * 0.5;
@@ -405,7 +433,7 @@ function calc() {
   document.getElementById('sp-retail').textContent = money(sym, retail);
   document.getElementById('sp-gross-sub').textContent = 'Before fees: ' + money(sym, gross) + ' (' + marginPct.toFixed(0) + '%)';
   document.getElementById('sp-net').textContent = money(sym, netProfit);
-  document.getElementById('sp-fee-sub').textContent = 'Fee (' + feePct.toFixed(1) + '%): ' + money(sym, feeAmt) + ' · Net ' + netMargin.toFixed(1) + '%';
+  document.getElementById('sp-fee-sub').textContent = 'Fees (' + feeLabel + '): ' + money(sym, feeAmt) + ' · Net ' + netMargin.toFixed(1) + '%';
 
   const netBox = document.getElementById('net-box');
   netBox.classList.toggle('danger', netProfit < 0);
@@ -434,7 +462,7 @@ function calc() {
     'StockPulse Pricing Summary (' + (PRESETS[activePreset] ? PRESETS[activePreset].label : 'Custom') + ')',
     'True Unit COGS: ' + money(sym, cogs),
     'Suggested Retail (' + marginPct.toFixed(0) + '% margin): ' + money(sym, retail),
-    'Marketplace Fee (' + feePct.toFixed(1) + '%): ' + money(sym, feeAmt),
+    'Marketplace Fees (' + feeLabel + '): ' + money(sym, feeAmt),
     'Net Profit After Fees: ' + money(sym, netProfit) + ' (' + netMargin.toFixed(1) + '% net margin)',
     'Wholesale Price (50% retail): ' + money(sym, wholesale) + (wholesale < cogs ? ' [BELOW COGS!]' : ' [Profit: ' + money(sym, wsDiff) + ']'),
     'Reorder Trigger: ' + rop + ' units',
@@ -493,10 +521,11 @@ document.querySelectorAll('[data-preset]').forEach((b) => {
 
 document.getElementById('sp-curr').addEventListener('change', () => {
   try { localStorage.setItem(CURR_KEY, getSym()); } catch {}
+  syncFeesToCurrency();
   calc();
 });
 
-['sp-mat','sp-pack','sp-lab','sp-qty','sp-margin','sp-fee','sp-daily','sp-lead','sp-buf'].forEach((id) => {
+['sp-mat','sp-pack','sp-lab','sp-qty','sp-margin','sp-fee','sp-fix','sp-daily','sp-lead','sp-buf'].forEach((id) => {
   document.getElementById(id).addEventListener('input', () => {
     activePreset = '';
     syncPresetChips();
@@ -508,6 +537,7 @@ try {
   const saved = localStorage.getItem(CURR_KEY);
   if (saved === '£' || saved === '$' || saved === '€') {
     document.getElementById('sp-curr').value = saved;
+    syncFeesToCurrency();
   }
 } catch {}
 calc();
