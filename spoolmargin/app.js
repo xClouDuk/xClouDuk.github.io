@@ -35,14 +35,36 @@
 
   function populateMarketplaces() {
     const sel = $('marketplace-preset');
+    const selected = sel.value || 'etsy';
     sel.innerHTML = '';
-    Object.entries(SM.MARKETPLACE_PRESETS).forEach(([key, preset]) => {
+    Object.keys(SM.MARKETPLACE_PRESETS).forEach((key) => {
       const opt = document.createElement('option');
       opt.value = key;
-      opt.textContent = preset.label;
+      opt.textContent = SM.getMarketplacePreset(key, state.currency).label;
       sel.appendChild(opt);
     });
-    sel.value = 'etsy';
+    sel.value = selected;
+  }
+
+  function applyMarketplaceFees() {
+    const p = SM.getMarketplacePreset($('marketplace-preset').value, state.currency);
+    if (!p) return;
+    $('fee-pct').value = p.pctFee;
+    $('fee-flat').value = p.flatFee;
+    $('fee-listing').value = p.listingFee;
+  }
+
+  function setCurrency(code) {
+    // Swap in the new currency's preset fees only if the user hasn't edited them
+    const p = SM.getMarketplacePreset($('marketplace-preset').value, state.currency);
+    const untouched = p && Number($('fee-pct').value) === p.pctFee
+      && Number($('fee-flat').value) === p.flatFee
+      && Number($('fee-listing').value) === p.listingFee;
+    state.currency = code;
+    $('currency-select').value = code;
+    updateCurrencySymbols();
+    populateMarketplaces();
+    if (untouched) applyMarketplaceFees();
   }
 
   function currentMaterial() {
@@ -160,7 +182,14 @@
   }
 
   function setMode(mode) {
-    state.mode = mode === 'resin' ? 'resin' : 'fdm';
+    const nextMode = mode === 'resin' ? 'resin' : 'fdm';
+    if (nextMode !== state.mode) {
+      // Resin parts print solid unless hollowed; FDM parts default to 20% infill
+      $('stl-infill-slider').value = nextMode === 'resin' ? 100 : 20;
+      $('stl-infill-val').textContent = `${$('stl-infill-slider').value}%`;
+    }
+    state.mode = nextMode;
+    $('stl-infill-label').textContent = state.mode === 'resin' ? 'Solid Resin (100% = not hollowed):' : 'STL Infill Estimate:';
     $('mode-fdm').setAttribute('aria-pressed', String(state.mode === 'fdm'));
     $('mode-resin').setAttribute('aria-pressed', String(state.mode === 'resin'));
     $('resin-consumables-field').style.display = state.mode === 'resin' ? 'flex' : 'none';
@@ -199,7 +228,7 @@
     });
     $('weight-grams').value = grams;
     showStatus(
-      `STL loaded (${state.lastStl.format}, ${state.lastStl.triangles.toLocaleString()} tris) • Box: ${state.lastStl.sizeMm.x}×${state.lastStl.sizeMm.y}×${state.lastStl.sizeMm.z} mm • Solid vol: ${state.lastStl.volumeCm3} cm³ → Est. ${grams} g at ${infillPct}% infill (${mat.name}). Enter slicer print time below.`,
+      `STL loaded (${state.lastStl.format}, ${state.lastStl.triangles.toLocaleString()} tris) • Box: ${state.lastStl.sizeMm.x}×${state.lastStl.sizeMm.y}×${state.lastStl.sizeMm.z} mm • Solid vol: ${state.lastStl.volumeCm3} cm³ → Est. ${grams} g at ${infillPct}% ${state.mode === 'resin' ? 'solid' : 'infill'} (${mat.name}). Enter slicer print time below.`,
       false
     );
     render();
@@ -245,7 +274,9 @@
         if (result.printHours !== null) parts.push(`Time: ${result.printHours} hrs`);
         if (result.material) parts.push(`Material: ${result.material}`);
         if (result.layerHeightMm) parts.push(`Layer: ${result.layerHeightMm} mm`);
-        showStatus(parts.join(' • '), false);
+        if (result.weightGrams === null) parts.push(`Weight not found: still using ${$('weight-grams').value || 0} g, enter it below`);
+        if (result.printHours === null) parts.push(`Print time not found: still using ${$('print-hours').value || 0} hrs, enter it below`);
+        showStatus(parts.join(' • '), result.weightGrams === null || result.printHours === null);
         render();
       };
       reader.onerror = () => showStatus('Could not read G-code file.', true);
@@ -308,9 +339,7 @@
       loadBtn.textContent = p.name;
       loadBtn.title = 'Apply preset';
       loadBtn.addEventListener('click', () => {
-        state.currency = p.currency || state.currency;
-        $('currency-select').value = state.currency;
-        updateCurrencySymbols();
+        setCurrency(p.currency || state.currency);
         setMode(p.mode || 'fdm');
         if (p.materialId) $('material-preset').value = p.materialId;
         Object.entries(p.fields || {}).forEach(([id, val]) => {
@@ -414,8 +443,7 @@
     $('mode-resin').addEventListener('click', () => setMode('resin'));
 
     $('currency-select').addEventListener('change', (e) => {
-      state.currency = e.target.value;
-      updateCurrencySymbols();
+      setCurrency(e.target.value);
       render();
     });
 
@@ -425,13 +453,8 @@
       render();
     });
 
-    $('marketplace-preset').addEventListener('change', (e) => {
-      const p = SM.MARKETPLACE_PRESETS[e.target.value];
-      if (p) {
-        $('fee-pct').value = p.pctFee;
-        $('fee-flat').value = p.flatFee;
-        $('fee-listing').value = p.listingFee;
-      }
+    $('marketplace-preset').addEventListener('change', () => {
+      applyMarketplaceFees();
       render();
     });
 
@@ -515,9 +538,7 @@
     });
 
     $('reset-defaults-btn').addEventListener('click', () => {
-      state.currency = 'GBP';
-      $('currency-select').value = 'GBP';
-      updateCurrencySymbols();
+      setCurrency('GBP');
       state.lastStl = null;
       $('stl-infill-row').classList.remove('visible');
       setMode('fdm');
@@ -534,9 +555,7 @@
       $('hardware-cost').value = 0.50;
       $('packaging-cost').value = 0.65;
       $('marketplace-preset').value = 'etsy';
-      $('fee-pct').value = 9.5;
-      $('fee-flat').value = 0.25;
-      $('fee-listing').value = 0.20;
+      applyMarketplaceFees();
       $('tax-pct').value = 0;
       $('target-margin').value = 45;
       $('parse-status').className = 'parse-status';

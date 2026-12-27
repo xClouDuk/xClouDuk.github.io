@@ -31,8 +31,23 @@
 
   const MARKETPLACE_PRESETS = {
     direct: { label: 'Direct / Cash / Invoice (0%)', pctFee: 0, flatFee: 0, listingFee: 0 },
-    etsy: { label: 'Etsy (6.5% + 3% + 0.20 listing)', pctFee: 9.5, flatFee: 0.25, listingFee: 0.20 },
-    etsy_offsite: { label: 'Etsy w/ Offsite Ads (+12–15%)', pctFee: 21.5, flatFee: 0.25, listingFee: 0.20 },
+    // Etsy fees depend on the seller's country, so they are keyed by currency (excludes VAT on fees).
+    // GBP: 6.5% transaction + 4% payment + 0.48% regulatory. USD: 6.5% + 3%.
+    // EUR: 6.5% + 4%; the regulatory fee varies by country, so add it manually.
+    etsy: {
+      byCurrency: {
+        GBP: { label: 'Etsy UK (10.98% + 0.20 + 0.15 listing)', pctFee: 10.98, flatFee: 0.20, listingFee: 0.15 },
+        USD: { label: 'Etsy US (9.5% + 0.25 + 0.20 listing)', pctFee: 9.5, flatFee: 0.25, listingFee: 0.20 },
+        EUR: { label: 'Etsy EU (est. 10.5% + 0.30 + 0.18 listing)', pctFee: 10.5, flatFee: 0.30, listingFee: 0.18 },
+      },
+    },
+    etsy_offsite: {
+      byCurrency: {
+        GBP: { label: 'Etsy UK w/ Offsite Ads (+15%)', pctFee: 25.98, flatFee: 0.20, listingFee: 0.15 },
+        USD: { label: 'Etsy US w/ Offsite Ads (+15%)', pctFee: 24.5, flatFee: 0.25, listingFee: 0.20 },
+        EUR: { label: 'Etsy EU w/ Offsite Ads (est. +15%)', pctFee: 25.5, flatFee: 0.30, listingFee: 0.18 },
+      },
+    },
     ebay: { label: 'eBay (est. 12.8% + 0.30 flat)', pctFee: 12.8, flatFee: 0.30, listingFee: 0 },
     shopify: { label: 'Shopify Payments (2.9% + 0.30 flat)', pctFee: 2.9, flatFee: 0.30, listingFee: 0 },
     craft_fair: { label: 'Square / Zettle Card Reader (1.75%)', pctFee: 1.75, flatFee: 0, listingFee: 0 },
@@ -43,6 +58,13 @@
     USD: { symbol: '$', code: 'USD', rateFactor: 1.27 },
     EUR: { symbol: '€', code: 'EUR', rateFactor: 1.17 },
   };
+
+  /** Resolve a marketplace preset to its fees for the given currency. */
+  function getMarketplacePreset(key, currency) {
+    const preset = MARKETPLACE_PRESETS[key];
+    if (!preset) return null;
+    return preset.byCurrency ? (preset.byCurrency[currency] || preset.byCurrency.GBP) : preset;
+  }
 
   /**
    * Parse human-readable slicer duration strings such as:
@@ -127,9 +149,10 @@
       const prusaTime = sample.match(/^;\s*estimated printing time\s*(?:\([^)]*\))?\s*=\s*(.+)$/mi);
       if (prusaTime) seconds = parseDurationString(prusaTime[1]);
     }
-    // Fallback Bambu/Orca "; total estimated time: 2h 10m 5s"
+    // Fallback Bambu/Orca "; total estimated time: 2h 10m 5s", which may share a line:
+    // "; model printing time: 2h 4m 1s; total estimated time: 2h 10m 5s"
     if (seconds === null) {
-      const totalTime = sample.match(/^;\s*total estimated time:\s*(.+)$/mi);
+      const totalTime = sample.match(/^;.*?\btotal estimated time:\s*([^;\r\n]+)/mi);
       if (totalTime) seconds = parseDurationString(totalTime[1]);
     }
     // Fallback Simplify3D / generic ";   Build time: 1 hour 12 minutes"
@@ -150,7 +173,8 @@
     if (mmMatch) {
       lengthMm = sumNumericList(mmMatch[1]);
     } else {
-      const curaM = sample.match(/^;Filament used:\s*([\d.,\s]+)m\b/mi);
+      // One value per extruder: ";Filament used: 1.5m, 2.3m"
+      const curaM = sample.match(/^;Filament used:[ \t]*((?:[\d.]+[ \t]*m?[ \t]*,[ \t]*)*[\d.]+[ \t]*m)[ \t]*\r?$/mi);
       if (curaM) {
         const meters = sumNumericList(curaM[1]);
         if (meters !== null) lengthMm = meters * 1000;
@@ -315,20 +339,18 @@
   /**
    * Estimate part mass in grams from STL solid volume.
    * For FDM: accounts for shell walls (~1.2 mm effective shell thickness) plus interior infill %.
-   * For Resin: uses 100% solid volume unless hollowed (user-controlled infill/solid factor).
+   * For Resin: infillPct is the share of the volume that is solid (100 = not hollowed).
    */
   function estimateMassFromVolumeCm3(volumeCm3, options) {
     const opts = options || {};
     const vol = Math.max(0, Number(volumeCm3) || 0);
     const areaCm2 = Math.max(0, Number(opts.surfaceAreaCm2) || 0);
     const density = Math.max(0.1, Number(opts.densityGcm3) || 1.24);
-    const infillPct = Math.min(100, Math.max(0, Number(opts.infillPct ?? 20)));
     const mode = opts.mode || 'fdm';
+    const infillPct = Math.min(100, Math.max(0, Number(opts.infillPct ?? (mode === 'resin' ? 100 : 20))));
 
     if (mode === 'resin') {
-      // Solid resin unless hollowed; treat infillPct=100 as solid
-      const factor = infillPct >= 95 ? 1 : (0.35 + (infillPct / 100) * 0.65);
-      return Number((vol * factor * density).toFixed(2));
+      return Number((vol * (infillPct / 100) * density).toFixed(2));
     }
 
     // Effective shell volume using 0.12 cm (~1.2mm) average wall/top/bottom shell thickness, capped at total volume
@@ -483,6 +505,7 @@
   return {
     MATERIAL_PRESETS,
     MARKETPLACE_PRESETS,
+    getMarketplacePreset,
     CURRENCIES,
     parseDurationString,
     parseGcode,

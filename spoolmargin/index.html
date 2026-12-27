@@ -175,7 +175,7 @@
           <div id="parse-status" class="parse-status" role="status" aria-live="polite"></div>
 
           <div id="stl-infill-row" class="stl-infill-row">
-            <label for="stl-infill-slider"><strong>STL Infill Estimate:</strong></label>
+            <label for="stl-infill-slider"><strong id="stl-infill-label">STL Infill Estimate:</strong></label>
             <input type="range" id="stl-infill-slider" min="0" max="100" step="5" value="20">
             <span id="stl-infill-val" class="range-val">20%</span>
           </div>
@@ -269,15 +269,15 @@
             </div>
             <div class="field">
               <label for="fee-pct">Transaction / Platform Fee (%)</label>
-              <input type="number" id="fee-pct" min="0" max="90" step="0.1" value="9.5">
+              <input type="number" id="fee-pct" min="0" max="90" step="0.01" value="10.98">
             </div>
             <div class="field">
               <label for="fee-flat">Payment Flat Fee (<span class="cur-sym">£</span>)</label>
-              <input type="number" id="fee-flat" min="0" step="0.01" value="0.25">
+              <input type="number" id="fee-flat" min="0" step="0.01" value="0.20">
             </div>
             <div class="field">
               <label for="fee-listing">Listing Fee per Unit (<span class="cur-sym">£</span>)</label>
-              <input type="number" id="fee-listing" min="0" step="0.01" value="0.20">
+              <input type="number" id="fee-listing" min="0" step="0.01" value="0.15">
             </div>
             <div class="field">
               <label for="tax-pct">VAT / Sales Tax to Add (%)</label>
@@ -439,7 +439,7 @@
       </details>
       <details class="faq-item">
         <summary>Why is my selling price higher than cost × (1 + margin%)?</summary>
-        <p><strong>Margin</strong> is calculated on the final selling price, not on cost (markup). Additionally, marketplace fees like Etsy's 6.5% transaction + ~3% processing fee take a percentage of the final sale price. SpoolMargin solves <code>S = (Cost + FlatFees) / (1 - Fee% - Margin%)</code> so you genuinely keep your chosen net margin.</p>
+        <p><strong>Margin</strong> is calculated on the final selling price, not on cost (markup). Additionally, marketplace fees take a percentage of the final sale price: for UK Etsy sellers that is 6.5% transaction + 4% payment processing + 0.48% regulatory fee, plus fixed fees. VAT that Etsy charges on its own fees (if you haven't given it a VAT ID) is not included. SpoolMargin solves <code>S = (Cost + FlatFees) / (1 - Fee% - Margin%)</code> so you genuinely keep your chosen net margin.</p>
       </details>
       <details class="faq-item">
         <summary>Are my presets or uploaded models stored anywhere online?</summary>
