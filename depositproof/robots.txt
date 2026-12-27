@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://xClouDuk.github.io/depositproof/sitemap.xml

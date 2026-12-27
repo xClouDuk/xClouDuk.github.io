@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DepositProof — Free Move-In &amp; Move-Out Photo Inspection PDF Builder</title>
+    <meta
+      name="description"
+      content="Create dispute-ready property move-in, move-out, and side-by-side comparison inspection PDFs 100% locally in your browser. Zero uploads, zero subscriptions, EXIF timestamps & SHA-256 photo hashes."
+    />
+    <meta
+      name="keywords"
+      content="move-in inspection PDF, move-out checklist, property inventory report generator, deposit dispute photo comparison, landlord inspection tool, tenant check-in report"
+    />
+    <link rel="canonical" href="https://xClouDuk.github.io/depositproof/" />
+    <meta property="og:url" content="https://xClouDuk.github.io/depositproof/" />
+    <meta name="theme-color" content="#0f3d3e" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="DepositProof — Local-First Property Inspection &amp; Comparison PDF Builder" />
+    <meta
+      property="og:description"
+      content="Build court-ready move-in / move-out inventories and side-by-side deposit evidence PDFs in your browser. Your photos never leave your device."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="DepositProof — Free Property Inspection PDF Builder" />
+    <meta
+      name="twitter:description"
+      content="Zero-upload browser tool for landlords, tenants, and hosts. Side-by-side photo comparison PDFs with EXIF timestamps and SHA-256 hashes."
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f3d3e'/%3E%3Cpath d='M18 32l10 10 18-20' stroke='%235eead4' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "DepositProof",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web Browser",
+        "description": "100% browser-local property move-in / move-out inspection and side-by-side deposit evidence PDF builder with EXIF timestamps and SHA-256 photo hashes.",
+        "offers": [
+          {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "GBP",
+            "description": "Free tier with unlimited local reports, side-by-side comparison PDFs, EXIF timestamps, SHA-256 hashes, and signatures."
+          },
+          {
+            "@type": "Offer",
+            "price": "14",
+            "priceCurrency": "GBP",
+            "description": "One-time Pro unlock adding white-label branding, custom logo, itemized deposit deduction schedules, high-res photos, and custom templates."
+          }
+        ]
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Are my property photos uploaded to a server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. DepositProof runs 100% locally in your browser. Photos, addresses, notes, and signatures stay on your device using IndexedDB and are compiled into a PDF right in browser memory."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does side-by-side move-in vs. move-out comparison work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Export your signed move-in inspection as a portable .depositproof.json archive. At move-out, import that file to lock the original baseline photos on the left and add final check-out photos, dispositions, and optional deduction amounts on the right."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need a monthly subscription?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The core inspection and side-by-side PDF builder is free forever. Optional Pro features like white-label branding, high-resolution photos, and itemized deduction schedules are a single one-time purchase."
+            }
+          }
+        ]
+      }
+    </script>
+<style id="xcloud-hub-bar-css">
+  #xcloud-hub-bar {
+    position: sticky; top: 0; left: 0; right: 0; z-index: 2147483000;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    min-height: 44px; padding: 6px 14px; box-sizing: border-box;
+    background: rgba(14, 17, 22, 0.88);
+    backdrop-filter: blur(14px) saturate(140%); -webkit-backdrop-filter: blur(14px) saturate(140%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    font-family: "Segoe UI Variable", system-ui, -apple-system, sans-serif;
+    font-size: 13px; line-height: 1.2; color: #E8ECF1;
+  }
+  #xcloud-hub-bar * { box-sizing: border-box; }
+  #xcloud-hub-bar a.xhb-back {
+    display: inline-flex; align-items: center; gap: 6px;
+    color: #E8ECF1; text-decoration: none; font-weight: 600;
+    padding: 5px 10px; border-radius: 999px; white-space: nowrap;
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12);
+    transition: background .15s, border-color .15s;
+  }
+  #xcloud-hub-bar a.xhb-back:hover { background: rgba(255,255,255,0.13); border-color: rgba(85,190,232,0.5); }
+  #xcloud-hub-bar a:focus-visible { outline: 2px solid #55BEE8; outline-offset: 2px; }
+  #xcloud-hub-bar .xhb-mid { color: #9AA4B0; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #xcloud-hub-bar .xhb-mid strong { color: #E8ECF1; font-weight: 650; }
+  #xcloud-hub-bar .xhb-right { display: inline-flex; align-items: center; gap: 8px; flex-shrink: 0; }
+  #xcloud-hub-bar .xhb-tag { font-size: 11px; color: #55BEE8; font-weight: 650; letter-spacing: .02em; }
+  #xcloud-hub-bar a.xhb-cta {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 6px 12px; border-radius: 999px; text-decoration: none; white-space: nowrap;
+    font-weight: 700; font-size: 12px; color: #15101A;
+    background: linear-gradient(110deg, #55BEE8, #A39ECD, #F27EB2);
+    transition: filter .15s, transform .15s;
+  }
+  #xcloud-hub-bar a.xhb-cta:hover { filter: brightness(1.08); transform: translateY(-1px); }
+  #xcloud-hub-bar a.xhb-kofi { background: rgba(255,255,255,0.1); color: #E8ECF1; border: 1px solid rgba(255,255,255,0.2); }
+  @media (max-width: 640px) {
+    #xcloud-hub-bar .xhb-mid, #xcloud-hub-bar .xhb-tag { display: none; }
+    #xcloud-hub-bar { padding: 6px 10px; }
+    #xcloud-hub-bar a.xhb-back, #xcloud-hub-bar a.xhb-cta { font-size: 12px; padding: 5px 10px; }
+  }
+  @media print { #xcloud-hub-bar { display: none !important; } }
+  body .site-header { top: 44px; }
+</style>
+    <script type="module" crossorigin src="./assets/index-C1ERJcWh.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BTMyrcSA.css">
+  </head>
+  <body>
+<nav id="xcloud-hub-bar" aria-label="xClouD portfolio navigation">
+  <a class="xhb-back" href="../">← Back to xClouD Tools</a>
+  <span class="xhb-mid"><strong>DepositProof</strong> · #37 of 37</span>
+  <div class="xhb-right"><span class="xhb-tag">Free + Pro Trial</span><a class="xhb-cta" href="https://payhip.com/b/0lLm7" target="_blank" rel="noopener">Get Pro (£14) ↗</a></div>
+</nav>
+    <div id="root"></div>
+  </body>
+</html>
